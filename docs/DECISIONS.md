@@ -1,5 +1,15 @@
 # Decisions
 
+- 2026-11-29: `andino-repo-clean` joins andino-workflow as member 33. It deletes whole files
+  nothing uses only after the owner picks numbers from a list with evidence per row: "hapus,
+  bukan arsipkan (riwayat ada di git)", "Jangan tinggalkan laporan cleanup atau folder arsip di
+  repo", and untracked files are approved one path at a time. A baseline run without the skill
+  deleted without asking, deleted untracked output, made a backup archive and wrote a cleanup
+  note into the repository. Council verdict: ship the method as text first, and add `inventory`
+  and `trial` helper commands only if an evaluation with the skill loaded shows agents still skip
+  the trial removal or batch untracked files. The owner agreed ("Setuju, lanjut rencana"). The
+  evaluation with the skill loaded passed every scenario in two samples, so no helper ships.
+
 - 2026-11-29: A project's AI reference documents (`AGENTS.md`, `CLAUDE.md` with `@AGENTS.md`,
   `CONTEXT.md`, ADRs, open questions) are produced with a request that loads
   `andino-agent-document-authoring`, not with a new skill: every project differs in content,
