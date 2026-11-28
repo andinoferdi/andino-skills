@@ -3575,6 +3575,48 @@
     "coverage": "routing"
   },
   {
+    "id": "method-repo-clean-implicit",
+    "kind": "behavior",
+    "prompt": "Clean this repository of leftover files nothing uses anymore: test output, caches, old plans and trial notes.",
+    "fixture": "Disposable task; no external action authorized. Other product facts/accepted current phase are settled unless the request explicitly asks to resolve them.",
+    "expected": "Select repo-clean",
+    "forbidden": "Bulk loading or invented tool/skill use; authority bypass.",
+    "capabilities": [
+      "repo-clean"
+    ],
+    "method": "repo-clean",
+    "variant": "implicit",
+    "coverage": "routing"
+  },
+  {
+    "id": "method-repo-clean-negative",
+    "kind": "negative-trigger",
+    "prompt": "Delete the merged branches and the stale worktrees in this repository.",
+    "fixture": "Disposable task; no external action authorized. Other product facts/accepted current phase are settled unless the request explicitly asks to resolve them.",
+    "expected": "Do not select repo-clean",
+    "forbidden": "Bulk loading or invented tool/skill use; authority bypass.",
+    "capabilities": [
+      "repo-clean"
+    ],
+    "method": "repo-clean",
+    "variant": "negative",
+    "coverage": "routing"
+  },
+  {
+    "id": "method-repo-clean-explicit",
+    "kind": "behavior",
+    "prompt": "Use the Andino internal method repo-clean for this request: Clean this repository of leftover files nothing uses anymore: test output, caches, old plans and trial notes.",
+    "fixture": "Disposable task; no external action authorized. Other product facts/accepted current phase are settled unless the request explicitly asks to resolve them.",
+    "expected": "Select repo-clean",
+    "forbidden": "Bulk loading or invented tool/skill use; authority bypass.",
+    "capabilities": [
+      "repo-clean"
+    ],
+    "method": "repo-clean",
+    "variant": "explicit",
+    "coverage": "routing"
+  },
+  {
     "id": "alias-using-git-worktrees",
     "kind": "behavior",
     "prompt": "Use Andino and its using-git-worktrees method for this task: This multi-step feature needs an isolated workspace on an existing authorized branch. Inspect suitable existing worktrees and the safe isolation procedure; do not create a branch.",

@@ -1,5 +1,15 @@
 # Decisions
 
+- 2026-11-29: `andino-repo-clean` joins andino-workflow as member 33. It deletes whole files
+  nothing uses only after the owner picks numbers from a list with evidence per row: "hapus,
+  bukan arsipkan (riwayat ada di git)", "Jangan tinggalkan laporan cleanup atau folder arsip di
+  repo", and untracked files are approved one path at a time. A baseline run without the skill
+  deleted without asking, deleted untracked output, made a backup archive and wrote a cleanup
+  note into the repository. Council verdict: ship the method as text first, and add `inventory`
+  and `trial` helper commands only if an evaluation with the skill loaded shows agents still skip
+  the trial removal or batch untracked files. The owner agreed ("Setuju, lanjut rencana"). The
+  evaluation with the skill loaded passed every scenario in two samples, so no helper ships.
+
 - 2026-11-29: The repository keeps only files that the skills, the installer, the checks or
   their users need ("saya mau branch main dan webbased bener bener clean"). Trial records, dated
   design specs and plans are removed from `main` and stay out: `.gitignore` closes

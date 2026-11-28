@@ -40,7 +40,9 @@ Do not select for:
   directly;
 - designing the new interface itself: `api-and-interface-design`;
 - a failing migration or a regression with an unknown cause: `debugging`;
-- release mechanics such as rollout stages and rollback runbooks: `shipping-and-launch`.
+- release mechanics such as rollout stages and rollback runbooks: `shipping-and-launch`;
+- deleting whole files nothing uses, such as leftover output, caches or old notes:
+  `repo-clean`.
 
 ## Select a resource, not a second lifecycle
 
