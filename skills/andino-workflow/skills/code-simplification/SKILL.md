@@ -38,6 +38,8 @@ Do not select, or stop and report, when:
 - the code is already clear, or you cannot yet say what it does or why a guard, an ordering
   or an abstraction exists. Read more first; skip what stays unclear.
 - the candidate is outside the requested target, which defaults to the current diff.
+- the candidate is a whole file or folder nothing uses (output, caches, old notes):
+  `repo-clean`.
 
 ## Select a resource, not a second lifecycle
 

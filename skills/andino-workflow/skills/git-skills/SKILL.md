@@ -36,6 +36,8 @@ Do not select for:
 - The pre-commit checks a project runs (lint, types, hooks): `ci-cd-and-automation`, resource
   `commit-checks`.
 - Answering review comments on a PR: `code-review`.
+- Deleting leftover files or folders from the working tree (output, caches, old notes):
+  `repo-clean`.
 
 ## Select a resource, not a second lifecycle
 

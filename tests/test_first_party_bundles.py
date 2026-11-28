@@ -18,10 +18,11 @@ class FirstPartyBundleTests(unittest.TestCase):
             # Verify member skills are installed
             member_dirs = [d for d in (root / "skills").iterdir() if d.name.startswith("andino-") and d.name != "andino-workflow"]
             if (bundle / "references" / "portfolio.json").exists():
-                self.assertEqual(32, len(member_dirs))
+                self.assertEqual(33, len(member_dirs))
             else:
                 self.assertIn(len(member_dirs), (59, 60))
             self.assertTrue((root / "skills" / "andino-brainstorming" / "SKILL.md").exists())
+            self.assertTrue((root / "skills" / "andino-repo-clean" / "SKILL.md").exists())
             self.assertTrue((root / "skills" / "andino-tdd" / "SKILL.md").exists())
             self.assertTrue((root / "skills" / "andino-debugging" / "SKILL.md").exists())
 

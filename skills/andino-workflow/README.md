@@ -1,6 +1,6 @@
 # Andino Workflow
 
-Andino Workflow coordinates a **32-member public core** and selectively loaded internal techniques. It owns routing, one durable checkpoint, permissions and evidence-based acceptance; selected skills retain their full methods and checks. Codex, Claude Code, OpenCode and Antigravity are peers.
+Andino Workflow coordinates a **33-member public core** and selectively loaded internal techniques. It owns routing, one durable checkpoint, permissions and evidence-based acceptance; selected skills retain their full methods and checks. Codex, Claude Code, OpenCode and Antigravity are peers.
 
 Public members have native `andino-*` entrypoints. Specialized techniques live as ordinary Markdown resources: no nested native entrypoint, compatibility shim or old invocation alias. Load only the technique needed now. Selecting a resource does **not** start its parent's lifecycle, run other modes, reopen accepted decisions or create a second plan.
 
@@ -44,6 +44,7 @@ The exact active and cumulative retired sets are in [the distribution manifest](
 | `andino-ci-cd-and-automation` | CI gates and required checks, failing or flaky runs, workflow security, deploy promotion and rollback; optional commit-check setup. |
 | `andino-shipping-and-launch` | Size a release, decide go/no-go from cohort evidence, and hand over a stage table, rollback plan, monitoring and first-hour checks; a short answer for small changes. |
 | `andino-git-skills` | Six evidence gates for any Git change (snapshot, project check, classify, resource, observe, report) over five procedures: worktree setup, operation safety with a fail-closed guard hook, scoped commits, test-before-commit branch finishing, and PR bodies with evidence and merge danger. No implicit pull, push, force or cleanup on red. |
+| `andino-repo-clean` | Whole files nothing uses: consumers by mechanism, a trial removal in a throwaway worktree, an evidence level per row, and deletion only of the numbers the user picks; delete, never archive. |
 
 ### Knowledge and collaboration
 
@@ -155,7 +156,7 @@ Sibling resources require actual permitted sibling loading; a name in this READM
 - [`references/method-dispatch.md`](references/method-dispatch.md) and [`references/routing.md`](references/routing.md) — Dispatch and routing.
 - [`references/execution-plan-template.md`](references/execution-plan-template.md) — Portable checkpoint template.
 - [`references/orchestration.md`](references/orchestration.md) — Multi-unit orchestration loop.
-- `skills/<member>/` — The 32 public members, each with `SKILL.md` and `GUIDE.md`.
+- `skills/<member>/` — The 33 public members, each with `SKILL.md` and `GUIDE.md`.
 - [`references/legal/provenance.md`](references/legal/provenance.md) — Provenance of adapted methods.
 - [`references/legal/license.md`](references/legal/license.md) — MIT license notice for AI-RULES-authored content.
 - [`references/legal/addy-license.md`](references/legal/addy-license.md), [`references/legal/matt-license.md`](references/legal/matt-license.md) and [`references/legal/superpowers-license.md`](references/legal/superpowers-license.md) — Third-party MIT notices.

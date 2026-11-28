@@ -348,6 +348,20 @@ the local-draft fallback are Andino additions; the dependency on Matt's setup sk
 by reading the project's tracker configuration. `tests/test_issue_triage_preservation.py`
 guards the kept rules; the trial is in `docs/validation/issue-triage/`.
 
+The 2026-11-29 member `repo-clean` follows buildwithclaude's `cleanup` skill
+(davepoon/buildwithclaude `plugins/all-skills/skills/cleanup`, commit b3c5e88, MIT): one
+read-only scan, numbered REMOVE, NEEDS-DECISION and KEEP groups, a single confirmation, deleting
+only the picked rows and re-checking each one just before acting, in the sibling Andino layout
+with one seven-step procedure (GUIDE.md mirrors SKILL.md). Ideas without text come from Qwen
+Code's `find-simplifications` (QwenLM/qwen-code 2312b90, Apache-2.0: consumers named by their
+mechanism, a throwaway worktree) and Trail of Bits' `git-cleanup` (trailofbits/skills 123037e,
+CC-BY-SA-4.0: refuting each delete recommendation, "looks stale" is not evidence). Cortex's
+`repo-cleanup` (NickCrew/claude-cortex 46a6ada, MIT) is the counter-example: candidates chosen by
+filename, an archive folder and a summary written into the repository. The evidence levels,
+per-path approval for untracked files, the rule against any artifact in or beside the repository,
+the official-documentation rule and the excuse table from a 2026-11-29 baseline run are Andino
+additions. `tests/test_repo_clean_preservation.py` guards the kept rules.
+
 The 2026-11-27 member `writing-tickets` follows mattpocock/skills commit 9e2abf8
 (`to-tickets`). It keeps the tracer-bullet slices with blocking edges, prefactoring first,
 expand-contract for wide refactors, the quiz until approval, local and tracker publishing in
