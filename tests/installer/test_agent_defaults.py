@@ -43,7 +43,8 @@ class AgentDefaultsTests(unittest.TestCase):
         self.assertNotIn("`impeccable`", block)
         self.assertNotIn("`search-first`", block)
         self.assertNotIn("`clone-website`", block)
-        self.assertIn("- Pakai subagen hanya jika lebih efektif", block)  # no andino-delegation
+        self.assertIn("Pakai subagen hanya jika lebih efektif", block)  # no andino-delegation
+        self.assertNotIn("`andino-delegation`", block)
 
     def test_render_english(self):
         from ai_rules.agent_defaults import render_block
@@ -97,6 +98,45 @@ class AgentDefaultsTests(unittest.TestCase):
         for language in ("id", "en"):
             self.assertNotIn("`design-taste-frontend`", render_block(language, frozenset(), ()))
             self.assertIn("`design-taste-frontend`", render_block(language, frozenset({"design-taste-frontend"}), ()))
+
+    @staticmethod
+    def _full():
+        from ai_rules.agent_defaults import DOMAIN_HINTS
+        skills = frozenset(n for required, _ in DOMAIN_HINTS for n in required) | {
+            "andino-workflow", "andino-delegation", "focus", "search-first", "ponytail"}
+        return skills, ("chrome-devtools", "context7", "graphify", "playwright", "rea")
+
+    def test_render_word_budget(self):
+        from ai_rules.agent_defaults import render_block
+        for language, before in (("en", 1057), ("id", 966)):  # words of the block this replaced
+            self.assertLess(len(render_block(language, *self._full()).split()), before, language)
+
+    def test_guards_and_orchestration_present(self):
+        from ai_rules.agent_defaults import render_block
+        block = render_block("en", *self._full())
+        for phrase in ("## Tools and budget", "Stop a search or fix loop", "read only the matching range",
+                       "Retry only a transient failure, at most twice", "count the units first",
+                       "orchestration loop in `andino-workflow`", "Default to none"):
+            self.assertIn(phrase, block)
+
+    def test_generic_variants_keep_guards(self):
+        from ai_rules.agent_defaults import render_block
+        english, indonesian = render_block("en", frozenset(), ()), render_block("id", frozenset(), ())
+        self.assertNotIn("`andino-workflow`", english)
+        self.assertIn("count the units first", english)
+        self.assertIn("hitung unitnya dulu", indonesian)
+        self.assertIn("Retry only a transient failure", english)
+        self.assertEqual(indonesian.count("\n"), english.count("\n"))
+
+    def test_duplicates_merged(self):
+        from ai_rules.agent_defaults import render_block
+        block = render_block("en", *self._full())
+        self.assertEqual(1, block.count("real check"))
+        self.assertNotIn("MCP servers the user names", block)
+        self.assertNotIn("Do not install or connect new MCP servers", block)
+        self.assertIn("installs (packages or MCP servers)", block)
+        self.assertLess(block.index("Keep every skill, phase and order the user names"),
+                        block.index("beyond these, load only the skills the task needs"))
 
     def test_readme_layer_one_block_matches_renderer(self):
         import re

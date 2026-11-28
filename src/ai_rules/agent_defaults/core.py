@@ -56,9 +56,10 @@ def render_block(language: str, skills: frozenset[str], mcp_servers: tuple[str, 
     lines = [START, t["title"], "", t["intro"], ""]
     lines += [t["slots"], "", t["slots_intro"], "",
               t["slot_skills"], t["slot_tools"], t["slot_mode"], t["slot_task"], t["slot_context"],
-              t["slot_done"], t["slot_constraints"], t["slots_free"], ""]
-    lines += [t["flow"], "", t["workflow"] if "andino-workflow" in skills else t["workflow_generic"],
-              t["direct"], t["debug"], t["verify"], ""]
+              t["slot_done"], t["slot_constraints"], ""]
+    workflow = "andino-workflow" in skills
+    lines += [t["flow"], "", t["workflow"] if workflow else t["workflow_generic"],
+              t["orchestration"] if workflow else t["orchestration_generic"], t["direct"], t["debug"], ""]
     lines += [t["skills"], "", t["named"], t["conflict"]]
     if "ponytail" in skills:
         lines.append(t["ponytail"])
@@ -69,16 +70,16 @@ def render_block(language: str, skills: frozenset[str], mcp_servers: tuple[str, 
     hints = [text[language] for required, text in DOMAIN_HINTS if all(name in skills for name in required)]
     if hints:
         lines += [t["domain_intro"], *hints]
-    lines += ["", t["mcp"], "", t["builtin"]]
+    lines += ["", t["tools"], "", t["builtin"]]
     if mcp_servers:
         lines.append(t["mcp_intro"])
         lines += [f"  - `{name}`: {MCP_NOTES.get(name, MCP_UNKNOWN)[language]}" for name in sorted(mcp_servers)]
     else:
         lines.append(t["mcp_none"])
-    lines += [t["mcp_named"], t["mcp_missing"], t["mcp_install"], t["mcp_data"], ""]
+    lines += [t["mcp_missing"], t["mcp_data"], t["guard_reuse"], t["guard_range"], t["guard_retry"], ""]
     lines += [t["subagent"], "", t["sub_delegation"] if "andino-delegation" in skills else t["sub_generic"],
               t["sub_approve"], t["sub_limits"], t["sub_retry"], ""]
-    lines += [t["communication"], "", t["focus"] if "focus" in skills else t["focus_generic"],
+    lines += [t["reporting"], "", t["focus"] if "focus" in skills else t["focus_generic"],
               t["ask"], t["report"], ""]
     lines += [t["permissions"], "", t["perm"], t["perm_destructive"], t["perm_secrets"], END]
     return "\n".join(lines) + "\n"
