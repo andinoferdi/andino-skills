@@ -1,5 +1,16 @@
 # Decisions
 
+- 2026-11-29: The agent-defaults block (Layer 1) says each rule once and carries the agent
+  guards itself ("Setuju semua", "Setuju, lanjut"). It gains short lines for reused results and
+  loop exits, bounded reads and output, and at most two retries of a transient failure, so these
+  hold on the direct path and on hosts without andino-workflow; it points to andino-workflow's
+  orchestration loop for many similar units, and subagents default to none. Duplicates merge:
+  verification lives in the `Done when` slot and the report line, the MCP-the-user-names rule in
+  the `Tools/MCP` slot, MCP installs under Permissions. The domain-skill hints stay because Claude
+  Code lists some installed skills by name only. No council run: the direction was clear. The
+  English block with every skill and five MCP servers drops from 1,057 to 965 words, the
+  Indonesian one from 966 to 923.
+
 - 2026-11-29: `andino-repo-clean` joins andino-workflow as member 33. It deletes whole files
   nothing uses only after the owner picks numbers from a list with evidence per row: "hapus,
   bukan arsipkan (riwayat ada di git)", "Jangan tinggalkan laporan cleanup atau folder arsip di
