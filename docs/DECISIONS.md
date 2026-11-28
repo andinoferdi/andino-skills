@@ -10,6 +10,15 @@
   the trial removal or batch untracked files. The owner agreed ("Setuju, lanjut rencana"). The
   evaluation with the skill loaded passed every scenario in two samples, so no helper ships.
 
+- 2026-11-29: A project's AI reference documents (`AGENTS.md`, `CLAUDE.md` with `@AGENTS.md`,
+  `CONTEXT.md`, ADRs, open questions) are produced with a request that loads
+  `andino-agent-document-authoring`, not with a new skill: every project differs in content,
+  not in procedure. A council recommended testing the plain request first. On two real
+  repositories it produced sound content, and four process failures disappeared once four
+  Constraints lines were added. The request, its rules and the audit example live in that
+  skill's resources ("buat pr dan juga bisa ga sih buat jadi worked example gitu di skillnya").
+  A new skill is reconsidered only if those failures return while the rules are in place.
+
 - 2026-11-29: The repository keeps only files that the skills, the installer, the checks or
   their users need ("saya mau branch main dan webbased bener bener clean"). Trial records, dated
   design specs and plans are removed from `main` and stay out: `.gitignore` closes
