@@ -41,7 +41,9 @@ authority; it starts no second plan.
 | Auditing an existing document: checks, report, ledger, JSON | [audit rubric](resources/audit-rubric.md) | Writing a new document |
 | A step's end condition is vague, or agents finish steps early | [completion criteria](resources/completion-criteria.md) | Every step already ends on a clear, demanding criterion |
 | Starting a new document | [templates](resources/templates.md) | Revising an existing one |
+| Writing or auditing a repository's whole reference set (AGENTS.md, CLAUDE.md, CONTEXT.md, ADRs, open questions) | [project reference set](resources/templates.md#project-reference-set) | One document only |
 | Seeing one audit end to end | [worked example](resources/worked-example.md) | The procedure is already clear |
+| Seeing a whole reference set audited up to the owner's questions | [reference-set example](resources/reference-set-example.md) | One document only, or the procedure is already clear |
 
 ## Prerequisites
 
@@ -218,10 +220,13 @@ better needs a with-and-without trial on a real task, which `skill-maker` runs f
 
 [The worked example](resources/worked-example.md) audits a testing section end to end and
 ends with a structural check you can adapt.
+[The reference-set example](resources/reference-set-example.md) audits a repository's whole
+reference set and ends on the owner's questions with no file changed.
 
 Anti-patterns: deleting guardrails or branch detail to look short; copying template slots
 that have no content; replacing a judgment criterion with a shell command that does not
-test it; reporting a hunch as a proven no-op.
+test it; reporting a hunch as a proven no-op; rewriting a repository's existing reference
+documents before the owner approves; an ADR whose reason reads "not recorded".
 
 ## Fallback
 
