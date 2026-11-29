@@ -92,5 +92,34 @@ class PlanningHandoff(PhraseCase):
         self.has('Execution: inline recommended', example, 'worked-example.md')
 
 
+class ExecutorChoice(PhraseCase):
+    E = WF / 'skills/plan-execution'
+
+    def test_offer_conditions(self):
+        for rel in ('SKILL.md', 'GUIDE.md'):
+            text = flat(read(self.E / rel))
+            self.has('**Choose the executor, then execute one task at a time.**', text, rel)
+            self.has('the host can set a model per agent', text, rel)
+            self.has('Keep a method the user or the plan', text, rel)
+            self.has('only question before the first task', text, rel)
+            self.lacks('Starting subagents for tasks', text, rel)
+
+    def test_manager_worker_branch(self):
+        text = flat(read(self.E / 'SKILL.md'))
+        self.has("rerun the task's check yourself", text, 'SKILL.md')
+        self.has('Workers do not commit', text, 'SKILL.md')
+        self.has('five at most', text, 'SKILL.md')
+        self.has('a new session resumes at step 2', text, 'SKILL.md')
+
+    def test_old_plan_without_executor_lines(self):
+        self.has('written without `Executor` lines', flat(read(self.E / 'SKILL.md')), 'SKILL.md')
+
+    def test_records(self):
+        self.has('Executor: <inline', read(self.E / 'SKILL.md'), 'SKILL.md')
+        contract = flat(read(self.E / 'resources/contract.md'))
+        self.has('- Executor:', contract, 'contract.md')
+        self.has('- Built by:', contract, 'contract.md')
+
+
 if __name__ == '__main__':
     unittest.main()

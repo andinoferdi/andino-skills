@@ -33,6 +33,8 @@ Written in the plan before the first edit:
   its ruling.
 - Readiness: each gap closed from the current source (what was added to the task), or the task
   sent back to planning.
+- Executor: for a plan without `Executor` lines, each task's executor from its readiness; then,
+  at the start of step 3, the method chosen and why, or the approved envelope.
 - Or, when there is nothing to record: `Preflight: no shared interfaces, no conflicts`.
 
 A plan whose spec is unreachable says so here; its rulings are provisional.
@@ -56,6 +58,8 @@ Written into the task's entry when it closes, before the next task starts:
   with the missing check.
 - Rulings: `Ruling: <decision> - <spec or evidence basis> - <cost if wrong>`.
 - Commit hash, or `not committed: <reason>` with file hashes for uncommitted owned files.
+- Built by: you, or worker <lane> (<model>/<effort>), accepted after you read its diff and
+  reran <check>.
 - NEXT ACTION in the plan, pointing at the next ready task, so a reset resumes there.
 
 A commit range identifies committed bytes only. An aggregate pass does not prove a criterion
