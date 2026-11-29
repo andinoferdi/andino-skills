@@ -35,6 +35,11 @@ class ConcurrencyLimit(PhraseCase):
         self.has('at most 5', contract, 'contract.md')
         self.has('holds the 3-agent limit', contract, 'contract.md')
 
+    def test_council_waves(self):
+        skill = flat(read(ROOT / 'skills/council/SKILL.md'))
+        self.has('3 advisors, 2 advisors, 3 reviewers', skill, 'council SKILL.md')
+        self.has('two waves: 5 advisors, then 3 reviewers', skill, 'council SKILL.md')
+
 
 class DelegationManagerWorker(PhraseCase):
     D = WF / 'skills/delegation'

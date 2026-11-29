@@ -43,7 +43,7 @@ The lenses pull against each other in pairs (Contrarian against Expansionist, Fi
 
 Default composition: 5 advisors, 3 peer reviewers, and the main agent as chair. Use 5 reviewers only when the user asks for them or approves the larger budget.
 
-- **Waves.** Advisors run before reviewers. Run at most 3 sub-agents at once, or fewer when the host, project or user sets a lower limit. The default run is three waves: 3 advisors, 2 advisors, 3 reviewers.
+- **Waves.** Advisors run before reviewers. Run at most 3 sub-agents at once, or fewer when the host, project or user sets a lower limit. The default run is three waves: 3 advisors, 2 advisors, 3 reviewers. When the user approves 5 at once for the run, it takes two waves: 5 advisors, then 3 reviewers.
 - **Models.** Choose the lowest tier the host exposes that handles the brief safely: a mid tier at medium effort for advisors, a mid or low tier at low effort for reviewers. Never use maximum effort, and never put every sub-agent on the strongest tier or on high effort.
 - **Announcement.** Before the first dispatch, state the number of sub-agents, each wave's tasks, model and effort. When user or project rules require approval for sub-agents, wait for it. One approval can cover all announced waves; a change in count, model or effort needs a new one.
 - **Failures.** Never relaunch a failed or stopped sub-agent without asking. Report which stage is missing and continue only with what actually ran.
