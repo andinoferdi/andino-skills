@@ -129,7 +129,7 @@ generic engineering methods do not replace domain owners. Explicit native siblin
 requests still follow their actual host invocation controls above.
 
 Real delegation tools are host-conditional. Parallel implementation requires at least
-two independent tasks, benefit, authority and disjoint file scopes; at most three concurrently active direct children,
+two independent tasks, benefit, authority and disjoint file scopes; at most three concurrently active direct children by default (up to five for a run the user approves),
 no nested spawning, no concurrent shared writes. Parent inspects artifacts and
 reruns relevant checks. Sequential fallback is valid; do not imitate absent agents.
 

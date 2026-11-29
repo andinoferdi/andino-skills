@@ -88,7 +88,7 @@ cp -r ai-rules-src/skills/council "<skills-dir>/council"
 
 ### Run budget
 
-A default run uses 8 sub-agents in three waves of at most 3: three advisors, two advisors, then three reviewers. Advisors use a mid-tier model at medium effort and reviewers a mid or low tier at low effort. Council announces the count, models and effort before dispatching and waits for approval when your rules require it. Five reviewers run only on request. Hosts without sub-agents get a labeled **single-agent perspective review** built from the same templates.
+A default run uses 8 sub-agents in three waves of at most 3: three advisors, two advisors, then three reviewers. With 5 at once approved, two waves: five advisors, then three reviewers. Advisors use a mid-tier model at medium effort and reviewers a mid or low tier at low effort. Council announces the count, models and effort before dispatching and waits for approval when your rules require it. Five reviewers run only on request. Hosts without sub-agents get a labeled **single-agent perspective review** built from the same templates.
 
 ### Verdict output format
 

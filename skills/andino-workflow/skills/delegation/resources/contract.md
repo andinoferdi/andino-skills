@@ -26,16 +26,19 @@ and host rules come first.
 ## Approval: the envelope
 
 Before the first subagent, send one message that lists every agent the run may start: role, task
-or lane, model and effort; the review seats; the most agents running at once (never more than 3);
-the fix-round cap; why delegating beats doing the work inline; the files each agent owns; any
-control the host does not expose; and what stops the run. Wait for the user's yes. The yes covers
-only what the message lists.
+or lane, model and effort; the review seats; the most agents running at once (3 by default; up to
+5 only when the user approves that number for this run); the fix-round cap; why delegating beats
+doing the work inline; the files each agent owns; any control the host does not expose; and what
+stops the run. For manager-worker execution it also gives the total agents for the run and the
+usage stop below. Wait for the user's yes. The yes covers only what the message lists.
 
 Inside the envelope, without asking again, you may:
 
 - start a listed agent when its tasks reach the frontier;
 - answer a listed agent's question about its own task while it runs;
 - send review findings to a listed worker that is idle after returning normally, for its own task;
+- send the next task of its lane to a listed lane worker that is idle after its previous task was
+  accepted (the same agent, so no new start-up);
 - run the re-reviews the message listed.
 
 Ask again before any of these:
@@ -48,18 +51,26 @@ Ask again before any of these:
 - another review seat, a higher round cap, or work outside the listed tasks.
 
 A multi-agent workflow tool counts every agent it starts against the same message and limit. Its
-script or host setting holds the 3-agent limit, every agent call states model and effort, and a
-host mode or keyword that opts into workflows is not approval. A calibration probe is an agent too.
+script or host setting holds the 3-agent limit (or the higher number, at most 5, the user approved
+for the run), every agent call states model and effort, and a host mode or keyword that opts into
+workflows is not approval. A calibration probe is an agent too.
 
 ## Limits on every agent
 
-- At most 3 subagents run at once, reviewers and panel seats included. Zero is a valid number.
+- At most 3 subagents run at once by default, reviewers and panel seats included. This limits
+  agents running at the same time, not the run's total: the total is what the approved envelope
+  lists. For a named run the user may approve more at once, at most 5; the envelope then states
+  the number, the reason and what a usage stop would leave unfinished. Zero is a valid number.
 - Subagents never start subagents. A worker that starts its own reviewer or helper has broken its
   brief; report it as a defect, and its approval counts for nothing.
 - Every call states its model and effort explicitly, so no agent silently inherits the session's
   model. Choose the lowest tier and effort that can do the role
   ([host calibration](host-cost-calibration.md)).
 - Never effort `max`. Never every agent on the strongest tier, never every agent on `high`.
+- Usage stop: when the host warns that usage is near its limit, or an agent stops on a usage
+  limit, start nothing new. Every accepted task is already recorded in the plan, and committed
+  when commits are authorized (otherwise its file hashes are recorded); report what is unfinished
+  and wait, and never relaunch.
 - No panel or judge seat the user did not ask for. A council or a blind grader the user requested
   runs under these limits.
 - When the host cannot set model or effort per agent, say in the envelope that agents inherit the

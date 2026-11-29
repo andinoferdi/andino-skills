@@ -33,6 +33,7 @@ Spec conflicts: T2 plan code blocks all traffic at 0; S2 says 0 disables limitin
             "block" would take the service down
 Readiness: T3 had no Retry-After detail; S3 says whole seconds. Ruling: seconds until the
            window resets, rounded up, so a client never retries early - S3 - a 1 s early retry if wrong
+Executor: inline - three small tasks in one file; accepting each would cost as much as building it
 ```
 
 ## Step 2: resume

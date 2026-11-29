@@ -247,7 +247,7 @@ A prompt may use these labels in any order, language or spelling (`skill:`, `mod
 
 - Default to none. Use subagents through `andino-delegation` only when they beat doing the work yourself; small or tightly coupled work stays with you.
 - Before starting any: state the count, task, model and `effort` of each, then wait for approval.
-- Choose the lowest safe model and `effort` for each, at most 3 at once; never `effort` max, never all on the strongest model or `effort` high.
+- Choose the lowest safe model and `effort` for each. At most 3 run at once, not in total; up to 5 when the user approves that for one run. Never `effort` max, never all on the strongest model or `effort` high.
 - Never rerun a failed or stopped subagent without asking.
 
 ## Reporting

@@ -94,13 +94,14 @@ Agents earn their cost when a check is judgment-only and consequential (independ
 units exceed what one context can hold, or for parallel read-only research. Each one costs a
 start-up (about 60k-84k tokens on Claude Code, see
 [host calibration](../skills/delegation/resources/host-cost-calibration.md)) plus its work; put
-that estimate in the envelope. At most three run at once, every call states model and effort,
-and a failed, stopped or usage-limited agent is reported, never relaunched without asking. The
+that estimate in the envelope. At most three run at once (five when the user approves that for
+the run), every call states model and effort, and a failed, stopped or usage-limited agent is reported, never relaunched without asking. The
 parent writes every returned unit to the ledger after each wave.
 
 On Claude Code the Workflow tool may run approved units:
 
-- hold concurrency to three with a pool in the script, or ask the owner to set
+- hold concurrency to the approved number (three by default) with a pool in the script, or ask
+  the owner to set
   `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS`;
 - pass `model` and `effort` on every `agent()` call and a `schema` for structured returns;
 - scout inline first, run one workflow per phase, and keep runs small: a failed agent reruns
@@ -124,7 +125,8 @@ async function pool(items, limit, run) {
 
 - A workflow for every substantive task: single-unit work stays direct.
 - "Token cost is not a constraint": cost is part of every rigor choice.
-- Sixteen concurrent agents and up to a thousand per run: three at once, each run approved.
+- Sixteen concurrent agents and up to a thousand per run: three at once by default, each run
+  approved.
 - Agents on the session's model by default: every agent states its model and effort.
 - Checks switched off by a mode: the ultracode keyword or mode is not approval.
 
@@ -150,4 +152,4 @@ surface per question, and MCP servers through the [registry](capability-registry
 | 7 Oversized tool output | Units return short results; evidence is cited by location |
 | 8 Unbounded output | One coverage line; the full ledger stays in the checkpoint |
 | 9 Overlapping skills | Owners keep their methods (Composition) |
-| 10 Agent explosion | Inline by default; agents only inside the envelope, three at once |
+| 10 Agent explosion | Inline by default; agents only inside the envelope, three at once by default |

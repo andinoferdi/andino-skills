@@ -31,7 +31,8 @@ Do not select for:
 - Turning accepted requirements into tasks, or tasks that lack files, change and checks:
   `planning`.
 - A failure whose cause is unknown: `debugging` (this skill sends you there from step 3).
-- Starting subagents for tasks: `delegation` decides that and owns the handoff.
+- The subagent handoff itself (briefs, the envelope, returns, acceptance): `delegation`. This
+  skill only chooses the executor at the start of step 3 and routes there.
 - A single small edit with no plan: do it directly.
 
 ## Select a resource, not a second lifecycle
@@ -86,7 +87,24 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
    from an earlier attempt is attributed and kept, then finished; never reverted to start clean.
    Done when: each DONE task is marked reused (with the matching identity or the passing rerun)
    or reopened with its dependents.
-3. **Execute one task at a time.** Finish a task completely before the next one starts.
+3. **Choose the executor, then execute one task at a time.** Finish a task completely before the
+   next one starts.
+
+   *Choose the executor* once per run, before the first task. Keep a method the user already
+   chose (a planning recommendation is not a choice), and offer manager-worker whenever the user asks for it. Otherwise offer
+   it when all three hold: the host can set a model per agent; the session runs a stronger tier
+   than the tasks' `Executor` tier; the remaining worker tasks are large, so building them clearly
+   outweighs what accepting each costs you (reading its diff, rerunning its check, recording it,
+   committing it). Short READY tasks stay inline: on Claude Code five of them cost 37% more as
+   manager-worker, at equal quality (delegation's host calibration). The offer is a question, so
+   a session that authorized only commits still gets it when the conditions hold. Send the offer
+   as delegation's envelope in one message: lanes and their tasks, each worker's model and effort,
+   one worker building at a time, the total agents, a usage estimate for both ways (start-up per agent
+   from delegation's host calibration times the agents, plus the task work, marked as an
+   estimate), what stops the run, and your recommendation. Otherwise work inline and write one line
+   saying why. This is the only question before the first task. A plan written without `Executor`
+   lines gets them in the preflight note from each task's readiness.
+
    1. *Take the task.* Re-read its text in the plan, not your memory of it. Set it IN_PROGRESS.
    2. *One step per command.* Run each plan step on its own and compare its output with the
       step's expected result. A match goes on. Code that is wrong goes to `debugging` before any
@@ -116,13 +134,26 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
       this task alone, staging its files by name, in a command of its own; changes you left alone
       stay unstaged. The next task starts in a new command.
 
-   Done when: the task's plan entry shows its status, every command with its result and count,
+   With manager-worker, you do 3.1 and send the task; a worker carries 3.2-3.5 and returns its
+   diff, its red and green output, its rulings and its noticed list. Only you write the plan: the
+   worker's rulings go into the task from its report. You do 3.6: read the full diff and the
+   proof, rerun the task's check yourself, record the task, and commit it when commits are
+   authorized. Workers do not commit. One worker builds
+   at a time: lanes take turns, so each task still closes before the next one starts. Send the
+   lane's next task to the same idle worker; fix rounds go to that worker too, five at most. Never
+   edit a running worker's files; take a task over only after its worker returned, and record that.
+   When usage nears its limit or an agent stops on one, start nothing new: accepted tasks are
+   already recorded (and committed when commits are authorized), so a new session resumes at
+   step 2.
+
+   Done when: the plan records the executor choice; the task's plan entry shows its status, every command with its result and count,
    its rulings and its commit hash (or "not committed: <reason>"), NEXT ACTION points at the next
    task, and the suite is green apart from failures recorded before you started; only then does
    the next task start.
 4. **Stop only for these four.** Each one stops its action, not the run:
    - an action the session did not authorize: push, tag, publish, deploy, delete data, install,
-     message someone;
+     start subagents, message someone. The executor offer in step 3 is this stop and comes before
+     task 1; a run with no one to answer it works inline and says so in the report;
    - a security-sensitive action, such as handling credentials or weakening a protection;
    - a decision the spec leaves open that belongs to the user;
    - a plan so broken that every way forward is a guess.
@@ -138,7 +169,9 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
    and the test that proves it. Read the diff for unrelated edits, debug output, scratch files
    and swept-in changes that were not yours. Use a fresh reviewer when one is authorized and
    available, giving it the spec, the diff and your rulings; otherwise review it yourself as a
-   separate pass and say it is not independent. Keep the Spec verdict apart from the Standards
+   separate pass and say it is not independent. After manager-worker execution you did not write
+   the code, so your review is independent of the author, not of the plan (you wrote the briefs and
+   accepted each diff); say so. Keep the Spec verdict apart from the Standards
    verdict. Grade each finding by what a person using the result gets, not by whether the spec
    names the case. Fix Critical and Important findings, each with a test seen failing first;
    put Minor findings on the deferred list. After the fixes, rerun the suite and update the
@@ -192,6 +225,8 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
 | "The plan says push, so push." | The session's authority decides; the plan step is a stop. |
 | "Recovery means reverting the diff." | Attribute and keep the changes, then verify the current bytes. |
 | "Push or setup needs another question." | Reuse the authority already given, exactly as given; verify the result. |
+| "I'm the stronger model; I'll build every task myself." | When the three conditions hold, offer manager-worker; your tier earns its cost on review. |
+| "Only commits are authorized and the budget is small, so I won't offer workers." | The offer is a question, not an action. When the three conditions hold, make it and put the budget in its estimate. |
 | "Let me check in before the next task." | Only the four stops stop you. |
 
 ## Red flags
@@ -202,6 +237,7 @@ Go back to the step you skipped when you notice:
 - a command that runs several plan steps or tasks at once;
 - a new test that was never seen failing, or recorded as red on an import error;
 - a task marked DONE whose entry has no command, result or count;
+- a worker's task marked DONE without your own rerun of its check;
 - changes you did not make staged or committed;
 - a file outside the task's list in the diff;
 - a report sentence ("full diff read", "all tests pass") with no command output behind it;
@@ -227,9 +263,11 @@ terms. When delivery includes a PR, its description carries the report.
 
 ```text
 Result: <what now works, in the reader's terms>
+Executor: <inline - reason | manager-worker - <n> workers, tier/effort, agents started>
 Tasks: <N DONE - check -> result>; <N BLOCKED or PARTIAL - what remains, who can do it>
 Rulings I made: <decision - spec or evidence basis - cost if wrong>, every one, or "none"
-Review: <git diff BASE read in full; fresh reviewer, or self-review (not independent)>;
+Review: <git diff BASE read in full; fresh reviewer, self-review after manager-worker
+  (independent of the author, not of the plan), or self-review (not independent)>;
   findings fixed: <finding - test red -> green>, or "none"
 Deferred and noticed, not fixed: <item - why it was left>, or "none"
 Not done or not verified: <criterion or action - the missing check or authority>
@@ -242,6 +280,8 @@ Next action: <one step, and who takes it>
 Before calling the plan done, confirm:
 
 - [ ] the preflight note exists and every conflict in it has a ruling;
+- [ ] the plan records the executor choice and, for manager-worker, who built each task and how
+      you accepted it;
 - [ ] every task's entry has status, commands, results with counts and a commit or reason;
 - [ ] every behaviour change has a test seen failing on its assertion before the change, or an
       "already green" record with the reason the code was kept;

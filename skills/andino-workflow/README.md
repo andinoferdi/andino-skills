@@ -121,7 +121,7 @@ Examples of narrow resource requests:
 
 ### Multi-unit orchestration
 
-Work made of many similar units runs Andino's own loop ([`references/orchestration.md`](references/orchestration.md)): a counted work list, units worked inline with results written to the checkpoint in batches, an attempt to clear each consequential finding (CONFIRMED, REFUTED or UNVERIFIED), a second sweep by another method until a round adds nothing (three rounds at most), and a coverage line with the stop reason. It takes the quality patterns of Claude Code's dynamic workflows (ultracode) without their cost defaults: agents stay optional and approved, at most three at once, and the checkpoint carries progress across sessions and hosts.
+Work made of many similar units runs Andino's own loop ([`references/orchestration.md`](references/orchestration.md)): a counted work list, units worked inline with results written to the checkpoint in batches, an attempt to clear each consequential finding (CONFIRMED, REFUTED or UNVERIFIED), a second sweep by another method until a round adds nothing (three rounds at most), and a coverage line with the stop reason. It takes the quality patterns of Claude Code's dynamic workflows (ultracode) without their cost defaults: agents stay optional and approved, at most three at once by default, and the checkpoint carries progress across sessions and hosts.
 
 ### Resource resolution
 

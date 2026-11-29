@@ -953,7 +953,7 @@ Excluded meta-routers: using-superpowers and using-agent-skills. Andino performs
 - Invocation method: Use the smallest relevant read/search/check through native tool schema.
 - First-call/preflight: Inspect applicable path/environment scope and preserve user changes.
 - Fallback: Select relevant invokable instrument; if none, identify minimum missing access.
-- Coexistence/conflicts: Prefer native sufficient operations over duplicate MCP calls. Host multi-agent facilities such as Claude Code's Workflow tool start agents: delegation's envelope and the 3-agent limit apply, and a host opt-in (the ultracode keyword or mode) is not approval.
+- Coexistence/conflicts: Prefer native sufficient operations over duplicate MCP calls. Host multi-agent facilities such as Claude Code's Workflow tool start agents: delegation's envelope and its concurrency limit (3 at once by default, up to 5 with approval) apply, and a host opt-in (the ultracode keyword or mode) is not approval.
 - Mutation/permission boundary: Host permissions and applicable user scope remain authoritative.
 - Verification requirement: Actual output and affected outcome; a planned command is not execution.
 - Activation policy: AUTO
