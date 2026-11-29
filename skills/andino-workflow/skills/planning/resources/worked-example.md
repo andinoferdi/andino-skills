@@ -206,7 +206,7 @@ The reply to the requester:
 Plan: docs/exec-plans/active/room-booking.md
 Ready to build: T1, T2, T3 (booking, price, overlap), in that order.
 Execution: inline recommended - three short tasks; accepting each would cost about as much as
-  building it; workers: none; at once: 0
+  building it; workers: none
 Blocked on IT: the SMS gateway's example reply (success and failure). SMS (B4) waits for it;
   everything else ships without it.
 Decisions to confirm: end time must be after start (else refused); free 60 minutes count across

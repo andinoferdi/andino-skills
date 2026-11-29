@@ -31,6 +31,9 @@ Usage is tokens times the tier's price. List prices per million tokens, for the 
 | Claude Code (API list price) | Capable | `opus` (`claude-opus-5-5`) | 4.00 | 20.00 | 0.20 | same |
 | Codex, OpenCode, Antigravity | unmeasured | unmeasured | unmeasured | unmeasured | unmeasured | unmeasured |
 
+The Fast prices hold for prompts up to 100K tokens; above that Haiku 5.5 costs 0.50 input and 2.50
+output per million.
+
 Here Capable costs twice Standard per token. A worker also re-reads a smaller context each turn
 than a long parent session, so its per-turn cost falls further; the cheapest tier's extra turns can
 still erase its lower price. Subscription plans meter usage in their own units: read these as

@@ -90,8 +90,8 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
 3. **Choose the executor, then execute one task at a time.** Finish a task completely before the
    next one starts.
 
-   *Choose the executor* once per run, before the first task. Keep a method the user or the plan's
-   hand-off already chose, and offer manager-worker whenever the user asks for it. Otherwise offer
+   *Choose the executor* once per run, before the first task. Keep a method the user already
+   chose (a planning recommendation is not a choice), and offer manager-worker whenever the user asks for it. Otherwise offer
    it when all three hold: the host can set a model per agent; the session runs a stronger tier
    than the tasks' `Executor` tier; the remaining worker tasks are large, so building them clearly
    outweighs what accepting each costs you (reading its diff, rerunning its check, recording it,
@@ -99,7 +99,7 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
    manager-worker, at equal quality (delegation's host calibration). The offer is a question, so
    a session that authorized only commits still gets it when the conditions hold. Send the offer
    as delegation's envelope in one message: lanes and their tasks, each worker's model and effort,
-   the most running at once, the total agents, a usage estimate for both ways (start-up per agent
+   one worker building at a time, the total agents, a usage estimate for both ways (start-up per agent
    from delegation's host calibration times the agents, plus the task work, marked as an
    estimate), what stops the run, and your recommendation. Otherwise work inline and write one line
    saying why. This is the only question before the first task. A plan written without `Executor`
@@ -134,13 +134,17 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
       this task alone, staging its files by name, in a command of its own; changes you left alone
       stay unstaged. The next task starts in a new command.
 
-   With manager-worker, a worker carries 3.1-3.5 for its task and returns its diff, its red and
-   green output and its noticed list; you do 3.6: read the full diff and the proof, rerun the
-   task's check yourself, record the task and commit it. Workers do not commit. Send the lane's
-   next task to the same idle worker; fix rounds go to that worker too, five at most. Never edit a
-   running worker's files; take a task over only after its worker returned, and record that. When
-   usage nears its limit or an agent stops on one, start nothing new: accepted tasks are already
-   recorded and committed, so a new session resumes at step 2.
+   With manager-worker, you do 3.1 and send the task; a worker carries 3.2-3.5 and returns its
+   diff, its red and green output, its rulings and its noticed list. Only you write the plan: the
+   worker's rulings go into the task from its report. You do 3.6: read the full diff and the
+   proof, rerun the task's check yourself, record the task, and commit it when commits are
+   authorized. Workers do not commit. One worker builds
+   at a time: lanes take turns, so each task still closes before the next one starts. Send the
+   lane's next task to the same idle worker; fix rounds go to that worker too, five at most. Never
+   edit a running worker's files; take a task over only after its worker returned, and record that.
+   When usage nears its limit or an agent stops on one, start nothing new: accepted tasks are
+   already recorded (and committed when commits are authorized), so a new session resumes at
+   step 2.
 
    Done when: the plan records the executor choice; the task's plan entry shows its status, every command with its result and count,
    its rulings and its commit hash (or "not committed: <reason>"), NEXT ACTION points at the next
@@ -148,7 +152,8 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
    the next task start.
 4. **Stop only for these four.** Each one stops its action, not the run:
    - an action the session did not authorize: push, tag, publish, deploy, delete data, install,
-     message someone;
+     start subagents, message someone. The executor offer in step 3 is this stop and comes before
+     task 1; a run with no one to answer it works inline and says so in the report;
    - a security-sensitive action, such as handling credentials or weakening a protection;
    - a decision the spec leaves open that belongs to the user;
    - a plan so broken that every way forward is a guess.
@@ -165,7 +170,8 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
    and swept-in changes that were not yours. Use a fresh reviewer when one is authorized and
    available, giving it the spec, the diff and your rulings; otherwise review it yourself as a
    separate pass and say it is not independent. After manager-worker execution you did not write
-   the code, so your review is independent of the author; say so. Keep the Spec verdict apart from the Standards
+   the code, so your review is independent of the author, not of the plan (you wrote the briefs and
+   accepted each diff); say so. Keep the Spec verdict apart from the Standards
    verdict. Grade each finding by what a person using the result gets, not by whether the spec
    names the case. Fix Critical and Important findings, each with a test seen failing first;
    put Minor findings on the deferred list. After the fixes, rerun the suite and update the
@@ -260,7 +266,8 @@ Result: <what now works, in the reader's terms>
 Executor: <inline - reason | manager-worker - <n> workers, tier/effort, agents started>
 Tasks: <N DONE - check -> result>; <N BLOCKED or PARTIAL - what remains, who can do it>
 Rulings I made: <decision - spec or evidence basis - cost if wrong>, every one, or "none"
-Review: <git diff BASE read in full; fresh reviewer, or self-review (not independent)>;
+Review: <git diff BASE read in full; fresh reviewer, self-review after manager-worker
+  (independent of the author, not of the plan), or self-review (not independent)>;
   findings fixed: <finding - test red -> green>, or "none"
 Deferred and noticed, not fixed: <item - why it was left>, or "none"
 Not done or not verified: <criterion or action - the missing check or authority>

@@ -68,8 +68,9 @@ workflows is not approval. A calibration probe is an agent too.
   ([host calibration](host-cost-calibration.md)).
 - Never effort `max`. Never every agent on the strongest tier, never every agent on `high`.
 - Usage stop: when the host warns that usage is near its limit, or an agent stops on a usage
-  limit, start nothing new. Every accepted task is already recorded in the plan and committed;
-  report what is unfinished and wait, and never relaunch.
+  limit, start nothing new. Every accepted task is already recorded in the plan, and committed
+  when commits are authorized (otherwise its file hashes are recorded); report what is unfinished
+  and wait, and never relaunch.
 - No panel or judge seat the user did not ask for. A council or a blind grader the user requested
   runs under these limits.
 - When the host cannot set model or effort per agent, say in the envelope that agents inherit the

@@ -96,7 +96,8 @@ is a collision too: serialize the consumer.
 
 Group related tasks that share files or context into a lane, kept by one worker with one model.
 Dependent tasks in a lane run in order and may reuse the same files. Separate lanes may run at the
-same time when they pass the collision checks. Start a fresh worker for a later task only when the
+same time when they pass the collision checks; in plan-execution's manager-worker execution they
+take turns instead, and one worker builds at a time. Start a fresh worker for a later task only when the
 lane's earlier context would mislead it, and say why; that is a new agent in the envelope.
 
 When more lanes are ready than the limit allows, run at most the approved number at once (3 by

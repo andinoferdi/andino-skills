@@ -76,7 +76,8 @@ guessed tool argument. Read [the rules](resources/contract.md) before the first 
    interfaces, when a lane of related tasks is long enough to repay its start-up, when fresh eyes on
    risky code are worth a reviewer, or when the user asked for a panel. Delegate also for
    **manager-worker** execution: READY plan tasks a cheaper tier can build from their text alone,
-   kept in lanes, while you, on a stronger tier, brief, read each diff, rerun its check and accept.
+   kept in lanes that take turns (one worker builds at a time), while you, on a stronger tier,
+   brief, read each diff, rerun its check and accept.
    It pays when the inline work at your tier costs more than the workers' start-up and work at
    their tier plus your briefing and review, and that review is not small: per task you read the
    diff, rerun its check, record it and commit, while each report grows your context. On Claude

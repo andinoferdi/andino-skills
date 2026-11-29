@@ -13,7 +13,9 @@
   tests in all four runs), but manager-worker cost 37% more ($1.86-1.99 against $1.33-1.50),
   because accepting a short task costs the parent about as much as building it. So manager-worker
   is offered only for large tasks or when the user asks, and short plans stay inline ("Ya, ikuti
-  data").
+  data"). After the PR review, one worker builds at a time in plan-execution: lanes take turns,
+  each task is checked and committed alone, and only the parent writes the plan ("A: satu per
+  satu").
 
 - 2026-11-29: The agent-defaults block (Layer 1) says each rule once and carries the agent
   guards itself ("Setuju semua", "Setuju, lanjut"). It gains short lines for reused results and

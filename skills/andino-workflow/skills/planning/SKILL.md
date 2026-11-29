@@ -198,7 +198,7 @@ Then the reply to the requester:
 ```text
 Plan: <path>
 Ready to build: <tasks>, in order <...>
-Execution: <manager-worker | inline> recommended - <reason>; workers: <lanes, tier, effort>; at once: <n>
+Execution: <manager-worker | inline> recommended - <reason>; workers: <lanes, tier, effort>
 Blocked on you: <item> - I need <exact thing> (for example a sample file with its columns)
 Decisions to confirm: <each decision the spec left open, with the call made>
 Not done: nothing is built or tested yet.
