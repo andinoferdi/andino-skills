@@ -133,6 +133,12 @@ class CoordinatorAndGuard(PhraseCase):
         self.has('up to five when the user approves that number for the run', guards, 'anti-loop.md')
         self.has('no nested spawning', guards, 'anti-loop.md')
 
+    def test_references(self):
+        for rel, phrase in (('capability-coexistence.md', 'up to five when the user approves'),
+                            ('capability-registry.md', 'up to 5 with approval'),
+                            ('invocation-adapter.md', 'up to five for a run the user approves')):
+            self.has(phrase, flat(read(WF / 'references' / rel)), rel)
+
 
 if __name__ == '__main__':
     unittest.main()
