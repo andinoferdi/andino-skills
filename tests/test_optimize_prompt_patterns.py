@@ -1,4 +1,4 @@
-"""Keep andino-optimize-prompt consistent with README and its own contract."""
+"""Keep andino-optimize-prompt consistent with docs/how-to-prompt.md and its own contract."""
 
 import os
 from pathlib import Path
@@ -63,7 +63,7 @@ def text_blocks(text):
 class PromptPatternsMatchReadme(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.readme = (ROOT / 'README.md').read_text(encoding='utf-8').replace('\r\n', '\n')
+        cls.readme = (ROOT / 'docs/how-to-prompt.md').read_text(encoding='utf-8').replace('\r\n', '\n')
         cls.resource = runtime_resource().replace('\r\n', '\n')
 
     def test_skill_and_mcp_pickers_match(self):
@@ -86,9 +86,9 @@ class PromptLayoutIsReadable(unittest.TestCase):
                 self.assertEqual(layout_problems(block), [])
 
     def test_readme_template_and_examples(self):
-        readme = (ROOT / 'README.md').read_text(encoding='utf-8').replace('\r\n', '\n')
-        self.assert_readable('README Layer 2', text_blocks(section(readme, '### Layer 2: the task, seven slots')))
-        self.assert_readable('README Examples', text_blocks(section(readme, '### Examples')))
+        readme = (ROOT / 'docs/how-to-prompt.md').read_text(encoding='utf-8').replace('\r\n', '\n')
+        self.assert_readable('How to Prompt Layer 2', text_blocks(section(readme, '### Layer 2: the task, seven slots')))
+        self.assert_readable('How to Prompt Examples', text_blocks(section(readme, '### Examples')))
 
     def test_checker_rejects_the_old_layout(self):
         old = ('Mode: just do it\nTask: fix it.\nContext/evidence: repro: open /id.\n'

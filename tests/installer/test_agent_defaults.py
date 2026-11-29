@@ -145,10 +145,10 @@ class AgentDefaultsTests(unittest.TestCase):
         self.assertLess(block.index("Keep every skill, phase and order the user names"),
                         block.index("beyond these, load only the skills the task needs"))
 
-    def test_readme_layer_one_block_matches_renderer(self):
+    def test_prompt_guide_layer_one_block_matches_renderer(self):
         import re
         from ai_rules.agent_defaults import DOMAIN_HINTS, render_block
-        readme = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
+        readme = (Path(__file__).resolve().parents[2] / "docs/how-to-prompt.md").read_text(encoding="utf-8")
         shown = re.search(r"```markdown\n(<!-- ai-rules:global-defaults:start -->.*?"
                           r"<!-- ai-rules:global-defaults:end -->\n)```",
                           readme.replace("\r\n", "\n"), re.S).group(1)

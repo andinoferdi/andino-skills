@@ -1,121 +1,95 @@
 # Council
 
-Council reviews consequential choices through five perspectives, anonymized peer critique, and a synthesized recommendation with exactly one actionable next step.
+**Five independent advisors pressure-test a costly decision before you commit.**
 
-For architectural forks, technology migrations, or strategic trade-offs, **Council** uses independent advisors to examine assumptions and challenge the initial framing. Inspired by Andrej Karpathy and Ole Lehmann's multi-perspective deliberation model, it reviews the choice before you commit.
+A single agent tends to agree with however you framed the question. Council gives the same neutral
+brief to five advisors who argue from opposite angles, has their answers reviewed without names, and
+hands back one recommendation with exactly one first step.
 
-## What It Does
+## Try it
 
-### The 5 Deliberation Lenses
-
-```
-   ┌─────────────────────────────────────────────────────────────┐
-   │                    DECISION BRIEF                           │
-   └────────┬───────────┬───────────┬────────────┬───────────────┘
-            ▼           ▼           ▼            ▼               ▼
-       Contrarian  FirstPrinc.  Expansionist  Outsider        Executor
-       [Downsides] [Root Assump] [Upside/Scale] [Blind Spots]  [Feasibility]
-            └───────────┴───────────┼────────────┴───────────────┘
-                                    ▼
-                        ANONYMOUS PEER CRITIQUE
-                                    ▼
-                         ACTIONABLE VERDICT & NEXT STEP
+```text
+/council rebuild the billing pipeline in Go or optimize the existing Node service?    Claude Code, OpenCode, Antigravity
+$council PostgreSQL partitioning or sharding for our telemetry data?                  Codex
 ```
 
-1. **Contrarian** — Uncovers failure modes, hidden costs, second-order risks, and disconfirming evidence.
-2. **First Principles** — Strips away false assumptions and challenges whether the right question is being asked.
-3. **Expansionist** — Identifies realistic upside, compound benefits, and scalable opportunities.
-4. **Outsider** — Spots comprehension gaps, stakeholder friction, and assumptions insiders take for granted.
-5. **Executor** — Evaluates implementation constraints, reversibility, dependency risks, and concrete steps.
+The agent writes one brief with every fact tagged `[verified]`, `[reported]`, `[assumption]` or
+`[unknown]`. Five advisors answer it without seeing each other. Three reviewers rank the answers as
+Responses A-E without knowing who wrote them. The main agent then checks the deciding claims against
+their tags and writes the verdict.
 
-## When to Use
+## What's inside
 
-| Use for | Do not use for |
+```text
+                    DECISION BRIEF
+   Contrarian · First Principles · Expansionist · Outsider · Executor
+                 ANONYMOUS PEER REVIEW
+              VERDICT AND ONE FIRST STEP
+```
+
+| Part | What it does |
 |---|---|
-| Irreversible architectural forks (e.g., monolith vs. microservices) | Simple factual questions or lookups |
-| Technology stack / library selection with material trade-offs | Minor code formatting or cosmetic preferences |
-| Subsystem replacement vs. refactoring decisions | Routine bug fixes or everyday drafting |
-| Critical thesis/research methodological choices | Tasks already settled with clear requirements |
+| Five lenses | Contrarian (failure modes), First Principles (the real question), Expansionist (upside), Outsider (what a newcomer would not get), Executor (what happens on Monday morning). |
+| Peer review | Each reviewer names the strongest answer, challenges the weakest claim and says what everyone missed. |
+| Verdict | Recommendation, where the advisors agree, where they clash, blind spots, what would change the verdict, and one first action. In Indonesian too. |
+| Run budget | 8 subagents in waves of at most 3, mid-tier models at medium or low effort, announced before anything starts. Hosts without subagents get a labeled single-agent review. |
 
-## Quick Start
+## When to use it
 
-### Installation
+| Use it for | Skip it for |
+|---|---|
+| Architecture forks that are hard to undo | Simple facts and lookups |
+| Library or stack choices with real trade-offs | Cosmetic preferences |
+| Replace-or-refactor decisions | Routine bug fixes and drafting |
+| Method choices in thesis research | Decisions that are already settled |
 
-Install with the **AI-RULES CLI** (included in the `everything` profile and custom setup; automatically installs companion `focus`):
+## Install
 
 ```sh
-git clone --branch main https://github.com/andinoferdi/AI-RULES.git
-cd AI-RULES && python -m pip install .
 ai-rules setup --capability council --host <host>
 ```
 
-`<host>` is one of `codex`, `claude-code`, `opencode`, `antigravity-cli` or `antigravity-ide`.
+`<host>` is `claude-code`, `codex`, `opencode`, `antigravity-cli` or `antigravity-ide`. The `everything`
+profile includes it, and setup installs Focus with it. New to the installer? Start at the
+[Quick Start](https://github.com/andinoferdi/andino-skills#quick-start).
 
 <details>
-<summary>Manual installation</summary>
-
-Copy `skills/council/` from `main` into your host's skills directory:
+<summary>Manual install: copy the folder</summary>
 
 ```sh
-git clone --depth 1 --filter=blob:none --sparse https://github.com/andinoferdi/AI-RULES.git ai-rules-src
-git -C ai-rules-src sparse-checkout set skills/council
-cp -r ai-rules-src/skills/council "<skills-dir>/council"
+git clone --depth 1 --filter=blob:none --sparse https://github.com/andinoferdi/andino-skills.git andino-src
+git -C andino-src sparse-checkout set skills/council
+cp -r andino-src/skills/council "<skills-dir>/council"
 ```
 
-| Host | Global skills directory | Project skills directory |
+| Host | Global skills folder | Project skills folder |
 |---|---|---|
-| **Codex** | `~/.agents/skills/council` | `.agents/skills/council` |
-| **Claude Code** | `~/.claude/skills/council` | `.claude/skills/council` |
-| **OpenCode** | `~/.config/opencode/skills/council` | `.agents/skills/council` |
-| **Antigravity** | `~/.gemini/antigravity-cli/skills/council` | `.agents/skills/council` |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+| OpenCode | `~/.config/opencode/skills/` | `.agents/skills/` |
+| Antigravity CLI | `~/.gemini/antigravity-cli/skills/` | `.agents/skills/` |
+| Antigravity IDE | `~/.gemini/config/skills/` | `.agents/skills/` |
 
 </details>
 
-### Usage
+## Works with
 
-- **Claude Code:** `/council Should we rebuild the billing pipeline in Go or optimize the existing Node service?`
-- **Codex:** `$council evaluate trade-offs between PostgreSQL partitioning and sharding for our telemetry data`
-- **OpenCode / Antigravity:** Ask your agent to "Council this decision" or run a war room review.
+- **andino-workflow**: keeps scope, planning and verification. Council returns a decision and one
+  next action, and never starts a second plan.
+- **focus**: shapes how the verdict is written.
 
-## How It Works
+## Files and license
 
-### A run step by step
+<details>
+<summary>What's in the folder</summary>
 
-1. **Context and brief.** Council reads what you named plus the project's instruction files when they matter, then writes one neutral brief with every material fact tagged `[verified]`, `[reported]`, `[assumption]` or `[unknown]`.
-2. **Advisors.** Five advisors get the same brief and the same written template. Each argues its lens at full strength, without seeing the others.
-3. **Peer review.** Three reviewers see the five answers as Responses A-E. Each names the strongest answer, challenges the weakest claim, says what everyone missed, and ends with a `FINAL RANKING` line.
-4. **Chair.** The main agent reveals who wrote what, treats the ranking as a signal rather than proof, checks the decisive claims against their tags, and writes the verdict.
+- [`SKILL.md`](SKILL.md): when to convene, the run budget, host limits and the verdict layout.
+- [`references/prompts.md`](references/prompts.md): advisor, reviewer and single-agent templates, plus the chair checklist.
+- [`references/worked-example.md`](references/worked-example.md): one complete run.
 
-### Run budget
+</details>
 
-A default run uses 8 sub-agents in three waves of at most 3: three advisors, two advisors, then three reviewers. With 5 at once approved, two waves: five advisors, then three reviewers. Advisors use a mid-tier model at medium effort and reviewers a mid or low tier at low effort. Council announces the count, models and effort before dispatching and waits for approval when your rules require it. Five reviewers run only on request. Hosts without sub-agents get a labeled **single-agent perspective review** built from the same templates.
-
-### Verdict output format
-
-Council answers in chat with one fixed layout:
-
-| English | Bahasa Indonesia | Content |
-|---|---|---|
-| Recommendation | Rekomendasi | The choice and why it beats the strongest alternative. |
-| Where the council agrees | Titik temu | Points the advisors reached independently. |
-| Where the council clashes | Perbedaan | Real disagreements and the assumptions behind them. |
-| Blind spots from review | Hal terlewat | Risks that surfaced only in peer review. |
-| What would change the verdict | Yang bisa mengubah verdict | The observation that would flip the choice. |
-| First action | Langkah pertama | Exactly one concrete next step. |
-| Run line | Jalannya council | Agents, models and effort actually used, and the context read. |
-
-## Works With Other Skills
-
-- **Andino Workflow:** Andino keeps scope, routing, planning, implementation and verification. Council returns a decision and one next action; it never starts a second plan.
-- **Focus:** Focus shapes how the verdict is written. Council installs it as a companion.
-
-## Files
-
-- [`SKILL.md`](SKILL.md) — Runtime contract, run budget, and host fidelity limits.
-- [`references/prompts.md`](references/prompts.md) — Advisor, reviewer, and single-agent templates plus the chair checklist.
-- [`references/worked-example.md`](references/worked-example.md) — One complete illustrative run.
-- [`references/legal/license.md`](references/legal/license.md) — MIT license notice.
-
-## License
-
-AI-RULES-authored content in this skill is released under the [MIT License](references/legal/license.md). No third-party text or code is included; the credited inspirations are listed in [SKILL.md](SKILL.md).
+MIT, see [`references/legal/license.md`](references/legal/license.md). Inspired by
+[Ole Lehmann's LLM Council](https://github.com/aiwithremy/claude-skills-llm-council) and
+[Andrej Karpathy's llm-council](https://github.com/karpathy/llm-council); no text or code from them
+is included.

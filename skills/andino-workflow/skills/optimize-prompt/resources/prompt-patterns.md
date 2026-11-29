@@ -1,7 +1,7 @@
 # Prompt patterns
 
 The two tables and the `council` note below are copied verbatim from the `main` branch
-`README.md` ("Which skill do I name?", "Which MCP do I name?"). A test on `main` fails when they
+`docs/how-to-prompt.md` ("Which skill do I name?", "Which MCP do I name?"). A test on `main` fails when they
 drift. Edit them there first, then here. They feed suggestions in `Notes` only; nothing from them
 is added to the user's prompt.
 

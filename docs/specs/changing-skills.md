@@ -30,19 +30,20 @@ skills/<id>/
 - `SKILL.md` frontmatter holds only `name` and `description`. Its body headings
   stay specific to the method.
 
-`README.md` uses these level-2 headings in this order. Skill-specific detail
-goes in level-3 headings under **What It Does** or **How It Works**.
+`README.md` is a pitch card for a first-time visitor: these level-2 headings in
+this order, and nothing invented. Show what the agent does; never a made-up
+transcript or result. Links stay inside the skill folder or are full GitHub URLs,
+because the README is copied into installed skill folders.
 
 | Heading | Content |
 |---|---|
-| `# <Skill name>` | One sentence on what the skill does, then a short paragraph on why. |
-| `## What It Does` | The core idea: the modes, decisions, stages or catalog. |
-| `## When to Use` | A table with the columns `Use for` and `Do not use for`. |
-| `## Quick Start` | `### Installation` (the `ai-rules setup` command, then a collapsed manual install that copies `skills/<id>/` from `main`) and `### Usage` (example invocations). |
-| `## How It Works` | Optional: contracts, protocols and run details. |
-| `## Works With Other Skills` | Who owns what when other skills are active. |
-| `## Files` | `SKILL.md`, the main references and the `references/legal/` files. |
-| `## License` | The license line, linking `references/legal/license.md`. |
+| `# <Skill name>` | A bold one-line promise on the next line, then one or two sentences: the problem, and what changes. |
+| `## Try it` | The real invocation for Claude Code (`/<id> ...`) and Codex (`$<id> ...`) in one code block, then what the agent does, in words. |
+| `## What's inside` | A table of the modes, rules, stages or catalog. A large family groups by category and links its full index. |
+| `## When to use it` | A table with the columns `Use it for` and `Skip it for`. |
+| `## Install` | The `ai-rules setup --capability <id> --host <host>` command, then a collapsed manual install that copies `skills/<id>/` from `main`. |
+| `## Works with` | Who owns what when other skills are active. |
+| `## Files and license` | A collapsed list of `SKILL.md`, the main references and the legal files, then the license line linking `references/legal/license.md`. |
 
 Do not separate sections with `---` rules.
 
