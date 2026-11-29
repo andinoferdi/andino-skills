@@ -12,6 +12,7 @@ Start at the row's tier and effort, state both on every call, and move up only o
 | --- | --- | --- |
 | Implementer whose plan gives the complete code, or a single-file mechanical fix | Fast / `low` | repeated real mistakes despite a complete brief |
 | Implementer working from prose; investigator; researcher; task reviewer; re-reviewer of a large fix | Standard / `medium` | a concrete complexity the brief could not remove |
+| Lane worker in manager-worker execution (READY plan tasks given as prose and tests) | Standard / `medium` | repeated real mistakes the brief cannot prevent |
 | Implementer or reviewer of security, concurrency, state-machine, migration, money, renderer or 3D work | Standard / `medium`; Capable / `medium` when the plan names the risk | the plan's stated risk justifies `high`, said in the envelope |
 | Final whole-change reviewer | lowest adequate, usually Standard / `medium` | broad consequential risk across the change |
 | Scoped re-review of a small fix | Fast or Standard / `low` | the fix touched a shared contract |
@@ -19,10 +20,26 @@ Start at the row's tier and effort, state both on every call, and move up only o
 
 Turn count beats token price: the cheapest tier often takes two to three times as many turns on multi-step work, and every turn re-reads the context, so it can cost more in total. Keep a mid tier as the floor for reviewers and for implementers working from prose; use the cheapest tier when the work is transcription plus tests. Never `max`, never every agent on the Capable tier, never every agent on `high`. A model or effort change for a running lane is a replacement agent and a new ask.
 
+## Price per tier
+
+Usage is tokens times the tier's price. List prices per million tokens, for the ratio between tiers:
+
+| Host | Tier | Model | Input $/M | Output $/M | Cache read $/M | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| Claude Code (API list price) | Fast | `haiku` (`claude-haiku-5-5`) | 0.10 | 0.50 | not listed | Anthropic model table, cached 2026-11-03 |
+| Claude Code (API list price) | Standard | `sonnet` (`claude-sonnet-5-5`) | 2.00 | 10.00 | 0.10 | same |
+| Claude Code (API list price) | Capable | `opus` (`claude-opus-5-5`) | 4.00 | 20.00 | 0.20 | same |
+| Codex, OpenCode, Antigravity | unmeasured | unmeasured | unmeasured | unmeasured | unmeasured | unmeasured |
+
+Here Capable costs twice Standard per token. A worker also re-reads a smaller context each turn
+than a long parent session, so its per-turn cost falls further; the cheapest tier's extra turns can
+still erase its lower price. Subscription plans meter usage in their own units: read these as
+ratios, not as the bill. Measured manager-worker runs: none yet.
+
 ## Observe existing usage first; probe only with approval
 
 1. Prefer usage from an already authorized representative subagent. Do not start an agent just because this resource was loaded. Leave absent measurements unmeasured.
-2. If calibration changes a real delegation decision, propose one Fast/`low` probe, state its actual model and effort, count it against the 3-agent limit and wait for the user's yes. A probe is still a resource-consuming agent.
+2. If calibration changes a real delegation decision, propose one Fast/`low` probe, state its actual model and effort, count it against the run's concurrency limit and wait for the user's yes. A probe is still a resource-consuming agent.
 3. Record host, date, model, effort, reported usage and measurement method. Total usage may include output, caching and runtime overhead; do not call all of it a fixed prompt cost without telemetry separating those parts.
 4. Compare the expected saved work with start-up, briefing, integration, review and likely retries. These figures are estimates, not measured savings for another host.
 
@@ -37,8 +54,8 @@ Turn count beats token price: the cheapest tier often takes two to three times a
 
 ## Host notes
 
-- **Claude Code**: user-level `modelSettings` can assign a default effort per model (for example a high default on the Fast tier). Always pass `effort` explicitly so an agent never inherits it; `CLAUDE_CODE_EFFORT_LEVEL`, when set, overrides even a per-call effort. The `Workflow` tool can start many agents in one call; every one counts against the same envelope and the 3-agent limit. Facts from the official workflows and sub-agents pages, read 2026-11-27:
-  - Concurrency: workflow agents run up to 16 at once by default; `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` (1-256, v2.1.269 or later) caps them. Agent-tool subagents stop at `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (default 20, v2.1.217 or later). Either setting is a change the owner makes; without it, hold three in the script (the pool in the workflow's `references/orchestration.md`).
+- **Claude Code**: user-level `modelSettings` can assign a default effort per model (for example a high default on the Fast tier). Always pass `effort` explicitly so an agent never inherits it; `CLAUDE_CODE_EFFORT_LEVEL`, when set, overrides even a per-call effort. The `Workflow` tool can start many agents in one call; every one counts against the same envelope and the run's concurrency limit. Facts from the official workflows and sub-agents pages, read 2026-11-27:
+  - Concurrency: workflow agents run up to 16 at once by default; `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` (1-256, v2.1.269 or later) caps them. Agent-tool subagents stop at `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (default 20, v2.1.217 or later). Either setting is a change the owner makes; without it, hold the approved number (three by default) in the script (the pool in the workflow's `references/orchestration.md`).
   - Ultracode (`/effort ultracode`, `claude --effort ultracode`, or the keyword in a typed prompt) plans a workflow for every substantive task and switches off the large-run warning, the Agent-tool concurrency limit and the first-launch approval in auto mode. It is not approval under this skill. Writing `ultracode` in backticks mentions it without starting a workflow.
   - Models: workflow agents run on the session's model unless a stage names one.
   - Resume: same session only; a failed agent reruns together with every agent started after it; a usage-limit pause needs an open interactive session, a reset within 24 hours and fewer than three waits. The checkpoint's unit ledger is what a new session resumes from.

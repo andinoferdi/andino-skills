@@ -15,8 +15,8 @@ would, give it everything it needs and nothing it does not, and accept its resul
 you observed. You, the parent, keep the plan, the integration and the final say. A subagent starts
 with no memory of the session and costs tens of thousands of tokens before it does anything, so
 small or coupled work is usually cheaper inline. Where delegation pays (independent domains, a long
-plan whose lanes can run side by side, fresh eyes on risky code, a panel the user asked for), this
-skill makes the decision, the brief, the prompt and the handling of returns reliable. The words
+plan whose lanes can run side by side, routine plan tasks a cheaper tier builds under your review,
+fresh eyes on risky code, a panel the user asked for), this skill makes the decision, the brief, the prompt and the handling of returns reliable. The words
 lane, frontier, envelope, parent acceptance and content identity are defined in
 [the rules](resources/contract.md#words).
 
@@ -68,14 +68,19 @@ guessed tool argument. Read [the rules](resources/contract.md) before the first 
 
 1. **Decide inline or delegate.** For each piece of work, weigh the work saved against the start-up
    (about 60k tokens per agent on Claude Code, see [host calibration](resources/host-cost-calibration.md)),
-   the brief, the review and the integration. Work inline when the piece is small, coupled to other
-   changes, exploratory, dependent on your context, or shares an unresolved cause with other
-   failures: investigate that cause once, yourself, first. Delegate when the work splits into
-   independent domains with separate files and stable interfaces, when a lane of related tasks is
-   long enough to repay its start-up, when fresh eyes on risky code are worth a reviewer, or when the
-   user asked for a panel. File, line and task counts are signals, not quotas; never start an agent
-   just to measure. Done when every piece of work has a mode (inline, batch, lane, parallel agent,
-   reviewer, researcher or panel seat) and its reason.
+   the brief, the review and the integration, in usage: tokens times the tier's price (the
+   [price table](resources/host-cost-calibration.md#price-per-tier)), not tokens alone. Work inline
+   when the piece is small, coupled to other changes, exploratory, dependent on your context, or
+   shares an unresolved cause with other failures: investigate that cause once, yourself, first.
+   Delegate when the work splits into independent domains with separate files and stable
+   interfaces, when a lane of related tasks is long enough to repay its start-up, when fresh eyes on
+   risky code are worth a reviewer, or when the user asked for a panel. Delegate also for
+   **manager-worker** execution: READY plan tasks a cheaper tier can build from their text alone,
+   kept in lanes, while you, on a stronger tier, brief, read each diff, rerun its check and accept.
+   It pays when the inline work at your tier costs more than the workers' start-up and work at
+   their tier plus your briefing and review. File, line and task counts are signals, not quotas;
+   never start an agent just to measure. Done when every piece of work has a mode (inline, batch,
+   lane, lane worker, parallel agent, reviewer, researcher or panel seat) and its reason.
 2. **Pre-flight.** For a plan, write the
    [pre-flight table](resources/frontier-and-dag-protocols.md#pre-flight-table): one row per pair of
    tasks that share a file or an interface, one row per task checked against itself and the spec.
@@ -137,7 +142,9 @@ guessed tool argument. Read [the rules](resources/contract.md) before the first 
 9. **Integrate and finish.** Run the plan's real checks on the combined files and read the outputs
    for assumptions that disagree, even across disjoint files. Do one whole-change review (yourself,
    disclosed as not independent, or one listed reviewer justified by risk), send all its findings to
-   one fixer and re-review once; there is no second wave. Record identities, rulings, deferred
+   one fixer and re-review once; there is no second wave. In manager-worker execution you did not
+   write the code, so your whole-change review is independent of the author (not of the plan); say
+   so. Record identities, rulings, deferred
    findings and NEXT ACTION in the plan, and finish only the commit, push or setup steps already
    authorized, verifying each. Done when the final report lists what changed, the evidence, what is
    not verified, deferred findings and "Rulings I made", each with its cost if wrong.
@@ -177,6 +184,7 @@ The full text is in [the rules](resources/contract.md); these hold on every step
 | "The plan says 600, so 600." | The spec is the authority. Rule, record, and carry the ruling into the brief. |
 | "One more round will converge." | Five is the ceiling and rounds without new evidence end earlier. At the cap, rule on each finding. |
 | "A slot is free, so I can start another agent." | Only agents the envelope lists. |
+| "I'm the stronger model, so it's safer if I build every task myself." | A READY plan already carries the decisions. Offer manager-worker and spend your tier on review and acceptance. |
 | "Close enough on spec compliance." | A spec gap means not done: fix it or rule on it at the cap. |
 
 ## Red flags
@@ -237,9 +245,11 @@ resumed.
 
 - The host cannot start agents, or cannot set model and effort per agent: work inline, or say in
   the envelope that agents inherit the session's settings and prefer inline when those are the
-  strongest tier.
+  strongest tier. Make no manager-worker offer there: the workers would run on your tier.
 - A returned agent cannot be messaged: a fresh agent carrying the brief, the report file and the
-  open findings replaces it, which is a new agent and a new ask.
+  open findings replaces it, which is a new agent and a new ask. For manager-worker execution the
+  envelope then lists one worker per lane task, and the offer stands only when those start-ups
+  still pay.
 - The helper scripts are unavailable: write the brief by hand, and package the change with
   `git log --oneline`, `git diff --stat` and `git diff -U10 BASE..HEAD` into one file.
 

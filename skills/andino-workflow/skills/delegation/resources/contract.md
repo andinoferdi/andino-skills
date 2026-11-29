@@ -29,13 +29,16 @@ Before the first subagent, send one message that lists every agent the run may s
 or lane, model and effort; the review seats; the most agents running at once (3 by default; up to
 5 only when the user approves that number for this run); the fix-round cap; why delegating beats
 doing the work inline; the files each agent owns; any control the host does not expose; and what
-stops the run. Wait for the user's yes. The yes covers only what the message lists.
+stops the run. For manager-worker execution it also gives the total agents for the run and the
+usage stop below. Wait for the user's yes. The yes covers only what the message lists.
 
 Inside the envelope, without asking again, you may:
 
 - start a listed agent when its tasks reach the frontier;
 - answer a listed agent's question about its own task while it runs;
 - send review findings to a listed worker that is idle after returning normally, for its own task;
+- send the next task of its lane to a listed lane worker that is idle after its previous task was
+  accepted (the same agent, so no new start-up);
 - run the re-reviews the message listed.
 
 Ask again before any of these:
@@ -64,6 +67,9 @@ workflows is not approval. A calibration probe is an agent too.
   model. Choose the lowest tier and effort that can do the role
   ([host calibration](host-cost-calibration.md)).
 - Never effort `max`. Never every agent on the strongest tier, never every agent on `high`.
+- Usage stop: when the host warns that usage is near its limit, or an agent stops on a usage
+  limit, start nothing new. Every accepted task is already recorded in the plan and committed;
+  report what is unfinished and wait, and never relaunch.
 - No panel or judge seat the user did not ask for. A council or a blind grader the user requested
   runs under these limits.
 - When the host cannot set model or effort per agent, say in the envelope that agents inherit the
