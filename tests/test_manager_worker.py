@@ -70,5 +70,27 @@ class DelegationManagerWorker(PhraseCase):
         self.has('no manager-worker offer', flat(read(self.D / 'SKILL.md')), 'SKILL.md')
 
 
+class PlanningHandoff(PhraseCase):
+    P = WF / 'skills/planning'
+
+    def test_task_template(self):
+        contract = read(self.P / 'resources/contract.md')
+        self.has('Lane: L1', contract, 'contract.md')
+        self.has('Executor: worker (Standard/`medium`) | worker (Fast/`low`) | parent', contract, 'contract.md')
+        self.has('| Task | Status | Readiness | Lane | Executor | Depends on | Files |', contract, 'contract.md')
+        self.has('complete code or is one mechanical file', flat(contract), 'contract.md')
+
+    def test_reply_recommends_a_method(self):
+        for rel in ('SKILL.md', 'GUIDE.md'):
+            text = read(self.P / rel)
+            self.has('Execution: <manager-worker | inline> recommended', text, rel)
+            self.has('Keep a method the user already chose', flat(text), rel)
+
+    def test_worked_example(self):
+        example = read(self.P / 'resources/worked-example.md')
+        self.has('Executor: worker', example, 'worked-example.md')
+        self.has('Execution: inline recommended', example, 'worked-example.md')
+
+
 if __name__ == '__main__':
     unittest.main()

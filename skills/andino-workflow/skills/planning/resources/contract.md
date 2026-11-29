@@ -43,8 +43,8 @@ first, each with the behaviour a reasonable person expects and the task whose te
 <Each file to create or modify, with its one responsibility.>
 
 ## Execution Board
-| Task | Status | Readiness | Depends on | Files |
-| --- | --- | --- | --- | --- |
+| Task | Status | Readiness | Lane | Executor | Depends on | Files |
+| --- | --- | --- | --- | --- | --- | --- |
 
 ## Coverage
 | Requirement | Task | Check |
@@ -73,6 +73,8 @@ Status: TODO
 Readiness: READY | NEEDS_DETAIL (<missing decision>) | WAITING_ON D1
 Requirements: R1, R2
 Depends on: none | T0
+Lane: L1
+Executor: worker (Standard/`medium`) | worker (Fast/`low`) | parent - <reason>
 Files: Create `path/new.py`; Modify `path/existing.py` (`symbol`); Test `tests/test_x.py`
 Interfaces:
 - Consumes: <exact name and signature from an earlier task or existing code, with its file>
@@ -144,6 +146,13 @@ the canonical statuses `TODO`, `IN_PROGRESS`, `BLOCKED`, `DONE`, `SKIPPED`.
   tests and checks are concrete.
 - `Readiness: NEEDS_DETAIL (<gap>)`: a decision or fact is still missing; the gap is named.
 - `Readiness: WAITING_ON D1`: the task needs a discovery item's answer.
+
+`Executor` says who can build the task. `worker` means a developer holding only this plan and the
+named files can build it: the Change Specification and tests leave no decision open. Use
+`worker (Fast/`low`)` only when the task gives complete code or is one mechanical file. Use `parent`
+for a task that needs the conversation, a decision the plan cannot hold, or integration across
+lanes. Tasks that share files or build on each other share a lane. Executor is a recommendation;
+plan-execution settles the method with the user.
 
 A discovery item (D1, D2, ...) states the uncertainty, the source or person that answers it,
 the questions to answer, the decision it produces and the tasks it unblocks. When it completes,

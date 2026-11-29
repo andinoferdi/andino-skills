@@ -92,8 +92,10 @@ holds.
    template for every slice: files, interfaces consumed and produced with exact signatures,
    acceptance, and steps (test as code with the spec's values, RED with the exact command and
    the assertion that must fail, the Change Specification, GREEN with the expected result).
-   Mark readiness (READY, NEEDS_DETAIL or WAITING_ON a discovery item) apart from status. Done when every READY task lets a developer write the test, see it fail
-   for the stated reason, make the change and see it pass, without asking anything.
+   Mark readiness (READY, NEEDS_DETAIL or WAITING_ON a discovery item) apart from status, and
+   give each task its lane and executor. Done when every READY task lets a developer write the
+   test, see it fail for the stated reason, make the change and see it pass, without asking
+   anything.
 5. **Close coverage and write the Review Focus.** Fill the coverage table: every requirement,
    with its owning task and the named check. Then list three to five inputs or conditions the
    spec implies but never states, most likely to break first (a boundary value, an empty or
@@ -107,12 +109,15 @@ holds.
 6. **Review the plan as a fresh developer.** Read only the saved plan and the files it names,
    and check: coverage against the spec; each step can produce exactly one reasonable thing;
    names and signatures match between producer and consumer tasks; spec literals are copied
-   exactly; no task needs a later task to prove itself; the plan holds no routine function
-   bodies. Fix each finding in the plan. Done when the review finds nothing to fix and the plan
+   exactly; no task needs a later task to prove itself; each `worker` task can be built from its
+   text and the files it names alone; the plan holds no routine function bodies. Fix each finding in the plan. Done when the review finds nothing to fix and the plan
    is still shorter than the code it describes.
 7. **Hand off.** Set one concrete NEXT ACTION. Reply to the requester in their words: where the
    plan is, what is ready to build, what is blocked on them and exactly what you need from them,
-   and the decisions they should confirm. Report no planned check as run. A planning-only
+   and the decisions they should confirm. Recommend an execution method: manager-worker when two
+   or more READY worker tasks, or one lane long enough to repay a worker's start-up, exist and the
+   host can choose a model per agent; inline otherwise, with the reason. Keep a method the user
+   already chose. Report no planned check as run. A planning-only
    request stops here. When execution is authorized, continue with
    `skills/plan-execution/GUIDE.md`. Done when the reply names every blocker and every decision
    that waits for the requester.
@@ -192,6 +197,7 @@ Then the reply to the requester:
 ```text
 Plan: <path>
 Ready to build: <tasks>, in order <...>
+Execution: <manager-worker | inline> recommended - <reason>; workers: <lanes, tier, effort>; at once: <n>
 Blocked on you: <item> - I need <exact thing> (for example a sample file with its columns)
 Decisions to confirm: <each decision the spec left open, with the call made>
 Not done: nothing is built or tested yet.
@@ -203,6 +209,7 @@ Before you hand off, confirm:
 
 - [ ] every gate's Done when line holds;
 - [ ] every requirement has a task and a named check, and R-numbers match the spec;
+- [ ] every task has Lane and Executor, and the reply has the Execution line;
 - [ ] Global Constraints are verbatim and applied in the tasks they constrain;
 - [ ] every READY task has tests as code, a RED with its expected assertion failure, the change
       and a GREEN with its expected result;
@@ -297,5 +304,6 @@ overwriting an unfinished plan, and the rationalisations and red-flag lists. The
 Specification, readiness and discovery items, the coverage table, the fresh-developer review,
 Decisions the spec leaves open and the gates are Andino's. The comparison trial is recorded in
 the AI-RULES repository at `docs/validation/planning/trial.md`. MIT notices are in
-[references/license.md](references/license.md); no upstream bootstrap, mandatory worker
-dispatch, automatic commits or approval ritual is imported.
+[references/license.md](references/license.md). From obra also: the execution-method choice at
+hand-off, as a recommendation. No upstream bootstrap, mandatory worker dispatch, automatic
+commits or approval ritual is imported.

@@ -67,13 +67,13 @@ Members book study rooms from the CLI, see the price, and cannot double-book a r
 - `tests/test_pricing.py` (create), `tests/test_cli.py` (modify).
 
 ## Execution Board
-| Task | Status | Readiness | Depends on | Files |
-| --- | --- | --- | --- | --- |
-| T1 book saves a booking | TODO | READY | none | cli.py, test_cli.py |
-| T2 price rule | TODO | READY | none | pricing.py, test_pricing.py |
-| T3 overlap refusal and price in output | TODO | READY | T1, T2 | cli.py, test_cli.py |
-| D1 gateway reply format | BLOCKED | - | IT's example | none |
-| T4 SMS after save | TODO | WAITING_ON D1 | T3, D1 | cli.py, sms.py |
+| Task | Status | Readiness | Lane | Executor | Depends on | Files |
+| --- | --- | --- | --- | --- | --- | --- |
+| T1 book saves a booking | TODO | READY | L1 | worker (Standard/`medium`) | none | cli.py, test_cli.py |
+| T2 price rule | TODO | READY | L2 | worker (Standard/`medium`) | none | pricing.py, test_pricing.py |
+| T3 overlap refusal and price in output | TODO | READY | L1 | worker (Standard/`medium`) | T1, T2 | cli.py, test_cli.py |
+| D1 gateway reply format | BLOCKED | - | - | parent | IT's example | none |
+| T4 SMS after save | TODO | WAITING_ON D1 | L1 | worker (Standard/`medium`) | T3, D1 | cli.py, sms.py |
 
 ## Coverage
 | Requirement | Task | Check |
@@ -90,6 +90,8 @@ Status: TODO
 Readiness: READY
 Requirements: B2
 Depends on: none
+Lane: L2
+Executor: worker (Standard/`medium`)
 Files: Create `rooms/pricing.py`; Test `tests/test_pricing.py`
 Interfaces:
 - Produces: `price(minutes: int, free_left: int) -> int` in `rooms/pricing.py`.
@@ -128,6 +130,8 @@ Status: TODO
 Readiness: READY
 Requirements: B1, B3
 Depends on: T1, T2
+Lane: L1
+Executor: worker (Standard/`medium`)
 Files: Modify `rooms/cli.py` (`_cmd_book`); Test `tests/test_cli.py`
 Interfaces:
 - Consumes: `price(minutes, free_left)` (T2); `_cmd_book` (T1).
@@ -201,6 +205,8 @@ The reply to the requester:
 ```text
 Plan: docs/exec-plans/active/room-booking.md
 Ready to build: T1, T2, T3 (booking, price, overlap), in that order.
+Execution: inline recommended - three short tasks; a worker's start-up costs more than their work;
+  workers: none; at once: 0
 Blocked on IT: the SMS gateway's example reply (success and failure). SMS (B4) waits for it;
   everything else ships without it.
 Decisions to confirm: end time must be after start (else refused); free 60 minutes count across
