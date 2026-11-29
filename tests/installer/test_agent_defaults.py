@@ -111,6 +111,13 @@ class AgentDefaultsTests(unittest.TestCase):
         for language, before in (("en", 1057), ("id", 966)):  # words of the block this replaced
             self.assertLess(len(render_block(language, *self._full()).split()), before, language)
 
+    def test_subagent_limit_is_concurrent_and_raisable(self):
+        from ai_rules.agent_defaults import render_block
+        self.assertIn("At most 3 run at once, not in total; up to 5 when the user approves that for one run.",
+                      render_block("en", *self._full()))
+        self.assertIn("Maksimal 3 berjalan bersamaan, bukan total; sampai 5 jika user menyetujuinya untuk satu pekerjaan.",
+                      render_block("id", *self._full()))
+
     def test_guards_and_orchestration_present(self):
         from ai_rules.agent_defaults import render_block
         block = render_block("en", *self._full())

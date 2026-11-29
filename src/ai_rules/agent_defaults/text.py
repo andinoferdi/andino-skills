@@ -97,8 +97,9 @@ TEXT = {
         ),
         "sub_approve": "- Sebelum menjalankan subagen: sebutkan jumlah, tugas, model dan `effort` masing-masing, lalu tunggu persetujuan.",
         "sub_limits": (
-            "- Pilih model dan `effort` terendah yang aman untuk masing-masing, maksimal 3 bersamaan; jangan pakai "
-            "`effort` max, jangan pasang semua di model terkuat atau `effort` high."
+            "- Pilih model dan `effort` terendah yang aman untuk masing-masing. Maksimal 3 berjalan bersamaan, "
+            "bukan total; sampai 5 jika user menyetujuinya untuk satu pekerjaan. Jangan pakai `effort` max, "
+            "jangan pasang semua di model terkuat atau `effort` high."
         ),
         "sub_retry": "- Subagen yang gagal atau berhenti tidak dijalankan ulang tanpa bertanya.",
         "reporting": "## Laporan",
@@ -199,8 +200,9 @@ TEXT = {
         ),
         "sub_approve": "- Before starting any: state the count, task, model and `effort` of each, then wait for approval.",
         "sub_limits": (
-            "- Choose the lowest safe model and `effort` for each, at most 3 at once; never `effort` max, never all "
-            "on the strongest model or `effort` high."
+            "- Choose the lowest safe model and `effort` for each. At most 3 run at once, not in total; up to 5 "
+            "when the user approves that for one run. Never `effort` max, never all on the strongest model or "
+            "`effort` high."
         ),
         "sub_retry": "- Never rerun a failed or stopped subagent without asking.",
         "reporting": "## Reporting",
