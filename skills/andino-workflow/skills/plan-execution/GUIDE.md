@@ -91,9 +91,13 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
    next one starts.
 
    *Choose the executor* once per run, before the first task. Keep a method the user or the plan's
-   hand-off already chose. Otherwise offer manager-worker when all three hold: the host can set a
-   model per agent; the session runs a stronger tier than the tasks' `Executor` tier; at least two
-   READY worker tasks, or one lane long enough to repay a worker's start-up, remain. Send the offer
+   hand-off already chose, and offer manager-worker whenever the user asks for it. Otherwise offer
+   it when all three hold: the host can set a model per agent; the session runs a stronger tier
+   than the tasks' `Executor` tier; the remaining worker tasks are large, so building them clearly
+   outweighs what accepting each costs you (reading its diff, rerunning its check, recording it,
+   committing it). Short READY tasks stay inline: on Claude Code five of them cost 37% more as
+   manager-worker, at equal quality (delegation's host calibration). The offer is a question, so
+   a session that authorized only commits still gets it when the conditions hold. Send the offer
    as delegation's envelope in one message: lanes and their tasks, each worker's model and effort,
    the most running at once, the total agents, a usage estimate for both ways (start-up per agent
    from delegation's host calibration times the agents, plus the task work, marked as an
@@ -216,6 +220,7 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
 | "Recovery means reverting the diff." | Attribute and keep the changes, then verify the current bytes. |
 | "Push or setup needs another question." | Reuse the authority already given, exactly as given; verify the result. |
 | "I'm the stronger model; I'll build every task myself." | When the three conditions hold, offer manager-worker; your tier earns its cost on review. |
+| "Only commits are authorized and the budget is small, so I won't offer workers." | The offer is a question, not an action. When the three conditions hold, make it and put the budget in its estimate. |
 | "Let me check in before the next task." | Only the four stops stop you. |
 
 ## Red flags

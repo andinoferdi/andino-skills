@@ -83,8 +83,11 @@ guessed tool argument. Read [the rules](resources/contract.md) before the first 
    **manager-worker** execution: READY plan tasks a cheaper tier can build from their text alone,
    kept in lanes, while you, on a stronger tier, brief, read each diff, rerun its check and accept.
    It pays when the inline work at your tier costs more than the workers' start-up and work at
-   their tier plus your briefing and review. File, line and task counts are signals, not quotas;
-   never start an agent just to measure. Done when every piece of work has a mode (inline, batch,
+   their tier plus your briefing and review, and that review is not small: per task you read the
+   diff, rerun its check, record it and commit, while each report grows your context. On Claude
+   Code five short READY tasks cost 37% more this way than inline, at equal quality (the price
+   table's measured runs), so it pays only for large tasks. File, line and task counts are
+   signals, not quotas; never start an agent just to measure. Done when every piece of work has a mode (inline, batch,
    lane, lane worker, parallel agent, reviewer, researcher or panel seat) and its reason.
 2. **Pre-flight.** For a plan, write the
    [pre-flight table](resources/frontier-and-dag-protocols.md#pre-flight-table): one row per pair of
@@ -189,7 +192,7 @@ The full text is in [the rules](resources/contract.md); these hold on every step
 | "The plan says 600, so 600." | The spec is the authority. Rule, record, and carry the ruling into the brief. |
 | "One more round will converge." | Five is the ceiling and rounds without new evidence end earlier. At the cap, rule on each finding. |
 | "A slot is free, so I can start another agent." | Only agents the envelope lists. |
-| "I'm the stronger model, so it's safer if I build every task myself." | A READY plan already carries the decisions. Offer manager-worker and spend your tier on review and acceptance. |
+| "I'm the stronger model, so it's safer if I build every task myself." | A READY plan already carries the decisions. When its tasks are large, offer manager-worker and spend your tier on review and acceptance; short tasks stay inline, because accepting them costs as much as building them. |
 | "Close enough on spec compliance." | A spec gap means not done: fix it or rule on it at the cap. |
 
 ## Red flags

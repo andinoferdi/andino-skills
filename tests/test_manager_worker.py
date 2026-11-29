@@ -145,5 +145,32 @@ class CoordinatorAndGuard(PhraseCase):
             self.has(phrase, flat(read(WF / 'references' / rel)), rel)
 
 
+class TrialResult(PhraseCase):
+    """The 2026-11-29 trial: five short tasks cost 37% more as manager-worker, at equal quality."""
+
+    def test_offer_needs_large_tasks(self):
+        for rel in ('SKILL.md', 'GUIDE.md'):
+            text = flat(read(WF / 'skills/plan-execution' / rel))
+            self.has('the remaining worker tasks are large', text, rel)
+            self.has('whenever the user asks for it', text, rel)
+            self.has('a session that authorized only commits still gets it', text, rel)
+            self.has('Only commits are authorized', text, rel)
+            self.lacks('at least two READY worker tasks', text, rel)
+
+    def test_planning_recommends_by_size(self):
+        for rel in ('SKILL.md', 'GUIDE.md'):
+            text = flat(read(WF / 'skills/planning' / rel))
+            self.has('manager-worker when the worker tasks are large', text, rel)
+            self.lacks('two or more READY worker tasks', text, rel)
+
+    def test_measured_runs_recorded(self):
+        calibration = flat(read(WF / 'skills/delegation/resources/host-cost-calibration.md'))
+        self.has('Measured manager-worker runs (Claude Code 2.1.331, 2026-11-29', calibration, 'calibration')
+        self.has('$1.86-1.99', calibration, 'calibration')
+        self.lacks('Measured manager-worker runs: none yet', calibration, 'calibration')
+        for rel in ('SKILL.md', 'GUIDE.md'):
+            self.has('37% more', flat(read(WF / 'skills/delegation' / rel)), rel)
+
+
 if __name__ == '__main__':
     unittest.main()

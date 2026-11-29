@@ -1,5 +1,20 @@
 # Decisions
 
+- 2026-11-29: The subagent limit is 3 running at once by default, not a total; the approved
+  envelope sets the run's total, and the owner may approve up to 5 at once for a named run
+  (delegation, the workflow and guard 10, council waves, Layer 1 through `text.py`). Planning
+  marks each task's lane and executor and recommends an execution method; plan-execution chooses
+  the executor before task 1 and can run manager-worker execution (a stronger-tier parent accepts
+  each task a cheaper worker built, reruns its check and commits; the same worker takes its
+  lane's next task by message); delegation weighs usage as tokens times tier price. A council
+  (5 advisors, 3 reviewers, Sonnet) chose this over obra's per-task implementer and reviewer and
+  over a wording-only change ("Setuju semua", "Setuju, jalankan"). The trial ("Setuju, jalankan
+  uji") ran one five-task plan twice each way on Claude Code: equal quality (14 of 14 hidden
+  tests in all four runs), but manager-worker cost 37% more ($1.86-1.99 against $1.33-1.50),
+  because accepting a short task costs the parent about as much as building it. So manager-worker
+  is offered only for large tasks or when the user asks, and short plans stay inline ("Ya, ikuti
+  data").
+
 - 2026-11-29: The agent-defaults block (Layer 1) says each rule once and carries the agent
   guards itself ("Setuju semua", "Setuju, lanjut"). It gains short lines for reused results and
   loop exits, bounded reads and output, and at most two retries of a transient failure, so these

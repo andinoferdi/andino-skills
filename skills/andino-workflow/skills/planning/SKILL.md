@@ -114,10 +114,11 @@ holds.
    is still shorter than the code it describes.
 7. **Hand off.** Set one concrete NEXT ACTION. Reply to the requester in their words: where the
    plan is, what is ready to build, what is blocked on them and exactly what you need from them,
-   and the decisions they should confirm. Recommend an execution method: manager-worker when two
-   or more READY worker tasks, or one lane long enough to repay a worker's start-up, exist and the
-   host can choose a model per agent; inline otherwise, with the reason. Keep a method the user
-   already chose. Report no planned check as run. A planning-only
+   and the decisions they should confirm. Recommend an execution method: manager-worker when the
+   worker tasks are large (building each clearly outweighs reading its diff, rerunning its check,
+   recording and committing it) and the host can choose a model per agent; inline otherwise, with
+   the reason, since short tasks cost more that way (delegation's host calibration). Keep a method
+   the user already chose. Report no planned check as run. A planning-only
    request stops here. When execution is authorized, continue with
    `skills/plan-execution/GUIDE.md`. Done when the reply names every blocker and every decision
    that waits for the requester.

@@ -34,7 +34,15 @@ Usage is tokens times the tier's price. List prices per million tokens, for the 
 Here Capable costs twice Standard per token. A worker also re-reads a smaller context each turn
 than a long parent session, so its per-turn cost falls further; the cheapest tier's extra turns can
 still erase its lower price. Subscription plans meter usage in their own units: read these as
-ratios, not as the bill. Measured manager-worker runs: none yet.
+ratios, not as the bill.
+
+Measured manager-worker runs (Claude Code 2.1.331, 2026-11-29, `claude -p`, `opus`/`medium` parent,
+`sonnet`/`medium` worker, one lane of five short READY tasks, two runs each way): inline
+$1.33-1.50; manager-worker $1.86-1.99 (+37%), of which the parent's `opus` $1.47-1.48 and the
+worker $0.40-0.50; the same hidden tests passed in all four. Per task the parent still read the
+diff, reran the check, recorded and committed, and its context grew with every report, so its
+cost matched inline. A `sonnet`/`low` worker's start-up was ~57k tokens, about $0.05. Large tasks,
+where building outweighs accepting, are unmeasured.
 
 ## Observe existing usage first; probe only with approval
 

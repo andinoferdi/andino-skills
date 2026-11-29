@@ -152,7 +152,8 @@ named files can build it: the Change Specification and tests leave no decision o
 `worker (Fast/`low`)` only when the task gives complete code or is one mechanical file. Use `parent`
 for a task that needs the conversation, a decision the plan cannot hold, or integration across
 lanes. Tasks that share files or build on each other share a lane. Executor is a recommendation;
-plan-execution settles the method with the user.
+a `worker` task alone is no reason to delegate, since plan-execution weighs the tasks' size and
+settles the method with the user.
 
 A discovery item (D1, D2, ...) states the uncertainty, the source or person that answers it,
 the questions to answer, the decision it produces and the tasks it unblocks. When it completes,
