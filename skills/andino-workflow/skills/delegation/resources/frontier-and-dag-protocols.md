@@ -56,8 +56,8 @@ def compute_active_frontier(tasks: list[dict], completed_ids: set[str]) -> list[
 ```
 
 Rolling frontier: when you accept a producer, start the listed agent for the task it unblocks right
-away, inside the envelope and the 3-agent limit, without waiting for the rest of its wave. Never
-start a consumer on a producer that has only its own worker's word.
+away, inside the envelope and the concurrency limit, without waiting for the rest of its wave.
+Never start a consumer on a producer that has only its own worker's word.
 
 ## Write collisions
 
@@ -99,8 +99,8 @@ Dependent tasks in a lane run in order and may reuse the same files. Separate la
 same time when they pass the collision checks. Start a fresh worker for a later task only when the
 lane's earlier context would mislead it, and say why; that is a new agent in the envelope.
 
-When more lanes are ready than the limit allows, run at most 3 at once and pick the ones whose
-results unblock the most work. A free slot does not authorize an agent the envelope did not list.
+When more lanes are ready than the limit allows, run at most the approved number at once (3 by
+default) and pick the ones whose results unblock the most work. A free slot does not authorize an agent the envelope did not list.
 
 ## Batching
 

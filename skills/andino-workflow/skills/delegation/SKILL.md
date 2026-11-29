@@ -93,9 +93,10 @@ guessed tool argument. Read [the rules](resources/contract.md) before the first 
    tasks that share files or context into one lane. Check every pair of units that may run together
    for [write collisions](resources/frontier-and-dag-protocols.md#write-collisions): same file,
    ancestor directory, shared root configuration, shared mutable state. Only frontier tasks start; at
-   most 3 agents run at once, reviewers included. Batch small same-shape edits into one unit. Done
-   when every delegated unit owns paths no concurrent unit touches and no consumer can start before
-   its producer is accepted.
+   most 3 agents run at once by default (up to 5 when the envelope names that number and the user
+   approved it), reviewers included. Batch small same-shape edits into one unit. Done when every
+   delegated unit owns paths no concurrent unit touches and no consumer can start before its
+   producer is accepted.
 4. **Choose model and effort per agent** from the
    [role table](resources/host-cost-calibration.md#model-and-effort-by-role): the cheapest tier only
    for transcription or single-file mechanical work; a mid tier for implementation from prose,
@@ -153,8 +154,10 @@ The full text is in [the rules](resources/contract.md); these hold on every step
 - One envelope per run. A new agent, a resume or relaunch of a failed, stopped or usage-limited
   agent, a model or effort change, another review seat, a higher cap or work outside the listed
   tasks is a new ask.
-- At most 3 agents running at once, reviewers and panel seats included. Subagents never start
-  subagents; a worker that starts its own reviewer has broken its brief.
+- At most 3 agents running at once by default, reviewers and panel seats included; the run's
+  total is what the envelope lists, and a named run may go up to 5 at once with the user's
+  approval. Subagents never start subagents; a worker that starts its own reviewer has broken its
+  brief.
 - Every call states model and effort. Never `max`; never every agent on the strongest tier or on
   `high`; no panel the user did not ask for.
 - Two writers never own the same path or mutable state. You take a task over only after its worker

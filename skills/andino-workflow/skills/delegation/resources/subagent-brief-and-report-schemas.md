@@ -207,8 +207,9 @@ Reply with Spec and Quality verdicts and every finding with path:line.
 ## Panel seats
 
 Use the panel skill's own prompts (for example the council's advisor and reviewer templates). This
-file adds only the rules: every seat counts against the envelope and the 3-agent limit, each seat
-gets an isolated prompt, and seats use no tools unless the panel grants read access to named files.
+file adds only the rules: every seat counts against the envelope and its concurrency limit, each
+seat gets an isolated prompt, and seats use no tools unless the panel grants read access to named
+files.
 
 ## Status routing
 
