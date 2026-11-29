@@ -103,7 +103,7 @@ envelope. Single-unit work skips this.
 
 Apply [ten anti-loop guards](references/anti-loop.md): context reuse, narrow schemas, proportional reasoning, no ping-pong, bounded retries/output, one method per concern, and bounded delegation. Guards prevent waste; they never waive acceptance or truncate artifacts.
 
-Default subagents: zero. Delegate only when the method requires independence and authority permits: max 3 direct workers, zero nested spawning, disjoint write scopes, and parent integration. Schedule in waves; avoid automatic swarms. A host opt-in such as Claude Code's ultracode keyword or mode is not approval.
+Default subagents: zero. Delegate when the method requires independence, or when manager-worker execution pays (a cheaper tier builds READY plan tasks while the parent briefs, reviews and accepts), and authority permits: at most 3 direct workers at once by default (up to 5 for a run the user approves), zero nested spawning, disjoint write scopes, and parent integration. Schedule in waves; avoid automatic swarms. A host opt-in such as Claude Code's ultracode keyword or mode is not approval.
 
 Host boundaries are absolute: DISCOVERED, AVAILABLE, INVOKABLE, ACTIVE, and USED are distinct. Tool-mediated loading must precede governed work. Denied capabilities stay UNAVAILABLE; use honest fallbacks without impersonation, bootstrap, or unapproved installations.
 

@@ -121,5 +121,18 @@ class ExecutorChoice(PhraseCase):
         self.has('- Built by:', contract, 'contract.md')
 
 
+class CoordinatorAndGuard(PhraseCase):
+    def test_coordinator(self):
+        bounded = flat(read(WF / 'SKILL.md').split('## Bounded execution')[1].split('\n## ')[0])
+        self.has('manager-worker execution pays', bounded, 'Bounded execution')
+        self.has('up to 5 for a run the user approves', bounded, 'Bounded execution')
+
+    def test_guard_10(self):
+        guards = flat(read(WF / 'references/anti-loop.md'))
+        self.has('manager-worker execution of READY plan tasks', guards, 'anti-loop.md')
+        self.has('up to five when the user approves that number for the run', guards, 'anti-loop.md')
+        self.has('no nested spawning', guards, 'anti-loop.md')
+
+
 if __name__ == '__main__':
     unittest.main()
