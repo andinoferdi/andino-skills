@@ -6,7 +6,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_skills import package_files, eval_cases, focus_reference_drift, directory_files, focus_contract, FOCUS_HEADINGS
+from validate_skills import package_files, eval_cases, focus_reference_drift, directory_files, focus_contract, FOCUS_HEADINGS, FOCUS_MAX_WORDS
 
 
 class FocusContractTest(unittest.TestCase):
@@ -28,9 +28,14 @@ class FocusContractTest(unittest.TestCase):
         skill = self.skill.replace("read only", "read only").replace("## When to break the shape\n", "")
         self.assertIn("focus: missing section ## When to break the shape", self.errors(skill))
 
+    def test_honest_verdicts_section_required(self):
+        skill = self.skill.replace("Read only", "read only").replace("## Honest verdicts\n", "")
+        self.assertIn("focus: missing section ## Honest verdicts", self.errors(skill))
+
     def test_word_ceiling_rejected(self):
-        skill = self.skill.replace("Read only", "read only") + "word " * 2001
-        self.assertTrue(any("words (max 2000)" in e for e in self.errors(skill)))
+        self.assertEqual(2500, FOCUS_MAX_WORDS)
+        skill = self.skill.replace("Read only", "read only") + "word " * (FOCUS_MAX_WORDS + 1)
+        self.assertTrue(any("words (max 2500)" in e for e in self.errors(skill)))
 
     def test_unpaired_example_rejected(self):
         skill = self.skill.replace("Read only", "read only").replace("- Good: g7\n", "")

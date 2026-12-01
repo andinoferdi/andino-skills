@@ -297,8 +297,8 @@ def focus_reference_drift(files, source):
 
 FOCUS_HEADINGS = ("## Activation and priority", "## Load the bundled language references",
                   "## Why the shape matters", "## Length budget", "## What to cut",
-                  "## Shape rules", "## When to break the shape", "## Pre-send check")
-FOCUS_MAX_WORDS = 2000
+                  "## Shape rules", "## Honest verdicts", "## When to break the shape", "## Pre-send check")
+FOCUS_MAX_WORDS = 2500
 FOCUS_MIN_PAIRS = 8
 
 
