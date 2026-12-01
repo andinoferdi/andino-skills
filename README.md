@@ -155,7 +155,7 @@ Setup never overwrites a skill you edited by hand inside an agent's skill folder
 | Skill | What it does for you | Reach for it when |
 |---|---|---|
 | [andino-workflow](skills/andino-workflow) | Picks the right method for each phase and holds "done" until every check passes. Brings 33 member skills (`andino-tdd`, `andino-debugging`, `andino-planning` ...). | Any task with more than one step |
-| [focus](skills/focus) | Replies open with the answer, sized to the question, in English or Indonesian. | Always on with the workflow |
+| [focus](skills/focus) | Replies open with the answer, sized to the question, in English or Indonesian, and judge your claims on evidence rather than on how you framed them. | Always on with the workflow |
 | [search-first](skills/search-first) | Checks the project and primary sources before building, and ends in `ADOPT`, `EXTEND`, `COMPOSE` or `BUILD`. | Choosing a library, checking a fact |
 | [ai-codebase-rescue](skills/ai-codebase-rescue) | Pins what works, then fixes one concern at a time with a check after each step. | One module keeps breaking |
 | [council](skills/council) | Five independent advisors and an anonymous review, ending in one recommendation. | A choice that is costly to undo |

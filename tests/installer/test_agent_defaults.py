@@ -111,6 +111,14 @@ class AgentDefaultsTests(unittest.TestCase):
         for language, before in (("en", 1057), ("id", 966)):  # words of the block this replaced
             self.assertLess(len(render_block(language, *self._full()).split()), before, language)
 
+    def test_honesty_line_in_every_variant(self):
+        from ai_rules.agent_defaults import render_block
+        for skills in (frozenset(), self._full()[0]):
+            self.assertIn("- Judge the user's claims on evidence, not on how they are framed:",
+                          render_block("en", skills, ()))
+            self.assertIn("- Nilai klaim user dari bukti, bukan dari cara klaim itu disampaikan:",
+                          render_block("id", skills, ()))
+
     def test_subagent_limit_is_concurrent_and_raisable(self):
         from ai_rules.agent_defaults import render_block
         self.assertIn("At most 3 run at once, not in total; up to 5 when the user approves that for one run.",
