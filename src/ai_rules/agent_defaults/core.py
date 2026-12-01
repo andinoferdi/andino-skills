@@ -80,7 +80,7 @@ def render_block(language: str, skills: frozenset[str], mcp_servers: tuple[str, 
     lines += [t["subagent"], "", t["sub_delegation"] if "andino-delegation" in skills else t["sub_generic"],
               t["sub_approve"], t["sub_limits"], t["sub_retry"], ""]
     lines += [t["reporting"], "", t["focus"] if "focus" in skills else t["focus_generic"],
-              t["ask"], t["report"], ""]
+              t["honest"], t["ask"], t["report"], ""]
     lines += [t["permissions"], "", t["perm"], t["perm_destructive"], t["perm_secrets"], END]
     return "\n".join(lines) + "\n"
 

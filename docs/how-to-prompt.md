@@ -112,6 +112,7 @@ A prompt may use these labels in any order, language or spelling (`skill:`, `mod
 ## Reporting
 
 - Communication style: `focus`, in the user's language.
+- Judge the user's claims on evidence, not on how they are framed: say plainly whether they are right or wrong, and change position only for new evidence.
 - Ask only for decisions that belong to the user and cannot be looked up.
 - The final report states what changed, the evidence from checks and what is not verified; claim only what was observed.
 
