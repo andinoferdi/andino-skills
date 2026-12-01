@@ -1,9 +1,11 @@
 # Focus
 
-**Your agent answers first and drops the filler.**
+**Your agent answers first, drops the filler and tells you when you are wrong.**
 
-Agents bury the answer under a preamble, a recap and three caveats. Focus makes every chat reply open
-with the answer or the next action, sized to the question, in natural English or Bahasa Indonesia.
+Agents bury the answer under a preamble, a recap and three caveats, and they tend to agree with however
+you framed the question. Focus makes every chat reply open with the answer or the next action, sized to
+the question, in natural English or Bahasa Indonesia. When you ask whether something is right, it
+checks the claim first and gives the same verdict whichever way you lean.
 
 ## Try it
 
@@ -22,6 +24,7 @@ Installed with Andino Workflow, Focus is on by default. Say `stop focus` to swit
 | Length budget | Each kind of request gets a budget: a simple question gets 1-3 sentences, a how-to at most six one-line steps. |
 | Cut rules | Background, side topics and caveats stay only when they change what you do next. |
 | Shape rules | Answer first, numbered steps, "step 3 of 5 done" on long work, errors reported as symptom, cause and next check. |
+| Honest verdicts | Your claim is checked before the verdict: right, wrong or cannot tell, in the first sentence. Pushback changes the answer only when it brings new evidence; a term with two meanings gets its meaning named first. |
 | Language guides | Natural register for Indonesian and English, with 300 example sentences per language. |
 | Explanation repair | When an answer did not land: the practical consequence first, the missing context, one concrete example. |
 
@@ -30,6 +33,7 @@ Installed with Andino Workflow, Focus is on by default. Say `stop focus` to swit
 | Use it for | Skip it for |
 |---|---|
 | Chat answers, steps and status updates that get to the point | Essays, reports and thesis chapters (use `natural-writing`) |
+| Checking whether your claim, chapter or code is right | A five-advisor review of a decision that is costly to reverse (use `council`) |
 | Clear commands you can run right away | Cutting investigation, testing or verification short |
 | Progress reports that say what is done and what is next | Replacing a domain skill's method or deliverable |
 | Replies in Indonesian or English that sound like a person | Overriding a style or format you asked for |
@@ -69,13 +73,15 @@ cp -r andino-src/skills/focus "<skills-dir>/focus"
   agent talks to you about it.
 - **natural-writing**: Focus covers the conversation around a document. The document itself follows
   `natural-writing`.
+- **council**: Focus gives honest verdicts in everyday replies at no extra cost. `council` runs
+  separate advisors for the few decisions that deserve them.
 
 ## Files and license
 
 <details>
 <summary>What's in the folder</summary>
 
-- [`SKILL.md`](SKILL.md): activation, length budgets, cut and shape rules with Bad/Good examples, when to break the shape.
+- [`SKILL.md`](SKILL.md): activation, length budgets, cut and shape rules, honest verdicts with Bad/Good examples, when to break the shape.
 - [`references/priority-a.md`](references/priority-a.md): A. PRIORITAS, the core communication rules.
 - [`references/human-language-indonesia.md`](references/human-language-indonesia.md) and [`references/human-language-english.md`](references/human-language-english.md): the language guides.
 - [`references/explanation-repair.md`](references/explanation-repair.md): loaded only when an explanation did not land.
@@ -86,4 +92,9 @@ cp -r andino-src/skills/focus "<skills-dir>/focus"
 MIT, see [`references/legal/license.md`](references/legal/license.md). Adapted from
 [i-have-adhd](https://github.com/ayghri/i-have-adhd) by Ayoub Ghriss
 ([notice](references/legal/i-have-adhd-license.md)); absorbed Matt Pocock material keeps its
-[notice](references/legal/matt-license.md).
+[notice](references/legal/matt-license.md). Honest verdicts adapt ideas, not text, from
+[Frank](https://github.com/huxleyli15/frank), the anti-sycophancy skills of
+[mskadu](https://github.com/mskadu/opencode-agent-skills), [Mi9](https://github.com/Mi9-LLC/agent-skills)
+and [0xcjl](https://github.com/0xcjl/anti-sycophancy), [the-fool](https://github.com/jeffallan/claude-skills),
+[real-talk](https://github.com/STDwang/real-talk) and
+[adversarial-review](https://github.com/lemon03390/Claude-code-adversarial-review-skill), all MIT.
