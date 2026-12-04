@@ -238,6 +238,7 @@ nothing. Install only what your tasks need.
 | Reading web and social links | [Agent-Reach](https://github.com/Panniantong/Agent-Reach) |
 | Shorter shell output | [RTK](https://github.com/rtk-ai/rtk) |
 | Reverse engineering | [REA](https://github.com/morluto/rea) |
+| Authorized security testing and bug bounty | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) |
 | Library docs and browser checks (MCP) | [Context7](https://github.com/upstash/context7), [Playwright MCP](https://github.com/microsoft/playwright-mcp), [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) |
 | Task-specific MCP | [Git MCP](https://github.com/modelcontextprotocol/servers/tree/main/src/git), [Draw.io MCP](https://www.npmjs.com/package/@drawio/mcp), [StarUML MCP](https://www.npmjs.com/package/staruml-mcp-server), [Premiere Pro MCP](https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP), [Cheat Engine MCP bridge](https://github.com/miscusi-peek/cheatengine-mcp-bridge) |
 
