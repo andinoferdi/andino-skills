@@ -10,7 +10,7 @@
     "git-skills", "handoff", "human-procedure", "issue-triage", "learning-workspace",
     "observability-and-instrumentation", "optimize-prompt", "performance-optimization", "plan-execution",
     "planning", "repo-clean", "security-and-hardening", "session-diagnostics", "shipping-and-launch",
-    "skill-maker", "tdd", "verification", "writing-tickets"
+    "skill-maker", "tdd", "testing", "verification", "writing-tickets"
   ],
   "retired": [
     "context-engineering", "decision-interview", "decision-map", "deep-module-design",

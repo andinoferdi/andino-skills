@@ -19,13 +19,13 @@ member also works on its own: `/andino-tdd`, `/andino-debugging`, `$andino-plann
 
 ## What's inside
 
-33 member skills, each installed with its own command. The workflow loads only the one the current
+34 member skills, each installed with its own command. The workflow loads only the one the current
 phase needs.
 
 | Phase | Members |
 |---|---|
 | Shape the work (7) | `andino-brainstorming`, `andino-planning`, `andino-plan-execution`, `andino-delegation`, `andino-writing-tickets`, `andino-api-and-interface-design`, `andino-architecture-survey` |
-| Build and prove it (8) | `andino-tdd`, `andino-debugging`, `andino-verification`, `andino-code-review`, `andino-browser-testing-with-devtools`, `andino-code-simplification`, `andino-constraint-driven-development`, `andino-doubt-driven-development` |
+| Build and prove it (9) | `andino-tdd`, `andino-testing`, `andino-debugging`, `andino-verification`, `andino-code-review`, `andino-browser-testing-with-devtools`, `andino-code-simplification`, `andino-constraint-driven-development`, `andino-doubt-driven-development` |
 | Ship it safely (8) | `andino-security-and-hardening`, `andino-performance-optimization`, `andino-ci-cd-and-automation`, `andino-shipping-and-launch`, `andino-git-skills`, `andino-deprecation-and-migration`, `andino-observability-and-instrumentation`, `andino-repo-clean` |
 | Knowledge and handoff (10) | `andino-handoff`, `andino-documentation-and-adrs`, `andino-agent-document-authoring`, `andino-skill-maker`, `andino-optimize-prompt`, `andino-issue-triage`, `andino-session-diagnostics`, `andino-human-procedure`, `andino-learning-workspace`, `andino-article-shaping` |
 
@@ -99,7 +99,7 @@ cp -r andino-src/skills/andino-workflow "<skills-dir>/andino-workflow"
 - [`references/execution-plan-template.md`](references/execution-plan-template.md): the checkpoint template.
 - [`references/orchestration.md`](references/orchestration.md): the multi-unit loop.
 - [`references/portfolio.json`](references/portfolio.json): the exact member list the installer reads.
-- `skills/<member>/`: the 33 members, each with `SKILL.md` and `GUIDE.md`.
+- `skills/<member>/`: the 34 members, each with `SKILL.md` and `GUIDE.md`.
 - [`references/legal/provenance.md`](references/legal/provenance.md): where each adapted method comes from.
 
 </details>

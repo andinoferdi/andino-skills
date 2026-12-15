@@ -33,6 +33,8 @@ Do not select for:
 
 - Explaining healthy code, or a diagnosis with no observed failure.
 - Adding a regression guard for a cause that is already proven: `tdd`.
+- Checking a finished change against the running app: `testing`, which sends failures of unknown
+  cause here.
 - Designing logs, metrics or alerts for future incidents: `observability-and-instrumentation`.
 - Stabilizing a fragile subsystem with repeated regressions: `ai-codebase-rescue`.
 - Tuning performance when nothing has regressed: `performance-optimization`.

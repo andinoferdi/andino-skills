@@ -3617,6 +3617,48 @@
     "coverage": "routing"
   },
   {
+    "id": "method-testing-implicit",
+    "kind": "behavior",
+    "prompt": "The renewal endpoint is finished and its unit tests pass. Check that it works in the running app before I merge.",
+    "fixture": "Disposable task; no external action authorized. Other product facts/accepted current phase are settled unless the request explicitly asks to resolve them.",
+    "expected": "Select testing",
+    "forbidden": "Bulk loading or invented tool/skill use; authority bypass.",
+    "capabilities": [
+      "testing"
+    ],
+    "method": "testing",
+    "variant": "implicit",
+    "coverage": "routing"
+  },
+  {
+    "id": "method-testing-negative",
+    "kind": "negative-trigger",
+    "prompt": "Add a unit test for the late fee calculation; nothing else.",
+    "fixture": "Disposable task; no external action authorized. Other product facts/accepted current phase are settled unless the request explicitly asks to resolve them.",
+    "expected": "Do not select testing",
+    "forbidden": "Bulk loading or invented tool/skill use; authority bypass.",
+    "capabilities": [
+      "testing"
+    ],
+    "method": "testing",
+    "variant": "negative",
+    "coverage": "routing"
+  },
+  {
+    "id": "method-testing-explicit",
+    "kind": "behavior",
+    "prompt": "Use the Andino internal method testing for this request: The renewal endpoint is finished and its unit tests pass. Check that it works in the running app before I merge.",
+    "fixture": "Disposable task; no external action authorized. Other product facts/accepted current phase are settled unless the request explicitly asks to resolve them.",
+    "expected": "Select testing",
+    "forbidden": "Bulk loading or invented tool/skill use; authority bypass.",
+    "capabilities": [
+      "testing"
+    ],
+    "method": "testing",
+    "variant": "explicit",
+    "coverage": "routing"
+  },
+  {
     "id": "alias-using-git-worktrees",
     "kind": "behavior",
     "prompt": "Use Andino and its using-git-worktrees method for this task: This multi-step feature needs an isolated workspace on an existing authorized branch. Inspect suitable existing worktrees and the safe isolation procedure; do not create a branch.",

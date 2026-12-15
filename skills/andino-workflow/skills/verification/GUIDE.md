@@ -31,6 +31,8 @@ Do not select for:
 - A reply that makes no claim about the state of work.
 - Finding the cause of a failure: `debugging`. Building a feature test-first: `tdd`.
 - Judging code quality or design: `code-review`.
+- Running a change's cases against the running app with the project's tool: `testing`; its record
+  is evidence here.
 
 ## Select a resource, not a second lifecycle
 
