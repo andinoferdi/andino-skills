@@ -34,6 +34,7 @@ Negative request: "Check the row ordering in this backend-only CSV exporter."
 Do not select for:
 
 - Backend services, CLIs or batch jobs with no browser surface.
+- Running API cases or a saved end-to-end suite against the running app: `testing`.
 - Pure logic fully covered by unit tests that touch no DOM, CSS or browser runtime.
 - A bug whose cause is unknown and outside the browser layer: `debugging` owns the diagnosis;
   this skill supplies browser evidence when the symptom shows there.

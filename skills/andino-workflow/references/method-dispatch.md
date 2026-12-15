@@ -56,6 +56,7 @@ Do not search all external skill bodies before checking the bundled index.
 | Open idea, ambiguous goal, exploring direction | Inception | `andino-brainstorming` | If plan already approved, bypass to `plan-execution`. |
 | Architecture settled, breaking into actionable tasks | Planning | `andino-planning` | If tasks are single-file/trivial (<50 LOC), execute inline. |
 | Approved plan ready for sequential execution | Execution | `andino-plan-execution` | If scope is newly ambiguous, reopen `brainstorming`. |
+| Change is green in its tests but has not run in the real app | Live check | `andino-testing` | If nothing runnable changed, skip it. |
 | Unexplained test failure, crash, regression | Diagnostic | `andino-debugging` | If cause is confirmed and fix is small, execute inline. |
 | Choosing external library, unfamiliar API | Investigation | `search-first` | If local code already provides utility, adopt local code. |
 | Any subagent decision: plan tasks, failure investigation, research, review, verification or panel seats | Implementation | `andino-delegation` | If the work is small, coupled or shares an unresolved cause, execute inline. |
@@ -133,6 +134,7 @@ rereading it. Do not accumulate all methods in anticipation of future phases.
 | Accepted work needs implementation ordering | planning; scoped tasks, dependencies, acceptance and next action |
 | Accepted plan ready and execution is authorized | plan-execution; dependency-ready task, current interfaces and evidence |
 | Executable behavior is about to change | tdd; intended RED then focused GREEN at the accepted seam |
+| Built behavior has not run outside its tests | testing; the same cases against the running app with the project's own tool, each failure routed |
 | Implementation ready for review | code-review; Spec and Standards findings resolved or explicitly retained |
 | Consequential acceptance claim | verification; current observation supports each material criterion |
 

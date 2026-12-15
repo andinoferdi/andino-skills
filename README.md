@@ -154,7 +154,7 @@ Setup never overwrites a skill you edited by hand inside an agent's skill folder
 
 | Skill | What it does for you | Reach for it when |
 |---|---|---|
-| [andino-workflow](skills/andino-workflow) | Picks the right method for each phase and holds "done" until every check passes. Brings 33 member skills (`andino-tdd`, `andino-debugging`, `andino-planning` ...). | Any task with more than one step |
+| [andino-workflow](skills/andino-workflow) | Picks the right method for each phase and holds "done" until every check passes. Brings 34 member skills (`andino-tdd`, `andino-debugging`, `andino-planning` ...). | Any task with more than one step |
 | [focus](skills/focus) | Replies open with the answer, sized to the question, in English or Indonesian, and judge your claims on evidence rather than on how you framed them. | Always on with the workflow |
 | [search-first](skills/search-first) | Checks the project and primary sources before building, and ends in `ADOPT`, `EXTEND`, `COMPOSE` or `BUILD`. | Choosing a library, checking a fact |
 | [ai-codebase-rescue](skills/ai-codebase-rescue) | Pins what works, then fixes one concern at a time with a check after each step. | One module keeps breaking |
@@ -221,7 +221,7 @@ these together:
 | A finish line the agent must prove | A `Done when` contract; `andino-verification` withholds "done" until every point has evidence |
 | Your own language | Indonesian agent defaults (`--defaults-language id`), Indonesian guides in `focus` and `natural-writing`, and `skripsi-skill` |
 | One setup for every agent you use | One installer for Claude Code, Codex, OpenCode, Antigravity CLI and IDE, with backups, rollback and `doctor` |
-| Skills that load only when needed | 33 `andino-*` member skills; the workflow loads the one the current phase needs |
+| Skills that load only when needed | 34 `andino-*` member skills; the workflow loads the one the current phase needs |
 | No name clashes with your other skills | Every workflow member carries the `andino-` prefix |
 
 ## Optional add-ons

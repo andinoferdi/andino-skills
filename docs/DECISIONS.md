@@ -1,5 +1,14 @@
 # Decisions
 
+- 2026-12-15: `andino-testing` joins andino-workflow as member 34, not as a standalone skill: it
+  takes its cases from the `tdd` slice list and sends failures back to `tdd` or `debugging`, so it
+  is of little use without them, and setup installs it with the workflow. It runs the cases
+  against the running app with the project's own tool, writes no unit tests and changes no
+  production code. It covers APIs and saved end-to-end suites; layout, console, accessibility and
+  performance stay with `browser-testing-with-devtools`. Checks are saved in the project's own
+  collection ("yes, go ahead"). Bruno's `bruno-test-writer` has no license file, so none of its
+  text is used.
+
 - 2026-11-29: The subagent limit is 3 running at once by default, not a total; the approved
   envelope sets the run's total, and the owner may approve up to 5 at once for a named run
   (delegation, the workflow and guard 10, council waves, Layer 1 through `text.py`). Planning

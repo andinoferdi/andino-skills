@@ -32,6 +32,8 @@ Do not select for:
   skill's red-to-green step.
 - Restructuring green code without changing behavior: `code-simplification`.
 - Prose, static content or reversible configuration with no behavioral effect.
+- Running the finished cases against the running app with Bruno or another real tool: `testing`,
+  which reuses this skill's slice list and sends failures of known cause back here.
 - Migrating TypeScript test fixtures: the typed-fixtures resource below.
 
 ## Select a resource, not a second lifecycle

@@ -36,6 +36,7 @@ Honor explicit provider choices and current phase readiness first; then select b
 | Open idea, ambiguous goal, exploring direction | Inception | `andino-brainstorming` | If plan already approved, bypass to `plan-execution`. |
 | Architecture settled, breaking into actionable tasks | Planning | `andino-planning` | If tasks are single-file/trivial (<50 LOC), execute inline. |
 | Approved plan ready for sequential execution | Execution | `andino-plan-execution` | If scope is newly ambiguous, reopen `brainstorming`. |
+| Change is green in its tests but has not run in the real app | Live check | `andino-testing` | If nothing runnable changed, skip it. |
 | Unexplained test failure, crash, regression | Diagnostic | `andino-debugging` | If cause is confirmed and fix is small, execute inline. |
 | Choosing external library, unfamiliar API | Investigation | `search-first` | If local code already provides utility, adopt local code. |
 | Any subagent decision: plan tasks, failure investigation, research, review, verification or panel seats | Implementation | `andino-delegation` | If the work is small, coupled or shares an unresolved cause, execute inline. |

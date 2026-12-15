@@ -348,6 +348,20 @@ the local-draft fallback are Andino additions; the dependency on Matt's setup sk
 by reading the project's tracker configuration. `tests/test_issue_triage_preservation.py`
 guards the kept rules; the trial is in `docs/validation/issue-triage/`.
 
+The 2026-12-15 member `testing` is written for Andino and runs a change's cases against the running
+app with the project's own tool. Adapted under MIT: from Matt Pocock's `diagnosing-bugs` and `tdd`
+(mattpocock/skills 665a2d0), a check that can go red on the real symptom and expected values from
+an independent source; from Jesse Vincent's `verification-before-completion` (obra/superpowers
+522986d), evidence before a claim; from Addy Osmani's `test-driven-development`
+(addyosmani/agent-skills 57d90c8), proving a check on broken behavior. Ideas without text come from
+Anthropic's `webapp-testing` (anthropics/skills c82f95b, Apache-2.0: the server is managed around
+the run) and Bruno's `bruno-test-writer` (bruno-collections/bruno-agent-skills 60f8260: asking
+before a request to a non-local host); that repository has no license file, so none of its text is
+used. The case list shared with `tdd`, counting checks against that list, the stub run that exposes
+empty checks, the table of Bruno runs that pass without checking (observed with Bruno CLI 4.4.0)
+and the sorting of failures to `tdd` or `debugging` are Andino additions.
+`tests/test_testing_preservation.py` guards the kept rules.
+
 The 2026-11-29 member `repo-clean` follows buildwithclaude's `cleanup` skill
 (davepoon/buildwithclaude `plugins/all-skills/skills/cleanup`, commit b3c5e88, MIT): one
 read-only scan, numbered REMOVE, NEEDS-DECISION and KEEP groups, a single confirmation, deleting
