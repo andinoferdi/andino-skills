@@ -19,6 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Source: https://github.com/MengTo/Skills/tree/e7df6eb/agent-skills/game-development/game-dev-character-model
-Changes: renamed to threejs-character-model; SKILL.md became GUIDE.md; demo/ became examples/; previews, prompts, videos and built demo bundles removed; links and skill names adapted.

@@ -1,5 +1,10 @@
 # Decisions
 
+- 2026-12-16: Each Three.js and NixieFX specialist can be called by its own
+  name. Setup keeps one `threejs-skills` catalog choice and registers a small
+  entry point beside the router for each guide. Both routes share the same
+  scripts, examples and assets.
+
 - 2026-12-15: `andino-testing` joins andino-workflow as member 34, not as a standalone skill: it
   takes its cases from the `tdd` slice list and sends failures back to `tdd` or `debugging`, so it
   is of little use without them, and setup installs it with the workflow. It runs the cases

@@ -10,9 +10,9 @@ description: Entrypoint for building, upgrading, and finishing Three.js browser 
 Use this specialist only for the domain need described above. Ordinary frontend
 work without that need is excluded. Inspect the project's actual Three.js and
 renderer versions before applying examples; examples are not compatibility claims.
-This is an internal method of the installed threejs-skills family. Resolve selected
-siblings as ../<method-id>/GUIDE.md within that family, through authorized resource
-reads after family invocation; they are not separate native skill registrations.
+Use this guide through its native entry point or the threejs-skills router.
+Resolve scripts, examples and references from this guide's folder. For a sibling,
+use its native entry point or the router's authorized ../<method-id>/GUIDE.md.
 An absent sibling is optional guidance, not an installation dependency.
 Never bypass explicit-only or denied invocation controls by reading another path.
 Load the minimum relevant specialists at the phase where they are needed.
@@ -44,7 +44,7 @@ Report what you ran and what you saw. If you couldn't run something, say that in
 
 ## Sibling skills
 
-Use the actual loaded skill directory as `<director-skill-dir>`. Resolve siblings through `../<skill>/SKILL.md` there. If absent, use the runner's discovered skill path, then a matching repo `skills/` directory or the active runner's install location (`~/.agents/skills` for Codex, `~/.claude/skills` for Claude Code, legacy `~/.codex/skills` last). Resolve references relative to the selected skill; avoid mixing installed versions.
+Use the directory containing this GUIDE.md as `<director-skill-dir>`. Resolve authorized sibling guides at `../<method-id>/GUIDE.md` in the same installation. Resolve their references from their own guide directories.
 
 | Phase | Skill |
 | --- | --- |
@@ -60,6 +60,10 @@ Use the actual loaded skill directory as `<director-skill-dir>`. Resolve sibling
 | Combat animation; scoring and polishing skills | `threejs-combat-animation`, `threejs-combat-skill-polish` |
 | Enemy archetypes, monsters, enemy AI | `threejs-enemy-systems` |
 | Rigged actors and catalog review pairs, character models, selection screens | `threejs-rigged-game-assets`, `threejs-character-model`, `threejs-character-selector` |
+| Character sheets, GLB generation and rigging | `threejs-character-turnaround-sheet`, `threejs-image-to-3d-character`, `threejs-image-to-rigged-character` |
+| Playable towns, cars and garages | `threejs-build-japanese-driving-towns`, `threejs-model-procedural-3d-cars`, `threejs-build-custom-car-garages` |
+| First-person play, elemental effects and maps | `threejs-build-first-person-spellblade`, `threejs-build-elemental-spells`, `threejs-build-wayfinder-hud` |
+| Village gameplay | `threejs-build-game-fishing`, `threejs-build-game-farming`, `threejs-build-game-cooking` |
 | Photoreal walkable interiors | `threejs-game-interiors` |
 | Map editor, in-game changelog | `threejs-game-map-editor`, `threejs-game-changelog` |
 

@@ -236,6 +236,8 @@ def recover(state_dir):
 
 
 class FamilyPlan:
+    family = FAMILY
+
     def __init__(self, bundle, skill_root, state_dir, *, adapter=None, scope=None,
                  project_root=None, trusted=None, remove=False):
         self.bundle = Path(bundle) if bundle is not None else None
@@ -253,9 +255,12 @@ class FamilyPlan:
                 raise ValueError('Family journal/staging must be outside skill discovery roots')
         safe_path(self.state)
         key = hashlib.sha256(str(self.root.resolve()).casefold().encode()).hexdigest()
+        if self.family != FAMILY:
+            key = self.family + '-' + key
         self.inventory_path = self.state / 'family-inventories' / (key + '.json')
         self.inventory = json.loads(self.inventory_path.read_text(encoding='utf-8')) if self.inventory_path.exists() else {'artifacts': {}}
-        if self.inventory.get('root', str(self.root)) != str(self.root):
+        if (self.inventory.get('root', str(self.root)) != str(self.root)
+                or self.inventory.get('family', self.family) != self.family):
             raise ValueError('Family inventory root differs; preserved')
         self.desired = {}
         self.kinds = {}
@@ -324,6 +329,8 @@ class FamilyPlan:
                 desired = None
             elif isinstance(source, bytes):
                 desired = {'kind': 'file', 'sha256': hashlib.sha256(source).hexdigest()}
+                if self.kinds[path] == 'entrypoint':
+                    desired = {'kind': 'tree', 'entries': {'SKILL.md': desired}}
             else:
                 desired = fingerprint(source)
             self.after[path] = desired
@@ -351,16 +358,16 @@ class FamilyPlan:
                 if fingerprint(path) != expected:
                     # A shared host may already have applied precisely this plan.
                     if self.matches():
-                        return self.root / FAMILY
+                        return self.root / self.family
                     raise ValueError(f'Family artifact changed after planning; preserved: {path}')
             if fingerprint(self.inventory_path) != self.inventory_before:
                 raise ValueError('Family ownership changed after planning; rerun setup')
             artifacts = {str(p): {'id': self.ids[p], 'kind': self.kinds[p], 'fingerprint': self.after[p]}
                          for p in self.desired if self.after[p] is not None}
-            inventory = {'schema_version': 1, 'family': FAMILY, 'root': str(self.root), 'artifacts': artifacts}
+            inventory = {'schema_version': 1, 'family': self.family, 'root': str(self.root), 'artifacts': artifacts}
             inventory_bytes = (json.dumps(inventory, sort_keys=True, indent=2)).encode('utf-8')
             if self.matches() and self.inventory_path.exists() and self.inventory_path.read_bytes() == inventory_bytes:
-                return self.root / FAMILY
+                return self.root / self.family
             work = self.state / 'families' / uuid.uuid4().hex
             work.mkdir(parents=True)
             changes = []
@@ -373,7 +380,11 @@ class FamilyPlan:
                     continue
                 stage, backup = work / f'stage-{index}', work / f'backup-{index}'
                 if isinstance(source, bytes):
-                    stage.write_bytes(source)
+                    if self.kinds.get(target) == 'entrypoint':
+                        stage.mkdir()
+                        (stage / 'SKILL.md').write_bytes(source)
+                    else:
+                        stage.write_bytes(source)
                 elif source is not None:
                     shutil.copytree(source, stage)
                 if source is not None and fingerprint(stage) != after:
@@ -405,7 +416,7 @@ class FamilyPlan:
                 journal['status'] = 'rolled-back'
                 _write(journal_path, journal)
                 raise
-            return self.root / FAMILY
+            return self.root / self.family
 
 
 def install(bundle, skill_root, state_dir=None, **kwargs):

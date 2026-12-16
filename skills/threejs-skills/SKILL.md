@@ -5,17 +5,17 @@ description: Use for Three.js, WebGL or WebGPU 3D work - photoreal or stylized s
 
 # Three.js Skills
 
-One installed skill with 77 internal methods at `skills/<method-id>/GUIDE.md`.
-They are resources of this skill, not separate native skills. "Use threejs-skills"
-selects methods from the request; "threejs-skills, specifically threejs-open-ocean"
-or `/threejs-skills threejs-open-ocean` names one, and a named relevant method is
-always loaded.
+Use `$threejs-skills` in Codex or `/threejs-skills` on slash-command hosts
+to select methods by task. Setup also registers each specialist directly.
+For example, `$threejs-3d-generator` and `/threejs-3d-generator` lead to the
+same guide as `threejs-skills, specifically threejs-3d-generator`.
+Honor named methods. A direct invocation needs no second router invocation.
 
 ## When to use
 
 - A 3D scene, canvas or game built with Three.js on WebGL or WebGPU, including
   making it look realistic, premium or less basic.
-- A request that names a bundled method.
+- A request to use a specific specialist, including Blender asset work for 3D scenes. A quoted name in unrelated copy does not count.
 - Not for 2D DOM or CSS work and charts. For a failure of unknown cause, find the
   cause with the host's debugging method first, then load the method the evidence
   points to.
@@ -38,7 +38,7 @@ authorization. Rendering and performance claims need observed evidence.
    stylized, photoreal needs captured assets. Record the answer.
 2. Note the project's renderer (`WebGLRenderer` or `WebGPURenderer`). A method
    marked WebGPU needs WebGPU; on a WebGL project take the WebGL method in its row.
-3. Take the bundle for the outcome from this table, then add single methods for the
+3. Choose only the matching methods in each row, then add single methods for the
    remaining needs from [the method index](references/specialists.md). Load methods
    when their stage starts, not all at once.
 
@@ -89,6 +89,35 @@ authorization. Rendering and performance claims need observed evidence.
 | Game frame time and budgets | `threejs-debug-profiler` (`references/game-optimization.md`) | any |
 | Premium graphics pass on a game | `threejs-aaa-graphics-builder` | any |
 | NixieFX particle effects | `nixie-fx-authoring`, `nixie-fx-runtime` | any |
+| Tripo assets and reference images | `threejs-3d-generator`, `threejs-image-generator` | see guide |
+| From character concept to a rigged GLB | `threejs-character-turnaround-sheet`, `threejs-image-to-3d-character`, `threejs-image-to-rigged-character` | see guide |
+| Modular actors, fitted armor and secondary cloth motion | `threejs-rig-modular-characters`, `threejs-simulate-character-cloth` | see guide |
+| Ashwyrm assembly and motion retargeting | `threejs-build-ashwyrm-character`, `threejs-animate-ashwyrm-moves` | see guide |
+| Portrait composition and depth-aware tree backgrounds | `threejs-stage-3d-portraits`, `threejs-light-shallow-focus-groves` | see guide |
+| Camera-projected layers and lighting in Blender | `threejs-project-depth-mapped-layers`, `threejs-relight-layers-in-blender` | Blender |
+| Ink floorplan intro, chapter tour or continuous scroll world | `threejs-floorplan-intro`, `threejs-scroll-3d-scene-tour`, `threejs-scroll-worlds` | see guide |
+| Explorable cyberpunk rooms, interactive signs and clue puzzles | `threejs-build-a-cyberpunk-room`, `threejs-animate-a-station-sign`, `threejs-design-an-environmental-mystery` | see guide |
+| Readable books, inspectable cartridges and retro consoles | `threejs-build-readable-3d-books`, `threejs-inspect-game-cartridges`, `threejs-model-retro-consoles` | see guide |
+| Endless rides, fisheye zoom and atmospheric motion | `threejs-endless-riding-parallax`, `threejs-scroll-fisheye-dolly-zoom`, `threejs-ride-particles-and-clouds` | see guide |
+| Procedural vehicles and paint or wheel previews | `threejs-model-procedural-3d-cars`, `threejs-build-custom-car-garages` | see guide |
+| Driveable towns and coastal districts | `threejs-build-japanese-driving-towns`, `threejs-build-retrofuturistic-3d-worlds` | see guide |
+| Buildings, construction upgrades and landscape texture transitions | `threejs-site-3d-game-structures`, `threejs-animate-3d-construction`, `threejs-texture-3d-game-landscapes` | see guide |
+| First-person play, elemental spells and visibility masks | `threejs-build-first-person-spellblade`, `threejs-build-elemental-spells`, `threejs-implement-fog-of-war` | see guide |
+| Compass maps, glass HUDs and synchronized foley | `threejs-build-wayfinder-hud`, `threejs-design-glass-game-hud`, `threejs-author-game-foley` | see guide |
+| Fishing, farming and cooking systems | `threejs-build-game-fishing`, `threejs-build-game-farming`, `threejs-build-game-cooking` | see guide |
+| Procedural film direction, transitions and set lighting | `threejs-direct-procedural-short-films`, `threejs-design-motion-for-shot-transitions`, `threejs-light-photorealistic-sets` | see guide |
+| First-person film camera, hands and eyewear | `threejs-block-first-person-camera-motion`, `threejs-animate-human-and-robot-hands`, `threejs-render-eyewear-and-lens-distortion` | see guide |
+| Spatial AR, surface dot grids and mesh-to-UI scans | `threejs-design-spatial-ar-readouts`, `threejs-project-surface-dot-grids`, `threejs-project-scan-ui` | see guide |
+| Wireframe reveals and scroll-scrubbed topology | `threejs-build-wireframe-scan-reveal`, `threejs-scroll-mesh-survey` | see guide |
+| Chrome lettering, paper folds and wax seals | `threejs-animate-chrome-wordmarks`, `threejs-fold-origami-lettering`, `threejs-sculpt-wax-seals` | see guide |
+| Rain glass, ink refraction and depth-warped photo grids | `threejs-refract-rain-glass`, `threejs-black-liquid-glass`, `threejs-create-photo-grid-ripples` | see guide |
+| Three.js hero setup, orbit and lighting | `threejs-web-starter`, `threejs-add-mouse-driven-orbit`, `threejs-light-backgrounds` | see guide |
+| WebGL direction, grids and floating product meshes | `threejs-webgl-landing-steering`, `threejs-background-grid-webgl`, `threejs-webgl-3d-object` | see guide |
+| Data globes, lightweight markers and orbital particles | `threejs-globe-gl`, `threejs-cobejs`, `threejs-globe-particles` | see guide |
+| Landscape backdrops, parametric towers and Vanta effects | `threejs-landscape`, `threejs-towers`, `threejs-vantajs` | see guide |
+| Weather and depth-aware snowfall | `threejs-weather`, `threejs-render-depth-snow` | see guide |
+| Scored realism iterations with independent comparisons | `threejs-realism-with-dream-loop` | see guide |
+| Native SwiftUI scene host | `threejs-mac-app` | see guide |
 | One API topic: scene setup, shaders, lighting, materials, geometry, textures, loaders, animation, interaction, post-processing | the matching guide (`threejs-fundamentals`, `threejs-shaders`, `threejs-lighting`, `threejs-materials`, `threejs-geometry`, `threejs-textures`, `threejs-loaders`, `threejs-animation`, `threejs-interaction`, `threejs-postprocessing`) | API reference, not a look recipe |
 
 4. Read each selected GUIDE.md in full before writing code, then open the modules,
@@ -104,7 +133,7 @@ block in your notes or reply:
 ```text
 Three.js selection
 Target: stylized | photoreal (confirmed by user | stated in request | assumed: <reason>)
-Renderer: WebGL | WebGPU
+Renderer: WebGL | WebGPU | Blender | other (name it)
 Stage: <current stage>
 Selected: <method-id> - read skills/<method-id>/GUIDE.md; opened <module or reference paths>
 Not needed: <nearby method-id> - <one-line reason>
@@ -119,8 +148,8 @@ application. Unselected methods are NOT_NEEDED.
 - [Method index](references/specialists.md): every method with its selection
   description.
 - Resolve paths relative to this installed folder and read them through the host's
-  authorized file tools after invoking this skill. Never require a native
-  `$threejs-...` registration. A missing or restricted resource is UNAVAILABLE: say
+  authorized file tools after invoking this skill. The router also works on a manual
+  copy without native shortcuts. A missing or restricted resource is UNAVAILABLE: say
   so and use an honest fallback, never an alternate denied copy.
 
 ## Output contract
@@ -133,6 +162,5 @@ black, NaN or clipped pixels; edits that were never re-rendered do not count.
 
 ## Provenance
 
-Methods come from the maintainer's collection and the upstream sources named in
-each method's notices. Thirty-one methods are adapted from MengTo/Skills (MIT) and
-ten more carry MengTo recipes as references; each carries `references/legal/mengto-skills-license.md`. See [README](README.md).
+Each method keeps its own source notices. MengTo adaptations include
+`references/legal/mengto-skills-license.md`. See the [family README](README.md).

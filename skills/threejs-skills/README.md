@@ -1,14 +1,15 @@
 # Three.js Skills
 
-**77 Three.js methods behind one skill, loaded only when the scene needs them.**
+**Call any of 149 Three.js and NixieFX specialists directly, or let one router choose.**
 
-Left alone, an agent often ships flat lighting, plastic-looking materials and a camera that jitters.
-Three.js Skills gives it the method for the job at hand, from open-ocean water and scanned textures to combat
-effects and game release checks, without adding 77 skills to its prompt.
+Setup installs the guides and examples once. Each specialist has its own name
+and opens just the guide for that task.
 
 ## Try it
 
 ```text
+$threejs-3d-generator plan a GLB of a desk lamp without submitting a job    Codex
+/threejs-floorplan-intro fold the ink plan into the live room              Claude Code
 /threejs-skills make this island scene photoreal                           Claude Code, OpenCode, Antigravity
 $threejs-skills optimize skeletal animation blending for character models  Codex
 ```
@@ -22,6 +23,9 @@ name a method yourself: `/threejs-skills write an underwater caustics shader wit
 
 | Area | Methods (examples) | What they handle |
 |---|---|---|
+| Characters | `threejs-rig-modular-characters`, `threejs-simulate-character-cloth`, `threejs-animate-ashwyrm-moves` | Blender rigs, cloth collisions and motion audits |
+| Scene tours | `threejs-floorplan-intro`, `threejs-scroll-3d-scene-tour`, `threejs-scroll-worlds` | Architectural reveals, chapter transitions and scroll cameras |
+| Film | `threejs-direct-procedural-short-films`, `threejs-light-photorealistic-sets` | Shot blocking, transitions and set lighting |
 | Realism | `threejs-realism-director`, `threejs-open-ocean`, `threejs-sky-background`, `threejs-hires-textures`, `threejs-crafted-materials` | The stylized-or-photoreal call, CC0 scanned assets, open-sea water, skies, close-up materials |
 | Shaders and effects | `threejs-shaders`, `threejs-postprocessing`, `threejs-procedural-vfx`, `nixie-fx-authoring` | GLSL/WGSL shaders, post-processing chains, real-time and NixieFX particle effects |
 | Light and image | `threejs-lighting`, `threejs-shadow-systems`, `threejs-exposure-color-grading`, `threejs-image-pipeline` | Light types and IBL, stable shadows, exposure, tone mapping |
@@ -31,7 +35,7 @@ name a method yourself: `/threejs-skills write an underwater caustics shader wit
 | Combat effects | `threejs-fire-smoke-vfx`, `threejs-ice-frost-vfx`, `threejs-lightning-energy-vfx`, `threejs-combat-animation` | Elemental skill effects with working modules, combat animation standards |
 | Interactive scenes | `threejs-interactive-objects`, `threejs-virtual-tour`, `threejs-four-seasons`, `threejs-relit-paintings` | Product objects, tours, seasonal states, relit paintings |
 
-All 77 methods, with when to use each, are in the [specialist index](references/specialists.md).
+All 149 methods, with when to use each, are in the [specialist index](references/specialists.md).
 
 ## When to use it
 
@@ -53,8 +57,10 @@ profile installs it together with Andino Workflow, Focus and Search First
 (`ai-rules setup --profile threejs --host <host>`). New to the installer? Start at the
 [Quick Start](https://github.com/andinoferdi/andino-skills#quick-start).
 
+After setup, reload your host. Copying only the family folder gives you the router and all guides. Use the updated installer for individual commands.
+
 <details>
-<summary>Manual install: copy the folder</summary>
+<summary>Manual install: copy the folder for router-only use</summary>
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/andinoferdi/andino-skills.git andino-src
@@ -88,14 +94,13 @@ example files sit deep inside this folder.
 <summary>What's in the folder</summary>
 
 - [`SKILL.md`](SKILL.md): when the family applies, the target decision and how a method gets selected.
-- [`references/specialists.md`](references/specialists.md): index and triggers for all 77 methods.
-- `skills/<method-id>/`: the 77 method guides, each with its own `README.md` and `GUIDE.md`.
+- [`references/specialists.md`](references/specialists.md): index and triggers for all 149 methods.
+- `skills/<method-id>/`: the 149 method guides, each with its own `README.md` and `GUIDE.md`.
 - The verification inventory with file hashes lives in the repository, not in the installed folder:
   [`threejs_inventory.json`](https://github.com/andinoferdi/andino-skills/blob/main/src/ai_rules/verification/data/threejs_inventory.json).
 
 </details>
 
 MIT, see [`references/legal/license.md`](references/legal/license.md). Third-party material keeps its
-own license (MIT, CC0 or GPL) in a notice beside each bundled resource. Thirty-one methods are adapted
-from [MengTo/Skills](https://github.com/MengTo/Skills) under MIT and ten more carry MengTo recipes as
-references; each keeps its notice in its own `references/legal/mengto-skills-license.md`.
+own license (MIT, CC0 or GPL) in a notice beside each bundled resource. The [MengTo collection](https://github.com/MengTo/Skills/tree/0d4beb614874d973328f16e54c0aab50e0e8f55b/agent-skills)
+contributes to 113 guides, each with its own MIT notice.

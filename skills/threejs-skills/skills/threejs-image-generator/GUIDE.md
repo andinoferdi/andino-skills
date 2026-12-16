@@ -10,9 +10,9 @@ description: Generate and edit 2D image assets for Three.js games with Google's 
 Use this specialist only for the domain need described above. Ordinary frontend
 work without that need is excluded. Inspect the project's actual Three.js and
 renderer versions before applying examples; examples are not compatibility claims.
-This is an internal method of the installed threejs-skills family. Resolve selected
-siblings as ../<method-id>/GUIDE.md within that family, through authorized resource
-reads after family invocation; they are not separate native skill registrations.
+Use this guide through its native entry point or the threejs-skills router.
+Resolve scripts, examples and references from this guide's folder. For a sibling,
+use its native entry point or the router's authorized ../<method-id>/GUIDE.md.
 An absent sibling is optional guidance, not an installation dependency.
 Never bypass explicit-only or denied invocation controls by reading another path.
 Load the minimum relevant specialists at the phase where they are needed.
@@ -28,7 +28,7 @@ task authorization; this skill grants none.
 
 The 2D layer for Three.js games: concepts, textures, decals, UI art, and the source images that feed `threejs-3d-generator` for image-to-3D.
 
-Resolve `<this-skill-dir>` from the actual loaded skill file. Resolve sibling skills beside it first, then use the runner's discovered paths. Do not mix installed versions or assume a particular home directory.
+Resolve `<this-skill-dir>` from the directory containing this GUIDE.md. Resolve sibling skills beside it first, then use the runner's discovered paths. Do not mix installed versions or assume a particular home directory.
 
 ## When to use
 

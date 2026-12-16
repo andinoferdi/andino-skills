@@ -60,7 +60,7 @@ def main():
     if errors:
         print('\n'.join('FAIL: ' + e for e in errors))
         return 1
-    print(f"PASS: {len(inventory['skills'])} source skills, {sum(len(s['files']) for s in inventory['skills'])} original resources, one installed family with {len(THREEJS_SKILLS)-1} internal methods; {len(cases)} review-only scenario schemas")
+    print(f"PASS: {len(inventory['skills'])} source skills, {sum(len(s['files']) for s in inventory['skills'])} inventoried source files, one router with {len(THREEJS_SKILLS)-1} specialist guides; {len(cases)} review-only scenario schemas")
     print('Live routing/host use is separate; schema validation is not behavioral verification.')
     return 0
 

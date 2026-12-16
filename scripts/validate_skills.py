@@ -16,8 +16,14 @@ EVAL_SKILLS = RUNTIME_SKILLS
 LINK = re.compile(r"(?<!!)\[[^]]*\]\(([^)]+)\)")
 FIELD = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*):[ \t]+(.+)$")
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-THREEJS_SKILLS = frozenset({'threejs-skills'} | {item['name'] for item in json.loads(
-    (ROOT / 'src/ai_rules/verification/data/threejs_inventory.json').read_text(encoding='utf-8'))['skills']})
+
+
+def threejs_names(inventory):
+    return frozenset({'threejs-skills'} | {item['name'] for item in inventory['skills']})
+
+
+THREEJS_INVENTORY = 'src/ai_rules/verification/data/threejs_inventory.json'
+THREEJS_SKILLS = threejs_names(json.loads((ROOT / THREEJS_INVENTORY).read_text(encoding='utf-8')))
 BINARY_SUFFIXES = {'.png', '.jpg', '.webp', '.bin', '.exr', '.glb', '.wasm', '.gz'}
 THREEJS_SUFFIXES = BINARY_SUFFIXES | {'.md', '.ts', '.js', '.mjs', '.cjs', '.py', '.sh', '.swift',
     '.json', '.yaml', '.txt', '.glsl', '.wgsl', '.frag', '.vert', '.html', '.css'}
@@ -70,12 +76,12 @@ def markdown_prose(text):
     return ''.join(lines)
 
 
-def package_files(files, expected_name, modes=None):
+def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SKILLS):
     errors = []
-    threejs = expected_name in THREEJS_SKILLS
+    threejs = expected_name in threejs_skills
     files = dict(files)
     if expected_name == 'threejs-skills':
-        for member in sorted(THREEJS_SKILLS - {'threejs-skills'}):
+        for member in sorted(threejs_skills - {'threejs-skills'}):
             prefix = f'skills/{member}/'
             child = {p[len(prefix):]: value for p, value in files.items() if p.startswith(prefix)}
             child_modes = {p[len(prefix):]: value for p, value in (modes or {}).items() if p.startswith(prefix)}
@@ -87,7 +93,7 @@ def package_files(files, expected_name, modes=None):
                 child_modes['SKILL.md'] = child_modes.pop('GUIDE.md', '100644')
                 # Validate member metadata and support paths with its local guide identity.
                 child = {p: v.replace('](GUIDE.md)', '](SKILL.md)') if isinstance(v, str) else v for p, v in child.items()}
-                errors.extend(package_files(child, member, child_modes))
+                errors.extend(package_files(child, member, child_modes, threejs_skills=threejs_skills))
         if any(p != 'SKILL.md' and p.endswith('/SKILL.md') for p in files):
             errors.append('threejs-skills: nested native SKILL.md is forbidden')
     for name, content in files.items():
@@ -204,7 +210,7 @@ def package_files(files, expected_name, modes=None):
         if expected_name == 'threejs-skills' and name.startswith('skills/'):
             parts = name.split('/')
             # Member validators above enforce path, extension and resource safety.
-            allowed = len(parts) > 2 and parts[1] in THREEJS_SKILLS - {'threejs-skills'}
+            allowed = len(parts) > 2 and parts[1] in threejs_skills - {'threejs-skills'}
         if not allowed:
             errors.append(f"{expected_name}: unexpected runtime file: {name}")
         if modes and modes.get(name, "100644") not in ("100644", "100755"):
@@ -436,7 +442,7 @@ def main():
         return 1
     print(f"PASS: {len(RUNTIME_SKILLS)} skill packages, metadata, relative links, and {len(EVAL_SKILLS)} eval schemas")
     print("Live behavioral evaluation: NOT VERIFIED")
-    print(f"PASS: one Three.js family with {len(THREEJS_SKILLS)-1} internal methods")
+    print(f"PASS: one Three.js router with {len(THREEJS_SKILLS)-1} specialist guides")
     if args.webbased_ref:
         print(f"PASS: Focus A. PRIORITAS matches WebBased {args.webbased_ref[:12]}")
     return 0

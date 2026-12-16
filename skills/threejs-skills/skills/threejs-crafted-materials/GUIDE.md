@@ -10,9 +10,9 @@ description: Build close-up wood, metal, cloth and paper materials in Three.js t
 Use this specialist only for the domain need described above. Ordinary frontend
 work without that need is excluded. Inspect the project's actual Three.js and
 renderer versions before applying examples; examples are not compatibility claims.
-This is an internal method of the installed threejs-skills family. Resolve selected
-siblings as ../<method-id>/GUIDE.md within that family, through authorized resource
-reads after family invocation; they are not separate native skill registrations.
+Use this guide through its native entry point or the threejs-skills router.
+Resolve scripts, examples and references from this guide's folder. For a sibling,
+use its native entry point or the router's authorized ../<method-id>/GUIDE.md.
 An absent sibling is optional guidance, not an installation dependency.
 Never bypass explicit-only or denied invocation controls by reading another path.
 Load the minimum relevant specialists at the phase where they are needed.

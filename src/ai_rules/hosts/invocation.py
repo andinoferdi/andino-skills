@@ -171,11 +171,13 @@ def install_invocation(adapter, scope: Scope, identifier: str, project_root=None
     return paths[0] if paths else None
 
 
-def invocation_body(adapter, scope: Scope, identifier: str, project_root=None) -> str:
+def invocation_body(adapter, scope: Scope, identifier: str, project_root=None, *, description_text=None) -> str:
     root = adapter.skill_target(scope, project_root) if adapter is not None else None
     skill = root / identifier / "SKILL.md" if root is not None else None
     description = json.dumps(f"Use the {identifier} skill", ensure_ascii=False)
-    if skill is not None and skill.is_file():
+    if description_text:
+        description = json.dumps(description_text, ensure_ascii=False)
+    elif skill is not None and skill.is_file():
         try:
             text = skill.read_text(encoding="utf-8-sig")
             fm = re.match(r"\A---\r?\n([\s\S]*?)\r?\n---", text)

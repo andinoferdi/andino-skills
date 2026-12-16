@@ -15,8 +15,8 @@ A skill that ships internal methods inside one package, such as `threejs-skills`
 and the `andino-workflow` members.
 
 **Native member**:
-An `andino-workflow` member that setup installs as its own skill
-(`andino-<name>`) next to the workflow, with its own command.
+A specialist that setup registers next to its family with its own command,
+such as `andino-testing` or `threejs-3d-generator`.
 
 **Local source**:
 `ai-rules setup --source local`, or the default when run inside a clone: install
