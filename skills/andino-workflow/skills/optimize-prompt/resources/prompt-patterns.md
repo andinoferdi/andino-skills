@@ -2,8 +2,20 @@
 
 The two tables and the `council` note below are copied verbatim from the `main` branch
 `docs/how-to-prompt.md` ("Which skill do I name?", "Which MCP do I name?"). A test on `main` fails when they
-drift. Edit them there first, then here. They feed suggestions in `Notes` only; nothing from them
-is added to the user's prompt.
+drift. Edit them there first, then here. They point to candidates; a skill enters the prompt only
+under step 5 of the procedure, and MCP servers stay suggestions in the diagnosis.
+
+## Selection examples
+
+How to judge relevance. Each added skill covers one need the request states. These rows show the
+judgement, not a fixed list: check the live inventory and the guide descriptions on every run.
+
+| Request | Select | Why |
+|---|---|---|
+| Buat gedung prosedural di Three.js | `threejs-procedural-architecture` | Only the building form is asked for |
+| Buat gedung prosedural di Three.js dengan serat kayu dari dekat | `threejs-procedural-architecture`, `threejs-crafted-materials` | The form and the close-up surface are two needs |
+| Buat landing page perusahaan yang tenang dengan gerak halus | `design-taste-frontend` | A calm company page with quiet motion |
+| Buat landing page ekspresif dengan scroll-driven animation | `impeccable` | An expressive, motion-heavy page; one builder per page |
 
 ## Labels people use
 
