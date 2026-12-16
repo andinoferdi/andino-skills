@@ -145,15 +145,12 @@ measured evidence. A missing model selector does not make delegation itself unav
 
 ## Three.js family and bundled methods
 
-Resolve `threejs-skills` as one installed native skill and invoke it using this
-host's actual mechanism. An inventory/source directory is only DISCOVERED, not
-an installation or invocation. Once the family is AVAILABLE and INVOKABLE, load
-its root SKILL.md and only selected `skills/<method-id>/GUIDE.md` resources through
-permitted resource reads. The methods are internal documents, not separately
-registered native skills. A guide read proves method activation; USED also needs
-meaningful application/evidence. Family invocation does not imply all45 methods
-are active, nor does an absent `$threejs-shaders` registration make its bundled
-guide unavailable. Honor explicit relevant method names in the prompt.
+Use the host's native mechanism for a named specialist such as `threejs-shaders`.
+Read the guide linked from its entry point. For task-based selection, invoke
+`threejs-skills` and read only selected `skills/<method-id>/GUIDE.md` files.
+A router-only installation supports explicitly named guides through the router.
+Honor explicit-only and denied controls on both paths. A guide read establishes
+activation. USED requires observed application.
 
 No alternate-source fallback for a denied family or guide; report UNAVAILABLE
 and use sufficient native/project reasoning without claiming restricted method

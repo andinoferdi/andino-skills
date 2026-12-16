@@ -55,14 +55,14 @@
           "sha256": "f072d017919a135b0073042b0efea5a2d885a5545b03c1bcebcbd5f3538e07b7",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "35b62b30f67a36cdfe4ff2f3b1cbfbc476ecab4d0c0c91ccc91e1277386a9b2f",
+          "runtime_sha256": "3dbc1506e1360c26dc937c74fc248b92dfa6efa808e49a0355331d8d6031fc5c",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "b327e7ab455b285bf5950fb542e891af1d59831944086240c61240b9c2d4e30d"
+          "sha256": "4a20e7731ec905fee7f534fa6220ba96090ef068275d0cbc3dcf9087758107eb"
         }
       ]
     },
@@ -111,14 +111,14 @@
           "sha256": "f135f79c52896f4a0e8164df64a556cc3669a0f7c2228db5f32dcae36e0fb410",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "6a6533fafe27a2c363b26f001ac5f6a41ae3029a756ea8dfc21cb865def99dcd",
+          "runtime_sha256": "7a820cf8ed8b4dd819dcc2431fde0c7392eff9a95f3c18ea2405fc363de7680c",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "2b00c54d2bc1afc83b755fe7e00586a9f2d041421cb387ca26efd4c5f8111105"
+          "sha256": "0e0b98a177b94410d0e77a98d0b5f1b2a36aba634dbb02cbda40b3e53f67d27c"
         }
       ]
     },
@@ -179,14 +179,14 @@
           "sha256": "1c403e3f89fd9dd97eec64f1a3d60fd1fcd41e098ec72876fe6e7035403a1c9a",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "4b5b7a1c624e0376f66a5f5939f0db74033f878c0402632e13d92510401560a4",
+          "runtime_sha256": "a5c87c5b22890b4bcc0ce3f3ca737826d1ab487f2f8382606ee0bcac784a1455",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "91ec68882a815ea1d66d5cfa40a42966d15e02b8192bef11df97bb510974438f"
+          "sha256": "b26bc854bae18b943d6ad7fca36e6c4f3580d41f98c19667e79779ca997602a3"
         },
         {
           "path": "scripts/probe_asset_credentials.sh",
@@ -275,20 +275,323 @@
           "sha256": "0607460dd603644d471fcad9b579b99e042ab2a939a52eaaf1000892836ce920",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "f3e5caf86ae0a0fb74763d0e24267090fa89dd9c8095c17e51edba6cf8929f9e",
+          "runtime_sha256": "0cc0106e08c35804b8778514b171f8befadf13eca1e6fc3929eeec842e5a2b5b",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "9f8c3a2e0292b4b087800677758b9e6518d54919f14629807178ae9079114ba7"
+          "sha256": "371f0eb06fd060c63c8981e2a87153a4e051ae74e467d8e81e5371fc1c88c028"
         },
         {
           "path": "scripts/probe_asset_credentials.sh",
           "sha256": "4c133c2e984dbb4921d27d9257965125650b760670bb80b489a52ec899e899af"
         }
       ]
+    },
+    {
+      "name": "threejs-add-mouse-driven-orbit",
+      "description": "Use for damped mouse-driven camera orbit and object parallax.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md",
+        "references/legal/three-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/assets/card-ethos.jpg",
+          "bytes": 316720,
+          "sha256": "337627390f499b3ae272cec9e2f83c817694a82f42e1aa10a7b26a2c7d679dff",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/three.min.js",
+          "bytes": 608081,
+          "sha256": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/index.html",
+          "bytes": 13239,
+          "sha256": "d020a8f3ab18cd81e76babeb582d37e0648a192eb43728c493a3d5850656f662",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/PROMPT.md",
+          "bytes": 1771,
+          "sha256": "514d21d096c59bcfea01ae26c87c69257c9ba7fe3f23e7151d5059c792eca9eb",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 6072,
+          "sha256": "823b776720f9e9ec2c27cc84a528df250e7831b655339353c72ceb2b552c269d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 688,
+          "sha256": "7d6546c74cefd3f0cbc088b0e8d3d2c89165fca85065953437bee3b66a4e3eb5",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/three-license.md",
+          "bytes": 1081,
+          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/add-mouse-driven-orbit"
+    },
+    {
+      "name": "threejs-animate-3d-construction",
+      "description": "Use for staged construction of playable buildings and upgrades.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2414,
+          "sha256": "61a4ff80325d675ed36bb59e2df585cab179cbfacc88c978aa93c2ff259724a0",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 668,
+          "sha256": "ba0f917b3a523611b94364dc89f2090d0b1ced940a4749f7133c85d666640336",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/animate-3d-construction"
+    },
+    {
+      "name": "threejs-animate-a-station-sign",
+      "description": "Use for animated station signs with weather, air quality and sweeping text.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2646,
+          "sha256": "077ea216bffaf3e656c7065f86bb20fdcb29eb718f18901ba0a4844d4251f23b",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 662,
+          "sha256": "b785f2a24f19aee637ac868709d216247d231732fd6af92457e54c819000e7bf",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/sign.jpg",
+          "bytes": 118848,
+          "sha256": "f39c4db2ea2ac0db66fd211f58f8f71d86109e1c87d26b9b1b8d8b9fe0702fa5",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "scripts/sign.mjs",
+          "bytes": 1168,
+          "sha256": "885894dba6fd7a3234a8bebccd5fd0e335116a4443d30e4dd22900e168923608",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/animate-a-station-sign"
+    },
+    {
+      "name": "threejs-animate-ashwyrm-moves",
+      "description": "Use for Ashwyrm motion retargeting, foot contact and GLB action audits.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 5065,
+          "sha256": "eedeb44035cfc45c2fc67a21c7673adf17bba7f2b1658c179715a5bbb41fffd9",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 654,
+          "sha256": "953d3e889b195e89938e2981b4f658f4607583819d6f1ff28eaa8db3cf9c38cc",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/MOVES.md",
+          "bytes": 6608,
+          "sha256": "b4416977ac26af9f84a3e92733ee2154c06bfae803dd824fb58b7dbacd70e618",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/check_moves.py",
+          "bytes": 8084,
+          "sha256": "c4a82d44e79e7ff146ef665992bc5a22b1a5c7f2df8566959888d57a9fb9c5aa",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/animate-ashwyrm-moves"
+    },
+    {
+      "name": "threejs-animate-chrome-wordmarks",
+      "description": "Use for liquid chrome lettering and distance-field logo animation.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/chrome.frag",
+          "bytes": 2346,
+          "sha256": "008eb2c573c2605a2479838048edea4b8a766be7d9326ce42e3247210cbf72fe",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "assets/field.png",
+          "bytes": 79282,
+          "sha256": "c93daa8619be40d62594b955f2fd1ffd0016d42e2f99dbb4669b9f673fab5a4c",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "assets/preview.html",
+          "bytes": 3667,
+          "sha256": "e6ddbc815a83e50b6000300d3124643a75c50fb3092f372bb8009091af015aea",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "assets/tideworks.webp",
+          "bytes": 28412,
+          "sha256": "b08efad8349b9ef0ae1db7a3b14bcf6b677200d4e7140633c330dfa7027acf54",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 4701,
+          "sha256": "0bd0a8cb013ab69d637d53ff5ae8bb070ae18fc8460c25568b2d56fc3199bd7d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 674,
+          "sha256": "0161a34dc1cc2f41cb596fb748a4221a74fee749b36544c2e5203f05a56780f1",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/bake_field.py",
+          "bytes": 2524,
+          "sha256": "4fd25c6878ad4b3e98f4466c4c22f741072074bd5386153f7b4f5110c7bf76d1",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/procedural-film/animate-chrome-wordmarks"
+    },
+    {
+      "name": "threejs-animate-human-and-robot-hands",
+      "description": "Use for first-person hand rigs, believable grips and mechanical fingers.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2873,
+          "sha256": "bc3b85ef220c03550504fefaad417cda5b1fcae2de9a0e94f029a05314bb3efe",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 700,
+          "sha256": "951e55a51cefeebf8fd6330a050cb7e052a903988be5e9bade118b44d7876897",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/procedural-film/animate-human-and-robot-hands"
     },
     {
       "name": "threejs-animation",
@@ -307,14 +610,14 @@
           "sha256": "d5dbcda9d08614d6fde7cf38ab5e649feed72237f9ac3e649052e01a15a19b8c",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "1db99699be912ca05f80a09cbaa21d97fe626af362689e1912d373f858809499",
+          "runtime_sha256": "467a1a3406f25f07a474222e68015e6e261eb5bf474316a72d1ab928ead506f2",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "352ddd528c0fbc919191155807adf00b32abef57cc73b8d93ad4053beb045e46"
+          "sha256": "977d097accd4f9134995edd0f034be17b4f4a6134c4e017debd68b3b12dac3c3"
         }
       ]
     },
@@ -1128,14 +1431,14 @@
           "sha256": "eaf3db23786994eb8216fad63a4e92b256ae20441a7746199c9edc38ef6ddc5e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "e0cd99f2ab32eab685a4bf1d636317dcfcd8eb487e60db450192a3a56cea5dec",
+          "runtime_sha256": "a840c07bb700eb02b4ad3edfd024685d3e8844d49974bf268c7997279a9165d7",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "0911dea1ceb45c2aeefe3e742fd1f46e3de7678556b6d1ce71f437590501467b"
+          "sha256": "ba1321f487febebf163d52be46e8b9d157fa08b8d80798c2e0bcebd7c8c7beb4"
         }
       ]
     },
@@ -1180,14 +1483,14 @@
           "sha256": "7602dd274c1bbf24d943e06c6f3aa38de738e9c3a7a120e3118649b8bcc154bb",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "72283a925a3ff1a494574954abc39a7db425e249ddb4cd09620b1ff95a85b641",
+          "runtime_sha256": "a1e3d9d8da31f0eade3247695f616ae3ecf5b878c7db2afa28f51a55297e72ff",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "97f639fd1dd838e89cedda765f6571e6aefa4971daba4c2e96aad935d173d146"
+          "sha256": "fd7ad8f471bedfc8f0a356ab1498b0b9dd488f8ced8fcf1ff26394e451a89e57"
         },
         {
           "path": "references/audio-feedback.md",
@@ -1202,6 +1505,163 @@
           "sha256": "4c133c2e984dbb4921d27d9257965125650b760670bb80b489a52ec899e899af"
         }
       ]
+    },
+    {
+      "name": "threejs-author-game-foley",
+      "description": "Use for synchronized game foley and material-specific action sounds.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2275,
+          "sha256": "900e4b16e0bff1c67d6850a7f5df4b29b017fac407104d90c4ac622b3e2f7181",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 649,
+          "sha256": "73291710d955ed9dddb40662dc93e24c1d3acd476fbff519f343854f9e380775",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/author-game-foley"
+    },
+    {
+      "name": "threejs-background-grid-webgl",
+      "description": "Use for perspective WebGL grids with forward drift, haze and parallax.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2940,
+          "sha256": "a36fb2c36b7e3e0cd857f7068d2e4c4f994dff3d06b2feb8299d9b5e625e644a",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 661,
+          "sha256": "3db9e445d9a58199a3fc8e3025cf062c2909c130d4d75b859b65d9803f253ae1",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/background-grid-webgl"
+    },
+    {
+      "name": "threejs-black-liquid-glass",
+      "description": "Use for dark ink and refraction in glass controls over a live WebGL scene.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/control-lens.glsl",
+          "bytes": 2134,
+          "sha256": "38ee58780675ce4ddba64eb41ecf823c1bf4ded844ed33fce929b94b8ada8a57",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "assets/controls.webp",
+          "bytes": 23992,
+          "sha256": "fb87bf3fd59699793ceb6c6b7a8e743a63998b9be7918c39c7680348b918b372",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "assets/rim-physics.mjs",
+          "bytes": 13136,
+          "sha256": "000818ed90d02a9b6b5d4a6d9d8438342afd47acb15536dbf03828872c61ac41",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 4026,
+          "sha256": "553a07d8593dfdf431a57a54a05c9483de43ad4f70295238b68d6ae6dfc1e6fe",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 645,
+          "sha256": "8795986f1af6c9a1f40438882c4ddc85b3ea24ac8254fc6f42c4ca77f8040d6b",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/ui/black-liquid-glass"
+    },
+    {
+      "name": "threejs-block-first-person-camera-motion",
+      "description": "Use for first-person film camera blocking, head turns and push-ins.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2448,
+          "sha256": "fba49c637201c6ec15187c2d33c6fda105d259f02e7c29e3014b115d9970599b",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 707,
+          "sha256": "05060935d8e8f71f19bd0f72bfa3f67cfb941247ef821fc7932328122c9c573d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/procedural-film/block-first-person-camera-motion"
     },
     {
       "name": "threejs-bloom",
@@ -1236,16 +1696,641 @@
           "sha256": "072b5443531eb53b3b53059d5fadc6252e56d85d23ce6b65dc92793c1fb8d27f",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "9873d99af01fe5f914d42f6751ad00e6488b9aa1f9887b8200657d69bd5c8ff0",
+          "runtime_sha256": "435f1d3effebddb9f271158f8c4732f737c9628195bf329e0b60b30ced2457ea",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "6cf5dcaa3fc090a8076cfcc3848da5896173c25a55048eb055ccf5cf012ce40a"
+          "sha256": "6e3e2b714a5aaa9a4128720063a435b497ca9dc2462a86fd94484b448403061f"
         }
       ]
+    },
+    {
+      "name": "threejs-build-a-cyberpunk-room",
+      "description": "Use for explorable cyberpunk rooms with practical lights and passing trains.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 3840,
+          "sha256": "841a31d074d78df431c68f68babea1ba8da54e84e910810ebd0d14355bb2a4e3",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 663,
+          "sha256": "8a89cea944f7e59b997c493d7a40a2cab036112a05d1f0cc5ca599485977a177",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/room.jpg",
+          "bytes": 86319,
+          "sha256": "04b0bce198a8bf79b7470b1de58a33820d81eee26d29534bceb66ab56894664d",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "scripts/pick.mjs",
+          "bytes": 923,
+          "sha256": "c21e8cc47ed550cb4a65a640b8b9a9c514f6c01016632d391343f24bdaf66289",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/build-a-cyberpunk-room"
+    },
+    {
+      "name": "threejs-build-ashwyrm-character",
+      "description": "Use for Ashwyrm character assembly, HumGen proportions and fitted parts.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 5804,
+          "sha256": "7c4d4cd1bef55128db2dc96667ade35a05f405562907def954c766e9ee09e88a",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 663,
+          "sha256": "91f13fd3d7d47c084056ad4a0c57685c0eb4fd73b100014aef874504abf2dfc0",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/FIT.md",
+          "bytes": 4863,
+          "sha256": "6cef48d700ace45e6d0c2159acaa38c88b03f6d28c73b80f150ec1fb3b65bb08",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/audit_parts.py",
+          "bytes": 6920,
+          "sha256": "648961aafac89c7efaeee802bb8cf838f239a27ec04d14a946ed53dca5e33bbb",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/build-ashwyrm-character"
+    },
+    {
+      "name": "threejs-build-custom-car-garages",
+      "description": "Use for vehicle garages with live wheel and paint previews and saved builds.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/tideworks.webp",
+          "bytes": 51836,
+          "sha256": "92084c724b5df704efba0a3f60da6ca59a80041c0ea4b588cdd6b01b5404da48",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 4693,
+          "sha256": "55fd5cae6a5b96a9ce87a05480334d2220be703ca41f9e011dab623d13ffd787",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 685,
+          "sha256": "e1ae31e9aaa83d0f22473f9868a80a7e207306c20b4a965cac40b0e88c702d67",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/garage-loadout.mjs",
+          "bytes": 1929,
+          "sha256": "235669efc997da9919ba816138d26057db31b5ffad9254e138890e24e1407ba6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/build-custom-car-garages"
+    },
+    {
+      "name": "threejs-build-elemental-spells",
+      "description": "Use for playable elemental spells with targeting, chained hits and contact timing.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/plan-chain.mjs",
+          "bytes": 1236,
+          "sha256": "ddc8426b4a0228b382ae08db90d2d0bb2f2ea4bdfbd4df89479291a59230ab16",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 4351,
+          "sha256": "0c8a38abbf8b483669d7faafb9d95d1967cb6a13b181d4fd61adf17034df5425",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 678,
+          "sha256": "31f138b44c0797a0c703ef814f5d4cc7cee26dcb621e97ad19c80a049ca21d4b",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-combat/build-elemental-spells"
+    },
+    {
+      "name": "threejs-build-first-person-spellblade",
+      "description": "Use for first-person spellcasting and melee controls in a Three.js game.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/arm-reach.mjs",
+          "bytes": 1929,
+          "sha256": "08c70ed5272b8bf3321bfacec7096230b4e65d0b2366a70bfe5b19be247972ca",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 4298,
+          "sha256": "3b80355d69d6afee63aed346c8cd92ce28c5275d1baff656c824bee357bf33ba",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 701,
+          "sha256": "046f8372307a0df0b89178abffb2b4178f380ca00e7a8badbd04304415d084ab",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/build-first-person-spellblade"
+    },
+    {
+      "name": "threejs-build-game-cooking",
+      "description": "Use for in-game cooking, recipe matching and inventory transactions.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 3439,
+          "sha256": "ba961eee745cd4367c192ba8414c71702e5c9eca4e6f1e9f2d0e966ebf3a993e",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 653,
+          "sha256": "63efe5f18d1daf20b65707257ba1fd0a59f9969c2f9929d33bb6a9e4c313b3a4",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/cooking.mjs",
+          "bytes": 1781,
+          "sha256": "67a813c702d38e3284a9589cea73923f736654fc5a52ddffcd40001f4ea81521",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/cooking.test.mjs",
+          "bytes": 1498,
+          "sha256": "705ae78a4f70aae580b2255a0a5bd8c55aa8311b1254f198203c0923e2e33bbd",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/build-game-cooking"
+    },
+    {
+      "name": "threejs-build-game-farming",
+      "description": "Use for farming game plots, crop growth and harvest actions.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 3523,
+          "sha256": "df68d91e183d6cb65b505b605c960b3a933051028ce7992bcb7c4635c00c7fd4",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 645,
+          "sha256": "6669d84d616362aea5963dc1d776f72a179eeadab2de45abecff4e63ded970ca",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/farming.mjs",
+          "bytes": 1922,
+          "sha256": "5df2d89ef92e43146ad7f6b1f56ad67a54e49fedc4a61d9a1d2d743806e5c741",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/farming.test.mjs",
+          "bytes": 1255,
+          "sha256": "b6674087ef1ff3d7d769e7395ce0e9b49636fabef03f81cd0051c5a858e011bc",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/build-game-farming"
+    },
+    {
+      "name": "threejs-build-game-fishing",
+      "description": "Use for fishing game casts, bite timing, catch records and inventory handoff.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 3456,
+          "sha256": "92528d288dd5063113adffb2173eb49b85dc40bcd4042b8a66cf5c46860f519f",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 662,
+          "sha256": "00dfb656226e2214f71b81dfda7f59babd1fc64ba612e08f6d7761709fda95b0",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/fishing.mjs",
+          "bytes": 1735,
+          "sha256": "628530dcd6cf8617d4f95d43bbb37085975f11bdc164e36d14440389efb33d94",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/fishing.test.mjs",
+          "bytes": 1358,
+          "sha256": "24a90282502d7ae9663ae6f5c84eb0ab71cad6ed167c9c7b153d3102318ec38f",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/build-game-fishing"
+    },
+    {
+      "name": "threejs-build-japanese-driving-towns",
+      "description": "Use for driveable Japanese towns with tram routes, ports and hillside streets.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/tideworks.webp",
+          "bytes": 96066,
+          "sha256": "43c6f11a5bbc6e3e973655a6436e3b6e9ab08a68496f60a6b45e644fc6ebbc61",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 5205,
+          "sha256": "93d1017cafe4280506d24c329c0aabed294e5466c9a49920cdac70f771d4995e",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 703,
+          "sha256": "f3bcfdd0dacc93dcf5c6705e261e22db6edf1abef1cbf299781e0b763d2435cb",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/street-frame.mjs",
+          "bytes": 1797,
+          "sha256": "aed82612dbc8d6109dfaf98ae636b99673bb7b43e78b16222b87b1b0e250ec66",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/build-japanese-driving-towns"
+    },
+    {
+      "name": "threejs-build-readable-3d-books",
+      "description": "Use for readable 3D books, page turns and undistorted print.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 3711,
+          "sha256": "755de6b6baf52999ff2277dd554f711759ac9059b6f800988e572b62ac0cadd7",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 651,
+          "sha256": "f32967d1bae4c78d96fe4b0b4e1e6044ec2e5ba33dfc2dab2cbccf3bb2ca5436",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/books.jpg",
+          "bytes": 71033,
+          "sha256": "64c54be001d0b15d77026be4eaba6a5c5e743f34cf6df2a6b8fe8d3a533f32e5",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/turn-leaf.mjs",
+          "bytes": 839,
+          "sha256": "66c91e3a6242c4b858089aeefbe07d98feebe1b8bc8cc5084d1f03dffaa811ea",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/build-readable-3d-books"
+    },
+    {
+      "name": "threejs-build-retrofuturistic-3d-worlds",
+      "description": "Use for procedural retrofuturistic districts, coastal roads and landmarks.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/gameplay.jpg",
+          "bytes": 167070,
+          "sha256": "a163d576cf1f9fb6d2e4e353d612a87b6eae20e7f3169977a818d01c1dc305d0",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 5582,
+          "sha256": "014523a2d99e853da691b1ea8466a8ea4d3a8e4daa15889a99cd3229dadfefe9",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 711,
+          "sha256": "6714cab0c1c8bef2ea98c6a73654198b19e720348a8cb3019d0a589cdfdfbf66",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/coastal-route.mjs",
+          "bytes": 4322,
+          "sha256": "9917eea6d734139036970490436e4edd3d0329738fedaa433feeedb040ceaa2f",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/build-retrofuturistic-3d-worlds"
+    },
+    {
+      "name": "threejs-build-wayfinder-hud",
+      "description": "Use for Wayfinder game HUDs with compass minimaps and expanded maps.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/map-registration.mjs",
+          "bytes": 1479,
+          "sha256": "89a5606af957da3022054724da3ab0bbd9934eede55f49c39c23814a0d0f0fba",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 4990,
+          "sha256": "a0f864382dcb83c657af1a7dfcc37fc1982e0cf85ef74e645d1404bf3abfae25",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 657,
+          "sha256": "b0ad433b48198c3677322f7fff88bd38b6e545ffe8b9cec2b88d801346afa2f0",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/build-wayfinder-hud"
+    },
+    {
+      "name": "threejs-build-wireframe-scan-reveal",
+      "description": "Use for radial wireframe reveals with a leading cage and solid mesh.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md",
+        "references/legal/three-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/assets/card-ethos.jpg",
+          "bytes": 316720,
+          "sha256": "337627390f499b3ae272cec9e2f83c817694a82f42e1aa10a7b26a2c7d679dff",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/three.min.js",
+          "bytes": 608081,
+          "sha256": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/index.html",
+          "bytes": 13469,
+          "sha256": "794ae649fe0f38c0a9dcb4a4b31c681710c04415660a0d84b63a948a03e5e710",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/PROMPT.md",
+          "bytes": 1805,
+          "sha256": "a47caabab7c93d172a3d7b31bb1e9bcfb7a208feab77ea3cc5e0000ef62ad74a",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 6475,
+          "sha256": "31631a4587b0fe31f7d106dd4f895ce4705ca7654a17a084462835cc3f39b1e4",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 715,
+          "sha256": "f22ee25b9dc56527cea5017882c7613cf165c58cb8068145023210f399a009e7",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/three-license.md",
+          "bytes": 1081,
+          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/build-wireframe-scan-reveal"
     },
     {
       "name": "threejs-camera-direction",
@@ -1280,14 +2365,14 @@
           "sha256": "9559e63ade85dc5084284d4f10cce45685d08bc6c0268b6a900333af91207bb1",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "2ddb9df99a3ead83a54f41858ea5017aacb136566d49ff88d49da500d089cffd",
+          "runtime_sha256": "48d787deb2ea99006e0a95b163ee686a05e24f1e52432f7bd20426a5935808d4",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "94cb15292d008d124f4e3f4194e1659a8fa9056d8905e7864228a14de43fb72d"
+          "sha256": "0a1e2efbef737e1d0a8477d540f0109b6077c40a1ec92fe5a6963f897d5bdd26"
         },
         {
           "path": "examples/camera-lenses/assets/THREE-LICENSE.txt",
@@ -1345,7 +2430,7 @@
     },
     {
       "name": "threejs-character-model",
-      "description": "Create a realistic, AAA-looking 3D character model for a game or web scene, from a description or a reference video/image, as a textured, rigged GLB standing in a relaxed pose in a lit three.js viewer. Covers designing an original character, the photoreal A-pose concept image, image-to-3D with Meshy or Tripo through Fil, rigging, posing in code, hangar-style lighting, headless capture, and the checks before showing it. Use when the user asks for a character model, a hero/heroine/NPC, \"a model as good as X\", a realistic human for a game, or to rig or pose a generated character.",
+      "description": "Use for realistic game characters with close-up eyes, skin, fingers and 4K motion review.",
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
@@ -1422,7 +2507,7 @@
           "sha256": "dce56660dce9d689ab8b7c999fa0b1c25c320ef386b7a4da763b726362ecff7e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "dce56660dce9d689ab8b7c999fa0b1c25c320ef386b7a4da763b726362ecff7e"
+          "runtime_sha256": "75a15c08ba593304eec039d7911eac83ac77cf1dc91bbfe7de1725d4dece7768"
         },
         {
           "path": "GUIDE.md",
@@ -1430,7 +2515,7 @@
           "sha256": "7d3f49ef66cacf422e9a9cb914185992a726bcd00132faf29e0147403ea25027",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "7d3f49ef66cacf422e9a9cb914185992a726bcd00132faf29e0147403ea25027"
+          "runtime_sha256": "6a95253929c245afef21f1fee23cf87fc935b13de89f69f884d72f6725e3053a"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -1438,7 +2523,7 @@
           "sha256": "c18d1234687bc86c19833d51328bea2b8ab4b9f0343bd22868e11b3bd024d051",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "c18d1234687bc86c19833d51328bea2b8ab4b9f0343bd22868e11b3bd024d051"
+          "runtime_sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6"
         },
         {
           "path": "scripts/capture.mjs",
@@ -1446,15 +2531,65 @@
           "sha256": "00fc6236904ab002cbba16e333efade4d34ae322be8a616ae96a353f15811f40",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "00fc6236904ab002cbba16e333efade4d34ae322be8a616ae96a353f15811f40"
+          "runtime_sha256": "9229ec93251c42599a6e84ac4200ba7f3653886da8d921b0a02ca90f2bc0acde"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "d64b36bafc80648662e4bf504a466e5c125ffa71cfa861d74bf8192d3905e694"
+          "sha256": "a9a7dfa94ccc1f0aaec219e445959e6bbe8134b265dfd9fc82d316558d1c47d9"
+        },
+        {
+          "path": "examples/assets/engineer-full.jpg",
+          "bytes": 118864,
+          "sha256": "3c4a6c398d133d51431522b949b25e2c43ef79e593f880d47dd8be3b8a816993",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/face-v4-eyes.jpg",
+          "bytes": 171509,
+          "sha256": "2a2c0692265209557196d9738d2391b8cc2c8808148142d267e734940f4ea0f0",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/face-v4-profile.jpg",
+          "bytes": 154622,
+          "sha256": "e78bf7caa712c5dad51b372309aa8a2b1e0736d8accc990e7f539492b987829b",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/face-v4-three-quarter.jpg",
+          "bytes": 229655,
+          "sha256": "7b119dd801acd74e76faface8597d4487f5d315d537b84c33553b673afe6aff6",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/hands-back.jpg",
+          "bytes": 113824,
+          "sha256": "319074a3ebbcc1dfc56c297a46a6935f03452273dc9b21092fd8721aa02549e1",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/hands-palm.jpg",
+          "bytes": 118048,
+          "sha256": "b000eff42a6fffe1d2dffe8127c30a32593b4c7c6c2453e16e668659f3868dc9",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/PROMPT.md",
+          "bytes": 2490,
+          "sha256": "51027b7668ecab47b17733d1c9c61cbcf00257d05c4aa93791d46671ebee16fc",
+          "kind": "text",
+          "findings": []
         }
-      ]
+      ],
+      "mengto_source": "agent-skills/game-development/game-dev-character-model"
     },
     {
       "name": "threejs-character-selector",
@@ -1487,7 +2622,7 @@
           "sha256": "dbef70f6a2a72bc08d3b6e71b8d54cc6487f3b056c0447773dc30c971ae7f251",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "dbef70f6a2a72bc08d3b6e71b8d54cc6487f3b056c0447773dc30c971ae7f251"
+          "runtime_sha256": "35eabc69158b3713382e7d8d4f727d87c6d697b2b846907e8496dc86106ae984"
         },
         {
           "path": "references/character-production.md",
@@ -1509,9 +2644,140 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "9b244b4341fe8719dbe6e72224dddcd8fbe51d970008e6d593f2c6d455ab0692"
+          "sha256": "ecb23c4989ca97b9622f369aabb55215fa9d9a7bf4df108dafe2c4d0f4db55b9"
         }
       ]
+    },
+    {
+      "name": "threejs-character-turnaround-sheet",
+      "description": "Use for consistent front, side and back views for 3D character generation.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/wren-sheets.jpg",
+          "bytes": 129686,
+          "sha256": "99df89696d0d0ce7466de36d86e75c660bc51b38e3b4397e5090bcd45f975062",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 7587,
+          "sha256": "9f4229180c45b1369811a7fad621a204ab50395128e969083890eaa15e543a86",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 691,
+          "sha256": "6635b0a7f46cdbcb1607d78b47d52888cf6ef72e0497891d54e98d5345b0e100",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/brief-template.md",
+          "bytes": 999,
+          "sha256": "d865a41f5750556019b0c8d15fb2e9ab01e514abcd158a9bf348db607b70270d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/checklist.md",
+          "bytes": 1308,
+          "sha256": "423db2d9b4efa61d18785a59ff8e3f15672621d9f32ba4ec84a8fba0ba09c5fd",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/model-notes.md",
+          "bytes": 1802,
+          "sha256": "045c75a4aad7fc5e7d913c9e29148578b9f58a8efdfb1dc369ed8ce0e14824fa",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/prompts.md",
+          "bytes": 3691,
+          "sha256": "0fd616fcdf18c23c9d2ea99bf0de5e2238680c84008d6e47151902217e2fff89",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/REFERENCES.md",
+          "bytes": 440,
+          "sha256": "f5cb0e2027cd3b646b0a4d6dd29775535138d503a129cb90582c09c90d0922a9",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/character-turnaround-sheet"
+    },
+    {
+      "name": "threejs-cobejs",
+      "description": "Use for lightweight interactive globes with Cobe.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/index.html",
+          "bytes": 16180,
+          "sha256": "304bfbb3379da789d242ce0a2bd06d60ab28584fae171430c6b698a03dee1f47",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/PROMPT.md",
+          "bytes": 1827,
+          "sha256": "ac64501198cc0232d0e32e7d49d1bee1b010cad897b3418c3f791d6d71f370e0",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 2629,
+          "sha256": "fdcae74ac9fd698eac0b8ef3aa6f03862bdcb51a0794091f313b0c3d89b6e7cd",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 612,
+          "sha256": "ae7c354c367a2a6dc453ce4aac27e39f0b7b86b7df909c71e97a607d9fe0a731",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/REFERENCES.md",
+          "bytes": 70,
+          "sha256": "0fcec250ba83e82beb0c702bfebb99c81231ef832518c872f47f628916cb922c",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/cobejs"
     },
     {
       "name": "threejs-combat-animation",
@@ -1536,7 +2802,7 @@
           "sha256": "494d6709992cb9de54ae2a797c10c6b69f691f68cd52b4ed6402d2a92911869c",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "494d6709992cb9de54ae2a797c10c6b69f691f68cd52b4ed6402d2a92911869c"
+          "runtime_sha256": "5480367ee081a15bdb521517861383276253f861b9620e43bf2e1c03f5815e95"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -1758,7 +3024,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "03e3d785be939b7dee680f2e1b7d08dd5468118e55b699db3a8404cbce0d036d"
+          "sha256": "d453ae4855441e62871d6d99a7f3413f5913c5aed3edb7aa5348e0d37f57ecbc"
         }
       ]
     },
@@ -1785,7 +3051,7 @@
           "sha256": "9fc0ffe7d6f1a31ebf560237a4ce0e4b157ca63efbd55fc6b33fe6582e231380",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "9fc0ffe7d6f1a31ebf560237a4ce0e4b157ca63efbd55fc6b33fe6582e231380"
+          "runtime_sha256": "1aca116f19f22c46e5620b097517d6b875fa3b5fb4de41ce8153819d5d81b294"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -1895,7 +3161,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "96a27ee2ecec54b8725e036e4f5b11f7b9c507b98a28fe9de77ea846f91722dd"
+          "sha256": "b7d07e76cf5dd505ff1850b2a5f8dcbc14b8c5c4f0e362593af5d333d76cdc75"
         }
       ]
     },
@@ -1954,7 +3220,7 @@
           "sha256": "59f4fea9305c8289e0b3170071ef934451d8b55f7d75a2dcd42f68148637974e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "59f4fea9305c8289e0b3170071ef934451d8b55f7d75a2dcd42f68148637974e"
+          "runtime_sha256": "af517435b1a9575b627e95b790758ea903ae4684f964e8bc4530002946bf43ee"
         },
         {
           "path": "references/cloth.md",
@@ -2000,9 +3266,134 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "7d8b5ec36cd7c1cc5a6b678e65d591b64c8209ddf09c10bfeff3f3cb179096c3"
+          "sha256": "80bf0f0bb3ae6669c393bbd8aab10067feb043c299884c474a0d54514796408a"
         }
       ]
+    },
+    {
+      "name": "threejs-create-photo-grid-ripples",
+      "description": "Use for depth-warped photo grids with scatter and pointer ripples.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/assets/district-dawn.webp",
+          "bytes": 671938,
+          "sha256": "b239c2cc7c942775c4dc26678cbd15288c107e74ead4156334693080cf5629ec",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/main.js",
+          "bytes": 4168,
+          "sha256": "87cb5caa74de0da9e59ac419ea02368a409a6b662969b9a9e67c6a2074e7cdc2",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/particles.js",
+          "bytes": 3891,
+          "sha256": "d69a7436d5b836d7094752b4dd088cbcf04b3c210eec35b84ea368331880aaf7",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/ripple.js",
+          "bytes": 3162,
+          "sha256": "8bb5aa374f9d2c26ba3756f33906c1b121df88ef92e04ceecb94298c00526b37",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/silver-rain-depth.webp",
+          "bytes": 25786,
+          "sha256": "e542c9b45d0067fdf1093e42ee3416b7cb910c0e640c8787a469406978f8acd9",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/silver-rain.png",
+          "bytes": 3063631,
+          "sha256": "fd1cb533d8c95cd40262ae50c523b080d95e4f8d3300c6009c8f08911f5649b8",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/surface-grid.js",
+          "bytes": 646,
+          "sha256": "08b9e256772a2ec19c9783be23c48af5996e4fa22c5407c08f9eb461d5725b06",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/three.core.min.js",
+          "bytes": 381124,
+          "sha256": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/three.module.min.js",
+          "bytes": 338908,
+          "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/index.html",
+          "bytes": 3748,
+          "sha256": "62c63bcfdd47c735773f2bbe657f2f650ada50f16825eeefe1588d6531f19e68",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/preview.jpg",
+          "bytes": 200648,
+          "sha256": "82adf2158a51d64037c2c30f6e6a7ea5124621241d7cb17c910f0643e7594f86",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/PROMPT.md",
+          "bytes": 906,
+          "sha256": "6369f308addd500d37e591adec33479faa3441d90ce82341eb1cf1d6c8836021",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 3956,
+          "sha256": "702ba44b5d1d74d0eee139de703f14352d0c9ad8b09b7316beb3c2b235b4b7ea",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 705,
+          "sha256": "8fb3df11ba7d5009eba099c2436764b948059510d997c9ca937563cebc5300f7",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/create-photo-grid-ripples"
     },
     {
       "name": "threejs-debug-profiler",
@@ -2035,14 +3426,14 @@
           "sha256": "20b1dc50ed5872698c27e03e379d8695d47e1515062ecc8589b3bb3cdcc7d27b",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "7beaad28e450058f1cdee4a6e8e6a7928045e683168d0f6bd4efe4c94f296f40",
+          "runtime_sha256": "1f6cd4f54da4c81d14358db8513221c60b5ef171f731b9547837b680e56124a0",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "e28b583af60300a56fdc1082c0f17544d7c150189a8082525fa2324de6c02a41"
+          "sha256": "1dc5e0b212eecbe82b7967b06c42fa3cfece2b7c167474341500ddb0789ef7d4"
         },
         {
           "path": "references/game-optimization.md",
@@ -2053,6 +3444,217 @@
           "sha256": "216acb52b63b03c8363f4a66290ba6446420b2bb7dfd5484ca8732b148dca4da"
         }
       ]
+    },
+    {
+      "name": "threejs-design-an-environmental-mystery",
+      "description": "Use for environmental puzzles using physical clues in explorable rooms.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2750,
+          "sha256": "3f2040359c1bbc1278e4a6b7cc3b0168ad504a415ffd6ac1541117fb3bd10ce2",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 708,
+          "sha256": "f5e78d725f2b8552e90a50b5edcc0f6567dcfb49203bfc8a14d9172606db21ab",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/design-an-environmental-mystery"
+    },
+    {
+      "name": "threejs-design-glass-game-hud",
+      "description": "Use for glass game HUDs, anchored inspectors and upgrade menus.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2161,
+          "sha256": "92fa8d640afcb436d86d01be3e710852a0fa4cc2941554f1a2f8555dc2bc9833",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 660,
+          "sha256": "5b286a06116e2f94ffbf8fdcc0c484ea1c8879f66f442f6e361d86250a748593",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/design-glass-game-hud"
+    },
+    {
+      "name": "threejs-design-motion-for-shot-transitions",
+      "description": "Use for shot transitions motivated by props, reflections and silhouettes.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2514,
+          "sha256": "679066cb0920fdbb64f2a749e894b7ada1501359c9361ea942904db2f322048a",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 721,
+          "sha256": "3332c24b9b977ddb26172d4e0689d198aa8c17e838c614d89e902baeee36a417",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/procedural-film/design-motion-for-shot-transitions"
+    },
+    {
+      "name": "threejs-design-spatial-ar-readouts",
+      "description": "Use for spatial AR labels, measurement brackets and reticles.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2477,
+          "sha256": "4712dbe341742edf3e357c0df1bd7b53952abb10bc14bebb9689743a4d5ae838",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 677,
+          "sha256": "7b3017e2bec99b73f2abbc9132d900f9dd526ef625aa31278402e279f9653d7f",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/procedural-film/design-spatial-ar-readouts"
+    },
+    {
+      "name": "threejs-direct-procedural-short-films",
+      "description": "Use for directing code-rendered 3D short films and sequencing shots.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2425,
+          "sha256": "b0eabf348a81f27098d588d18068d336f32525181611275634f42a5570f29ecd",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 696,
+          "sha256": "2948ec61033e343a938d3b31e46817066bff1b31496a6aea8712f1182857a02d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/procedural-film/direct-procedural-short-films"
+    },
+    {
+      "name": "threejs-endless-riding-parallax",
+      "description": "Use for endless riding with recycled road segments and layered parallax.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/check.mjs",
+          "bytes": 774,
+          "sha256": "8dcbbd61c027c1f66453cf9f2f2f7ec05ecd2817352072f9d491cf076cbda238",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 2113,
+          "sha256": "61ad1a3b0f142f39286bcb8520854771754c76251b4755a06458bc41a7aefd14",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 663,
+          "sha256": "25f807f7e011100edd72a817e1384957208feda57993d1a0579ce94dc220db69",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/endless-riding-parallax"
     },
     {
       "name": "threejs-enemy-systems",
@@ -2077,7 +3679,7 @@
           "sha256": "3362eb1eff616a43ad710a769c05e911fe68628317653fb96cf475f543401087",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "3362eb1eff616a43ad710a769c05e911fe68628317653fb96cf475f543401087"
+          "runtime_sha256": "03a6d37280ebb35c6ecbb46e45d32e8a4e34bbd5344e740d5273f1e76f0792bb"
         },
         {
           "path": "references/enemy-ai-tuning.md",
@@ -2115,7 +3717,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "584be1d3f233c525397be1bcc966e1f3be3d305180ccacb394e865c4c58f5fbc"
+          "sha256": "9e9fc8f0337a992a5f4bdaa8e8b7c081e7c0bab32ecd05752b3dd281f6cd0681"
         }
       ]
     },
@@ -2151,14 +3753,14 @@
           "sha256": "a66e5171232e5483fadaff14b74f2a852e7b50cadc563c21ec867f240e140b9a",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "d621a387e9e3a05feb6887e51b916659b97819f7a2d626cf962d9f0014109819",
+          "runtime_sha256": "0de6a8a5bde8f4018858adfa7b35c2346462e1c7d47eead46030d9ee3caaf892",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "55540611578fbd252f2557b2356e4dd35cd9bb05fe00bf15ecf4c092c9b78656"
+          "sha256": "3c81fa10ea04df1184626c650e0df8e24aceaf56e701119f13529bfcd5133183"
         }
       ]
     },
@@ -2265,7 +3867,7 @@
           "sha256": "5961f6c21b08e07ab68478d2650f68b11564a13fe30400b7380cb8af1d9da3e4",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "5961f6c21b08e07ab68478d2650f68b11564a13fe30400b7380cb8af1d9da3e4"
+          "runtime_sha256": "d20a606a7786fc92c575c95fb5d52bc9a75c9c8bc38f6b6dbed5fd23549d51de"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -2287,9 +3889,112 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "ce46ec1139729528e5fabecbe7bd7894b8807ebce9eb60fed1ae4e82f9e3e51d"
+          "sha256": "256a290ac9e5d70eb991b58f4c6b69443d92032c7a2a2deb805568274162bde5"
         }
       ]
+    },
+    {
+      "name": "threejs-floorplan-intro",
+      "description": "Use for ink floorplan loader, hinged walls and clay-to-PBR room reveal.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 6803,
+          "sha256": "f9eae67fb46f12c48d6ce283a413daea34e727704cbcd4dae9a6dcec45600aa6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 633,
+          "sha256": "4182a03516c7fe53704ea1484e2e5c27bcb10952ca23bbe20b015f1e6da21763",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/blueprint-plan-canvas.md",
+          "bytes": 5669,
+          "sha256": "3d052642ff146dee033c184b9bb2e0d1d3c8d846da973a528aa9b5506b9dbcc3",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/origami-clay-fold.md",
+          "bytes": 4927,
+          "sha256": "e671b93fd92c9c7c69ef7454f7ead1eaf98c8f8568d614730e9030bd6728d4ca",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/relief-props-and-perf.md",
+          "bytes": 4142,
+          "sha256": "1c7e623d30e1ed73737392dcdf27d5a728920a007974ecf81022bb278c0a1219",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/3d-floorplan-intro"
+    },
+    {
+      "name": "threejs-fold-origami-lettering",
+      "description": "Use for folded-paper lettering with animated crease hinges.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/crease-hinge.mjs",
+          "bytes": 694,
+          "sha256": "accdd10dfb7ec3242f54255bc250c3c5e78389ada0be0b3866356046d3dd126b",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "assets/wordmark.webp",
+          "bytes": 21616,
+          "sha256": "143fe13a8398dcf5ca784bf08c9b35bb1e2f3d39873a48c2f81b8899f01f0e3c",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 3777,
+          "sha256": "de3b7979eed9470192d64034dad84caa282741652a55b511941fbac33582fb91",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 654,
+          "sha256": "6d20d31ac6f50002348f491752241b5a18fe623e8fe2ad2fb78b052c086de0f4",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/fold-origami-lettering"
     },
     {
       "name": "threejs-four-seasons",
@@ -2314,7 +4019,7 @@
           "sha256": "1ae193dffed875ad53ce7c046f574b7a297ab65853de5db68beee6ee9a7b8d08",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "1ae193dffed875ad53ce7c046f574b7a297ab65853de5db68beee6ee9a7b8d08"
+          "runtime_sha256": "173f8497dc8071b3a2f0eb3d940d92499b23211dc173148bf573e11c2f1c0918"
         },
         {
           "path": "references/falling-leaves/links.md",
@@ -2352,7 +4057,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "e88e93890c2d202b10ec434d720cf0923c256e6dfa61ad6f15ef62299c137b51"
+          "sha256": "aee3acb42233e51650a3b2db4af57b0136f8a761602f5a3861ff6836a8f0ab49"
         }
       ]
     },
@@ -2373,14 +4078,14 @@
           "sha256": "c89027e35cf56629dcf1e9e51aa16ead5107f6551efecd9bdbbf90dfb749653a",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "9c9fecc46c23a32b1ac8baca4ee8120fec2bec74a05370b7dadadfc46d2b5e18",
+          "runtime_sha256": "ce663886bbfa0a1963b594207e46b7bd61c47924d3c1deaea77f6430c693b437",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "b9e1396c73390322defff203709b457afa36656c90fbdf147a0badb2fdfb3189"
+          "sha256": "4285e0ec7e12841e6980a3e31ef4a4ab74c3d3401276385e123462bb38863da4"
         }
       ]
     },
@@ -2407,7 +4112,7 @@
           "sha256": "34ebb0fb4cadab6c3849809ff4b1175964700876c5e5d540d86d5d270af87730",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "34ebb0fb4cadab6c3849809ff4b1175964700876c5e5d540d86d5d270af87730"
+          "runtime_sha256": "ef200b916c266efc2a73abc2ad339da12a4f1c5d31482762ed84ad1581133e37"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -2429,7 +4134,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "daacc49583cd5fd19cec995a347ba3462d9dc2ddfda16b5c208d9529e8ec7bcb"
+          "sha256": "56df33d33c728bf73ae5a58315227f703ea70eb663a86acb6c315f94f85204ad"
         }
       ]
     },
@@ -2508,14 +4213,14 @@
           "sha256": "88c4810af05d20f180af993adae65632bf8b70cf35218fdd7c9a21169f1a5d6c",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "aa8fcfc99511d5c1cbb38b594f8b0d9d5e745dbababaa4b2ded2f7481178618a",
+          "runtime_sha256": "1c657ab015bd45e9ae7adb1d28a02552209382a22b270e863e23e1c65d4e2b5d",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "41b6db15587c37e38b3ab175155078f6ec37479d0dfb784f098486bb1aba9e70"
+          "sha256": "0ad4cafa5bdcd0d5093aced1f74dee0b2b45acd5a79173a8062f4ebce45ca35e"
         },
         {
           "path": "references/hybrid-assets.md",
@@ -2566,7 +4271,7 @@
           "sha256": "bd53a931c1b07ec80ee67b9c39b3fd61b3fa6d6af675e5ad8900e0a49f9a5750",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "bd53a931c1b07ec80ee67b9c39b3fd61b3fa6d6af675e5ad8900e0a49f9a5750"
+          "runtime_sha256": "3259ab63fa34e5d991eb35f3955c35c29540f6920e6806500dbcea49ccc8fce5"
         },
         {
           "path": "references/gameplay.md",
@@ -2604,7 +4309,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "c0f3fa04468af1a7e8a036336913362ef190ea52bdc94d89a97579b3bc52c44e"
+          "sha256": "b8846c8744bd6664eaa7c4bb62c946f65ec12f8164d6117a3c201b6abfc07b22"
         }
       ]
     },
@@ -2631,7 +4336,7 @@
           "sha256": "11339c5be08a3d5c3649e2e8483c78d0a1e34bc472764fab6e276d68500636c4",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "11339c5be08a3d5c3649e2e8483c78d0a1e34bc472764fab6e276d68500636c4"
+          "runtime_sha256": "21bc0c6a6192fbc35a4d2e3b054ebacfab129d2f8370ea2ce5506c6a99824eb1"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -2653,7 +4358,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "12641995a5645711498149fc580c7a5a7e447390eade1b45a9fbca5b3fdc7294"
+          "sha256": "f38a763aeb9c2f35e807d39316ed8e6e1763b68048b6f281a6b7a47a28fe6f85"
         }
       ]
     },
@@ -2689,14 +4394,14 @@
           "sha256": "190f9e29ad0b12adaaea4226bb6efa30ebdc0446ff229202a8de5f05efcf6453",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "a9270465069e90b1a5832142e55e93d2d8f53c686aff1bada4bce74b70758cc9",
+          "runtime_sha256": "9748f505444c68c48b3cb4be3a1965344c721fde10be0ada09c17d02dc133cb2",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "31210a26ccc0c6a91089cd9fe922fdb1abde745c40d55d7e02856c575c0df652"
+          "sha256": "a991bc3b18f9a5673e5e466dd499369754f6708e06d57883b12329a8095ebf81"
         }
       ]
     },
@@ -2974,14 +4679,14 @@
           "sha256": "782480029079d0ec321ee555417e901760b863fff816ff7eb5ddc650f06f014f",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "cb4ef813dcf04793c98da2d1f6976b5ea3c58f72b783db7a37a2a7f08d5bd311",
+          "runtime_sha256": "2118f0ef446f3ec63a895da551a8a520aac20bda7fb85702622a0fe3959749a4",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "b2d988fd3e8b551b842b7466008da8f075ac704f926d41d6c00c5b3da6fb5e1c"
+          "sha256": "21286943458c8942352e68a9b3bac25fd65a0e6292af73e3cde50f47ebc17b36"
         },
         {
           "path": "references/action-combat.md",
@@ -3022,16 +4727,98 @@
           "sha256": "21040e92119411a532e1df019f38c31124ec3dcc96031390a51465389fb2462b",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "6c7139a16b5da24c4ad71936d8d03d136442f0b2f91def6e37e68c65107c6cc7",
+          "runtime_sha256": "82e544a196e4850d742788f6c112c6f9db3a209260fa0fbd71c398af1927684c",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "94c05b9ffeb3c72cb2bf202908df2c1b112f44f0efc6b96cf30a5d4d0e0dcc61"
+          "sha256": "b15505bf8f7da29e6a47a63925196f82dc255212d790b2dc57753710cbb151e0"
         }
       ]
+    },
+    {
+      "name": "threejs-globe-gl",
+      "description": "Use for globe.gl data visualizations with points, arcs and polygons.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/index.html",
+          "bytes": 16250,
+          "sha256": "1d2cf54cdf6408ebda56472c6ce52d698ab7a62ca3e364531baffb388b5ae047",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/PROMPT.md",
+          "bytes": 1899,
+          "sha256": "68dcf4e985c8aa0cbf9e8a2f5003a6a4df1c19ffdc2169d46261bf5fa4e71da4",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 1882,
+          "sha256": "7de95e5ce34dcba93cd5a3c9ec4b36ddca8559a3b457b23d05ad797d4df20e64",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 639,
+          "sha256": "2ce28faf3b1d3650faca002fcafebe47bdf47bdddcf0813b909411d0473170a9",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/globe-gl"
+    },
+    {
+      "name": "threejs-globe-particles",
+      "description": "Use for glowing spherical particle fields with orbital rings.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 10022,
+          "sha256": "1d21eb9d96b931a539ac70344f848270464a52e8a0d87a8d4b4a394ffdfcff8f",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 628,
+          "sha256": "f3698575acf6239b76b55f6f9879a429111ad1ef5224ee35e9b62de166beaff6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/globe-particles"
     },
     {
       "name": "threejs-harbour-water",
@@ -3072,7 +4859,7 @@
           "sha256": "02a664166b023f98d41a429b59d19da7db23fcfdcedc23898da9101451083bce",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "02a664166b023f98d41a429b59d19da7db23fcfdcedc23898da9101451083bce"
+          "runtime_sha256": "511e3f8d3ee91caefc0cb74f59d1fd69cdfbbfe7584c63c014d2b23a69c7e1be"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -3086,7 +4873,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "05f0314830bb731db031f40441e605f299d5c06bec7749f70578ce4e732dbc86"
+          "sha256": "a0fb55212743dad85ea97a2d0d652583bcb8c9888596c45f06aec7659361036b"
         }
       ]
     },
@@ -3113,7 +4900,7 @@
           "sha256": "b89f2cc134570da01cc8c004f6005482374bf3538541133967b594796895a496",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "b89f2cc134570da01cc8c004f6005482374bf3538541133967b594796895a496"
+          "runtime_sha256": "49a1dabef3a6a0d62393d77746e95ffcbc3cb123add29014e0205c15a5a4798e"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -3135,7 +4922,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "d3ffd7d760d708df8b9355fda747b96103343a8002c3f2e317f7cfb3c294d633"
+          "sha256": "6fcf0849a0652857c08f4cc300f11d9390322d3f7e01e2a83cb2c24ec4ca988b"
         }
       ]
     },
@@ -3162,7 +4949,7 @@
           "sha256": "945f17681db9b032597e60778816e62b68d7cb08e90b9f87261c87ef10b91fa1",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "945f17681db9b032597e60778816e62b68d7cb08e90b9f87261c87ef10b91fa1"
+          "runtime_sha256": "2c1a76706be7c85e8c5d94ac99ec5ce3608c6b50a6317dc62819295d46b1c61a"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -3184,7 +4971,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "8929a1f35e5ae34e9bcdb5b5e2c4f4b149c4255bdad8b8bff9b1124804ca252d"
+          "sha256": "8f20e5fe58e55648d5c5d23af79dc7428f45cf6a4e0f4199d408d2cfd186f11b"
         }
       ]
     },
@@ -3299,7 +5086,7 @@
           "sha256": "f4dc2fdfb04d5f820f5aa28ade45617a0d97e36ef83bb52391721c73aacf24d7",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "f4dc2fdfb04d5f820f5aa28ade45617a0d97e36ef83bb52391721c73aacf24d7"
+          "runtime_sha256": "3071ddf40f5bf5b7c7197f2dc5df77c6be3a95ff1969b26715fac389a7b42dbd"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -3321,7 +5108,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "03bb1ebbef691d14339aa12a47ebc5cb36c307a692e64038babf6f4cbeef6708"
+          "sha256": "3d2c1fa2c407db6d1a4de75fe396cc9e7f521272bf385c68625808f25711ea43"
         }
       ]
     },
@@ -3357,14 +5144,14 @@
           "sha256": "84661fa9a0b8a3dcba3ac236017c9dfec2deebd081d91c88b1852b8df5fc83f1",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "2c5f4baccc851147aba969956e35a6eac4cb59981e2142f70cf9c1b9df58700c",
+          "runtime_sha256": "ddbcd803f9dcbc3228eb3a244bf26d001d3a43f5935a76571a3b2507dbc0669f",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "e319e849fbce51763b540c5df6f8bf95bc70f54bfbc0aa2423bfe54bfd82bfb1"
+          "sha256": "a67a9a88bb6d8feaaff46c6bf903c85ebd8d2a90bb4f8250d10ee13302c95973"
         },
         {
           "path": "scripts/probe_asset_credentials.sh",
@@ -3405,16 +5192,278 @@
           "sha256": "db5a77f701f7d2b46cab04399cda52b509dca5b536732b208dfcf6270f7daf92",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "6786db3c94cbd1f47b884854c6802a1ac5c5322d6ca50cf03861605ab0a4efc1",
+          "runtime_sha256": "7b0958c1537d72d53cb79890496225498bf8d8a0520e19604efd8792c491bb70",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "d61d8d0bdf4da6ce93e8360c354641313d9deecdc68d640625d51b93eb77a658"
+          "sha256": "fa7a0838797d8c12a7a6030789f10ac90a0466f5fe0f983a6a5b48afd64403b9"
         }
       ]
+    },
+    {
+      "name": "threejs-image-to-3d-character",
+      "description": "Use for multiview character reconstruction and GLB preparation from an approved image.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/gameplay.jpg",
+          "bytes": 197482,
+          "sha256": "cea08c9fc8738862f194488cc939aee85add34749aeae91ee99456e5d73da8f8",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 5756,
+          "sha256": "ebd47d258337c40e9ed5dd6c7c05f56d4873232a149758d2c1f25a0e51461c9e",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 683,
+          "sha256": "171f611f5735e553b4bf755b6f77b144d001842dc76f4ba05472fe5c69ce3a15",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/inspect.mjs",
+          "bytes": 7015,
+          "sha256": "eb5935db820a5e6fee694a5b01527fba47d9b3b20f1f7c819597ea41654c686d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/package-lock.json",
+          "bytes": 25825,
+          "sha256": "caa4086fcaf03ed6800cc33dbfab6fedfa99ac21ac6dcec494bf94bc8d4e334b",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/package.json",
+          "bytes": 258,
+          "sha256": "4656b0e6056e81b1b7376833ab0bf52a55ff6afa563b75ce1cf0585517746e76",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/prepare.mjs",
+          "bytes": 9402,
+          "sha256": "ea7443c18da903792dc670ea4a15b9f2f31e0102c604fa5ff0b51c527bd9bbfb",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/image-to-3d-character"
+    },
+    {
+      "name": "threejs-image-to-rigged-character",
+      "description": "Use for character images to rigged models with idle, walk and run clips.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/viewer.html",
+          "bytes": 11792,
+          "sha256": "7f5ad9d06fcde8c266c9afc5366badad587e7d169b54eea5305da26741d00775",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "assets/wren-generated-vs-smart-mesh.jpg",
+          "bytes": 51223,
+          "sha256": "56f6ffe02b6f717179ebdd0d2feef4fdd837b0be67b5f79a357176eb29eb2b98",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "assets/wren-walk-run.jpg",
+          "bytes": 43699,
+          "sha256": "e94cf7e9e306b48b874fd47cef7ed76cf74eec18fe305b8b8384a22c523e115d",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 9923,
+          "sha256": "e5afd19e0885a68ae6e67c8b72cb6f902b3945b31b93fc78418c73ae6085cfce",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 685,
+          "sha256": "f95f8dd549d88f298dbaa43992318bd87ab74488bfb0ba1d32112bf8c5731114",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/comparison.md",
+          "bytes": 2738,
+          "sha256": "1986973274080e4255c3fbdeb9fc62b02b51d4ba6e14b5b30da34faee3786292",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/fixes.md",
+          "bytes": 1946,
+          "sha256": "d3c7ba49ebb67805ab625c403b5dd91d6241623db557410c9493585fa3353f6d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/REFERENCES.md",
+          "bytes": 1224,
+          "sha256": "95992ad043e0374d3ebc203119caf36af65da4e129525acdcce98469cd7eb9ae",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/tripo-studio.md",
+          "bytes": 1752,
+          "sha256": "1945c522d05a2c4c9a8773381a5aaf469504ca6c52dd22df53f9c1814ea035f9",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/inspect-glb.mjs",
+          "bytes": 1985,
+          "sha256": "009e9d1f8f821bbe2052237a7e2ef235ce0b78f9a8c350f1f0c6c62355524162",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/shot.mjs",
+          "bytes": 2906,
+          "sha256": "9c41eeafaf420da1b0e066da9cf67798afe11b30fd7aef7ace6a3ce909e388b9",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/image-to-rigged-character"
+    },
+    {
+      "name": "threejs-implement-fog-of-war",
+      "description": "Use for wall-aware fog of war and visibility masks in isometric games.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 6723,
+          "sha256": "286ba8f12ba312f0d402aa961d82e08fb59c0e82f60a15ae003b9819fd5f7aaf",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 652,
+          "sha256": "c1ca09c2c8236f19015415c3a16b4763c8ba783e5d2ad89bc5b79fe4aa2ad462",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/mechanics.md",
+          "bytes": 14169,
+          "sha256": "01b091759b9bca934ac6f66de5afe94e0e9c58bfb96ec7e4bad4a4c4e876015d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/validation.md",
+          "bytes": 8338,
+          "sha256": "5313e260910e2d48c9bc4f1ee0e8a0661e1128be1d68a88ce283ffaeb84fa015",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/codex/implement-fog-of-war"
+    },
+    {
+      "name": "threejs-inspect-game-cartridges",
+      "description": "Use for lifting, inspecting and returning cartridges to shelf slots.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2630,
+          "sha256": "930169faa95a37b8c238b7f892a03e754a6c21c07e5d4d226e55b279cb90bc8f",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 659,
+          "sha256": "1ccdd2942a72905184989044fc360e1b9531ed020ac11279777c57a27b7c18fe",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/cartridge.jpg",
+          "bytes": 62623,
+          "sha256": "f9a8babd9a25b3800aa12bb6186b796023789f40b8cff9706f306774c13b0e8d",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/inspect.mjs",
+          "bytes": 1829,
+          "sha256": "436c38263e9439b5124cfa27695d5f6ed8cbf2011c577224815ac0c1265a4e0f",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/inspect-game-cartridges"
     },
     {
       "name": "threejs-interaction",
@@ -3433,14 +5482,14 @@
           "sha256": "6a2251ce5dc088ad16febbbd31c2bcdd0f98b99ae366f556ac683f0f91741343",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "d563863e71b457517ad54e702d27c5fb386c6f099e6b92b1ff559256bc0fe45d",
+          "runtime_sha256": "0c7c36e8b4d24e5cf8da4fbb46f0a0257e002ff02cbc3f13719ad8fdb96e609c",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "013460a1ad669cb5062cf71b8bda1b1def43e518556f0aa2ad3ebb0cf988da50"
+          "sha256": "31bf9dbca05accbfe5cf435e8b1eefde00ec7d0b3f7fb7b104f5c884d345f7ea"
         }
       ]
     },
@@ -3547,7 +5596,7 @@
           "sha256": "0c9d782a64c06862bffb0ee37268e517dff74941355f1124b7e38db42daa889e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "0c9d782a64c06862bffb0ee37268e517dff74941355f1124b7e38db42daa889e"
+          "runtime_sha256": "6e37d345fee6d53906a94fc0b03c72f95784817decce73b013e4496d2d95381b"
         },
         {
           "path": "references/control-icons.md",
@@ -3593,7 +5642,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "ed7547a4ac047f6b2ff6eda82370139eee399496b6fe9e5ac1cd6f4fab545521"
+          "sha256": "7033847e6f35bf1fae90d61d2edc59bc38ba1e1670cc5e9985883b71b300ba04"
         }
       ]
     },
@@ -3628,7 +5677,7 @@
           "sha256": "368574e5405d7c4eaeb77f2ef0a67c453c3071e66149bf2759c07bca67f5eec9",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "368574e5405d7c4eaeb77f2ef0a67c453c3071e66149bf2759c07bca67f5eec9"
+          "runtime_sha256": "67104ef63eb5d3bf76f58953cc3b24252bd1cca951f7b5fba35a05540f6152f2"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -3642,9 +5691,328 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "4af78075428fc93601678944176fe67d4f52fa038bccb85d939c88f1d4e973e5"
+          "sha256": "2a44f523ea4a34a5b22fb329557c2e75f872e3fbe1996da962f7caff7d9c67d6"
         }
       ]
+    },
+    {
+      "name": "threejs-landscape",
+      "description": "Use for polar terrain, wind-driven grass and day-night landscape backdrops.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md",
+        "references/legal/three-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/assets/three.min.js",
+          "bytes": 608081,
+          "sha256": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/index.html",
+          "bytes": 27460,
+          "sha256": "8529d56b5308cdf7bcc8b32ecd78d9c2a490bf14647e06e0587331849d134f52",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 8363,
+          "sha256": "5fd1545811cacb086ab7a2e932fc87849dbe636ec5b71022db678107b5102428",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 658,
+          "sha256": "7c41b495d50dd1539e6b3e5821f6bed4396624b2fd75325ec4d896af2b32306d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/three-license.md",
+          "bytes": 1081,
+          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/threejs-landscape"
+    },
+    {
+      "name": "threejs-light-backgrounds",
+      "description": "Use for lighting a Three.js background behind readable page content.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/assets/addons/geometries/RoundedBoxGeometry.js",
+          "bytes": 6476,
+          "sha256": "c1b7c9bd2cddff2e3f3a0723f618a3d364a47450e3d25771d21faed88410bec8",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/addons/utils/BufferGeometryUtils.js",
+          "bytes": 35539,
+          "sha256": "fda7e946b8e0b5ab39b779206589e7a1079a22eb24efb89d7223e03fdfb1f751",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/aerial-line.js",
+          "bytes": 3068,
+          "sha256": "503a4b59bb8b5ff2d825a4194b1aed562c11f2d1f67431355329dbc845f38c21",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/city.js",
+          "bytes": 11905,
+          "sha256": "e16af60f23325a9f9460908d2a5771ea3297f131d4e3e0cadaa450748f1cff84",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/district-beacon.js",
+          "bytes": 2076,
+          "sha256": "fd60242d33ccf378c7e1cbecdf351b9d34a00b897c5574b65fa3f33a5803e5cc",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/district-dawn.webp",
+          "bytes": 671938,
+          "sha256": "b239c2cc7c942775c4dc26678cbd15288c107e74ead4156334693080cf5629ec",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/district-detail.js",
+          "bytes": 10987,
+          "sha256": "f7d18e1507f71f30325bf9d5a1b1e9350636363cf39d20ce701cc1a4f9a1e84b",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/district-light.js",
+          "bytes": 11573,
+          "sha256": "7e67a2e6d6d3fa0511e94ac00ba785e7a43d8aac00138db8f0475660aacf9fd2",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/district-materials.js",
+          "bytes": 6828,
+          "sha256": "33a8cfc9ab09668e19e6e8fbe1e8e602c1f753db89b42bbed43e9d3273bde26a",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/district-sky.js",
+          "bytes": 1981,
+          "sha256": "f05240ceaba44a69ddfdd23720f630bed08f40d30d3054af073b27aa8383aaf3",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/district-transit.js",
+          "bytes": 3365,
+          "sha256": "fad4eff5949beb0532c4814ad14c449dd56d893252cb6cf2fedb145900402eae",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/main.js",
+          "bytes": 266,
+          "sha256": "1b4d103db902146f102572b666e3299fbc953bd073a721ea757c0253556d0ade",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/materials.js",
+          "bytes": 1281,
+          "sha256": "10bd06de2327912c88ccd197c1903e6ff09ab7628998e2414aa7ce75f7d91383",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/rain-street.js",
+          "bytes": 2852,
+          "sha256": "6ca22962ef0d0770008b9c0d0faafa49e293b082a768c695470442b92c0d2e38",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/render-size.js",
+          "bytes": 247,
+          "sha256": "4299312085e03789558b80efc7fce49f686054733f5178375b8ab593d458e824",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/three.core.min.js",
+          "bytes": 381124,
+          "sha256": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/three.module.min.js",
+          "bytes": 338908,
+          "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/index.html",
+          "bytes": 3582,
+          "sha256": "11cad0cc5a10d72b9f3cbcfb97cd374bac03709d6b94adac768421a4d8d4d694",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/preview.jpg",
+          "bytes": 138595,
+          "sha256": "774463c41b2f0b8d4063e2b1c600897eb4d1b412aee37185ee13265cd680599a",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/PROMPT.md",
+          "bytes": 902,
+          "sha256": "894998204ded18d4e950295f3e7d200064ab95c807bcd79c044dbffcd22a9c74",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 4105,
+          "sha256": "78bbaf0887db98455f05154a5e419a3b101c8ad8312b6955d944d04e0c5614fe",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 683,
+          "sha256": "98d4e5f847581bce8d5cbb7b3d948aa62cf05a9d8b3193844e2e6c147bd4794a",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/light-threejs-backgrounds"
+    },
+    {
+      "name": "threejs-light-photorealistic-sets",
+      "description": "Use for photographic lighting and scale for Three.js film sets.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2827,
+          "sha256": "b6f5327455be58039a5ded73a1962d5791303b31106f701b0631944c61a29831",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 683,
+          "sha256": "8fa8decedebbebcef82459a772b7796ce9364b95d7ef213275136876ddf3b24b",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/procedural-film/light-photorealistic-threejs-sets"
+    },
+    {
+      "name": "threejs-light-shallow-focus-groves",
+      "description": "Use for woodland portrait sets with canopy shadows and depth-aware blur.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/grove.webp",
+          "bytes": 88650,
+          "sha256": "cad3078403f8e6672188ce8f24b08c8d63fb46b8daeaacc329d0ba84fb25706c",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "assets/lens-radius.mjs",
+          "bytes": 785,
+          "sha256": "60dd001cca1630c98dda92b6921e90cf613896327c87e95d9cdf61bff97f4e72",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 4418,
+          "sha256": "24432d2ad520b316996599f71388d02620ad76a9b9e0b80d02fa91aa1379e2cb",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 675,
+          "sha256": "cb71f0cc88d3c47771e8151ff48af945b3a7766e3d44a4d58aabe5ce4c575165",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/light-shallow-focus-groves"
     },
     {
       "name": "threejs-lighting",
@@ -3663,14 +6031,14 @@
           "sha256": "33bb2d1fa9b30450484744ab31446650180eda924fb5ba3efebf0d0b4f3c8f61",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "da632c47dfd7838ea9ba1ea0277e87e4d8933174869b163a39b5fb14e98e93a2",
+          "runtime_sha256": "5384ba235a91e147d591ac1295c88294ccd55df13c0b84a8f1abbbed8a1ffc8e",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "1c136848d4796fb6728c4b6a4e55b162a488ddcfb8d2dda361ca8f878fc9770b"
+          "sha256": "0c778d74fd50a04477e7597438a1d3468010393054e697cc8aef18c4dc85e536"
         }
       ]
     },
@@ -3705,7 +6073,7 @@
           "sha256": "4be66c6c05d410b93d035767cf5f8bf7f58e47026d9abfe99a5ad7c5d5722d45",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "f7ae391dcac821c0dd5bea11ea33dc4842de610addaad2649b66b1c4532daff0"
+          "runtime_sha256": "7a4c65e10b18de93b8d24684c7f9de120a9ce1a9f5cbec3f9df2c91d361043ce"
         },
         {
           "path": "references/last-scorecard.json",
@@ -3751,7 +6119,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "d359e93df3a787511241be80d0bac947986bc2c3532ed8cd8dbf2cea30a23f89"
+          "sha256": "091fc91107a76d085140860ec9a27a7a14fbd26ecaf586b92280888c9488ffb7"
         },
         {
           "path": "examples/workspace-lighting/assets/THREE-LICENSE.txt",
@@ -3874,7 +6242,7 @@
           "sha256": "35fb9c961278bdb3b133beb49ff35ecef7e5d48c66363c0171bcbc1c8de3373c",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "35fb9c961278bdb3b133beb49ff35ecef7e5d48c66363c0171bcbc1c8de3373c"
+          "runtime_sha256": "a18a16a6a056dd2a16a3407896abe800e436700c23bcaa4ddfb4a5cf48ebd28e"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -3896,7 +6264,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "80e69cb29c7dbd3193dfd66b51737d6a9b6aa3bc06afe8eaec9cc9fe1ce8b24e"
+          "sha256": "e06379f42d7eee71d30f8ad2c9a356f11acf5ba5944c351446e9ba8185f33c71"
         }
       ]
     },
@@ -3917,16 +6285,57 @@
           "sha256": "deef71b4f581463ec0660b36d4db0125ee35c41d4fa1e551df65a97de2680c3f",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "116f946204680d49ef36475b3cf31f1c550b54ff384f9f74b542547969f17bc7",
+          "runtime_sha256": "f6486d87ecdc1b5fcce760f70ebbd4ff2a5e842a2e82dd8ae289d0cf92ea97e3",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "9c804635bef774acd6aa782eccc58ef3ff08ce1a21820e898603a74ba9f9f4bb"
+          "sha256": "14f2902e4b15e120d85c2d152aecd220d6ff9bbfabcb75184e0cde0d9bc9790f"
         }
       ]
+    },
+    {
+      "name": "threejs-mac-app",
+      "description": "Use for SwiftUI Mac apps hosting a Three.js scene in WKWebView.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 11758,
+          "sha256": "198f97ebb618b6a12ae960861063eee039c4402548fb0ece736487c7cae631ea",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 622,
+          "sha256": "f31986f043867c1a694f30eef77983b06a8d44e9c77c324874402a0bf3bc46e7",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/REFERENCES.md",
+          "bytes": 1015,
+          "sha256": "eb77053e3b82b4de7aa8d5f2604cafaae73d8c0719999e129d4d2f91877f07e8",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/mac-development/build-mac-app-with-threejs"
     },
     {
       "name": "threejs-materials",
@@ -3945,16 +6354,119 @@
           "sha256": "c6dcfb1f45e08fcf1f01305516782c5c4640754c830b5b994dac4c48fa19b296",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "80df66eac4222d7cbfaeaa57a56ed312584220fa2b8123adc7852327add27bc6",
+          "runtime_sha256": "0cc9e342b5865aa3c19ad901e24f6ee308f0737e53bce637934924f2df2257a1",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "690814efd817a7c561adca8ca987dbda29f133a20bb91f45991c1776d16969e6"
+          "sha256": "0b28581bea87fc93c934ed49a3511a622b44de90bf99e4c3f62986eb2eeb5c27"
         }
       ]
+    },
+    {
+      "name": "threejs-model-procedural-3d-cars",
+      "description": "Use for procedural car bodies and fleet proportions from reference views.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/gameplay.jpg",
+          "bytes": 221333,
+          "sha256": "8609b73b3b4496fd8aa7525a8c321cbb71f0630fb6c75a406c8757af6b9ff88f",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 5541,
+          "sha256": "a8778c2687f3c489b6afedfbda27ae1538b58cb475c6349f2aad223965ec6042",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 682,
+          "sha256": "8c951f6348d6aa0b9d8261a22bb20229d6c1ec1f1354be334d8768a4e24898b8",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/body-sections.mjs",
+          "bytes": 2026,
+          "sha256": "09b3cf7a8a3d86af4950d4f91c0f571eb883178ed5ff43a4f28e5bbfc7d871b2",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/fleet-dimensions.mjs",
+          "bytes": 3476,
+          "sha256": "cbea1d07cd874e157777b49d01976336dfc4b24d08693056695b756971602b72",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/model-procedural-3d-cars"
+    },
+    {
+      "name": "threejs-model-retro-consoles",
+      "description": "Use for retro console models, controller cables, plastic wear and CRTs.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2881,
+          "sha256": "994d47aaf05050af51830c03093b8e1d54726d02124c3ab8bb77f8ce3432d782",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 650,
+          "sha256": "987bc875a8d936e7add14c1394a71a557e351c384e64b917b69f0ec5384f3e47",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/hardware.jpg",
+          "bytes": 117130,
+          "sha256": "a8264a56cc7ed41861ce745a04286863e020367c060f50d1bc0c4f7f4f94640b",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/hardware.mjs",
+          "bytes": 909,
+          "sha256": "48e8b20181ddf0ddf2a7219b3daf6dea9b2035b4e5081736139ff2258fd1ae30",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/model-retro-consoles"
     },
     {
       "name": "threejs-open-ocean",
@@ -3995,7 +6507,7 @@
           "sha256": "42504198b73262b7f07cd0455b2126e5494342f16f4386854e9c73044c496244",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "42504198b73262b7f07cd0455b2126e5494342f16f4386854e9c73044c496244"
+          "runtime_sha256": "af1d065ee015f9cf9a23682ddea3839911029550ed317f1c672fb1824566347b"
         },
         {
           "path": "references/check-creek.mjs",
@@ -4033,13 +6545,13 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "a383d7603fe6e80ef89345eee3668900d85ec4d31500a96ddb25d6bf1ce38a0a"
+          "sha256": "2e7b783548b5fb73c755bb13c1c002ad79f11661de9cb39c4594a8492553856f"
         }
       ]
     },
     {
       "name": "threejs-painterly-realism",
-      "description": "Build or art-direct walkable Three.js environments in Kasumidera\u2019s painterly ultra-realism style. Use for warm weathered architecture, layered mountain scenery, volumetric light, and close-up materials that hold up at player height and 200% optical zoom.",
+      "description": "Build or art-direct walkable Three.js environments in Kasumidera’s painterly ultra-realism style. Use for warm weathered architecture, layered mountain scenery, volumetric light, and close-up materials that hold up at player height and 200% optical zoom.",
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
@@ -4060,7 +6572,7 @@
           "sha256": "ee7985937469a8dd319b37f229a563beba017c6f5b87af28561b0b312ac8cd0a",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "ee7985937469a8dd319b37f229a563beba017c6f5b87af28561b0b312ac8cd0a"
+          "runtime_sha256": "6763ef61ffa38dcbd36d193fc363abdfbbb847ae1032bab0a27ddef4ecc90d1f"
         },
         {
           "path": "references/creator-steering.md",
@@ -4130,7 +6642,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "cd754ddbedc9e845a05fdd7f4900319081c3a677658fda6467e61af0f6b5fb54"
+          "sha256": "afebf672ab566777a62ea35290cac617832e773b900730ac994740344d468e49"
         }
       ]
     },
@@ -4190,14 +6702,14 @@
           "sha256": "66aab0b65773d51144d98b875af71acd660ff13a50269f27eb723833853ab3e6",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "7e65373bfa4251770dad1e23d6f75d14d33723c50696f21667df5779f7c330c1",
+          "runtime_sha256": "ff1f3a21d79d6b3ceb3c328816eb6d560b1d1916d40d5b7369a12a337418e1a6",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "4dc5f50cdc4153c16e3337e6deb1ffc9ee67c5268a2927cbdf61a70dcf900154"
+          "sha256": "ad2d07d9d9732434dc6bd7d13599b03d31ad935486fc0fc4809f15db036a1ed2"
         }
       ]
     },
@@ -4218,14 +6730,14 @@
           "sha256": "e29494e50776ed0a9a60916daec78431320724d08c3049719daa9574ca6a48dc",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "35fe3ce281992f114b4f4a712f2508929311c4afeb0cd0e80deb5af1ff40a697",
+          "runtime_sha256": "853deae42abf387575cf96e6f74c411039929967e3ead5ea31132fec380265ab",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "47be0212b3b3227e14d0eeeeda46dd590dce999b25157104523274b69e1bc03d"
+          "sha256": "539ec4cd8072daa1d96abf3c4117deaca27fed960a5def9d235beebd0b400289"
         }
       ]
     },
@@ -4328,14 +6840,14 @@
           "sha256": "57850a92c9ef3cd1733cdc269174499552197cd01bbd5a38cf603185b6bc85e9",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "2a9a64b0df3bd5932f35025474faa72932df7a55708e7f6e1b9f45311af3c249",
+          "runtime_sha256": "8dd1a5aadaabf7e8129e6a6a5f9ff7d6ac1107fc22147851af7512a6b42febf6",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "d109c4f4c80cae1c75e35a314752791312f6b49c382f5131d672d4dc6ed02bcb"
+          "sha256": "ead97e6d85475f48c6da33d443b47fe2e48b964340c47ed8422d30c8e7f91518"
         }
       ]
     },
@@ -4371,20 +6883,20 @@
           "sha256": "ffff08ac650e8aebd24f769a653e9baab322876feec75c32fd8184011d469f54",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "fee123179349545192fdff6a7104dbf7bdc6cd50a541ea3c20eafc3de5bbff2c",
+          "runtime_sha256": "c1b90793c6097e8423379f6a8b0b180f050f14551597a2debdf3899485a6ca1f",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "7a6230219ca55fcd65309eef5599b6558c65915164ac247b150e37faa662c582"
+          "sha256": "72f305d3ce7ac09ae3ae3b34d832e03042054e3abc3dd3d39d6f67d0b8a7e637"
         }
       ]
     },
     {
       "name": "threejs-procedural-architecture",
-      "description": "Build authored procedural buildings and architectural kits in Three.js. Use for massing grammars, exposed-edge analysis, fa\u00e7ade bays, profiles, arches, cornices, roofs, ornaments, material-slot mesh compilation, deterministic variants, and procedural city assets. Also covers human-scale modular buildings for streets and waterfronts that hold up from approach and walk-up cameras.",
+      "description": "Build authored procedural buildings and architectural kits in Three.js. Use for massing grammars, exposed-edge analysis, façade bays, profiles, arches, cornices, roofs, ornaments, material-slot mesh compilation, deterministic variants, and procedural city assets. Also covers human-scale modular buildings for streets and waterfronts that hold up from approach and walk-up cameras.",
       "role": "specialist",
       "sibling_suggestions": [
         "threejs-procedural-geometry"
@@ -4472,14 +6984,14 @@
           "sha256": "4a2327585614bd3c878a9ea1ed1048e824f339ad38193c4da4492e5a86c8c609",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "793153a09ea03c3bfa92646fed73b9e279aeb268ef4acc6aadbb5edc926ff193",
+          "runtime_sha256": "74d6cb87f9d4fc502a5a063e6f02f86a04016d47a087fc134a0845327dd616fc",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "de54444bc64ce090c724b5aef1c9dce8967e774716a8f8d274b826e3bb96a7d7"
+          "sha256": "5625c477380b455c9cc695a1a85f6a15da0b0a4812f00f820c44d75ce1a336f1"
         },
         {
           "path": "examples/modular-buildings/assets/Three-LICENSE.txt",
@@ -4535,14 +7047,14 @@
           "sha256": "4adda9ecf13be183a30c106834204ae6b96418deb3e254965b3e8ab52f0f9358",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "8a37d08dde0df845298d8d69d4d788c75a57f3ffa54eb188c3a803beb17f342f",
+          "runtime_sha256": "a4281980e5577cdeab655fcbf85509fc420624f7e3b2c7fcc249cfbfd170b4c6",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "6e80ec4bbc9c6251fc0eb7896f48a9edd7e39d19ac1d772704d6b8ffd3c01cc7"
+          "sha256": "9cbba161a7594bc860e81a5ddf82a14d0b7afa7b1ca273d01d25285a8956578e"
         },
         {
           "path": "examples/shared-procedural-planet-surface/planet-system.js",
@@ -4867,14 +7379,14 @@
           "sha256": "d59eb9333f30c7282de22bf59d9340fbb143af5770daa2c82b7c269d0bb124c0",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "c780d2a8314b928e06246b4bae284da30a2e1b459bdd195087cceb3e7ebc0ab5",
+          "runtime_sha256": "c8101c3211a8105d5adb04dd0bf99f1d2411177de92a27ad8cc96a4de19bff5b",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "3e0ad378043dda2c87dd22d6b30d78243e33676c013056ec007d047059d52ad3"
+          "sha256": "2b8e5ddebbcff575750029d2904f593b6d3b75f1380471de05f450fa254bfcee"
         },
         {
           "path": "examples/shared-procedural-financial-tower/building-system.js",
@@ -5879,14 +8391,14 @@
           "sha256": "0ba06bd3f4a1c03fc657640ce97647d2f1cb48dc1f71c01a262fd8e7c8248daf",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "ac7d64e10585cb1e37103e8b831c083999a825da9534457f2ecb6210db195576",
+          "runtime_sha256": "646a415ce12de1aa3be32a806ca74674e00faa0f072de14424fd31c7dfad8e66",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "71e8c62548eac8390ff1906fc7f0ca7da742a11db44685bf8257ef5fad51ff34"
+          "sha256": "d6415d57b09c52450f16a315720639c07636de334af35bab423e909c990739c7"
         },
         {
           "path": "examples/shared-procedural-planet-surface/planet-system.js",
@@ -5950,14 +8462,14 @@
           "sha256": "b403e414397fc45a53e66aa0176ac46f2c794fb8a5e57c24a6415a5ac8eba833",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "19b0feb7e8a94b1b6bd980908317eaac0e2d57b31ad350133f2948276f407da7",
+          "runtime_sha256": "8f67e261005347b851846812ec200e74644fe5d5833a7bb5dd7954e319f67028",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "7f365d14f10e5635a09c06977727c643f69c0ddb0f0242f519affdc58f9aff5f"
+          "sha256": "ecfbc850ebfc19cb9cc38c52c79ca9ad5078af442db3cdbb0eea0c66f88988f0"
         }
       ]
     },
@@ -6188,14 +8700,14 @@
           "sha256": "ba601624c21d7f016220ddb73f733c5ecd4625900cf291ff72afbd8635c0573e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "206b510eefa43dd5fe9b1d1a3048ff297fb65ed8e5b95334bd44a3925e4f4508",
+          "runtime_sha256": "973f8601a05256809f467bdeb4f32f745958eddd59cbe779c5e4e663386a2791",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "e6b758461e178c35bcdf2062a367b11f9e986347f4572b14f383e6a70416a4e3"
+          "sha256": "fc27aec003f4071d463cbf3f3eeef2f0de5b18178fb9cd84a99117934f8394b2"
         },
         {
           "path": "examples/forest-floor-specimen/assets/THREE-LICENSE.txt",
@@ -6463,14 +8975,14 @@
           "sha256": "6094bb92a25d5a7bac5d36b6f325ecaadae332f6cad3e1142c849bcae8f08969",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "060405a7ab758b26a3dda02f483569479b43fc1ccb67a3fb54b18406fd36e100",
+          "runtime_sha256": "0c12d114b96ccf213c98a9bce75ff532168f5c8fca7ca85b127679560f6c7bdd",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "e6ef4ac90bf439f19e8c25d8a78e9f6d7e5fae787b52dd8a4d1dd77f7c882ded"
+          "sha256": "bfb480c51e35bc756c47ace212161b4a703bafe070a0fc1ab7b79e57d78cd03d"
         },
         {
           "path": "references/game-vfx.md",
@@ -6481,6 +8993,150 @@
           "sha256": "614602f843bf2dba3943bf92cbfb3590fb14476e17af1726a68664e9c9fbc424"
         }
       ]
+    },
+    {
+      "name": "threejs-project-depth-mapped-layers",
+      "description": "Use for camera projection of stills with registered depth and normal maps.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 4992,
+          "sha256": "1c90ae571984eadbd0397741c109d45594e56220102ed10a168553f3f85b9088",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 681,
+          "sha256": "a88353fee199b2fe63b03d4ee8ee0aae3dd05968e942afb95e2d29db1cb88717",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/distance.jpg",
+          "bytes": 99755,
+          "sha256": "7fde770dd3ef0465971a5f7f8e329d4abba6ca713abd0bf2f001141a414375b2",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/nano-banana.md",
+          "bytes": 1972,
+          "sha256": "859278afa5c39e573329e352a3bab55845bfa5434ea1fa675eacf428f0c69e5c",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/build_scene.py",
+          "bytes": 6467,
+          "sha256": "46ded8e3b1b266b61a0d16ce49b69c1dd36b6cf3f23c5cc018ffccd0739ea660",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/project-depth-mapped-layers"
+    },
+    {
+      "name": "threejs-project-scan-ui",
+      "description": "Use for projecting a scan from a 3D subject onto a live UI panel.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/preview.jpg",
+          "bytes": 274405,
+          "sha256": "8d30e1a5cd3da415eebee9f319a96dc4d5d8ef5235fe850bf5463cb5959134e7",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "assets/projection.glsl",
+          "bytes": 5629,
+          "sha256": "39eb07fec19710afaf3b73cc9a411cd667ffc7add3bb838873cc02c70fa071a0",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "assets/scan.mjs",
+          "bytes": 3192,
+          "sha256": "7615c834e56e19009f6d555d91f6d366c316af0f6dec5679c199436ca1ff68b2",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 3232,
+          "sha256": "e71a0ccab37efbc9cfb87e104f8f30676bfbbdad9f5271e077fb4addaa9b2760",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 632,
+          "sha256": "9f74144525fe99c72334ca8554c0f3c290340a52d1f9e3ce30075729b1633296",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/project-scan-ui"
+    },
+    {
+      "name": "threejs-project-surface-dot-grids",
+      "description": "Use for perspective-correct dot grid projections on scene surfaces.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2655,
+          "sha256": "ec89ae9fe5d3873757883c551dab2a19b52281368e4cb1d6839984400da2a0c4",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 679,
+          "sha256": "d1f74dfc2dc7e2b831474929faffdc17e6504b0bf0ca8d5a80709c85ffa987d7",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/procedural-film/project-surface-dot-grids"
     },
     {
       "name": "threejs-qa-release",
@@ -6540,14 +9196,14 @@
           "sha256": "cf86ea23ea77839a81374dd66bc8f70c5284f8556398c08292e24c706c35863e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "62703ad37ef3cb2845d4ad285c59cb32268e2d22d4247ef99efde2e26e53e3f3",
+          "runtime_sha256": "312adcdcbbd715233616709a04a6a22cfb57ccf20ec33dbecb69990c9ff425d5",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "318e22adf6a8799629ab5594a062f86726602b827f1075c7852c84c795a389e1"
+          "sha256": "075440718328fd5dd5b7af572f452582bb76e36c926924cfeaaa7d3d407f61be"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -6644,14 +9300,14 @@
           "sha256": "5a9993119494658f00934def4b53d08af295f35d25b75ac27f12edde71950329",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "db0349ac934da3b43566f53af933773ada6b74e14da2ffa11b59a7478e889b7e",
+          "runtime_sha256": "a6b31409ccaed5a6aca7bdb80b5e12da4e1cd198c9183b2742ecb76cf14fccb2",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "2bd3ef238926dadbee0df4e6b1f8388bf9444a1c4824b4d42371c546c97c3a20"
+          "sha256": "4759de75ae58dbb8456cdb4705764113f486c1c9059d5f60b525b1648e48ea16"
         }
       ]
     },
@@ -6676,7 +9332,7 @@
           "sha256": "73632bdb0fdd20207cadf3cd046ddaa0f60b4d3e3647afe30db8f4e81351b345",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "0acc8e21c0d407539313820e945b8589f62d2ce9728f43a046a068ab929c8cfb"
+          "runtime_sha256": "cd3bdf1b8c7d90487b462ccc04c75c3e6d78c04d4dbe7b34454248525245f97f"
         },
         {
           "path": "references/asset-sourcing.md",
@@ -6698,9 +9354,153 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "100d3c3165f334e826a06d961bad9ca76e4a1cd2e6ef38a3a10a4354bad4a5d8"
+          "sha256": "0251c277e53b32d094fcbd192ff74dee452afa1d59808f4c7f54fafc938ce2d0"
         }
       ]
+    },
+    {
+      "name": "threejs-realism-with-dream-loop",
+      "description": "Use for scored realism iterations and paired scene comparisons with Dream Loop.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 12457,
+          "sha256": "866b4591522de5fb991de5f22d992aa13962ea43700d3316abceeb1ca8b0f837",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 686,
+          "sha256": "ee75add73adbfeece42a349fa7e80b5f2afaa2e810564a3ae6118b1b334d202e",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/REFERENCES.md",
+          "bytes": 822,
+          "sha256": "2615393a68e9588f7309afab9b0040e68b72d6ae15ca73b5d32940f4a92f45b4",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/mac-development/3d-realism-with-dream-loop"
+    },
+    {
+      "name": "threejs-refract-rain-glass",
+      "description": "Use for wet glass panels refracting a moving scene.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/lens.glsl",
+          "bytes": 4245,
+          "sha256": "e53966f36fbad34fd423513f3ab93aeae12c7517394d4a85d56febe26093ccb4",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "assets/preview.jpg",
+          "bytes": 129848,
+          "sha256": "dc9bceec41819dbf76fae62efb17f7585ba48736b2e194023468904062427bf2",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "assets/water.glsl",
+          "bytes": 5056,
+          "sha256": "69d2f4cafe62e7fd26b59e3fb71b2890b9beabfc31326f5a6582e53919cf0dcb",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 2871,
+          "sha256": "1aad6304df037708d65f1bfb80f5f81d676ddc1030b64fbccbc6e760b2d78384",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 630,
+          "sha256": "19a5ccdadd2d99ef47400cdeb5662ee6c0fe3a1adcd21e30792fd0bf1da4a820",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/refract-rain-glass"
+    },
+    {
+      "name": "threejs-relight-layers-in-blender",
+      "description": "Use for raking light and animation on projected layers in Blender.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 3973,
+          "sha256": "a3b58dcfec1f76f396a8c69d456a60597d52003d36d7593cd70618abcef7b2a1",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 665,
+          "sha256": "0729147d7965529efdab56ee30739c416a3204fc0b190fa4b834b0cb7f0a3580",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/raking-light.jpg",
+          "bytes": 108427,
+          "sha256": "f76d780ba8f2b21a0131f0b5f31c0b3cbe7665d2c61925b30f52e1d59c2138ad",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "scripts/lighting.py",
+          "bytes": 8570,
+          "sha256": "ca173d91754c3d231163f9a29f46f9d6ccc833ad5b7559217d354065bf3ab61f",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/relight-layers-in-blender"
     },
     {
       "name": "threejs-relit-paintings",
@@ -6797,7 +9597,7 @@
           "sha256": "9f460d76ee18f578cc5a78ccf80210cb0a9d840cca09cad9d701afa62597774d",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "972db3e742cdb2d9ab39cbc4067dcbdb15cbdfa5f909fb1a73a13ac5a56a2f48"
+          "runtime_sha256": "318814d65310bcb6de82f6cfb7f88f409a5f57c9793de7be2c0dfb04c9b63708"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -6819,9 +9619,91 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "c0bc9a5407d175568e91a081e55e9a7ce6b616db08b6e41f0fba904420df0198"
+          "sha256": "aac534fc35b1a476a2e6173352d8037a80b06cce8b8f72d73572d6d72d134509"
         }
       ]
+    },
+    {
+      "name": "threejs-render-depth-snow",
+      "description": "Use for depth-aware Three.js snowfall with bokeh and shutter trails.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/preview.jpg",
+          "bytes": 176489,
+          "sha256": "f72994a48d09c724c1752e043e5fb6505fab6659f56c398d03cdf820e7344304",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "assets/snow.mjs",
+          "bytes": 6147,
+          "sha256": "c2f09b1365e9a07e524fd27f89e55174ee45ae2afde514b59fe4ac00d1cadc47",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 2540,
+          "sha256": "6444d6d000f5ff3defca4f35d5003babc34db1328f504586ff8e96fef45e62a1",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 643,
+          "sha256": "6ea150205927d09d4ba0e19a317186e961d154b4f621c9fa0e958ab975148840",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/render-depth-snow"
+    },
+    {
+      "name": "threejs-render-eyewear-and-lens-distortion",
+      "description": "Use for first-person eyewear, lens distortion and peripheral refraction.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2673,
+          "sha256": "e4f5cb395862fad255139478b531dcb55d07d3aadd501a5471547c367a33cf6a",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 720,
+          "sha256": "ddddf2fd8325af4450929816545e9bc6be21e22528e1d4ff185eb576b32c7aaf",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/procedural-film/render-eyewear-and-lens-distortion"
     },
     {
       "name": "threejs-retina-resolution",
@@ -6846,7 +9728,7 @@
           "sha256": "3ff43abc7be529cf9863e2cf10fff6196e49b6dc43acb034af4302a140408fc9",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "3ff43abc7be529cf9863e2cf10fff6196e49b6dc43acb034af4302a140408fc9"
+          "runtime_sha256": "c2fd081d9aa9c2f6a25d3c9df62debb2df4598e00e49e9516df5ba51c4e44284"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -6868,9 +9750,119 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "26ac9f6576a3d38c0f7afcc6dc6f0654d5f5de2558fe8c5536aad6193a240bd1"
+          "sha256": "4baa642993038f4a0c1b7e2100109167068a6632cd8e47f1b53ef0f6040e8d0a"
         }
       ]
+    },
+    {
+      "name": "threejs-ride-particles-and-clouds",
+      "description": "Use for forward motion through pollen, rain and moving cloud layers.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/check.mjs",
+          "bytes": 783,
+          "sha256": "2ea461ff8ce054f16a736ec63cb0eec7f27413df510010e9f120ee6407f5a96f",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 2411,
+          "sha256": "c49b7ca221d488e22ba3e8a8a06573090e697bef175d9445a49f2264fb9812c4",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 667,
+          "sha256": "3e50ae797462665deeedde08604b5a73bc6fc2ebcada174ee7f2ed16f59c65d2",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/ride-particles-and-clouds"
+    },
+    {
+      "name": "threejs-rig-modular-characters",
+      "description": "Use for modular character rigging, fitted armor, hair and animation review.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 11139,
+          "sha256": "58616508b4c8e5d461a5a57fd31459d0b6de2f1b4639a06a13c73256d69979ee",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 662,
+          "sha256": "899e52ff8ceb580d26243cc2b8b60964100f9e6eedf1e2e769b985a75a55ffc3",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/MOVEMENT.md",
+          "bytes": 11173,
+          "sha256": "9a94ba586673e56c000f251877710deaf045526674733e39f34aec48e184b8d6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/OUTRO.md",
+          "bytes": 2733,
+          "sha256": "520ddbab2551ae8e17f93ab10fa496929ed342903a76474a1cdbd6d088c43a2d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/PRODUCTION.md",
+          "bytes": 3303,
+          "sha256": "dd547ebf2f16fa76c2b85182f5662e686d0095476c56f5e8242209370a9aaead",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/REFERENCES.md",
+          "bytes": 1841,
+          "sha256": "f396d26240fc88a100184e1bf72d180e19fe7f72a9aae50ef2a99c0b4d9a95ff",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/check_moves.py",
+          "bytes": 4917,
+          "sha256": "a8ff9f0255710db60a8fec40282ef86695bc8c25f4f41b915db245df9c298541",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/rig-modular-characters"
     },
     {
       "name": "threejs-rigged-game-assets",
@@ -6911,7 +9903,7 @@
           "sha256": "716e4c902c3324898a599631b52e807a214a7ed6ead99a81aeedae65ab7f85bd",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "716e4c902c3324898a599631b52e807a214a7ed6ead99a81aeedae65ab7f85bd"
+          "runtime_sha256": "46914b82c40fb6b3f1aaf0b1b91a67852ee4703559613bf373e4738d9bb787b7"
         },
         {
           "path": "references/catalog-and-testing.md",
@@ -6973,7 +9965,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "446b5ef0910e73f9389d05e3c7e2ea5a4c849369a224d4072e56f367ad588b79"
+          "sha256": "d3289cd4db50d5c6e3e17a35276492e93dc4834b1be14d4947263a896a0173cb"
         }
       ]
     },
@@ -7072,7 +10064,7 @@
           "sha256": "defebff1a11666ef8833f4a2e6757f812364f968d2bb6c67b579c2cd8cf409f4",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "defebff1a11666ef8833f4a2e6757f812364f968d2bb6c67b579c2cd8cf409f4"
+          "runtime_sha256": "49f81c191a1afb0c30e1dc65f3b99a19af1169d1d77d8fabd66e901803e05f1c"
         },
         {
           "path": "references/construction-sequence.md",
@@ -7102,7 +10094,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "a38f1c50301dfc509aa1ccde211cb6bc6f6175461e24efa64fb8479e03ab7b65"
+          "sha256": "f2e91a13f488b0898191982f32bab696ea90f6d3f515c472483df1617876a5fa"
         }
       ]
     },
@@ -7137,16 +10129,404 @@
           "sha256": "6a02c9b10d17cf15969a4696abdf4bdda7ed90463fb5d237583fe85863ccd9f5",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "3749bb80067ef9a93f4dd03c5d9d9d1d9bb4a6b3762df9382c7db48aa9ee7992",
+          "runtime_sha256": "6475cbc5327008bd10692df5101c69664c92d2311c517ef27891071005292255",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "c0047c232c54852ea8c22b0287955343517e4f9ecfac3a09801461c6a917459b"
+          "sha256": "42c5ed0a7d3dc38bfed4d3c074d1dc2cae138f435806f265003f0d1f9695137a"
         }
       ]
+    },
+    {
+      "name": "threejs-scroll-3d-scene-tour",
+      "description": "Use for scroll-driven 3D room tours with chapter cameras and lighting transitions.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 5258,
+          "sha256": "d543bdb4bfcffb57ae18d1a01b973876896c525d2869474a0d88bf7c2ed6868d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 661,
+          "sha256": "b82afa7ddbbfbb63e1a9cf7a43fa573427e6482232b941d7b96b61844574d4f3",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/camera-choreography.md",
+          "bytes": 4871,
+          "sha256": "08a83cabc38dd5064d90655d0ba36617bb4518edaffc917aa55b99b250e4d523",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/chapters-and-ui.md",
+          "bytes": 3381,
+          "sha256": "ea8dc85cf00154cb0ecd0615b62a21cc768ebbb08274debf8659a7bde8763880",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/mood-and-dof-transitions.md",
+          "bytes": 4018,
+          "sha256": "a9a3f8d72ceb8319c6b773e019641ab2e31a46dbe3672bf78c12080d957ecd8e",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/scroll-3d-scene-tour"
+    },
+    {
+      "name": "threejs-scroll-fisheye-dolly-zoom",
+      "description": "Use for scroll or pinch fisheye dolly zoom with stable subject size.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/check.mjs",
+          "bytes": 876,
+          "sha256": "9cf89a5fbf41d2bf2d0b51ccda246e62399e531447a5b3906577ab3a44e3627f",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 2187,
+          "sha256": "06d1866213ac047003fc5b56f355d0ccee8cd8302bbf02e8b87e08f42652b793",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 667,
+          "sha256": "ebacd62110239a17ce0d88a099fb235d3ec3f04c9946cbbe3781ffc413b9ea67",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/scroll-fisheye-dolly-zoom"
+    },
+    {
+      "name": "threejs-scroll-mesh-survey",
+      "description": "Use for reversible scroll-driven topology scans across a visible model.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/assets/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/assets/three.min.js",
+          "bytes": 608081,
+          "sha256": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/index.html",
+          "bytes": 20239,
+          "sha256": "34f162f950f597dc2e535aaf3773139be1868d379169c95bbd767ccd6aca7f10",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 1908,
+          "sha256": "96710cc03061358b2c6c7db2e84311d2d56a5e184782cd23a1dcda8c2e7e2373",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 682,
+          "sha256": "9a5c04df566ddf2d563162f9bad34d07db8bab8ebafb7963efe9720cecdbde4f",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/scroll-mesh-survey"
+    },
+    {
+      "name": "threejs-scroll-worlds",
+      "description": "Use for persistent Three.js worlds with scroll-synchronized scene and DOM.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md",
+        "references/legal/three-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/index.html",
+          "bytes": 238635,
+          "sha256": "73a17e8acda1c0df37456435138c60261edbb994881bea195754e933a75e55c2",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/foreground/png/basalt-stones.webp",
+          "bytes": 167866,
+          "sha256": "150f1c87e181d651c318168c271bb65c9c8abac6dea6f2421fdd081c5b740471",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/foreground/png/garden-bush.webp",
+          "bytes": 286406,
+          "sha256": "707e2516ebc0108041fe0ddc26d8bff0a69dc9700641f837765018b64e9ff15e",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/foreground/png/hill.webp",
+          "bytes": 84142,
+          "sha256": "ffba816244bcba98e4e33c6ee56165edfe4048db4af122ef3f5822180a85edbc",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/foreground/png/maple-leaves.webp",
+          "bytes": 178208,
+          "sha256": "35a90fec62c1a6bbfbbe73cd5d7b1acb889e80546d404182ef9a45fe417b531f",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/foreground/png/pine-tree.webp",
+          "bytes": 195918,
+          "sha256": "79b233716d067bbc64c1507f79e4a30ba5f445995158c78562cc5b81f607ede7",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/foreground/png/sakura-branch.webp",
+          "bytes": 252528,
+          "sha256": "48564194d40496090dbf3bba2a68785cf91fafb655dc8d43ac16f6678aff196d",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/foreground/png/shrine-ruins.webp",
+          "bytes": 145814,
+          "sha256": "77006e58f2066e6fa9bfc504df396db49b1c7977858fa52d34dd2dad5feced77",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/foreground/png/stone-lantern.webp",
+          "bytes": 150108,
+          "sha256": "d5f3c881bc9d92b72eaaff2b709614d66e21a19e14025d2b9b16a15ab52df3bc",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/foreground/png/tall-grass.webp",
+          "bytes": 351644,
+          "sha256": "8db0b5fbd160a7225391a6283a99681e346e205f24191031657285ef85ef12d2",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/foreground/png/temple-wall.webp",
+          "bytes": 86466,
+          "sha256": "41c00f017e4ecf2147ee468d74da955bb4e2dad773f75a575022842eaf7609ce",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/generated/kage-approach.webp",
+          "bytes": 180064,
+          "sha256": "39ff338936097e1bde0c4eadcf09805b9890862703186e67314942de7e0bc36c",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/generated/kage-lantern-court.webp",
+          "bytes": 197940,
+          "sha256": "c0a6ff7da1cd6909d66e2f3f690b0d524a693e01d2222ab846d0074a90f47471",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/generated/kage-moonwater.webp",
+          "bytes": 102234,
+          "sha256": "b8c8060c51c87a103bae619b3a4cc8b8b80632649d83f1f2c2299051e7f9b400",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/generated/kage-sanmon-preview.webp",
+          "bytes": 186398,
+          "sha256": "23937f8c8350c55730c3bd17066a250548b2d29aad0e6ffb96218c1354b6db43",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "examples/secret-pathways-assets/three.min.js",
+          "bytes": 608081,
+          "sha256": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 18597,
+          "sha256": "9606a749b8281679065d2f60f5edc0a513771078dac949f6bd7c6f1a43410cca",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 679,
+          "sha256": "6dff1d1ca94be2cadf8e2213bd2e1a52d897b849a4a28a8866957265ab617e9c",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/kage-anatomy.md",
+          "bytes": 7732,
+          "sha256": "0f14a21eef2fcac4d9e43be42ca93c049d82e2fdf3430857d7fe5b0d8080651e",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/three-license.md",
+          "bytes": 1081,
+          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/quality-and-qa.md",
+          "bytes": 11414,
+          "sha256": "4f422973f46d4ec3a9eead3e4816998a33fd5ba78ddff0c3dbd17b5ebf204eaf",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/realtime-architecture.md",
+          "bytes": 15791,
+          "sha256": "1f4bcb2ed0f1bbf5f48d8b7372e1296894f1e99148b5376455eada0c51ad5c63",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/scroll-conductor.js",
+          "bytes": 7665,
+          "sha256": "d72cb6da9f4ad5cdfb1ea42678a073a74f590154f639cf66737d194d1d63c103",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/world-bible.md",
+          "bytes": 12682,
+          "sha256": "292600301358e93e20794eae093f539348358aa0db433fab84633fdae9d08f65",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/build-threejs-scroll-worlds"
+    },
+    {
+      "name": "threejs-sculpt-wax-seals",
+      "description": "Use for sculpted wax seals with rolled rims, embossing and backlight.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/wax-geometry.mjs",
+          "bytes": 4323,
+          "sha256": "5a1e54e5253dde16261ad1c782fc6ed67ccb236e243c9dced8ff56ed5465b0aa",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "assets/wax.webp",
+          "bytes": 52086,
+          "sha256": "7ecdae0013f0e134baa2f7c9c51ec1cd4c41ca1491b99e2e4811e5520d5a6fd3",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 3587,
+          "sha256": "7ef0646e9e1458df65b3b2ab81318335ce3891557980299b575482984fcb57ee",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 632,
+          "sha256": "688d223f744eca9afba662e69aa981166ec2dac06eb0cbc5d18bd91631a05d74",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/sculpt-wax-seals"
     },
     {
       "name": "threejs-shaders",
@@ -7165,14 +10545,14 @@
           "sha256": "e9b1560195a856c8102cb8d51e64029f4420fabe07c1ff997542be2ff1e55a3e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "e1f0186c5efd4d0cf459560e8ffa38a31f5960970df9ec883379f7f77dc1bb1d",
+          "runtime_sha256": "6c01e87a53f274c545d13054f92165040761359b804bfad5f2a844478906b6ee",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "6791a95496f783974bdd23fbfdbc6159bd8c8a0b9114e77e594f9659e7be5039"
+          "sha256": "798f2eb3442c048d8c42fbd62d4c9aaecb3c00d6a2ab16fabd13d753a91b23ab"
         }
       ]
     },
@@ -7208,14 +10588,14 @@
           "sha256": "0d0ca70a37b2e03488aad0a6153881e1bdfad756412c0abe8fa83907cb9eded4",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "ffd66c962c0db4673beca245fc312cd56cb445ab07c281465d69d644fa1ca6de",
+          "runtime_sha256": "ca65354c00aae65b7f5c3db4a097e1f268dce394d69384026c5a89dae1774629",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "0bf4e2cf9385b555fe8b06fabb75589edd11c2eddf4199c6854ab82a2b9f2700"
+          "sha256": "d23d772e8f714263c7a5d68429aa03c06f404d6858d7e7cdf1941e7a27540038"
         },
         {
           "path": "examples/shared-procedural-financial-tower/building-system.js",
@@ -7226,6 +10606,88 @@
           "sha256": "809e6c9605505cf3fa67de24f9e79db8faf82ad252822817e31f3e161de8efb2"
         }
       ]
+    },
+    {
+      "name": "threejs-simulate-character-cloth",
+      "description": "Use for Blender cloth simulation, scarf collisions, GLB wind and paused playback.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 5064,
+          "sha256": "e23e3446935be9944ab70ea56bfafe207c5505bc2f0ef734b65c80db0a928b39",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 676,
+          "sha256": "4a9d0659cd39b97fb9aeac7a264d5034810c122a529a156278a66427e680861f",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/SOLVER.md",
+          "bytes": 5816,
+          "sha256": "0ce8850021d7fff628de2afae8e1c86eb8bd3b6e8838001dde2b751b9ddfb612",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "scripts/check_wind.py",
+          "bytes": 7465,
+          "sha256": "cd0caf0cef0d77c0b03dbd8929bc153f82dc8b9b9dee7d9e11551389342b8dd4",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/simulate-character-cloth"
+    },
+    {
+      "name": "threejs-site-3d-game-structures",
+      "description": "Use for siting modular houses, walls and bridges on playable terrain.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2243,
+          "sha256": "23cbed687162886cef2d410aabf1c6a221de94f746676a075f2fce8228d8b273",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 674,
+          "sha256": "9585b5d5c24c06b212ea134ce9ff6e6358d1c1283daabd0e2a85b24131081af3",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/site-3d-game-structures"
     },
     {
       "name": "threejs-skill-router",
@@ -7272,14 +10734,14 @@
           "sha256": "358f6be5204be83ae11dad8841aa71ee184863682f69396b493f6cd954339649",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "7f78728d7b4e3ab0330d2004a57bbd91255ece2152683e63061680a5b09cedbf",
+          "runtime_sha256": "7155724e2d4c46ff7a3510b0159d96f35a0373d86a60857da7a49a9aa5fe2d03",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "a52a26bd47ec2e33e11836ef921f6bcba405367b1705beaf9a332f8653f57af1"
+          "sha256": "ed129e5a24f3998febf1f1208c8f43f00e4286ca9e6397a002ff4d184fbb02c3"
         }
       ]
     },
@@ -7306,7 +10768,7 @@
           "sha256": "70d2ca75277b2f1d02f6d816da277d79d446c9fcb618070d1f7d5aa7613c1e12",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "70d2ca75277b2f1d02f6d816da277d79d446c9fcb618070d1f7d5aa7613c1e12"
+          "runtime_sha256": "bbfc73ee93acaad9f081d1139032bdcce92a065509c1f98e9a26ad9151bf031c"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -7328,7 +10790,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "e1c999c2c440d857a4ab40baa9520e3012f5888621cd43de197e5fda267d1546"
+          "sha256": "43a5b1019cd49f536b59f0aa9f4074db7eafb5e3a2e2091ec7e024324684b1d2"
         }
       ]
     },
@@ -7355,7 +10817,7 @@
           "sha256": "a587b1a5c1c69518efda5f4e64ddd635c05002f2e3dbb542f4e8b550bedf3d81",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "a587b1a5c1c69518efda5f4e64ddd635c05002f2e3dbb542f4e8b550bedf3d81"
+          "runtime_sha256": "cf838ce4c2eb13db2126e65b80f6b79bf0abc9330b29803a936c2169b9728299"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -7377,7 +10839,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "953c624c4625747ca1e8597304271b753c415b841f0188566287416c78c1bcc5"
+          "sha256": "719cc6f012045ce0d2a68049997030c8547fc49e7e44fe5fdf661645cdb73b76"
         }
       ]
     },
@@ -7468,7 +10930,7 @@
           "sha256": "430850e2658a9ba9df85e1108b32d03589590fa6718ca581c5ec561c16e44689",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "430850e2658a9ba9df85e1108b32d03589590fa6718ca581c5ec561c16e44689"
+          "runtime_sha256": "7897829f979317ff4427c426f4be4d2e961f2f6bfc784aab9ffdfbef6cba7a9f"
         },
         {
           "path": "references/birds/check-perch.cjs",
@@ -7506,7 +10968,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "a80d51e97cd94095f19975206ec9b1172ae55406ee9c484ac17b783ba9205645"
+          "sha256": "a4e6e54be83354dce8e3f0f941a9a67f484cf723a2f2fb9dd5b291215816e5a1"
         }
       ]
     },
@@ -7993,16 +11455,64 @@
           "sha256": "b81b299b0af382a893e394e81e11fbc27f7efd41667e9103cef3b218a1ea2994",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "45425cda222982bbb4faf927eef8fe06bcfae0155d5f470abb6abb6997435519",
+          "runtime_sha256": "3664b8471d98dca69735db92822b5ef41d3da3a32740d64d3e4452bab2e5b0f0",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "e6062e324b622b22f19ab7e5b947c3182f9f86b255df43e3a382258983122588"
+          "sha256": "b2b37109e029df8f3baf20ef9ad099b14a823453d8a5696595b20eb828ad1b31"
         }
       ]
+    },
+    {
+      "name": "threejs-stage-3d-portraits",
+      "description": "Use for close-up interactive 3D portraits with limited orbit and fitted props.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "assets/portrait-focus.mjs",
+          "bytes": 556,
+          "sha256": "6f20280c6f2c276f5441bdb3f92cc57a8cd064392ac764fed2acfb8556dc1096",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "assets/portrait.webp",
+          "bytes": 66066,
+          "sha256": "583b60ff4f41a6a0c9304029245d6f9cf0d4b27cb727f91a49eb14d547a22b8f",
+          "kind": "binary",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 4596,
+          "sha256": "316d37e4455f395438e8b811841985d80a1f2c24ac9d6864557f5d2203336f27",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 649,
+          "sha256": "f10d09da61b847aa9326ebed0b2e9127378dc5a84faa4b38b8675588ded1a113",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/3d/stage-3d-portraits"
     },
     {
       "name": "threejs-temporal-surfaces",
@@ -8095,14 +11605,14 @@
           "sha256": "95b601aed2e559e9b943b57224fbfe83c547a62d58bd6a57efa66de8e5a731c9",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "21988908a56555098d7f4c0721de412c04d8ce3127c05bdedbff17cdd790d75a",
+          "runtime_sha256": "d9f7863df53079169b85c2da321ed50a5a30f87e563d9cbbbf3b9af8ffa8a80e",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "45817b20089d5a26ad5dd6046be5505aac0d57f776c84bd2ac68d6f26c963536"
+          "sha256": "ecc7e83f8116d98cc5e14c9988cf316b29aa790c8bfc497f790c8b6238210417"
         },
         {
           "path": "assets/lens-raindrops/drop-field.frag",
@@ -8123,6 +11633,40 @@
       ]
     },
     {
+      "name": "threejs-texture-3d-game-landscapes",
+      "description": "Use for terrain texturing and material transitions for navigable landscapes.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 2315,
+          "sha256": "db5e4515f737da8c59ab2ec8974aec81386f151a3984a99ea11eb8ea38f3b4c7",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 693,
+          "sha256": "fd6699e8672be526e8e56efb87bfb7128ff30f3e537b6f06bdc085a65657fb6e",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/game-development/texture-3d-game-landscapes"
+    },
+    {
       "name": "threejs-textures",
       "description": "Three.js textures - texture types, UV mapping, environment maps, texture settings. Use when working with images, UV coordinates, cubemaps, HDR environments, or texture optimization.",
       "role": "specialist",
@@ -8139,16 +11683,72 @@
           "sha256": "1708569adf18bb60c3366edfa70a95c14ab25fbaa5c55442e23d045c2c596b08",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "91cf95c271af045ab04fa1aa0713e51f7096ef98edbbeb9f5a05c3e47c41a84d",
+          "runtime_sha256": "e10fa32915a03885942c8877d100ed74ac2c350d0cf4bbc56433a2d4b3230aeb",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "2a1a52ddd993e0728e7358a763ea5196a626c114461b390687ea336cfdb81a59"
+          "sha256": "2b8383651312e0115672682eb49f6fb952672ab107e504e779257cfbc51eac37"
         }
       ]
+    },
+    {
+      "name": "threejs-towers",
+      "description": "Use for parametric towers, pagodas and animated architectural assembly.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md",
+        "references/legal/three-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/assets/three.min.js",
+          "bytes": 608081,
+          "sha256": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/index.html",
+          "bytes": 28908,
+          "sha256": "9c1f83cc6535b5cadf58439de3f07abaa7262bb26ddd722e36265b3e3d00d852",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 8174,
+          "sha256": "d9e6a8315a87a2206ef57432050936770a5cf7b451e1197e8ad826c6882eea0d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 642,
+          "sha256": "6956ee769d11ad9e4d2231add699eac2c350deb72b27ca1906b6b15b8f0e136d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/three-license.md",
+          "bytes": 1081,
+          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/threejs-towers"
     },
     {
       "name": "threejs-underwater-light",
@@ -8181,7 +11781,7 @@
           "sha256": "e0b738e9a070440d9a031c1af42df0303cfccdef688502a137a9189669009a45",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "e0b738e9a070440d9a031c1af42df0303cfccdef688502a137a9189669009a45"
+          "runtime_sha256": "450cffa9920d272be8a89b3e4630a0686d69d3e7cd8b43fe0d229406e0ab4759"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -8195,9 +11795,64 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "f9f2ccdc87e57c0975aecb16221b8d90a49a8a857c6f172db9b098fa1de64213"
+          "sha256": "c3a6cd71634e168b399cd931e674cab097dfb25aa719f8f019c085d45355ff1a"
         }
       ]
+    },
+    {
+      "name": "threejs-vantajs",
+      "description": "Use for animated WebGL backgrounds using Vanta.js.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/index.html",
+          "bytes": 16186,
+          "sha256": "fba9b32afd9549637ab059712e1a01c31e077bdf2d4fb5b813afdd680cef231a",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/PROMPT.md",
+          "bytes": 1856,
+          "sha256": "16a8a8352c4c7d4a14a8d7ca8219d655bb3c71bfe374035a76bb6ed0607c6af6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 2394,
+          "sha256": "e5d8d9a49a15a364ed07ba72cf05f9a2b4a1bfd62faaa19fbc912f267001d602",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 617,
+          "sha256": "51a081e9e85a3de817b0bf4bbb02d626be48aa5b74bb7f1fa129830098865e4e",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/REFERENCES.md",
+          "bytes": 124,
+          "sha256": "32a9f219ccfe870b64449b031a2a355ee7f83566fe78b458f70e76ec457f26f4",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/vantajs"
     },
     {
       "name": "threejs-virtual-tour",
@@ -8222,7 +11877,7 @@
           "sha256": "48d29279eac807a501e755dcb7fbce05ad63079a51813c6d9fe927dad2bdaf7c",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "48d29279eac807a501e755dcb7fbce05ad63079a51813c6d9fe927dad2bdaf7c"
+          "runtime_sha256": "15837bf9ee47ef0bc9bc7840942d0e849641ee7fc31a7ab57d6d5111d4a78580"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -8244,7 +11899,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "79ee21ecc4a806413dcc6733f77218d0cebfd71e4ef14fac64d7edf0160190ea"
+          "sha256": "8d7a27dbe4decf45aee49c0c072e9ad9b5b30fb6e551568a415eee35bbf9a41b"
         }
       ]
     },
@@ -8277,14 +11932,14 @@
           "sha256": "e5532e7fcc0bf704a761444513d758c6bb036d7dde7035cc439e011b02fba2e8",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "4c72ffc210dff1d0f726d3ddcddfc6b4f1fa22bb2a209dcb029325180ee9ff3c",
+          "runtime_sha256": "81e859da7a3a9f21947c8ef8eb7a92fa79cb04c5f9bb45e14b43f3687861a346",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "28cb2362ba97254b58929e08e2e3d142768b741c396d6d9f114b77293545aae1"
+          "sha256": "953ca3d729fe14e84e3dae1b09b8b99148d7032306bc4ab0613441ce73e71433"
         }
       ]
     },
@@ -9498,14 +13153,14 @@
           "sha256": "902888984f40236d50a2d7b9ccdb83a3487d1dcc79603b7c8a3ea648ba4678c2",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "1d95a1abc4d9e470fbf16ee90ca5be813110982549b2df2fa72d4e438dc69d6e",
+          "runtime_sha256": "5053bed86dc057512c36120054bcbdafe3424d37906e52f49c4f663b279bb026",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "134b5fc372a16a2bb0a353a042925ab15b08799e5a90c3acad07371eeb17ceb6"
+          "sha256": "dac946388413610e86aed5935eec31793012f45d10196fdb63036975f66dab87"
         }
       ]
     },
@@ -9636,7 +13291,7 @@
           "sha256": "0b277e03e84cd73bf1e342e1dbf6584fbb0924b9a6d1b4c03fbd4f93fb8d5422",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "0b277e03e84cd73bf1e342e1dbf6584fbb0924b9a6d1b4c03fbd4f93fb8d5422"
+          "runtime_sha256": "f1664b38692f524a5e18f8cc9237570efa8e30a3dc41a05750ecba734ddb3b77"
         },
         {
           "path": "references/legal/mengto-skills-license.md",
@@ -9658,7 +13313,7 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "78893e3ec70b2de6875834f39bbe3215bcccae965171cd682222360fbfa1e3d5"
+          "sha256": "9ac3fc339d67192a0f184b8f832bed062d3076d942bcbc98113c4771ab429bef"
         }
       ]
     },
@@ -9784,20 +13439,221 @@
           "sha256": "4ee02799fb9eb7c83901883d5f3a89ede3cac0c599fa3fe3f0f9438b4255353a",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "316ac5b4c91c13851dd8f1fa2810e5da22639cb0266f53df692236723bb9ee6d",
+          "runtime_sha256": "e095d96c88b5719063200d610210ac2aece7d3db2b3f3138fb39ff208a15541e",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "fd0c68f659e72a9f49ce0387c0ed2caa893866f2e4fd905691c3789ee0a9be28"
+          "sha256": "541c0c8c67a864ccb3c5eb961e80f1d31f6be09b6339acfd5b6be5a305e92b14"
         }
       ]
+    },
+    {
+      "name": "threejs-weather",
+      "description": "Use for frustum-aligned rain, storms and lightning in Three.js.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md",
+        "references/legal/three-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/assets/three.min.js",
+          "bytes": 608081,
+          "sha256": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/index.html",
+          "bytes": 38358,
+          "sha256": "b4c4a5c11806f1391137b7e70788c0801aa84f0a7b02272608a6a0ad8ec2f1c7",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 7855,
+          "sha256": "8b945059984f37e5b899f65acca0de9f3137a27fa3c99e3fff1fed3de6181422",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 638,
+          "sha256": "03ca8b642a1ba3f654e58e6147da92d23d4604385becc8f36aebfff7ecd8530e",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/three-license.md",
+          "bytes": 1081,
+          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/threejs-weather"
+    },
+    {
+      "name": "threejs-web-starter",
+      "description": "Use for interactive Three.js website scene setup, controls and model loading.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/index.html",
+          "bytes": 16255,
+          "sha256": "dc0d8fda194818f6b8ebb88c1d16566b6b02d6d6e37d8118a2f3a1e730187430",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/PROMPT.md",
+          "bytes": 1915,
+          "sha256": "b074c9f1f3d2fcd9791a3c75eb3c3e1c62b6512842c3809cf98ae55fe7414fd4",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 3798,
+          "sha256": "95c4d5105084a1db00b0a6f1bec5e6336ee31dcf3071390e9c03533965775cf0",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 656,
+          "sha256": "1fc2e16a549a6f0ddf41adff9695128780ad0de5ef60306c187daf2e815f2bef",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/REFERENCES.md",
+          "bytes": 49,
+          "sha256": "b4025d3e5a5ce293131229ca01329be5a676af4e3c53b61f3778e83eb454b33f",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/threejs"
+    },
+    {
+      "name": "threejs-webgl-3d-object",
+      "description": "Use for floating, physically shaded WebGL product meshes.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "GUIDE.md",
+          "bytes": 6744,
+          "sha256": "41cda54d5f5f5ec44c55a8c074d1f3891f43357d98d66448b5a9cb5335bb332e",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 624,
+          "sha256": "ce460933c5ac2baed416d6b227f2bb8987a5bf904767c1e5bc62376c1221ba29",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/webgl-3d-object"
+    },
+    {
+      "name": "threejs-webgl-landing-steering",
+      "description": "Use for art direction and performance trade-offs for WebGL hero scenes.",
+      "role": "specialist",
+      "sibling_suggestions": [],
+      "license_notices": [
+        "references/legal/mengto-skills-license.md"
+      ],
+      "files": [
+        {
+          "path": "examples/index.html",
+          "bytes": 16522,
+          "sha256": "07c4273eaed32bc04860b2934bd3a59aaaa788ce12d3339ce26af9fc62d815a6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "examples/PROMPT.md",
+          "bytes": 2009,
+          "sha256": "4f7f91794914986d6711508b4a9817953e191a7ccb125e03b5105b2f76ce6570",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "GUIDE.md",
+          "bytes": 5441,
+          "sha256": "61767363808fe586ceb751bc69b90bfbf85d826adb6167d1460ace43e584736d",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "README.md",
+          "bytes": 698,
+          "sha256": "15e678a4a8a33cf8a7727d743eafbaaea02a9f3d52475455848748e6870ffe47",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/legal/mengto-skills-license.md",
+          "bytes": 1064,
+          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+          "kind": "text",
+          "findings": []
+        },
+        {
+          "path": "references/REFERENCES.md",
+          "bytes": 351,
+          "sha256": "0db35f710352de6d5090d40af3b0cbd200c7ad06ef0335a5172869989e7bea46",
+          "kind": "text",
+          "findings": []
+        }
+      ],
+      "added_files": [],
+      "mengto_source": "agent-skills/web-design/webgl-landing-steering"
     }
   ],
   "provenance": "Maintainer reports original collection authorship on 2026-10-16; embedded third-party notices remain authoritative for those materials; no new blanket license inferred.",
   "publication": "Single-family correction prepared locally; branch publication tracked separately.",
-  "distribution": "One root family skill; 77 internal GUIDE.md methods",
-  "runtime_hash_normalization": "Text CRLF normalized to LF; binary resources byte-exact"
+  "distribution": "One Three.js router with native entry points generated from each GUIDE.md",
+  "runtime_hash_normalization": "Text CRLF normalized to LF; binary resources byte-exact",
+  "mengto_revision": "0d4beb614874d973328f16e54c0aab50e0e8f55b"
 }

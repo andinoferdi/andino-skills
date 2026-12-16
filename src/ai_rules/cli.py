@@ -26,6 +26,7 @@ from ai_rules.profiles import load_profiles
 from ai_rules.release import packaged_bundle
 from ai_rules.release.checkout import SOURCES, resolve_source
 from ai_rules.release.latest import LatestSources, contents
+from ai_rules.release.threejs import ThreejsEntries, plan_entries
 from ai_rules.resolver import ResolveRequest, build_resolver
 from ai_rules.state import atomic_write_json, create_snapshot, read_json, read_snapshot, write_profile
 from ai_rules.verification import doctor_from_plan, render_doctor
@@ -243,6 +244,11 @@ def cmd_setup(args: argparse.Namespace) -> int:
                      if target.host_id == host_id and catalog.require_capability(target.capability_id).ownership.value == "FIRST_PARTY"]
             if names:
                 print(f"  {catalog.require_host(host_id).display_name}: " + ", ".join(names))
+                if entries := getattr(args, "_threejs_entries", {}).get(host_id):
+                    members = sorted(p.name for p in entries.desired if entries.kinds[p] == "entrypoint")
+                    if members:
+                        example = "threejs-3d-generator" if "threejs-3d-generator" in members else members[0]
+                        print(f"    {len(members)} Three.js specialists, e.g. {prefix}{example}")
     elif any(item.status == "APPLIED" for item in result.results):
         print("Start a new agent session or reload its window for applied files; review remaining diagnostics.")
     return code
@@ -341,6 +347,13 @@ def cmd_remove(args: argparse.Namespace) -> int:
             if record is None:
                 print(f"{capability_id} -> {host_id}: BLOCKED unmanaged target is preserved")
                 continue
+            entries = None
+            if capability_id == ThreejsEntries.family and root is not None:
+                try:
+                    entries = ThreejsEntries(None, root, args.state_dir, remove=True)
+                except (ValueError, OSError) as exc:
+                    print(f"{capability_id} -> {host_id}: BLOCKED {exc}")
+                    continue
             if capability_id == "andino-workflow" and root is not None:
                 from ai_rules.release.family import FamilyPlan
                 try:
@@ -371,9 +384,12 @@ def cmd_remove(args: argparse.Namespace) -> int:
                 except Exception as exc:
                     print(f"{capability_id} -> {host_id}: BLOCKED {exc}")
                     continue
-            elif path is not None and path.exists():
-                import shutil
-                shutil.rmtree(path)
+            else:
+                if entries is not None and entries.desired:
+                    entries.apply()
+                if path.exists():
+                    import shutil
+                    shutil.rmtree(path)
             records.pop(key, None)
             removed += 1
             print(f"{capability_id} -> {host_id}: APPLIED REMOVE")
@@ -555,7 +571,17 @@ def _resolve_from_args(args: argparse.Namespace):
             targets.append(target)
         plan = replace(plan, targets=tuple(targets))
     emit(reporter, "Building installation plan and invocation checks")
-    return reconcile_invocations(plan, catalog, build_host_adapters(catalog.hosts), args.project_root)
+    adapters = build_host_adapters(catalog.hosts)
+    args._threejs_entries = {}
+    targets = []
+    for target in plan.targets:
+        if target.capability_id == ThreejsEntries.family and target.action not in {
+                ReconciliationAction.BLOCK, ReconciliationAction.MANUAL_ACTION}:
+            latest = getattr(args, "_latest", None)
+            bundle = latest.sources[target.capability_id] if latest else _bundled_skill(target.capability_id, args)
+            target = plan_entries(target, bundle, adapters, hosts, args)
+        targets.append(target)
+    return reconcile_invocations(replace(plan, targets=tuple(targets)), catalog, adapters, args.project_root)
 
 
 def _prepare_args(args: argparse.Namespace) -> None:
@@ -706,9 +732,15 @@ def _profile_capabilities(profile_id: str) -> list[str]:
 def _executor_for_plan(plan, args: argparse.Namespace) -> Executor:
     catalog = load_catalog()
     adapters = build_host_adapters(catalog.hosts)
+
+    def register(target):
+        if target.capability_id == ThreejsEntries.family:
+            args._threejs_entries[target.host_id].apply()
+        install_invocation(adapters[target.host_id], target.scope, target.capability_id, args.project_root)
+
     registrations = {
         (target.capability_id, target.host_id):
-        (lambda target=target: install_invocation(adapters[target.host_id], target.scope, target.capability_id, args.project_root))
+        (lambda target=target: register(target))
         for target in plan.targets if catalog.require_capability(target.capability_id).ownership.value == "FIRST_PARTY"
     }
     if latest := getattr(args, "_latest", None):
@@ -888,7 +920,10 @@ def _write_verified_lock(plan, result, args: argparse.Namespace) -> bool | None:
             verification = {"outcome": "NOT_RUN", "reason": item.message}
         if capability.ownership.value == "FIRST_PARTY" and status == TargetStatus.VERIFIED.value:
             paths = all_invocation_paths(adapters[target.host_id], target.scope, target.capability_id, args.project_root)
-            if any(not invocation_ready(path) for path in paths):
+            if target.capability_id == ThreejsEntries.family and not args._threejs_entries[target.host_id].matches():
+                status = TargetStatus.FAILED.value
+                verification = {"outcome": "FAIL", "check": "threejs-entrypoints"}
+            elif any(not invocation_ready(path) for path in paths):
                 status = TargetStatus.FAILED.value
                 verification = {"outcome": "FAIL", "check": "manual-invocation"}
             elif paths:
@@ -940,7 +975,8 @@ def _explicit_repair_plan(plan: InstallationPlan, *, allow_replace: bool) -> Ins
     targets = []
     for target in plan.targets:
         # Unsupported targets have no delivery strategy and cannot be repaired.
-        if target.action == ReconciliationAction.BLOCK and target.strategy_id is None:
+        if target.action == ReconciliationAction.BLOCK and (
+                target.strategy_id is None or target.capability_id == ThreejsEntries.family):
             targets.append(target)
             continue
         ownership = target.actual.ownership

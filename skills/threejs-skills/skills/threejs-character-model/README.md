@@ -1,16 +1,15 @@
 # threejs-character-model
 
-Create a realistic, AAA-looking 3D character model for a game or web scene, from a description or a reference video/image, as a textured, rigged GLB standing in a relaxed pose in a lit three.js viewer. Covers designing an original character, the photoreal A-pose concept image, image-to-3D with Meshy or Tripo through Fil, rigging, posing in code, hangar-style lighting, headless capture, and the checks before showing it. Use when the user asks for a character model, a hero/heroine/NPC, "a model as good as X", a realistic human for a game, or to rig or pose a generated character.
+Use for realistic game characters with close-up eyes, skin, fingers and 4K motion review.
 
-This is an internal method bundled in `threejs-skills`, not an individual installer
-choice or native skill. Read [GUIDE.md](GUIDE.md) for the method; its supporting
-resources remain relative to this directory. Install the complete family:
+Invoke `$threejs-character-model` in Codex or `/threejs-character-model` on slash-command hosts.
+The `threejs-skills` router can also select this [guide](GUIDE.md) by task.
+Keep its resources beside the guide. Setup registers the whole family together.
 
 ```sh
-ai-rules setup --host codex --capability threejs-skills --scope project --project-root . --source latest
+ai-rules setup --capability threejs-skills --host codex
 ```
 
-Use "threejs-skills, specifically threejs-character-model" or let the family select by need.
-With Andino, return evidence/results to its single task context. Preserve supplied
-notices, observe project versions, and get task authorization for paid services.
-Update the family through the existing CLI; modified/unmanaged targets are preserved.
+[Example](examples/index.html)
+
+Adapted from [MengTo/Skills](https://github.com/MengTo/Skills/tree/0d4beb614874d973328f16e54c0aab50e0e8f55b/agent-skills/game-development/game-dev-character-model) under the [MIT license](references/legal/mengto-skills-license.md).

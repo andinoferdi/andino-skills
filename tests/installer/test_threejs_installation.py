@@ -9,7 +9,6 @@ from unittest.mock import patch
 
 from ai_rules import cli
 from ai_rules.catalog import load_catalog
-from ai_rules.profiles import load_profiles
 from ai_rules.execution import copy_tree_atomic
 from ai_rules.release.latest import contents
 
@@ -31,7 +30,7 @@ class ThreejsInstallerTests(unittest.TestCase):
         for name in ('andino-workflow', 'focus', 'search-first'):
             self.write_skill(self.remote / 'skills' / name, name)
         self.catalog = load_catalog()
-        self.names = ['threejs-skills']
+        self.names = ['threejs-skills', 'threejs-3d-generator']
         for capability in self.catalog.capabilities.values():
             capability.source['repository'] = str(self.remote)
         self.pkg = self.remote / 'skills/threejs-skills'
@@ -40,11 +39,12 @@ class ThreejsInstallerTests(unittest.TestCase):
         (self.pkg / 'assets/field.bin').write_bytes(b'\x00\xff\x00\x01')
         (self.pkg / 'scripts').mkdir()
         (self.pkg / 'scripts/probe_asset_credentials.sh').write_text('printf SET\n', encoding='utf-8')
-        inventory = json.loads((Path(__file__).resolve().parents[2] / 'src/ai_rules/verification/data/threejs_inventory.json').read_text())
-        for member in inventory['skills']:
-            target = self.pkg / 'skills' / member['name']
+        self.members = ('threejs-3d-generator', 'threejs-shaders', 'nixie-fx-runtime')
+        for name in self.members:
+            target = self.pkg / 'skills' / name
             target.mkdir(parents=True)
-            (target / 'GUIDE.md').write_text('Internal method fixture\n', encoding='utf8')
+            (target / 'GUIDE.md').write_text(
+                f'---\nname: {name}\ndescription: Fixture for {name}\n---\nMethod\n', encoding='utf8')
         self.head = self.commit('family')
         self.project = self.root / 'project'
         self.home = self.root / 'home'
@@ -70,11 +70,11 @@ class ThreejsInstallerTests(unittest.TestCase):
         (folder / 'SKILL.md').write_text(f'---\nname: {name}\ndescription: Fixture\n---\nMethod\n', encoding='utf-8')
         (folder / 'README.md').write_text('Fixture\n', encoding='utf-8')
 
-    def run_cli(self, command='setup', source='latest', scope='project', selections=('--profile', 'threejs')):
+    def run_cli(self, command='setup', source='latest', scope='project', host='codex', selections=('--profile', 'threejs')):
         output = io.StringIO()
         with patch.object(cli, 'packaged_bundle', return_value=None), contextlib.chdir(self.remote), \
              contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
-            result = cli.main([command, '--host', 'codex', '--scope', scope,
+            result = cli.main([command, '--host', host, '--scope', scope,
                 '--project-root', str(self.project), '--state-dir', str(self.state),
                 '--source', source, '--yes', '--non-interactive', *selections])
         return result, output.getvalue()
@@ -85,13 +85,15 @@ class ThreejsInstallerTests(unittest.TestCase):
     def test_profile_latest_installs_one_complete_family_and_is_noop(self):
         result, output = self.run_cli()
         self.assertEqual(0, result, output)
-        self.assertEqual(4, len(list((self.project / '.agents/skills').iterdir())))
+        self.assertEqual(4 + len(self.members), len(list((self.project / '.agents/skills').iterdir())))
         family = self.target('threejs-skills')
         self.assertTrue((family / 'SKILL.md').is_file())
         self.assertEqual(b'\x00\xff\x00\x01', (family / 'assets/field.bin').read_bytes())
-        inventory = Path(__file__).resolve().parents[2] / 'src/ai_rules/verification/data/threejs_inventory.json'
-        methods = len(json.loads(inventory.read_text(encoding='utf-8'))['skills'])
-        self.assertEqual(methods, len(list(family.glob('skills/*/GUIDE.md'))))
+        for name in self.members:
+            body = (self.target(name) / 'SKILL.md').read_text(encoding='utf8')
+            self.assertIn(f'name: {name}\n', body)
+            self.assertIn(f'../threejs-skills/skills/{name}/GUIDE.md', body)
+            self.assertTrue((family / 'skills' / name / 'GUIDE.md').is_file())
         self.assertEqual(1, len(list(family.rglob('SKILL.md'))))
         result, output = self.run_cli()
         self.assertEqual(0, result, output)
@@ -106,8 +108,8 @@ class ThreejsInstallerTests(unittest.TestCase):
         (legacy / 'personal.txt').write_text('preserve me', encoding='utf8')
         before = contents(legacy)
         result, output = self.run_cli(selections=('--capability', 'threejs-skills'))
-        self.assertEqual(0, result, output)
-        self.assertEqual({'threejs-shaders', 'threejs-skills'},
+        self.assertNotEqual(0, result, output)
+        self.assertEqual({'threejs-shaders'},
                          {p.name for p in (self.project / '.agents/skills').iterdir()})
         self.assertEqual(before, contents(legacy))
         self.assertFalse(self.target('andino-workflow').exists())
@@ -131,7 +133,43 @@ class ThreejsInstallerTests(unittest.TestCase):
         self.assertEqual(0, result, output)
         self.assertEqual('revision two', (self.target('threejs-skills') / 'new.txt').read_text())
         self.assertTrue(list((self.state / 'backups').glob('*/threejs-skills/SKILL.md')))
-        self.assertFalse(self.target('threejs-lighting').exists())
+        self.assertTrue((self.target('threejs-shaders') / 'SKILL.md').is_file())
+
+    def test_native_entry_repair_and_edit_protection(self):
+        selection = ('--capability', 'threejs-skills')
+        self.assertEqual(0, self.run_cli(selections=selection)[0])
+        entry = self.target('threejs-shaders') / 'SKILL.md'
+        entry.unlink()
+        result, output = self.run_cli('doctor', selections=(*selection, '--repair'))
+        self.assertEqual(0, result, output)
+        self.assertTrue(entry.is_file())
+        entry.write_text('mine')
+        for command in ('update', 'remove'):
+            result, output = self.run_cli(command, selections=selection)
+            self.assertNotEqual(0, result, output)
+            self.assertEqual('mine', entry.read_text())
+            self.assertTrue(self.target('threejs-skills').exists())
+
+    def test_hosts_sharing_one_skill_root_keep_both_command_sets(self):
+        selection = ('--capability', 'threejs-skills', '--host', 'opencode', '--host', 'antigravity-ide')
+        for args in (selection, selection[:2]):
+            result, output = self.run_cli(selections=args)
+            self.assertEqual(0, result, output)
+            for folder in ('.opencode/commands', '.agents/workflows'):
+                self.assertTrue((self.project / folder / 'threejs-shaders.md').is_file())
+
+    def test_native_command_hosts(self):
+        for host, folder in [('opencode', '.opencode/commands'), ('antigravity-ide', '.agents/workflows')]:
+            self.project = self.root / host
+            selection = ('--capability', 'threejs-skills')
+            result, output = self.run_cli(host=host, selections=selection)
+            self.assertEqual(0, result, output)
+            commands = [self.project / folder / f'{name}.md' for name in self.members]
+            for path in commands:
+                self.assertIn(f'{path.stem}/SKILL.md', path.read_text())
+            result, output = self.run_cli('remove', host=host, selections=selection)
+            self.assertEqual(0, result, output)
+            self.assertFalse(any(path.exists() for path in commands))
 
     def test_latest_preserves_modified_managed_and_unmanaged_conflicts(self):
         selection = ('--capability', 'threejs-skills')
@@ -179,6 +217,7 @@ class ThreejsInstallerTests(unittest.TestCase):
         result, output = self.run_cli('remove', source='bundled', selections=selection)
         self.assertEqual(0, result, output)
         self.assertFalse(self.target('threejs-skills').exists())
+        self.assertFalse(self.target('threejs-3d-generator').exists())
         self.assertTrue(self.target('threejs-skills', 'global').exists())
 
     def test_bundled_update_and_remove_preserve_user_modified_files(self):

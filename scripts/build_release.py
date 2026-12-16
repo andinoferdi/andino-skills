@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from ai_rules.release.bundles import export_git_ref, validate_subpath
-from validate_skills import directory_files, package_files
+from validate_skills import THREEJS_INVENTORY, directory_files, package_files, threejs_names
 
 
 def stage_bundles(targets: dict, destination: Path, repo_root: Path) -> dict:
@@ -32,7 +32,13 @@ def stage_bundles(targets: dict, destination: Path, repo_root: Path) -> dict:
         if not re.search(rf'^name:\s*{re.escape(identifier)}\s*$', body, re.M):
             raise ValueError(f'release bundle identity mismatch: {identifier}')
         files, modes = directory_files(package)
-        errors = package_files(files, identifier, modes)
+        if identifier == 'threejs-skills':
+            # Validate the archive against its own inventory, even with local edits.
+            raw = subprocess.check_output(['git', 'show', f"{target['commit']}:{THREEJS_INVENTORY}"],
+                                          cwd=repo_root)
+            errors = package_files(files, identifier, modes, threejs_skills=threejs_names(json.loads(raw)))
+        else:
+            errors = package_files(files, identifier, modes)
         if errors:
             raise ValueError(f'invalid release bundle {identifier}:\n' + '\n'.join(errors))
     return targets

@@ -8,6 +8,8 @@ from ai_rules.catalog import load_catalog
 from ai_rules.interactive import build_capability_choices
 from ai_rules.profiles import load_profiles
 from ai_rules.release.bundles import export_git_ref
+from ai_rules.release.latest import git, snapshot_working_tree
+from ai_rules.release.threejs import ThreejsEntries
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -36,9 +38,21 @@ class SingleThreejsFamilyTests(unittest.TestCase):
         capability = load_catalog().require_capability('threejs-skills')
         inventory = json.loads((ROOT / 'src/ai_rules/verification/data/threejs_inventory.json').read_text())
         with tempfile.TemporaryDirectory() as temporary:
-            target = Path(temporary) / 'threejs-skills'
-            # The committed skills/ folder, exported the way release staging does it.
-            export_git_ref('HEAD', target, ROOT, subpath=capability.source['subpath'])
+            target = Path(temporary) / 'installed' / 'threejs-skills'
+            # Use the same working-tree snapshot as setup, including uncommitted methods.
+            store = Path(temporary) / 'source'
+            store.mkdir()
+            git(store, 'init', '--bare')
+            revision = snapshot_working_tree(store, ROOT)
+            export_git_ref(revision, target, store, subpath=capability.source['subpath'])
+            plan = ThreejsEntries(target, target.parent, Path(temporary) / 'state')
+            plan.apply()
+            self.assertEqual(self.METHODS, {entry.name for entry in plan.desired})
+            for entry in plan.desired:
+                body = (entry / 'SKILL.md').read_text(encoding='utf-8')
+                self.assertIn(f'name: {entry.name}\n', body)
+                link = re.search(r'\]\(([^)]+/GUIDE\.md)\)', body)[1]
+                self.assertEqual(target / 'skills' / entry.name / 'GUIDE.md', (entry / link).resolve())
             self.assertEqual(['SKILL.md'], [p.relative_to(target).as_posix() for p in target.rglob('SKILL.md')])
             self.assertEqual(len(inventory['skills']), len(list(target.glob('skills/*/GUIDE.md'))))
             for member in inventory['skills']:
@@ -70,7 +84,7 @@ class SingleThreejsFamilyTests(unittest.TestCase):
         inventory = json.loads((ROOT / 'src/ai_rules/verification/data/threejs_inventory.json').read_text())
         adapted = {s['name'] for s in inventory['skills']
                    if 'references/legal/mengto-skills-license.md' in s['license_notices']}
-        self.assertEqual(41, len(adapted))
+        self.assertEqual(113, len(adapted))
         self.assertEqual(set(), {m for m in adapted if f'`{m}`' not in text})
 
     def test_root_contract_requires_target_and_selection_record(self):

@@ -1,0 +1,13 @@
+# threejs-stage-3d-portraits
+
+Use for close-up interactive 3D portraits with limited orbit and fitted props.
+
+Invoke `$threejs-stage-3d-portraits` in Codex or `/threejs-stage-3d-portraits` on slash-command hosts.
+The `threejs-skills` router can also select this [guide](GUIDE.md) by task.
+Keep its resources beside the guide. Setup registers the whole family together.
+
+```sh
+ai-rules setup --capability threejs-skills --host codex
+```
+
+Adapted from [MengTo/Skills](https://github.com/MengTo/Skills/tree/0d4beb614874d973328f16e54c0aab50e0e8f55b/agent-skills/3d/stage-3d-portraits) under the [MIT license](references/legal/mengto-skills-license.md).

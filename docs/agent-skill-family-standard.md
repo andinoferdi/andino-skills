@@ -12,12 +12,11 @@ README.md, SKILL.md and useful supporting files.
 Multi-package families can share one skill folder using each capability's validated
 `source.subpath`. Each selected subtree must be independently installable with its
 own root SKILL.md and stable identity. A single-package family can instead bundle
-internal methods as resources. Three.js is one branch-root package with one
-catalog/menu identity and only one root SKILL.md. Its 77 internal methods live at
-`skills/<name>/GUIDE.md`, not native specialist SKILL.md entries. Invoke the family
-through the host, then read selected guides through authorized resource tools.
-Explicit method names and minimum prompt-based selection are supported without
-separate native registrations. It owns no second lifecycle.
+internal methods as resources. Three.js has one catalog entry and one
+router. Setup generates a sibling `<name>/SKILL.md` from the frontmatter in
+each `threejs-skills/skills/<name>/GUIDE.md`. The sibling links to that guide,
+so the router and direct invocation share a single copy of assets and scripts.
+Keep nested guides named GUIDE.md to avoid duplicate host discovery.
 Its catalog-scoped validator permits enumerated code, shader and binary resource
 types, checking signatures without decoding binaries as UTF-8. Existing family
 allowlists remain unchanged. Preserve supplied licenses; family registration is
