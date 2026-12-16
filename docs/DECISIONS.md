@@ -1,5 +1,13 @@
 # Decisions
 
+- 2026-12-16: `andino-optimize-prompt` may add skills. When the user names none it
+  adds only the skills and family methods the prompt needs; a paraphrase-only
+  request adds nothing. It verifies named skills against the host, corrects
+  certain typos and says so, asks when a name is ambiguous, and reports a skill
+  that is not installed with its verified official source, without installing or
+  replacing it ("Iya, saya setuju kelimanya"). This replaces "it never adds a
+  skill"; a named skill is still never dropped.
+
 - 2026-12-16: Each Three.js and NixieFX specialist can be called by its own
   name. Setup keeps one `threejs-skills` catalog choice and registers a small
   entry point beside the router for each guide. Both routes share the same

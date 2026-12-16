@@ -140,6 +140,97 @@ Done when:
 
 Want me to run this prompt in this session?
 
+## Example 4: a spoken skill name
+
+The agent lists `threejs-skills`. Its installed index exposes methods through that parent.
+The user has specified a browser game and the movement to animate.
+
+### Raw prompt
+
+```text
+Pakai 3JS skill buat game berantem di browser dengan animasi pukulan.
+```
+
+### Output
+
+```text
+Pakai threejs-skills buat game berantem di browser dengan animasi pukulan.
+Gunakan metode threejs-game-director untuk menyusun game dan threejs-combat-animation untuk gerakan pukulan.
+
+selesai jika:
+- Game bisa dimainkan di browser dan pukulan karakter terlihat bergerak.
+
+verifikasi:
+- Mainkan di browser, lakukan pukulan, cocokkan hasil dengan selesai jika dan laporkan hasil cek yang sebenarnya.
+```
+
+| Jenis | Isi |
+| --- | --- |
+| Diubah | `3JS skill` → `threejs-skills` sesuai daftar agen dan deskripsi paket Three.js lokal. |
+| Ditambah | Indeks lokal menyediakan dua metode untuk game dan animasi pukulan lewat skill induk. Kriteria selesai dan uji bermain mengikuti permintaan. |
+
+Mau saya jalankan prompt ini di sesi ini?
+
+## Example 5: no skill named
+
+The working directory holds a Three.js WebGL scene, and the host exposes the Three.js specialists
+directly. The user names no skill.
+
+### Raw prompt
+
+```text
+Buatkan bangunan toko roti di scene Three.js yang sudah ada, bentuknya dibuat dari kode.
+```
+
+### Output
+
+```text
+Buatkan bangunan toko roti di scene Three.js yang sudah ada, bentuknya dibuat dari kode.
+
+skill dipilih:
+- threejs-procedural-architecture untuk membentuk bangunan dari kode.
+
+selesai jika:
+- Bangunan toko roti muncul di scene yang sudah ada dan bentuknya dibuat dari kode.
+
+verifikasi:
+- Jalankan scene, lihat bangunannya, cocokkan hasil dengan selesai jika dan laporkan hasil cek yang sebenarnya.
+```
+
+| Jenis | Isi |
+| --- | --- |
+| Ditambah | `threejs-procedural-architecture` karena Anda meminta bangunan dari kode. Tidak ada skill material: Anda tidak meminta detail permukaan. |
+
+Mau saya jalankan prompt ini di sesi ini?
+
+## Example 6: a skill that is missing and one that is ambiguous
+
+The agent has Andino Workflow but no Superpowers. Two installed skills, `excalidraw` and
+`mermaid-diagrams`, both describe sketching diagrams. The web lookup sends "Superpowers
+brainstorming skill" and opens the owner's repository.
+
+### Raw prompt
+
+```text
+Pakai branstorming dari Superpowers untuk gali ide aplikasi, lalu gunakan skill sketsa untuk diagramnya.
+```
+
+### Output
+
+```text
+Pakai brainstorming dari Superpowers untuk gali ide aplikasi, lalu gunakan skill sketsa untuk diagramnya.
+```
+
+| Jenis | Isi |
+| --- | --- |
+| Diubah | `branstorming` → `brainstorming`, sesuai `SKILL.md` di repositori Superpowers. |
+| Belum terpasang | `brainstorming` dari Superpowers, belum terpasang di agen ini: https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md. Pasang dulu sebelum prompt dijalankan. |
+
+Pertanyaan:
+1. "skill sketsa" maksudnya `excalidraw` atau `mermaid-diagrams`?
+
+Mau saya jalankan prompt ini di sesi ini setelah Anda menjawab?
+
 ## Why each choice
 
 - Example 1 keeps `andino-planning`, `andino-plan-execution` and `andino-delegation` in the
@@ -148,6 +239,10 @@ Want me to run this prompt in this session?
 - Its added blocks come only from the user's words ("konsep dan market tetap sama", "tanpa
   regresi"), files the run read and the host block. Nothing names a framework for the new site.
 - Example 2 adds nothing it would have to guess and asks three questions, the first carrying a guess
-  from the project.
+  from the project. It selects no skill: which design skill fits depends on the answers.
+- Example 4 corrects the spoken name and picks two methods for two stated needs.
+- Example 5 adds one skill for the one need the request states.
+- Example 6 keeps the provider the user named although Andino has its own brainstorming, and asks
+  instead of picking between two equal candidates.
 - Example 3 keeps the template labels and puts the additions in the template's own slots; it names
   where the code and tests are, not what is wrong in them.
