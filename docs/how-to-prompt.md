@@ -80,6 +80,7 @@ A prompt may use these labels in any order, language or spelling (`skill:`, `mod
   - UI, copy or code comments that read as AI-made: `antislop` and the matching sub-skill
   - A logo or brand identity: `logo-design`
   - Thesis or academic research: `skripsi-skill`
+  - Academic presentation slides: `academic-pptx`
   - Writing or polishing long-form prose: `natural-writing`
   - Fragile code with repeated regressions: `ai-codebase-rescue`
   - Decisions that are costly to reverse: `council`

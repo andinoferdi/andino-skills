@@ -253,6 +253,8 @@ DOMAIN_HINTS = (
                         "en": "  - A logo or brand identity: `logo-design`"}),
     (("skripsi-skill",), {"id": "  - Skripsi atau riset akademik: `skripsi-skill`",
                           "en": "  - Thesis or academic research: `skripsi-skill`"}),
+    (("academic-pptx",), {"id": "  - Slide presentasi akademik: `academic-pptx`",
+                          "en": "  - Academic presentation slides: `academic-pptx`"}),
     (("natural-writing",), {"id": "  - Menulis atau memoles tulisan panjang: `natural-writing`",
                             "en": "  - Writing or polishing long-form prose: `natural-writing`"}),
     (("ai-codebase-rescue",), {"id": "  - Kode rapuh dengan regresi berulang: `ai-codebase-rescue`",

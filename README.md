@@ -235,6 +235,7 @@ nothing. Install only what your tasks need.
 | UI and design | [Taste Skill](https://www.tasteskill.dev/), [Impeccable](https://github.com/pbakaus/impeccable), [AI Website Cloner](https://github.com/JCodesMore/ai-website-cloner-template), [Anti-Slop](https://github.com/miqdadbadjuber/anti-slop) |
 | Leaner code and large codebases | [Ponytail](https://github.com/DietrichGebert/ponytail), [Graphify](https://graphify.com/) |
 | Marketing and branding | [LinkedIn Skills](https://github.com/sergebulaev/linkedin-skills), [Marketing Skills](https://github.com/coreyhaines31/marketingskills), [Logo Design Skill](https://github.com/kaankiziltug/logo-design-skill) |
+| Academic presentations | [Academic PPTX](https://github.com/gabberflast/academic-pptx-skill) |
 | Reading web and social links | [Agent-Reach](https://github.com/Panniantong/Agent-Reach) |
 | Shorter shell output | [RTK](https://github.com/rtk-ai/rtk) |
 | Reverse engineering | [REA](https://github.com/morluto/rea) |
