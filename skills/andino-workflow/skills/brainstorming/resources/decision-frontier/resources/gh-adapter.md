@@ -37,7 +37,7 @@ Migrate monolith session storage to distributed Redis cluster with <5ms p99 late
 
 ## Notes
 - **Domain**: Authentication and Session Lifecycle
-- **Skills to consult**: `andino-brainstorming`, `andino-decision-interview`, `andino-planning`
+- **Skills to consult**: `andino-brainstorming`, `andino-planning`
 - **Standing preferences**: Zero schema modifications to production database during peak hours.
 
 ## Decisions so far

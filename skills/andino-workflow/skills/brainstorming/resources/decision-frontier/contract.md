@@ -16,7 +16,7 @@ Map uncertain, consequential multi-session technical initiatives into sharp deci
   - Asynchronous research (AFK) and human decisions (HITL) must unblock each other before coding.
 - **Do NOT use when**:
   - Single-session open exploration with no destination (use `andino-brainstorming`).
-  - Missing single user requirement on a chosen path (use `andino-decision-interview`).
+  - Missing single user requirement on a chosen path (use `andino-brainstorming`).
   - Implementation tasks are already clear and unblocked (use `andino-planning`).
   - Routine bugfix or mechanical edit (use `andino-tdd` or `andino-debugging`).
 
@@ -25,7 +25,7 @@ Map uncertain, consequential multi-session technical initiatives into sharp deci
 A decision map is an epistemic engine for reducing uncertainty. It does not produce production code:
 1. **Zero Production Mutation**: Decision mapping creates or edits only map/ticket artifacts (`map.md`).
 2. **Disposable Spikes Only**: `prototype` tickets yield throwaway code to test assumptions, never mergeable features.
-3. **Epistemic Convergence**: When fog collapses, hand off to `andino-planning`. The map never implements itself.
+3. **Epistemic Convergence**: After all tickets and open questions are resolved, return for design confirmation before authorized planning. The map never implements itself.
 
 ## Two Operational Modes
 
@@ -33,15 +33,15 @@ A decision map is an epistemic engine for reducing uncertainty. It does not prod
 1. **Define Anchor**: Name the 1-2 line `Destination`, `Notes` (domain, standing constraints), and explicit `Out of scope`.
 2. **Draft Frontier Tickets (Pass 1)**: Draft immediate unblocked tickets with IDs. Do not pre-slice deep downstream trees; keep unshaped uncertainty in `Fog of War` (`Not yet specified`).
 3. **Wire Dependencies (Pass 2)**: Link `blocked_by` relationships after all IDs exist. Max 3-5 active frontier tickets.
-4. **Dispatch Research**: Launch parallel AFK subagents (`primary-source-research`) in isolated branches (`research/<slug>`).
+4. **Research**: Inspect facts inline. Delegate independent research only through `andino-delegation` with explicit approval.
 
 ### Mode 2: Work Through the Map (Session Progression)
 1. **Scan Index**: Read the low-resolution index in `map.md`; never dump full ticket bodies into context at once.
 2. **Claim One Ticket**: Select the user-designated or next unblocked frontier ticket; mark status `CLAIMED`.
 3. **Execute by Protocol**:
    - `research` (AFK): Collect verified empirical facts/logs; cite primary sources.
-   - `interview` (HITL / *alias: grilling*): Settle human choice via `andino-decision-interview`.
-   - `prototype` (HITL): Construct disposable spike via `andino-design-prototype`.
+   - `interview` (HITL / *alias: grilling*): Settle human choice via `andino-brainstorming`.
+   - `prototype` (HITL): Run an authorized [throwaway probe](../feasibility-probe/guide.md).
    - `task` (HITL/AFK): Complete concrete prerequisite setup.
 4. **Record Resolution**: Record 1-sentence verdict, verified evidence, and design implications in `Decisions so far`.
 5. **Advance Frontier**: Unblock dependent tickets, graduate newly clear fog, and mark out-of-scope boundaries.
@@ -81,7 +81,13 @@ tickets = {
 }
 resolved = {k for k, v in tickets.items() if v["status"] == "RESOLVED"}
 frontier = sorted(k for k, v in tickets.items() if v["status"] == "OPEN" and all(b in resolved for b in v["blocked_by"]))
-result = {"frontier": frontier, "decisions_count": len(resolved), "is_converged": len(frontier) == 0}
+def converged(tickets, remaining_questions):
+    return not remaining_questions and all(t["status"] == "RESOLVED" for t in tickets.values())
+
+assert not converged({"A": {"status": "BLOCKED"}}, [])
+assert not converged({"A": tickets["TKT-001"]}, ["cutover"])
+assert converged({"A": tickets["TKT-001"]}, [])
+result = {"frontier": frontier, "decisions_count": len(resolved), "is_converged": converged(tickets, [])}
 print(json.dumps(result, sort_keys=True))
 ```
 
