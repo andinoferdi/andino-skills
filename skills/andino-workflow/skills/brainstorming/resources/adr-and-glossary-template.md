@@ -1,14 +1,14 @@
 # Design document, ADR and glossary formats
 
 Internal resource for `andino-brainstorming`. Read the section you are about to write: the design
-document after the user picked an approach, an ADR after a decision that passes the ADR test was
-confirmed, a glossary entry when a term is resolved.
+document for architectural changes, an ADR after a qualifying decision is confirmed,
+or a glossary entry when a term is resolved. Check writing permissions first.
 
 ## Design document
 
-Write it for a capable builder who cannot talk to the user. A Bounded change covers the same
-headings in a line or two each, or in chat; an Architectural design fills every section. Put it at
-the project's spec location, or `docs/specs/YYYY-MM-DD-<topic>-design.md`.
+For a bounded change use the short chat design in the [main guide](../GUIDE.md#output).
+Write a full design for a builder without the chat history. Use the project's spec location
+or, where permitted, `docs/specs/YYYY-MM-DD-<topic>-design.md`.
 
 ```markdown
 # <Topic> design
@@ -16,7 +16,8 @@ the project's spec location, or `docs/specs/YYYY-MM-DD-<topic>-design.md`.
 Status: draft for the user's approval. Date: YYYY-MM-DD.
 
 ## Intent
-Who it is for, what they will do differently, and why now, in the user's words.
+Who it is for, what they will do differently, why now and how to recognize success.
+Use the user's words for their intent. Label proposed measures as yours.
 
 ## Scope
 - Goals: what this must achieve.
@@ -27,7 +28,8 @@ Who it is for, what they will do differently, and why now, in the user's words.
 The binding limits: people, budget, deadlines, platforms, recorded decisions (link the ADRs).
 
 ## Approaches considered
-The two or three ways considered, what each trades off, which one was chosen and why.
+Compare the viable options against the same constraints. Explain the choice and what
+would overturn it. If only one fits, name the constraint that ruled the others out.
 
 ## Design
 Behaviour, the affected areas (files, routes, tables), component boundaries and what happens on

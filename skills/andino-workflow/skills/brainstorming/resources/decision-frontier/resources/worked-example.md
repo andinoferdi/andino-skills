@@ -23,7 +23,7 @@ Last Updated: 2026-11-01
 
 ## Notes
 - **Domain**: Authentication, Token Lifecycle, Infrastructure
-- **Skills to Consult**: `andino-brainstorming`, `andino-decision-interview`, `andino-primary-source-research`
+- **Skills to Consult**: `andino-brainstorming`, `search-first`
 - **Standing Preferences**: Must run in current Kubernetes clusters; zero proprietary cloud vendor locks.
 
 ## Decisions So Far
@@ -36,14 +36,14 @@ Last Updated: 2026-11-01
 - **Status**: `OPEN`
 - **Blocked By**: None
 - **Question**: Which engine maintains <2ms p99 latency at 50,000 concurrent websocket connections under 2GB RAM?
-- **Assigned Execution**: AFK Subagent (`primary-source-research`) in isolated branch `research/session-bench`.
+- **Assigned Execution**: Inline review of the existing benchmark log.
 
 ### TKT-002: Settle Session Inactivity Timeout and Concurrent Device Limit
 - **Type**: `interview`
 - **Status**: `OPEN`
 - **Blocked By**: None
 - **Question**: What are the strict security requirements for idle timeout and max devices per user?
-- **Assigned Execution**: HITL (`decision-interview`) with product security lead.
+- **Assigned Execution**: Interview with the product security lead.
 
 ## Fog of War (Not Yet Specified)
 - [ ] *Dual-writing vs. batch sync cutover strategy*: Blocked until engine performance and replication lag are known.
@@ -56,19 +56,24 @@ Last Updated: 2026-11-01
 
 ---
 
-### Step 2: Autonomous Parallel Research (AFK Execution)
-The agent dispatches an autonomous subagent to investigate `TKT-001`:
-1. Subagent spins up a localized Docker compose spike in branch `research/session-bench`.
-2. Subagent executes a 10,000 QPS benchmark and collects latency logs.
-3. Subagent returns verified findings:
+### Step 2: Check existing evidence
+
+The primary agent inspects the benchmark log for `TKT-001` inline. These are illustrative
+figures for the example, not measurements to reuse on another project.
+
+1. Check the run used 50,000 concurrent connections at 10,000 requests per second.
+2. Compare latency and memory against both limits.
+3. In this example the log shows:
    - Redis Sentinel: p99 read 1.2ms, write 1.8ms, memory footprint 420MB.
-   - Dragonfly: p99 read 1.1ms, write 1.6ms, memory footprint 780MB, but cluster failover API is experimental in current Helm chart.
-4. Resolution: Adopt Redis Sentinel. Primary citation: `docs/benchmarks/2026-11-01-redis-bench.log`.
+   - Dragonfly: p99 read 1.1ms, write 1.6ms, memory footprint 780MB.
+4. Record Redis Sentinel for its lower memory use within the latency target.
+   Evidence in this example: `docs/benchmarks/2026-11-01-redis-bench.log`.
+   If the log lacks concurrency data, keep the ticket open.
 
 ---
 
 ### Step 3: Human-in-the-Loop Clarification (HITL Execution)
-The agent invokes `andino-decision-interview` to resolve `TKT-002`:
+The agent invokes `andino-brainstorming` to resolve `TKT-002`:
 - **Agent Question**: *"Security policies allow either 15-minute strict timeout or 30-minute sliding window. For concurrent devices, standard is 5 devices. What should we enforce?"*
 - **User Answer**: *"Use 30-minute sliding window, absolute hard cutoff at 12 hours, and allow up to 5 concurrent devices."*
 - **Resolution**: Stored in DEC-002.
@@ -84,11 +89,11 @@ With TKT-001 and TKT-002 closed, the agent updates `map.md`:
 ---
 
 ### Step 5: Convergence & Handoff
-Once all frontier tickets reach `RESOLVED` and the `## Fog of War` is empty:
+After resolving TKT-003 and TKT-004, once all in-scope tickets reach `RESOLVED` and the `## Fog of War` is empty:
 1. Status transitions to `CONVERGED`.
-2. The agent hands off directly to `andino-planning` to author the implementation tasks:
+2. After design confirmation and authorization, the agent hands off to `andino-planning` to author the implementation tasks:
    ```
-   "Decision map converged with 5 recorded decisions. Handing off to andino-planning to create execution plan at docs/exec-plans/active/distributed-session-store.md."
+   "Decision map converged with 4 recorded decisions. Handing off to andino-planning to create execution plan at docs/exec-plans/active/distributed-session-store.md."
    ```
 
 ---

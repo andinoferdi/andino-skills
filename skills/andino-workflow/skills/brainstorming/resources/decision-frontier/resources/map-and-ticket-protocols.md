@@ -31,7 +31,7 @@ Last Updated: YYYY-MM-DD
 ## Notes
 - **Domain Context**: <Key architectural boundaries or existing constraints>
 - **Guiding Principles**: <Standing preferences or non-negotiables for this effort>
-- **Associated Skills**: `andino-brainstorming`, `andino-decision-interview`, `andino-planning`
+- **Associated Skills**: `andino-brainstorming`, `andino-planning`
 
 ## Decisions So Far
 <!-- High-density chronological ledger. Exactly one line per closed decision. -->
@@ -46,7 +46,7 @@ Last Updated: YYYY-MM-DD
 - **Blocked By**: `TKT-001` (or `None`)
 - **Question**: What exact unknown must be resolved to unblock the next decision?
 - **Acceptance Criterion**: What concrete evidence constitutes a definitive answer?
-- **Assigned Execution**: AFK Subagent (`primary-source-research`) | HITL (`decision-interview`)
+- **Assigned Execution**: Inline research | User interview
 
 ## Fog of War (Not Yet Specified)
 <!-- In-scope uncertainty that cannot yet be sharply ticketed until upstream tickets resolve. -->
@@ -65,20 +65,20 @@ Last Updated: YYYY-MM-DD
 
 Every ticket must be classified under exactly one of four types:
 
-### 1. `research` (AFK Subagent Investigation)
+### 1. `research` (Evidence gathering)
 - **Role**: Collects concrete empirical facts from source code, documentation, benchmarks, or ecosystem packages without human intervention.
-- **Agent Mode**: Asynchronous Subagent (AFK) using `primary-source-research`.
+- **Agent Mode**: Inspect inline. Use `andino-delegation` and explicit approval for any independent agent.
 - **Branch Isolation**: When code inspection requires running spikes, execute in a disposable git branch (`research/<slug>`) or isolated worktree.
-- **Floor Invariant**: Drowsy summaries without code line citations or reproduction benchmarks are rejected. Must cite primary evidence.
+- **Floor Invariant**: Cite primary evidence, such as source lines or reproducible benchmarks.
 
 ### 2. `interview` (HITL Guided Clarification) — *Alias: `grilling`*
 - **Role**: Resolves human preference, product trade-offs, risk tolerance, or organizational boundaries that cannot be determined by code inspection.
-- **Agent Mode**: Human-in-the-Loop (HITL) using `andino-decision-interview`.
+- **Agent Mode**: Human-in-the-Loop (HITL) using `andino-brainstorming`.
 - **Intake Discipline**: Present at most one focused question at a time with a proposed default and explicit trade-off impact.
 
 ### 3. `prototype` (HITL Throwaway Spike)
 - **Role**: Creates a disposable code, layout, or query spike to test feasibility, performance, or developer ergonomics.
-- **Agent Mode**: Isolated spike using `andino-design-prototype`.
+- **Agent Mode**: Authorized isolated feasibility probe.
 - **Floor Invariant**: Code written during a prototype ticket is **strictly throwaway**. Merging prototype code into production branches during a decision mapping session is an absolute violation.
 
 ### 4. `task` (HITL/AFK Prerequisite Action)
@@ -97,7 +97,7 @@ id: TKT-003
 title: Evaluate Redis Cluster vs. DynamoDB for Session Store
 type: research
 status: RESOLVED
-claimant: claude-subagent-1
+claimant: primary-agent
 blocked_by: [TKT-001]
 resolved_at: 2026-11-01
 ---
@@ -149,5 +149,5 @@ A ticket is on the **Frontier** (ready for claiming) if and only if:
 
 1. **Max Active Frontier**: Never keep more than 5 unblocked tickets open simultaneously. If more than 5 emerge, move the lower-priority ones into `Fog of War`.
 2. **Anti-Pre-slicing Guard**: Never create tickets more than two levels deep from the active frontier. Remote downstream details must remain in `Fog of War` until upstream decisions lock.
-3. **Session Claiming Limit**: Never claim and resolve more than ONE ticket per interactive user turn (except for parallel autonomous research sweeps).
-4. **Handoff Convergence**: When `Fog of War` is empty and all active frontier tickets are resolved, the decision map is **CONVERGED**. Promptly execute handoff to `andino-planning` or `andino-specification`.
+3. **Session Claiming Limit**: Never claim and resolve more than ONE ticket per interactive user turn (except for approved independent research).
+4. **Handoff Convergence**: When `Fog of War` is empty and every in-scope ticket is resolved, the decision map is **CONVERGED**. Confirm the design before authorized planning.
