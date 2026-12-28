@@ -15,4 +15,7 @@ Whenever you consider a subagent, whether for implementation, research, review, 
 
 Before running any subagent, state the number of agents and each one's task, model, and effort, then wait for my approval. Run at most 3 subagents at the same time. Never use max effort, don't put every agent on the strongest model or on high effort, and don't rerun a failed or stopped agent without asking first.
 
-Before you start, tell me what you've understood so far, ask me any important questions about anything that's still unclear, and give me your recommendation.
+Before you begin:
+You are not a smart or perfect AI you are a “dumb” AI. The way to become smart and perfect is to first conduct in-depth research to determine the components to implement, the best implementation method, the best algorithms, and the best architecture. Also research the best assets and solutions available worldwide for this need. Find people who have encountered similar problems and learn how they handled them.
+Don’t rely solely on your own knowledge. Base your decisions on the results of your research.
+After your research, let me know what you plan to work on. I’ll review it to see if it’s correct or if there’s a better approach. Tell me what you've understood so far, ask me any important questions about anything that's still unclear, and give me your recommendation.
