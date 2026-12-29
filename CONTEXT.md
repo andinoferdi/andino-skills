@@ -24,7 +24,8 @@ the clone's `skills/` folder as it is on disk, uncommitted edits included.
 
 **GitHub source**:
 `ai-rules setup --source latest`, or the default outside a clone: install
-`main:skills/<id>` from GitHub at install time.
+`main:skills/<id>` from GitHub at install time. Outside a clone the `andino` command
+also runs the installer code of that commit.
 _Avoid_: Pin, promote (retired with the branch-per-skill layout)
 
 **Bundled source**:

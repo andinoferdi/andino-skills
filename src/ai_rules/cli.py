@@ -43,6 +43,8 @@ def main(argv: list[str] | None = None) -> int:
     except KeyboardInterrupt:
         print("setup interrupted; completed changes and backups are retained. Rerun setup to inspect remaining targets.", file=sys.stderr)
         return 130
+    except ModuleNotFoundError:
+        raise  # the launcher names the command that installs it
     except Exception as exc:  # pragma: no cover - CLI boundary
         print(f"ai-rules: {exc}", file=sys.stderr)
         return 2

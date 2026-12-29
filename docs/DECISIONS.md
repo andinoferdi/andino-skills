@@ -1,5 +1,18 @@
 # Decisions
 
+- 2026-12-29: Outside a clone, `andino` runs the installer code of GitHub `main` and reads skills from
+  that same commit ("Bangun sekarang"). It keeps a bare copy in `~/.ai-rules/origin.git`, so later
+  runs fetch only changes instead of 95 MB. Offline it uses that copy and says so;
+  `AI_RULES_SOURCE_COMMIT` goes back to an earlier commit. The owner accepted that whatever reaches
+  `main` runs on users' machines at their next setup.
+
+- 2026-12-29: `git pull` and `andino setup` are enough to update ("Keduanya"). The README installs
+  with `pip install -e .`, and the `andino` command runs the installer code of the clone it is used
+  in, whichever copy is installed (`src/ai_rules/launcher.py`). Before, `pip install .` froze the
+  installer: setup read new skills with old code, still reported success, left out 149 Three.js
+  entries and put an older agent-defaults block back. Setup never runs pip itself. A release binary
+  keeps its own code. A reinstall is still needed for a new Python dependency or a moved clone.
+
 - 2026-12-29: Two strict rules lead Layer 1, `andino-workflow` and `search-first`, so the owner no
   longer pastes them into prompts. Full effort: a usage limit that is running low never shrinks the
   work; it continues in a next session. Research before building: anything beyond a small edit

@@ -20,13 +20,14 @@ kind of document lives is in [docs/agents/domain.md](docs/agents/domain.md).
 
 1. Edit `skills/<id>/` on a branch from `origin/main`.
 2. Try it: run `ai-rules setup` from the clone. Inside a clone setup reads
-   `skills/` from disk (uncommitted edits included) and prints
-   `Skill source: local folder ...`.
+   `skills/` and the installer code from disk (uncommitted edits included) and
+   prints `Skill source: local folder ...`.
 3. Update the tests or data the change affects (counts, inventories,
    allow-lists, evals) in the same commit, then run
    `python scripts/ci_checks.py --group skills`.
 4. Open a PR to `main`. Merging it is the release: `ai-rules setup` outside a
-   clone installs `main:skills/<id>` from GitHub.
+   clone runs the installer code of GitHub `main` and installs `main:skills/<id>`
+   from the same commit. A broken merge reaches every user at their next setup.
 
 Changes to the installer, validators or tests use the same branch-and-PR flow.
 `main` accepts changes only through a PR with green CI.
@@ -58,5 +59,5 @@ Follow [docs/specs/changing-skills.md](docs/specs/changing-skills.md) in one PR.
   installer files change, plus nightly, on manual dispatch and on release.
 - `python scripts/ci_checks.py` runs both. The full run takes about 13 minutes.
 - To install a pushed branch before it is merged, run setup outside a clone with
-  `AI_RULES_SOURCE_BRANCH=<branch>` set.
+  `AI_RULES_SOURCE_BRANCH=<branch>` set; the installer code comes from that branch too.
 - What CI proves and what it cannot: [docs/ci-coverage.md](docs/ci-coverage.md).
