@@ -6,12 +6,13 @@ for every probe.
 
 ## Testing that a control holds
 
-A control is proven when the protected effect does not run for the abuse case, not when the
-handler returns an error. Replace the effect with a recording fake at the seam the code already
+Identify the forbidden effect precisely. For a read, a scoped lookup can be necessary to
+decide access. Assert that no unauthorized data is returned, no unscoped lookup runs and no
+later action is dispatched. For a denied mutation, the protected write must never run. Replace the effect with a recording fake at the seam the code already
 has (an injected function, a module attribute the tests patch, a fake client) and drive the
 case through the normal entry point. Assert three things: the denied call returns the project's
 standard refusal, the fake recorded nothing, and the legitimate call still reaches the fake with
-the expected arguments. Run the abuse test before the guard exists and keep its failing output.
+the expected arguments. Record the failing assertion before the fix, with sensitive values removed.
 
 ```python
 import shutil
@@ -70,8 +71,15 @@ effect.
 Check authentication and per-action authorization for the specific tenant and object on every
 entry point, including batch handlers, downloads and workers. Scope the lookup or mutation by
 authorized tenant and resource together. Derive the tenant from the session, never from a
-client-supplied field. Role rules come from the project's own docs; when a new action has no
-documented role, decide it, write the decision in the reply and test it.
+client-supplied field. Trace the permission to a project rule or an explicit owner decision. If it is missing or
+contradictory, keep the new privilege disabled and ask which actors may perform this action
+on which objects. Never infer approval rights from edit rights.
+
+Enforce field permissions in both directions. Bind only explicitly writable fields for this
+action. Construct the update from those parsed values. Derive ownership and tenant from
+trusted state. Reject unexpected fields according to the API contract and test a valid change
+combined with a protected field. Ensure prohibited values cannot reach storage or a job, and
+read responses contain only fields this caller may see.
 
 Abuse cases: same-tenant access by the right role (allowed), the same action by a lower role,
 an authenticated cross-tenant request, an unauthenticated request. Inspect response fields
@@ -79,10 +87,15 @@ and side effects, not only the status.
 
 Use an appropriate Argon2, scrypt or bcrypt work factor for passwords. Keep browser session
 cookies HttpOnly and Secure with bounded expiry, and verify SameSite and CSRF behavior for the
-actual login and write flows. Check relevant response headers, including CSP and HSTS where
+actual login and write flows. Renew the session identifier at login and privilege changes.
+Check that the old session is refused after rotation and logout. Missing required session
+configuration must prevent startup or disable the affected flow. Check CSP and HSTS where
 applicable, and allowlist CORS origins for credentialed requests. CORS controls browser
 response access. Enforce authorization and CSRF protections separately. Use a shared
-rate-limit store across replicas and test limits across instances.
+rate-limit store across replicas. Choose an identity appropriate to the action. Behind a
+proxy, use only client identity established by the configured trusted ingress. Test that two
+independent clients do not share one allowance and that the same client remains limited
+across instances. If the deployed proxy chain is unknown, report that limit.
 
 ## Outbound requests
 
@@ -90,9 +103,8 @@ For user-influenced destinations, allowlist the HTTPS scheme, host and port wher
 allows it, reject credentials in the URL and disable redirects (or re-validate every hop).
 Resolve all A and AAAA records and reject the request when any answer is nonpublic or reserved:
 loopback, private, link-local and cloud metadata (`169.254.169.254`, `fd00:ec2::254`),
-unspecified, multicast, unique-local, and IPv4-mapped IPv6 forms of these. Parse addresses with
-the language's IP library (`ipaddress.ip_address(...).is_global` in Python), never by string
-prefix. DNS can change between validation and connection: pin the validated address or enforce
+unspecified, multicast, unique-local, and IPv4-mapped IPv6 forms of these. Use the language's IP parser and an explicit destination policy. A single address
+classification flag does not establish that a destination is allowed. DNS can change between validation and connection: pin the validated address or enforce
 the destination at the transport or egress proxy for exposed fetchers, and name the remaining
 gap in the reply when you cannot. Bound timeouts and the bytes read, and return a generic error
 instead of exception text, since the response body travels back to the caller.
@@ -134,7 +146,9 @@ scripts blocked before the first install. Inspect exact source and version, appr
 required scripts through native policy, then verify a clean frozen install. Review maintainer,
 release, provenance, signature, transitive and lookalike-package risks.
 
-Audit the committed lockfile with the native tool. Triage known advisories by reachability
+Audit the committed lockfile with the native tool when authorized. Verify that it processed
+the intended packages. Distinguish an unavailable advisory source or zero analyzed packages
+from a completed scan with no matching advisories. Triage known advisories by reachability
 through runtime, build, test or deploy, and fix availability. Review changes and test upgrades
 before accepting them. Record reason and review date for deferrals. Avoid automatic force-fixes
 and blanket script approval. An audit result covers known advisories only.
@@ -164,8 +178,7 @@ call and no result reaches the model or client.
 
 ## Worked finding
 
-The tenant invoice download finding that used to live here is now part of the
-[worked example](worked-example.md), with a build and a review run end to end.
+See the [worked example](worked-example.md) for an account export and invitation review.
 
 Provenance: independently worded adaptation of the Addy Osmani snapshot identified in the
 owning GUIDE.md, with review additions described there; MIT notices at
