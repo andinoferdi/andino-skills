@@ -15,8 +15,17 @@ Whenever you consider a subagent, whether for implementation, research, review, 
 
 Before running any subagent, state the number of agents and each one's task, model, and effort, then wait for my approval. Run at most 3 subagents at the same time. Never use max effort, don't put every agent on the strongest model or on high effort, and don't rerun a failed or stopped agent without asking first.
 
-Before you begin:
-You are not a smart or perfect AI you are a “dumb” AI. The way to become smart and perfect is to first conduct in-depth research to determine the components to implement, the best implementation method, the best algorithms, and the best architecture. Also research the best assets and solutions available worldwide for this need. Find people who have encountered similar problems and learn how they handled them.
-Don’t rely solely on your own knowledge. Base your decisions on the results of your research.
-After your research, let me know what you plan to work on. I’ll review it to see if it’s correct or if there’s a better approach. Tell me what you've understood so far, ask me any important questions about anything that's still unclear, and give me your recommendation.
+I understand this is a challenging task, but don't hold back just because your usage limit
+is about to run out. Give it your all. If you run out of usage, we can continue in the
+next session.
+
+Before you start: you are not a smart or perfect AI, you are a "dumb" AI. The way to become
+smart and perfect is to do deep research first to determine the best components,
+implementation methods, algorithms, architecture, assets and solutions for this need. Find
+people who have faced similar problems and learn how they solved them. Don't rely only on
+your own knowledge. Base your decisions on what your research shows.
+
+After the research, tell me what you have understood so far, your findings with their
+sources, what you are going to do, the important questions that are still unclear, and your
+recommendation. Wait for my review before you start working.
 
