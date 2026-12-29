@@ -1,7 +1,7 @@
 # Worked planning examples
 
-Synthetic scenarios. Paths, signatures and commands are scenario inputs; a real plan takes them
-from the repository it inspected. Every check below is planned, not run.
+Synthetic scenarios. Paths, signatures, commands and rehearsal results are scenario inputs; a real
+plan takes them from the repository it inspected and the runs it made.
 
 ## STANDARD: a booking command with a price rule and one unknown
 
@@ -9,8 +9,8 @@ from the repository it inspected. Every check below is planned, not run.
 int` with an argparse `list` subcommand; `rooms/store.py::load(path) -> list[Booking]` and
 `save(path, bookings)`; `rooms/models.py::Booking(room, day, start, end)` with `datetime.date`
 and `datetime.time` fields; `tests/support.py::run(args) -> (code, out, err)`. Tests use
-`unittest`; the README command is `python -m unittest -v` from the repository root, 6 tests,
-all passing. `rooms/timeutil.py::minutes(a, b)` returns `abs` minutes between two times.
+`unittest`; the README commands are `python -m unittest -v` and `python tools/lint.py`, from the
+repository root. `rooms/timeutil.py::minutes(a, b)` returns `abs` minutes between two times.
 
 The accepted spec, `docs/specs/booking.md`:
 
@@ -25,8 +25,10 @@ The accepted spec, `docs/specs/booking.md`:
 - Constraints: standard library only; existing booking files must still load.
 
 Gate 1 finds the trap: `minutes()` is absolute, so an end before the start would look like a
-valid booking. Gate 2 records two gaps (end before start; what "first 60 minutes" means when a
-day's earlier booking was 45 minutes) and turns B4 into D1.
+valid booking. It also records that the lint script already reports one old warning.
+Gate 2 records two gaps (end before start; what "first 60 minutes" means when a day's earlier
+booking was 45 minutes) and turns B4 into D1. Gate 6 corrects one line: the first draft expected
+`price(90, 15)` to be 20000, and the rehearsal showed 30000 (75 paid minutes start 3 blocks).
 
 ````markdown
 # Room booking implementation plan
@@ -54,6 +56,12 @@ Members book study rooms from the CLI, see the price, and cannot double-book a r
   minutes leave 15 free minutes.
 - Started 30 minutes are counted on the paid minutes after the free ones.
 
+## Baseline and traps
+- `python -m unittest -v`: OK. `python tools/lint.py`: one old warning in `rooms/store.py`; add
+  no new one.
+- `rooms/timeutil.py::minutes` is absolute: not for durations.
+- Rehearsed: T1-T3 on a copy, Python 3.10. Not rehearsed: T4 (waits for D1).
+
 ## Review Focus
 1. End equal to start: refused (decision 1). Test in T1.
 2. A booking that ends exactly when another starts: not an overlap. Test in T3.
@@ -64,7 +72,6 @@ Members book study rooms from the CLI, see the price, and cannot double-book a r
 ## File map
 - `rooms/pricing.py` (create): the price rule only.
 - `rooms/cli.py` (modify): `book` subcommand and its checks.
-- `tests/test_pricing.py` (create), `tests/test_cli.py` (modify).
 
 ## Execution Board
 | Task | Status | Readiness | Lane | Executor | Depends on | Files |
@@ -95,23 +102,21 @@ Executor: worker (Standard/`medium`)
 Files: Create `rooms/pricing.py`; Test `tests/test_pricing.py`
 Interfaces:
 - Produces: `price(minutes: int, free_left: int) -> int` in `rooms/pricing.py`.
-Acceptance: the spec rule in integers; values below.
 
 Change Specification:
 - `rooms/pricing.py` (proposed): `price` charges each started 30 minutes of
   `max(0, minutes - free_left)` at 10000. Started blocks in integers: `-(-paid // 30)`. No float.
 
 Steps:
-- [ ] 1. Write `tests/test_pricing.py`:
+- [ ] 1. Write `tests/test_pricing.py`, one test at a time through steps 2 to 4:
 
 ```python
 class PriceTest(unittest.TestCase):
-    def test_price_counts_started_half_hours(self):
+    def test_price_counts_started_half_hours(self):    # catches 30 // 30 + 1 and round()
         self.assertEqual(price(30, 0), 10000)
         self.assertEqual(price(31, 0), 20000)
-        self.assertEqual(price(90, 0), 30000)
 
-    def test_price_member_free_minutes(self):
+    def test_price_member_free_minutes(self):          # catches free minutes going negative
         self.assertEqual(price(60, 60), 0)
         self.assertEqual(price(90, 60), 10000)
         self.assertEqual(price(90, 15), 30000)   # 75 paid minutes -> 3 started blocks
@@ -121,7 +126,7 @@ class PriceTest(unittest.TestCase):
       return 0`. RED: `python -m unittest tests.test_pricing -v` from the repository root;
       expect `AssertionError: 0 != 10000` in `test_price_counts_started_half_hours`.
 - [ ] 3. Implement `price` per the Change Specification.
-- [ ] 4. GREEN: same command, 2 tests OK; then `python -m unittest -v`, 8 tests OK.
+- [ ] 4. GREEN: both tests pass; then `python -m unittest -v` and `python tools/lint.py`.
 
 Result / Evidence: Not run - planned checks only.
 
@@ -135,7 +140,6 @@ Executor: worker (Standard/`medium`)
 Files: Modify `rooms/cli.py` (`_cmd_book`); Test `tests/test_cli.py`
 Interfaces:
 - Consumes: `price(minutes, free_left)` (T2); `_cmd_book` (T1).
-Acceptance: overlap refused with the exact message and nothing saved; success prints the price.
 
 Change Specification:
 - `rooms/cli.py::_cmd_book`, order of checks: end after start (decision 1, exit 2); overlap in
@@ -143,8 +147,7 @@ Change Specification:
   overlap), print `Room <room> is taken <old.start>-<old.end>` to stderr and return 1 before
   `save`; then price with `free_left = max(0, 60 - minutes already booked by the member that
   day)`; save; print `Booked <room> <date> <start>-<end>: Rp <price with dots>`.
-- Do not use `timeutil.minutes` for durations: it is absolute. Use
-  `(end.hour * 60 + end.minute) - (start.hour * 60 + start.minute)`.
+- Duration: `(end.hour * 60 + end.minute) - (start.hour * 60 + start.minute)`.
 
 Steps:
 - [ ] 1. Add to `tests/test_cli.py`, using `support.run` and a temporary booking file:
@@ -156,7 +159,7 @@ def test_overlap_refused_nothing_saved(self):
     self.assertEqual((code, err.strip()), (1, "Room R1 is taken 09:00-10:00"))
     self.assertEqual(len(self.read_bookings()), 1)
 
-def test_touching_is_not_overlap(self):
+def test_touching_is_not_overlap(self):   # guard: catches <= in the overlap condition
     self.write_bookings([("R1", "2026-12-01", "09:00", "10:00", "M7")])
     code, out, err = run(["book", "R1", "2026-12-01", "10:00", "10:30", "--member", "M8"])
     self.assertEqual(code, 0)
@@ -170,7 +173,8 @@ def test_book_prints_price(self):
       `AssertionError: Tuples differ: (0, '') != (1, 'Room R1 is taken 09:00-10:00')` and
       `'Booked R1 2026-12-01 09:00-10:30' != 'Booked R1 2026-12-01 09:00-10:30: Rp 10.000'`.
 - [ ] 3. Change `_cmd_book` per the Change Specification.
-- [ ] 4. GREEN: same command OK; full suite OK. Then run
+- [ ] 4. GREEN: the three tests pass; then both project checks.
+- [ ] 5. End to end: run
       `python -m rooms.cli book R1 2026-12-01 09:00 10:30 --member M8 --data <temp copy>` and
       expect `Booked R1 2026-12-01 09:00-10:30: Rp 10.000`.
 
@@ -188,7 +192,6 @@ in the repository and T4's Change Specification names the success field and fail
 ## Risks
 | Risk | Effect | Covered by |
 | --- | --- | --- |
-| Absolute `minutes()` reused for durations | Reversed times accepted | T1 decision 1, T3 note |
 | Float price arithmetic | Off-by-one blocks | T2 integer rule and tests |
 
 ## NEXT ACTION
@@ -211,7 +214,9 @@ Blocked on IT: the SMS gateway's example reply (success and failure). SMS (B4) w
   everything else ships without it.
 Decisions to confirm: end time must be after start (else refused); free 60 minutes count across
   the member's bookings that day; started 30 minutes count after the free ones.
-Not done: nothing is built or tested yet.
+Worth knowing: there is no cancel command, so a mistaken booking blocks the room and uses the
+  member's free minutes until someone edits the file.
+Not done: nothing is built yet; the plan was rehearsed on a copy, except T4 (blocked).
 ```
 
 ## LITE: one file, one rule
@@ -230,18 +235,17 @@ Test: `run(["book", "R1", "2000-01-01", "09:00", "10:00", "--member", "M8"])` gi
 `(2, "", "Date 2000-01-01 is in the past\n")`; a booking for today is accepted.
 RED: `python -m unittest tests.test_cli -v` fails on the exit code (0 != 2).
 Change: compare `day < date.today()` before the overlap check.
-GREEN: same command OK; full suite OK.
+GREEN: the test passes; then `python -m unittest -v` and `python tools/lint.py`.
+Rehearsed on a copy, Python 3.10.
 NEXT ACTION: write the test and run it red.
 ````
 
 ## Anti-pattern: the plan that writes the code
 
 A plan for the booking spec whose T3 holds the whole `_cmd_book` function (forty lines of
-argparse wiring, file loading, loops and prints) and whose T2 holds the full `pricing.py`. It
-is three times longer than the code it describes. The overlap rule and the integer rounding are
-buried in the body, so a reviewer cannot see what was decided, and the first review comment
-makes the pasted body stale.
+argparse wiring, file loading, loops and prints), copied over from the rehearsal. The overlap rule
+is buried in the body, so a reviewer cannot see what was decided, and the first review comment
+makes the body stale.
 
-Fix: replace each body with the signature, the tests as code and the lines that decide
-something (the overlap condition, `-(-paid // 30)`, the order of checks and their messages).
-Then run the step scan: each step should still yield exactly one reasonable thing.
+Fix: replace the body with the signature, the tests as code and the lines that decide something
+(the overlap condition, the order of checks and their messages).
