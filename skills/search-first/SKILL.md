@@ -1,6 +1,6 @@
 ---
 name: search-first
-description: Use when reusable functionality, a dependency or integration choice, unfamiliar or version-sensitive APIs, maintenance decisions, documented alternatives or distinct external troubleshooting uncertainty need investigation; also for explicit technical or general factual research (official sources, news, regulation, markets, published claims) and source-grounded answers. Skip trivial edits, settled local answers, root-cause debugging alone and thesis writing.
+description: Use before designing, writing or fixing anything beyond a small edit, and when reusable functionality, a dependency or integration choice, unfamiliar or version-sensitive APIs, maintenance decisions, documented alternatives or distinct external troubleshooting uncertainty need investigation; also for explicit technical or general factual research (official sources, news, regulation, markets, published claims) and source-grounded answers. Skip trivial edits, settled local answers, root-cause debugging alone and thesis writing.
 ---
 
 # Search First
@@ -15,6 +15,32 @@ decision or answer, and what is still unknown.
 No orchestrator, search provider, paid API or MCP server is required. The host
 supplies the instruments and permissions; this skill supplies the method.
 
+## Strict rule: research before you build
+
+What the model remembers is a lead, not evidence: the strongest model can be outdated or wrong.
+This rule holds however sure you are, however standard the task looks, however complete the spec
+is and however little usage is left; only the user can lift it ("skip research").
+
+1. **Look for people who already solved it.** After the project's own code, search for earlier
+   implementations and open source code, official docs, issue threads and Stack Overflow, and
+   earlier studies for academic work. Ask of each: did it work, by which steps, and what went
+   wrong on the way. When the project already holds a working solution, that is the find: reuse
+   it and stop searching.
+2. **Open at least two of the pages found.** Use a web fetch tool or browser on the source,
+   README, answer or paper that settles the approach, before you report or write; a search
+   snippet does not count. Check a community fix against a second source or a local run, and
+   name any page that failed to open.
+3. **Decide from what you found.** Link the finding behind each main choice. Where you depart
+   from what worked for others, say why. When nothing was found, say where you looked.
+4. **Report, then wait.** Before anything is changed, tell the user what you understood, the
+   link of each page you opened and what it showed, what you will do, the questions that matter
+   and your recommendation, then stop for their review. An approved plan needs no second review,
+   and `just do it` removes only this pause: the research still happens and its pages go in the
+   final report.
+
+A small edit has one obvious result, such as a typo, a rename or a value the user gave. It needs
+neither the research nor the stop.
+
 ## When to use
 
 | Use for | Not for |
@@ -25,7 +51,7 @@ supplies the instruments and permissions; this skill supplies the method.
 | Explicit technical or general factual research: official behavior, news, regulation and policy, market or company facts, statistics, claims in papers or posts | Unknown bug causes (debugging owns them; only a distinct solution question comes here) |
 | A source-grounded answer whose claims must trace to owning sources | Thesis and academic writing (`skripsi-skill`); fragile-system stabilization (`ai-codebase-rescue`) |
 
-Keep the work proportional to the unresolved need.
+Keep the number of searches proportional to the unresolved need, never to the usage that is left.
 
 ## Ownership
 

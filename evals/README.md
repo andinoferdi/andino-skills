@@ -107,7 +107,8 @@ research, permission boundaries, standalone use and automatic Andino selection),
 the online-research cases through N, and four report and decision cases: general
 factual research with answer status (O), negative scope recorded as "not located
 within this boundary" (P), Adopt as the default with named stop conditions (Q) and
-the one-line skip record (R).
+the one-line skip record (R). Case S checks the strict rule: research and a report come
+before a build even when the prompt does not ask for them.
 The same capability runner materializes their fixtures and hides the oracle fields.
 Use `--case` to select a case; `--web-search` is opt-in for public documentation.
 Keep the offline case offline. Supply only Search First in the standalone catalog;

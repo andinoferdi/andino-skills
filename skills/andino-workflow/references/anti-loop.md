@@ -3,7 +3,9 @@
 These are behavioral guards unless the host exposes an enforceable control.
 Andino coordinates their application; the selected skill owns the complete method
 and required artifact. Bounded acquisition/transport must not erase decisions,
-assertions, citations, required resources or acceptance evidence.
+assertions, citations, required resources or acceptance evidence. The strict rules in
+[SKILL.md](../SKILL.md#strict-rules) come first: a guard stops waste, and a low usage limit is
+never a reason to drop scope, research or checks.
 
 | Guard | Observable trigger and action | Exit / limit |
 | --- | --- | --- |

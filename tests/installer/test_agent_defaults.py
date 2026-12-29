@@ -108,8 +108,30 @@ class AgentDefaultsTests(unittest.TestCase):
 
     def test_render_word_budget(self):
         from ai_rules.agent_defaults import render_block
-        for language, before in (("en", 1057), ("id", 966)):  # words of the block this replaced
-            self.assertLess(len(render_block(language, *self._full()).split()), before, language)
+        for language, limit in (("en", 1375), ("id", 1280)):  # the strict rules added about 350 and 305 words
+            self.assertLess(len(render_block(language, *self._full()).split()), limit, language)
+
+    def test_strict_rules_lead_every_variant(self):
+        from ai_rules.agent_defaults import render_block
+        rules = {
+            "en": ("## Strict rules", "**Full effort, whatever the limit.**", "**Research before you build.**",
+                   "**Report, then wait.**", "## Reading a task prompt"),
+            "id": ("## Aturan ketat", "**Usaha penuh, berapa pun sisa limit.**", "**Riset sebelum membuat.**",
+                   "**Lapor, lalu tunggu.**", "## Cara membaca prompt tugas"),
+        }
+        for language, phrases in rules.items():
+            for skills in (frozenset(), self._full()[0]):
+                block = render_block(language, skills, ())
+                positions = [block.index(phrase) for phrase in phrases]
+                self.assertEqual(sorted(positions), positions, language)
+
+    def test_no_line_undoes_the_strict_rules(self):
+        from ai_rules.agent_defaults import render_block
+        english, indonesian = (render_block(language, *self._full()) for language in ("en", "id"))
+        for gone in ("only when that need exists", "`just do it`, the default"):
+            self.assertNotIn(gone, english)
+        for gone in ("hanya saat kebutuhan itu ada", "`just do it`, perilaku bawaan"):
+            self.assertNotIn(gone, indonesian)
 
     def test_honesty_line_in_every_variant(self):
         from ai_rules.agent_defaults import render_block

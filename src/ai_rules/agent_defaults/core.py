@@ -54,6 +54,7 @@ def render_block(language: str, skills: frozenset[str], mcp_servers: tuple[str, 
         raise ValueError(f"unsupported agent-defaults language: {language}")
     t = TEXT[language]
     lines = [START, t["title"], "", t["intro"], ""]
+    lines += [t["strict"], "", t["strict_intro"], "", t["strict_effort"], t["strict_research"], t["strict_report"], ""]
     lines += [t["slots"], "", t["slots_intro"], "",
               t["slot_skills"], t["slot_tools"], t["slot_mode"], t["slot_task"], t["slot_context"],
               t["slot_done"], t["slot_constraints"], ""]
