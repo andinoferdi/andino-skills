@@ -2,7 +2,7 @@
 
 Open this in review mode, gate 2. Every finding belongs to one of the eight categories below;
 the questions per entry point find candidates, the dangerous-call table points at sinks, and
-the rubric rates what survives gate 3.
+the rubric rates reachable defects after the evidence check.
 
 ## Eight categories
 
@@ -29,7 +29,8 @@ the rubric rates what survives gate 3.
   send out?
 - Where is the authentication check, and can a route skip it?
 - Is the tenant taken from the session or from the request? Is every lookup and mutation scoped
-  by tenant and object together?
+  by tenant and object together? Which fields may this role read or change? Does the final
+  operation use only those fields and trusted ownership values?
 - Is every parameter typed and bounded (length, range, charset) before use? What happens with
   a negative, empty, huge or wrong-type value?
 - Do file paths stay inside their base directory after resolution? Who chooses the name?
@@ -38,7 +39,9 @@ the rubric rates what survives gate 3.
 - What does the response contain beyond what this caller may see? What does the log line
   contain?
 - What happens when a dependency (auth service, database, remote host) fails or times out?
-- Is the action rate-limited and audited at a sensible scope?
+- For sessions, does the previous identifier stop working after login, privilege changes and
+  logout? For limits, is the client identity reliable across trusted proxies and replicas?
+- Which tests or files actually ran? Which were skipped or outside the supplied evidence?
 
 ## Dangerous calls by language
 
@@ -59,11 +62,16 @@ the rubric rates what survives gate 3.
 | CRITICAL | An unauthenticated attacker takes over accounts, runs code, or reads or writes other tenants' data | authentication bypass, remote code execution, arbitrary file write reachable without login | Block; treat exposed credentials as compromised |
 | HIGH | An authenticated attacker leaves their scope, or a live credential reaches people who should not have it | cross-tenant read, path traversal write, SSRF to internal services, tokens in a shared log, missing CSRF on a state change | Block; fix in this change or with a documented compensating control |
 | MEDIUM | A gap that needs another bug to hurt, or that fails an audit | missing size check before decoding, a bypassable cap, stack traces in errors, missing rate limit | Fix in this change or file a ticket with a date |
-| LOW | Hygiene with no plausible direct exploit | missing `nosniff`, a non-security hash choice, an unbound but integer-typed SQL fragment | Comment; no block |
+| LOW | A specific hardening gap with limited impact | missing `nosniff` on a response that relies on a declared content type | Comment, no block |
 
-Rate from what gate 3 established: reachability (which entry point, which role), attacker
-prerequisites and impact on a named asset. When a finding sits between two levels and the
-evidence does not settle it, take the higher one and say why.
+Use the strongest impact the evidence supports. State the required role and conditions.
+If severity depends on an unknown deployment setting, state what would change the rating
+and which check resolves it. Record incomplete coverage separately. A failed scanner does
+not establish a defect in the application. Hold release if a required check is incomplete.
+
+Distinguish the attempted action from its downstream impact. A call captured by a spy can
+prove that a guard failed to stop dispatch. It cannot prove the real service processed it.
+Group paths that share a cause and fix, listing each affected entry point.
 
 ## Decoys to dismiss with a reason
 
@@ -76,7 +84,7 @@ evidence does not settle it, take the higher one and say why.
 - A route that looks unauthenticated but sits behind a middleware the router applies; confirm
   the middleware order before dismissing.
 
-Write each dismissal in the report's Dismissed line, so the next reader sees it was examined.
+Give a short reason for each dismissal. Do not also give the same pattern a severity.
 
 Provenance: categories, entry-point questions, dangerous calls and the severity-to-merge rubric
 are independently worded after Phoenix Security's `security-reviewer`
