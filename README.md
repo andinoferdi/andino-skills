@@ -59,9 +59,13 @@ You need Python 3.11+, Git and one of the supported agents.
 ```sh
 git clone https://github.com/andinoferdi/andino-skills.git
 cd andino-skills
-python -m pip install .
+python -m pip install -e .
 andino setup
 ```
+
+Install once. After that, `andino setup` works from any folder and always brings the newest version from
+GitHub `main`. Inside the clone it uses the clone as it is, so there you run `git pull` first. Keep the
+clone where it is: `-e` starts the command from that folder.
 
 Setup asks for your agent and a profile; pick **Minimal** the first time. Start a new agent session
 and the skills are ready: `/andino-workflow` in Claude Code, OpenCode and Antigravity,
@@ -117,10 +121,28 @@ Inside a clone, setup installs the skills from its `skills/` folder and prints
 | `--source latest` | GitHub `main`, even inside a clone |
 | `--source bundled` | the skills packaged inside a release binary |
 
-No `Skill source:` line means your shell runs an older copy of `ai-rules`. Find it with
-`where.exe ai-rules` (Windows) or `which -a ai-rules` (macOS, Linux), then remove the extra copy or
-reinstall the clone into it. Coming from the old branch-per-skill installer? Run `git pull`,
-`python -m pip install .` and `ai-rules setup`; it updates those skills in place.
+The installer code comes from the same place as the skills: the clone you are in, otherwise the same
+commit of GitHub `main`. Run it only in clones you trust. A release binary always uses its own code.
+
+Outside a clone, the first run downloads the repository (about 95 MB) into `~/.ai-rules/origin.git`;
+later runs fetch only what changed. Offline, setup uses the copy downloaded earlier and says so. If a
+new version causes trouble, set `AI_RULES_SOURCE_COMMIT` to an earlier commit from the
+[history](https://github.com/andinoferdi/andino-skills/commits/main) and run setup again outside a
+clone. Going back can take a minute or two; the next setup without it returns to the newest version.
+
+```sh
+# Windows (PowerShell)
+$env:AI_RULES_SOURCE_COMMIT = "a87975b"; andino setup; Remove-Item Env:AI_RULES_SOURCE_COMMIT
+
+# macOS / Linux
+AI_RULES_SOURCE_COMMIT=a87975b andino setup
+```
+
+Installed before with `python -m pip install .`, or coming from the old branch-per-skill installer?
+Run `git pull` and `python -m pip install -e .` once, then `andino setup`; it updates your skills in
+place. Repeat the install only after you move the clone. When a new version needs another Python
+package, setup prints the command that installs it. No `Skill source:` line still means an old copy:
+find it with `where.exe ai-rules` (Windows) or `which -a ai-rules` (macOS, Linux) and remove it.
 
 </details>
 
