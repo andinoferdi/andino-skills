@@ -22,6 +22,7 @@ and what is still unknown.
 
 | Part | What it does |
 |---|---|
+| Strict rule | Before any build, fix or write-up beyond a small edit, the agent looks for people who already solved it, opens at least two of the pages it found, then reports its plan and waits for your OK. `just do it` skips the wait, not the research. |
 | Four decisions | `ADOPT` (use as is), `EXTEND` (thin adaptation), `COMPOSE` (a few tools together), `BUILD` (only when every candidate fails a named stop condition). Adopt is the default. |
 | Quick and Full modes | Quick for a bounded lookup; Full for a costly choice, with an adversarial angle, a gap check and up to three follow-up waves. |
 | Stop rules per question type | Library choice, official behavior, reported error, news, regulation, market facts, statistics: each has its own places to look and its own point to stop. |

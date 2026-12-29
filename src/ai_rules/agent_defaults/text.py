@@ -12,6 +12,37 @@ TEXT = {
             "Jika prompt tugas atau aturan proyek (`AGENTS.md`, `CLAUDE.md`) berbeda dari aturan ini, "
             "ikuti yang lebih spesifik."
         ),
+        "strict": "## Aturan ketat",
+        "strict_intro": (
+            "Aturan ini berlaku untuk semua tugas, berat maupun ringan. Baris lain di sini dan isi skill tidak "
+            "boleh melemahkannya; hanya user yang boleh, dengan menyebutnya di tugas."
+        ),
+        "strict_effort": (
+            "- **Usaha penuh, berapa pun sisa limit.** Limit pemakaian, konteks atau sesi yang hampir habis tidak "
+            "pernah mengecilkan pekerjaan: user lebih suka melanjutkan di sesi berikutnya daripada menerima hasil "
+            "yang dipadatkan. Kerjakan setiap bagian yang diminta sampai tuntas, tanpa kode kosong, pengecekan yang "
+            "dilewati atau ringkasan sebagai pengganti hasil. Jika limit bisa memutus pekerjaan, jaga mutunya tetap "
+            "sama, simpan bagian yang selesai dan langkah berikutnya ke file sambil jalan, lalu sebutkan sisanya."
+        ),
+        "strict_research": (
+            "- **Riset sebelum membuat.** Ingatanmu adalah petunjuk, belum bukti: model sekuat apa pun bisa usang "
+            "atau salah. Sebelum merancang, menulis atau memperbaiki apa pun selain edit kecil, juga saat tugasnya "
+            "terasa standar, spesifikasinya lengkap atau kamu merasa yakin, baca proyeknya, lalu cari orang yang "
+            "sudah menyelesaikan masalah serupa: implementasi terdahulu dan kode `open source`, dokumentasi resmi, "
+            "diskusi issue dan Stack Overflow, serta penelitian terdahulu untuk karya akademik. Sebelum melapor atau "
+            "menulis, buka minimal dua halaman yang ditemukan itu (repositori, dokumentasi, jawaban atau makalah) "
+            "dengan alat pengambil web atau browser; cuplikan hasil pencarian tidak dihitung. Ikuti cara yang "
+            "terbukti berhasil di sana, dan sebutkan halaman yang gagal dibuka. Jika alat pencarian tidak ada, "
+            "katakan dan tandai apa yang belum terverifikasi."
+        ),
+        "strict_report": (
+            "- **Lapor, lalu tunggu.** Setelah riset itu dan sebelum mengubah apa pun, sampaikan apa yang kamu "
+            "pahami, tautan setiap halaman yang kamu buka beserta temuannya, apa yang akan dikerjakan, pertanyaan "
+            "yang penting dan rekomendasimu, lalu berhenti untuk ditinjau user. Rencana yang sudah disetujui tidak "
+            "perlu ditinjau lagi, dan `just do it` hanya menghapus jeda ini: risetnya tetap jalan dan halamannya "
+            "masuk laporan akhir. Edit kecil (hasilnya jelas satu, seperti typo, ganti nama atau nilai yang "
+            "diberikan user) dan pertanyaan biasa tidak perlu riset maupun berhenti."
+        ),
         "slots": "## Cara membaca prompt tugas",
         "slots_intro": (
             "Prompt boleh memakai label berikut dengan urutan, bahasa atau penulisan apa pun (`skill:`, "
@@ -22,8 +53,8 @@ TEXT = {
         "slot_tools": "- `Tools/MCP`: alat atau server MCP yang dipakai untuk kebutuhan yang disebut.",
         "slot_mode": (
             "- `Mode`: `brainstorm first` berarti pahami dulu, tanyakan yang belum jelas dan beri rekomendasi "
-            "sebelum menulis kode; `plan only` berarti berhenti setelah rencana tersimpan; `just do it`, "
-            "perilaku bawaan, berarti langsung kerjakan."
+            "sebelum menulis kode; `plan only` berarti berhenti setelah rencana tersimpan; `just do it` "
+            "berarti riset lalu kerjakan tanpa menunggu tinjauan. Tanpa mode, ikuti aturan ketat."
         ),
         "slot_task": "- `Task`: hasil yang diminta. Keputusan yang masih terbuka di sini diputuskan bersama user, bukan ditebak.",
         "slot_context": "- `Context/evidence`: bahan dan bukti dari user. Cek ulang klaim yang bisa dicek.",
@@ -62,7 +93,7 @@ TEXT = {
             "  Contoh: `design-taste-frontend` melarang reveal saat scroll dan parallax, sedangkan brief meminta "
             "animasi scroll GSAP."
         ),
-        "search_first": "- Riset solusi, library, integrasi atau API yang belum dikenal: `search-first`, hanya saat kebutuhan itu ada.",
+        "search_first": "- Riset yang diminta aturan ketat: pakai `search-first`.",
         "domain_intro": "- Jika tugas jelas butuh salah satu skill ini tetapi user tidak menyebutnya, usulkan sebelum mulai:",
         "tools": "## Alat dan anggaran",
         "builtin": (
@@ -128,6 +159,36 @@ TEXT = {
             "When the task prompt or project rules (`AGENTS.md`, `CLAUDE.md`) differ from these defaults, "
             "follow the more specific one."
         ),
+        "strict": "## Strict rules",
+        "strict_intro": (
+            "These rules hold for every task, heavy or light. No other line here and no skill weakens them; only "
+            "the user can, by saying so in the task."
+        ),
+        "strict_effort": (
+            "- **Full effort, whatever the limit.** A usage, context or session limit that is running low never "
+            "shrinks the work: the user would rather continue in a next session than receive a compressed result. "
+            "Do every part asked for at full depth, with no stub, skipped check or summary standing in for the "
+            "work. If the limit may cut you off, keep the same quality, save finished parts and the next step to a "
+            "file as you go, and say what is left."
+        ),
+        "strict_research": (
+            "- **Research before you build.** What you remember is a lead, not evidence: the strongest model can be "
+            "outdated or wrong. Before designing, writing or fixing anything beyond a small edit, also when the task "
+            "looks standard, the spec is complete or you feel sure, read the project, then search for people who "
+            "already solved the same problem: earlier implementations and `open source` code, official docs, issue "
+            "threads and Stack Overflow, and earlier studies for academic work. Before you report or write, open at "
+            "least two of the pages found (a repository, doc, answer or paper) with a web fetch tool or browser; a "
+            "search snippet does not count. Follow what is shown to work there, and name any page that failed to "
+            "open. With no search tool, say so and mark what stays unverified."
+        ),
+        "strict_report": (
+            "- **Report, then wait.** After that research and before changing anything, tell the user what you "
+            "understood, the link of each page you opened and what it showed, what you will do, the questions that "
+            "matter and your recommendation, then stop for their review. An approved plan needs no second review, "
+            "and `just do it` removes only this pause: the research still happens and its pages go in the final "
+            "report. A small edit (one obvious result, such as a typo, a rename or a value the user gave) and a "
+            "plain question need neither research nor a stop."
+        ),
         "slots": "## Reading a task prompt",
         "slots_intro": (
             "A prompt may use these labels in any order, language or spelling (`skill:`, `mode: brainstorm-first`, "
@@ -137,8 +198,8 @@ TEXT = {
         "slot_tools": "- `Tools/MCP`: tools or MCP servers to use for the stated need.",
         "slot_mode": (
             "- `Mode`: `brainstorm first` means understand first, ask what is unclear and recommend before writing "
-            "code; `plan only` means stop once the plan is saved; `just do it`, the default, means do the work "
-            "directly."
+            "code; `plan only` means stop once the plan is saved; `just do it` means research, then do the work "
+            "without waiting for review. With no mode, the strict rules apply."
         ),
         "slot_task": "- `Task`: the result asked for. Open decisions in it are made with the user, never guessed.",
         "slot_context": "- `Context/evidence`: material and evidence from the user. Recheck claims that can be checked.",
@@ -176,7 +237,7 @@ TEXT = {
             "  Example: `design-taste-frontend` forbids scroll reveals and parallax, while the brief asks for GSAP "
             "scroll animation."
         ),
-        "search_first": "- Research on solutions, libraries, integrations or unfamiliar APIs: `search-first`, only when that need exists.",
+        "search_first": "- The research the strict rules ask for: use `search-first`.",
         "domain_intro": "- When the task clearly needs one of these and the user did not name it, propose it before starting:",
         "tools": "## Tools and budget",
         "builtin": (

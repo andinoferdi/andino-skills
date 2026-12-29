@@ -1,5 +1,15 @@
 # Decisions
 
+- 2026-12-29: Two strict rules lead Layer 1, `andino-workflow` and `search-first`, so the owner no
+  longer pastes them into prompts. Full effort: a usage limit that is running low never shrinks the
+  work; it continues in a next session. Research before building: anything beyond a small edit
+  starts with how others solved it, with at least two pages opened, then a report that waits for
+  the owner's review ("Berhenti di tugas nyata"). `just do it` is no longer the default mode; it
+  skips that wait, never the research. The rules leave out the "you are a stupid AI" wording,
+  because tests with low-knowledge personas mostly lowered accuracy. The page count is there because
+  trial agents told only to open the pages stopped at the search results. Layer 1 grows from 1,013
+  to 1,366 words in English and from 965 to 1,270 in Indonesian.
+
 - 2026-12-29: `andino-planning` tries a plan before handing it off: the planner walks the saved
   plan's tasks on a scratch copy of the project, corrects what differs and says what was not
   rehearsed. It also runs the project's own checks before planning, keeps the project working after

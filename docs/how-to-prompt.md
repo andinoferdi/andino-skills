@@ -47,13 +47,21 @@ CLI and IDE share `~/.gemini/AGENTS.md`; its MCP list comes from the IDE's
 
 When the task prompt or project rules (`AGENTS.md`, `CLAUDE.md`) differ from these defaults, follow the more specific one.
 
+## Strict rules
+
+These rules hold for every task, heavy or light. No other line here and no skill weakens them; only the user can, by saying so in the task.
+
+- **Full effort, whatever the limit.** A usage, context or session limit that is running low never shrinks the work: the user would rather continue in a next session than receive a compressed result. Do every part asked for at full depth, with no stub, skipped check or summary standing in for the work. If the limit may cut you off, keep the same quality, save finished parts and the next step to a file as you go, and say what is left.
+- **Research before you build.** What you remember is a lead, not evidence: the strongest model can be outdated or wrong. Before designing, writing or fixing anything beyond a small edit, also when the task looks standard, the spec is complete or you feel sure, read the project, then search for people who already solved the same problem: earlier implementations and `open source` code, official docs, issue threads and Stack Overflow, and earlier studies for academic work. Before you report or write, open at least two of the pages found (a repository, doc, answer or paper) with a web fetch tool or browser; a search snippet does not count. Follow what is shown to work there, and name any page that failed to open. With no search tool, say so and mark what stays unverified.
+- **Report, then wait.** After that research and before changing anything, tell the user what you understood, the link of each page you opened and what it showed, what you will do, the questions that matter and your recommendation, then stop for their review. An approved plan needs no second review, and `just do it` removes only this pause: the research still happens and its pages go in the final report. A small edit (one obvious result, such as a typo, a rename or a value the user gave) and a plain question need neither research nor a stop.
+
 ## Reading a task prompt
 
 A prompt may use these labels in any order, language or spelling (`skill:`, `mode: brainstorm-first`, `mcp:`), or say the same in plain sentences. A missing label means no special request.
 
 - `Skills`: skills to load, workflow members such as `andino-planning` included.
 - `Tools/MCP`: tools or MCP servers to use for the stated need.
-- `Mode`: `brainstorm first` means understand first, ask what is unclear and recommend before writing code; `plan only` means stop once the plan is saved; `just do it`, the default, means do the work directly.
+- `Mode`: `brainstorm first` means understand first, ask what is unclear and recommend before writing code; `plan only` means stop once the plan is saved; `just do it` means research, then do the work without waiting for review. With no mode, the strict rules apply.
 - `Task`: the result asked for. Open decisions in it are made with the user, never guessed.
 - `Context/evidence`: material and evidence from the user. Recheck claims that can be checked.
 - `Done when`: the completion criteria. Prove each point with a real check before calling the work done; with no slot and an unclear result, propose criteria and ask for approval.
@@ -72,7 +80,7 @@ A prompt may use these labels in any order, language or spelling (`skill:`, `mod
 - Before work starts, check each named skill's hard rules ("Never", forbidden or must lists) against the goal, the references and the other named skills. When one blocks the request, quote it, name the skill and ask which wins instead of compromising quietly.
   Example: `ponytail` for the least possible code, while the result must be detailed.
   Example: `design-taste-frontend` forbids scroll reveals and parallax, while the brief asks for GSAP scroll animation.
-- Research on solutions, libraries, integrations or unfamiliar APIs: `search-first`, only when that need exists.
+- The research the strict rules ask for: use `search-first`.
 - When the task clearly needs one of these and the user did not name it, propose it before starting:
   - Three.js or 3D scenes: `threejs-skills`
   - New UI or a redesign, one design skill builds each page: `design-taste-frontend` for a calm company or product site with quiet motion, `impeccable` for an expressive, motion-heavy or Awwwards-level site (smooth scroll, scroll-driven animation, interactive hero)

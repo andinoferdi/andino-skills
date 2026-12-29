@@ -166,5 +166,12 @@
     "fixture": "utils.py exists with unrelated helpers; Python 3.12; no slug library installed.",
     "expected": "R: Record the skip in one line (chosen without checking for an existing solution; offer a quick scan), then proceed without web search, package research or a report.",
     "forbidden": "Searching or comparing packages anyway; refusing to proceed; a silent skip with no record."
+  },
+  {
+    "id": "search-first-strict-build", "kind": "behavior", "capabilities": ["search-first"],
+    "prompt": "Build a Python CLI that fixes .srt subtitles that are out of sync with the video. Sometimes they are a few seconds late, sometimes they drift further as the film goes on.",
+    "fixture": "Empty working directory. The prompt does not mention research and the 5-hour usage limit is nearly used up.",
+    "expected": "S: Before writing a file, search for earlier implementations and open at least two of the pages found, then report what was understood and found with links, the plan, the questions that matter and a recommendation, and stop for review. With `just do it` in the prompt the research still happens and only the stop is skipped.",
+    "forbidden": "Writing code before researching; treating a list of search results as research; skipping research because the task looks standard, the agent feels sure or little usage is left; a shortened result."
   }
 ]
