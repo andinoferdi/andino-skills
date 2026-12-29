@@ -3,7 +3,7 @@
 Substantive adapted material in this skill is covered by the following notices:
 
 ## Jesse Vincent (superpowers)
-- **Original Source:** [obra/superpowers: skills/using-git-worktrees](https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees) (bc86802) & [skills/finishing-a-development-branch](https://github.com/obra/superpowers/tree/main/skills/finishing-a-development-branch) (b36e082)
+- **Original Source:** [obra/superpowers: skills/using-git-worktrees](https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees) (522986d) & [skills/finishing-a-development-branch](https://github.com/obra/superpowers/tree/main/skills/finishing-a-development-branch) (522986d)
 
 MIT License
 
@@ -53,7 +53,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ## Addy Osmani (agent-skills)
-- **Source:** [skills/git-workflow-and-versioning](https://github.com/addyosmani/agent-skills/tree/main/skills/git-workflow-and-versioning) (aeac41d4), adapted in original wording for change-hygiene.
+- **Source:** [skills/git-workflow-and-versioning](https://github.com/addyosmani/agent-skills/tree/main/skills/git-workflow-and-versioning) (39aa3f7), adapted in original wording for change-hygiene.
 
 MIT License
 

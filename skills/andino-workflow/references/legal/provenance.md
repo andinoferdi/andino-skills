@@ -189,6 +189,14 @@ shipped as a Markdown block, scoped commits, test-before-commit branch finishing
 The duplicate `contract.md` files and the branch-integration sub-resources are folded into the
 guides. The comparison trial is recorded in `docs/validation/git-skills/trial.md`.
 
+The 2026-12-29 upgrade of `git-skills` re-reads the same sources at obra/superpowers 522986d (both
+skills), mattpocock/skills e484a80 and 3216582, and addyosmani/agent-skills 39aa3f7, all MIT, and
+the problems reported to those repositories. It checks ignored files before a worktree is removed,
+detects a rebase in a linked worktree, stops new branches from tracking the remote base, keeps
+someone else's staged and unstaged lines out of a commit, installs or migrates before testing a
+merged tree, and rewrites the guard hook to read commands instead of substrings. The landing and
+conflicts guides and the action table are Andino's own.
+
 The 2026-11-26 upgrade of `session-diagnostics` re-reads Jesse Vincent's `diagnosing-superpowers`
 (obra/superpowers b739a8a, MIT) and moves the method into the sibling layout: a quick path for
 one-event questions and eight gates in `SKILL.md` (mirrored by `GUIDE.md`), shortcut and red-flag

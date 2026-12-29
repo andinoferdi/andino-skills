@@ -25,15 +25,18 @@ ceremony.
 | Read-only | `status`, `diff`, `log`, `show`, `branch --list`, `rev-parse`, `ls-remote`, `fetch` | no permission needed |
 | Local, reversible | `switch`/`checkout -b` on a clean tree, `worktree add`, `stash list`, `restore --staged` | the task's scope |
 | Records history | `add`, `commit`, `merge`, `tag`, `cherry-pick`, `revert` | the user's words for it |
-| Publishes | `push` in every form, `push --delete`, `push --tags`, creating a PR or release | the user's words for that push |
-| Rewrites history | `rebase` of published commits, `commit --amend` after push, `reset` that moves a branch, `filter-branch`, `update-ref`, force push (only ever as `--force-with-lease=<branch>:<sha>`) | the user's words for that exact action |
-| Discards work | `reset --hard`, `clean -f`, `checkout .`, `checkout -- <path>`, `restore .`, `switch -f`, `branch -D`, `stash drop`/`clear`, `worktree remove --force`, `reflog expire`, `gc --prune=now` | the user's words for that exact action, after listing what is lost |
+| Publishes | `push` in every form, `push --delete`, `push --tags`, creating or merging a PR (`gh pr merge`, `glab mr merge`), a release, `gh repo sync`, `gh api` with a write method | the user's words for that push |
+| Rewrites history | `rebase` of published commits, `commit --amend` after push, `reset` that moves a branch, `filter-branch`, `update-ref`, `branch -f`, force push (only ever as `--force-with-lease=<branch>:<sha>`) | the user's words for that exact action |
+| Discards work | `reset --hard`, `clean -f`, `checkout .`, `checkout -- <path>`, `restore .`, `switch -f`, `branch -D`, `stash drop`/`clear`, `worktree remove` with or without `--force` when files exist only there, `reflog expire`, `gc --prune=now` | the user's words for that exact action, after listing what is lost |
 
 Rules for reading a command:
 
 - Global options do not change the command: `git -C <dir> push`, `git -c x=y push` and
   `git --git-dir=<d> push` are all pushes. So are `sudo git push`, `VAR=1 git push`,
   `bash -c "git push"` and a push after `&&` or `;`.
+- `--no-verify` (`commit -n`) skips the project's hooks: it needs the user's words like a force does.
+- Another tool with the same effect is the same command. When `git push` is blocked, `glab`, `gh api`
+  or an MCP server is not a way around it: report the block.
 - An alias, a script or a Makefile target that runs Git has the effect of what it runs. Read it
   before running it, or treat it as the most dangerous command it could be.
 - A command you cannot classify is not run. Show the user the exact command and what it might do.
@@ -60,7 +63,8 @@ MERGE_HEAD exists, `rebase --abort`, `restore --staged`, a new commit, a fetch.
    record the exit code of each row (2 blocks, 0 allows), including the malformed payload. Done
    when: every row matches its expected verdict. A row that differs means the guard is not ready;
    fix it before reporting it installed.
-4. **Report** with the table you observed and the limits: Git aliases, scripts that run Git,
+4. **Report** with the table you observed, the advice to protect the important branches on the server
+   (the barrier no local hook replaces), and the limits: existing Git aliases, scripts that run Git,
    tools other than Bash and PowerShell, commands run outside Claude Code, hooks disabled by
    settings. Done when: the reply holds the observed table and the limits.
 

@@ -57,9 +57,13 @@ Finishing and removing worktrees belongs to [branch-integration](../branch-integ
       host cannot see;
    5. `.worktrees/<branch-name>` at the repository root.
 
-   For a folder inside the repository, check it is ignored: `git check-ignore -q <folder>`. Exit 1
-   means it would show up as untracked: add one line with the folder to `.git/info/exclude`
-   (local to this clone, never committed) and check again. Do not edit and commit `.gitignore` on
+   The host's tool works on the session's repository only. For another repository use
+   `git worktree add` there and say why.
+
+   For a folder inside the repository, check it is ignored: `git check-ignore -q <folder>/`, for the
+   folder you chose and with the trailing slash (without it, a folder that does not exist yet reads
+   as not ignored). Exit 1 means it would show up as untracked: add one line with the folder to
+   `.git/info/exclude` (local to this clone, never committed) and check again. Do not edit and commit `.gitignore` on
    the user's branch unless they ask. Make sure the target path does not exist and is not in
    `git worktree list`. Done when: you have an absolute path, `git check-ignore -q` exits 0 for it
    (or it lies outside the repository), and nothing occupies it.
@@ -67,19 +71,28 @@ Finishing and removing worktrees belongs to [branch-integration](../branch-integ
    of the branch they named; record `git rev-parse <base>`.
 
    ```bash
-   git worktree add <absolute-path> -b <new-branch> <base>
+   git worktree add --no-track <absolute-path> -b <new-branch> <base>
    ```
+
+   `--no-track` matters when the base is a remote branch: without it the new branch tracks
+   `origin/main`, and a later push or editor sync can land there. A host tool may start from the
+   remote default branch instead of your base: compare `git rev-parse HEAD` in the new worktree with
+   the recorded base. Behind it, `git merge --ff-only <base>`; diverged, ask which commit to use.
 
    `git worktree add` starts from committed content only: the user's uncommitted edits stay in
    their checkout and are not copied. Never stash, commit or move them to make room. Check
    `git -C <path> status --porcelain` is empty and the original checkout's `git status
    --porcelain=v1 -uall` is identical to the snapshot from step 1. If creation is refused
    (permission or sandbox), say so and work in the current checkout only when it is suitable and
-   allowed. Done when: `git worktree list` shows the path on the new branch at the recorded base,
-   and the user's checkout is unchanged.
-5. **Set up and take the baseline inside the worktree.** Run only the setup the project documents
-   (its README or CONTRIBUTING install step, within what the user allowed), then the project's own
-   test command from inside the worktree. Name every failure and check the project's notes for
+   allowed. From here every path you read, edit or run is under the worktree; translate paths
+   that a search or another agent returned from the first checkout. When the session itself stays in
+   the first checkout, tell the user where the work happens. Done when: `git worktree list` shows the
+   path on the new branch at the recorded base, and the user's checkout is unchanged.
+5. **Set up and take the baseline inside the worktree.** A new worktree has tracked files only: name
+   the ignored ones the project needs (`.env`) and ask before copying them. When the tests use a
+   fixed port, a shared database or a common temporary folder, check that no other session holds it
+   first. Run only the setup the project documents (its README or CONTRIBUTING install step, within
+   what the user allowed), then the project's own test command from inside the worktree. Name every failure and check the project's notes for
    known issues; do not fix them here. A runner error ("command not found", "no tests ran") is not
    a baseline: find the documented command. Done when: you have the command, the counts, and each
    failing test named as known (with its issue reference) or unexplained.
@@ -105,6 +118,7 @@ Left as they were: <the user's dirty and untracked paths; other worktrees>
 | `.worktrees/` and `worktrees/` both exist | Use `.worktrees/` |
 | The host has a worktree tool | Use it |
 | The folder is not ignored | Add it to `.git/info/exclude`, never commit `.gitignore` unasked |
+| The work spans several repositories | One worktree in each, with the same branch name |
 | The user has uncommitted edits | Leave them; `git worktree add` does not copy them |
 | Creation refused by the sandbox | Report it; work in place only when suitable |
 | Baseline tests fail | Name each failure, known or not; ask before building on unexplained ones |
@@ -129,8 +143,8 @@ happens here.
 
 ## Provenance
 
-Adapted from Jesse Vincent's `using-git-worktrees` (obra/superpowers bc86802, MIT): detecting
-existing isolation, the submodule guard, preferring the host's tool, the location order, the
+Adapted from Jesse Vincent's `using-git-worktrees` (obra/superpowers 522986d, MIT): detecting
+existing isolation, comparing the base after a host tool, the submodule guard, preferring the host's tool, the location order, the
 `git check-ignore` check, the baseline and the ready report. Ignoring through `.git/info/exclude`
 instead of a `.gitignore` commit, leaving the user's edits untouched and ownership by record are
 Andino's. Notices: [license](../../references/license.md).

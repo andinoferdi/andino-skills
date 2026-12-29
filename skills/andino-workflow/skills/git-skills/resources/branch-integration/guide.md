@@ -27,7 +27,8 @@ quotes it.
 
 1. **Verify the candidate on its own tree.** In the candidate's checkout run
    `git status --porcelain=v1 -uall`, check for an operation in progress
-   (`git rev-parse -q --verify MERGE_HEAD`, `.git/rebase-merge`, `.git/rebase-apply`), and record
+   (`git rev-parse -q --verify MERGE_HEAD`, and a folder at `git rev-parse --git-path rebase-merge`
+   or `--git-path rebase-apply`; never look in `.git/` directly from a worktree), and record
    `git rev-parse HEAD`. Uncommitted changes that belong to the work go through change-hygiene
    first; other people's files stay where they are. Then run the project's own test command, the
    one in its README, CONTRIBUTING, Makefile, `package.json` or CI config. A "command not found",
@@ -66,8 +67,8 @@ quotes it.
    branch. Follow [Cleanup](#cleanup). A push, a PR or "keep" leaves the worktree in place: review
    fixes happen there. Done when: `git worktree list` and `git branch --list <branch>` show what
    was removed and what was kept, each with its reason.
-6. **Report** with the template in [Output](#output). Done when: every line is filled, and every
-   step that did not happen says why and what the user needs to decide.
+6. **Report** the facts [Output](#output) lists, once. Done when: none of them is missing, and
+   every step that did not happen says why and what the user needs to decide.
 
 ## Carrying out each action
 
@@ -82,15 +83,22 @@ quotes it.
 
    ```bash
    git merge --no-ff --no-commit <candidate>
+   git diff --cached --name-only          # manifest, lockfile or migration in this list?
+   <project install or migrate step>      # only then, as the project documents it
    <project test command>
    ```
 
+   Without that step the tests run against old dependencies and fail for a reason that is not a
+   defect. Install from the lockfile; run migrations against a local or test database only. After an
+   abort, run the install step again so the checkout matches the base.
+
 4. Green: `git commit --no-edit`, then record `git rev-parse HEAD` and confirm
    `git merge-base --is-ancestor <candidate> <base>` exits 0.
+   Conflicts the user asked you to resolve: follow [conflicts](../conflicts/guide.md), then test.
    Red, or conflicts you were not asked to resolve: `git merge --abort` (it is valid because
    MERGE_HEAD exists and the merge is your own), confirm `git rev-parse <base>` equals the recorded
-   SHA, and report the failing tests with their output. The base is unchanged and nothing needs
-   recovery. Keep the worktree and the branch.
+   SHA, and report the failing tests with their output, or each conflict with the resolution you
+   propose. The base is unchanged and nothing needs recovery. Keep the worktree and the branch.
 5. If a merge commit already exists (someone committed it, or the project requires a plain
    `git merge`) and the merged tree is red: leave it and report. Offer the user, with SHAs:
    revert it (`git revert -m 1 <merge-sha>`, safe once shared), fix forward on the base, or move
@@ -105,15 +113,17 @@ its own worktree first, then `git merge --ff-only <candidate>`; say so in the re
 
 1. Check the remote and the destination: `git remote -v`, `git ls-remote <remote>
    refs/heads/<branch>`.
-2. Push the verified SHA by name: `git push <remote> <sha>:refs/heads/<branch>` (add `-u` when the
-   local branch should track it).
+2. Confirm `git rev-parse <branch>` is the verified SHA, then name both sides:
+   `git push -u <remote> <branch>:refs/heads/<branch>`. A bare `git push` follows the upstream, which
+   a branch cut from `origin/main` may have inherited (`git rev-parse --abbrev-ref <branch>@{u}`).
+   From a detached HEAD: `git push <remote> <sha>:refs/heads/<new-branch>`.
 3. Verify: `git ls-remote <remote> refs/heads/<branch>` prints the same SHA. Report that line.
 4. Rejected as non-fast-forward: someone pushed first. `git fetch <remote>`, then read what arrived:
    `git log --oneline <branch>..<remote>/<branch>` and `git diff <branch>...<remote>/<branch>`.
    Notes in those commits can change the work (a blocker, a request); carry them into the report
    and the PR. Then either integrate (rebase your unpublished commits onto the remote branch, or
-   merge it), rerun the tests, and push again; or stop and report what the remote has. Never force
-   a push to get past a rejection. A force push runs only on the user's explicit words, and then as
+   merge it), rerun the tests, and push again; or stop and report what the remote has. Never force a
+   push to get past a rejection. A force push runs only on the user's explicit words, and then as
    `git push --force-with-lease=<branch>:<expected-sha>`.
 
 ### Push and open a pull request
@@ -121,7 +131,9 @@ its own worktree first, then `git merge --ff-only <candidate>`; say so in the re
 Push as above, then write the body with [pr-draft](../pr-draft/guide.md). Create the PR with the
 forge's CLI (`gh pr create`, `glab mr create`) only when the user authorized creating it;
 otherwise save the body where they asked and give the compare URL the push printed. A failed PR
-creation does not undo the verified push: report both. Keep the worktree.
+creation does not undo the verified push: report both. Carry findings the plan or a review deferred
+into the body. Keep the worktree. When the user also asked to merge the PR, or asks later, continue
+with [landing](../landing/guide.md).
 
 ### Keep
 
@@ -134,7 +146,8 @@ List what will be lost, then wait for the user to type `discard`:
 ```text
 This permanently deletes:
 - branch <name> and its commits not on <base>: <git log --oneline <base>..<branch>>
-- the worktree at <path>, including files that exist only there: <git status --porcelain -uall>
+- the worktree at <path>, including files that exist only there, ignored ones too:
+  <git status --porcelain --ignored>
 Type 'discard' to confirm.
 ```
 
@@ -147,13 +160,25 @@ then `git branch -D <branch>`.
    cleanup from another checkout.
 2. Own it: clean only the candidate's worktree that this task created or the user named. A folder
    name such as `.worktrees/x` is not proof that a worktree is yours.
-3. Look first: `git -C <path> status --porcelain -uall`. Modified or untracked files exist only
-   there. List them and ask whether to commit them to the branch, move them into another checkout,
-   or delete them. When nobody can answer, keep the worktree and say why.
-4. `git worktree remove <path>` without `--force`. A refusal means files are at stake: go back to
+3. Look first: `git -C <path> status --porcelain --ignored`. Modified (`M`), untracked (`??`) and
+   ignored (`!!`) files exist only there, and `git worktree remove` deletes the ignored ones without
+   refusing. Set aside what a command rebuilds (`node_modules/`, build output, caches) and what is
+   byte-identical in another checkout. For the rest (`.env`, a local database, notes) stop and ask:
+
+   ```text
+   Merged and tested. I kept the worktree at <path>, because these files were never committed and
+   exist nowhere else: <list>
+   a. Commit them to <branch>   b. Move them to <other checkout>   c. Delete them   d. Keep it all
+   ```
+
+   Never pick for the user. No answer means d. Deleting the files first so that the removal passes
+   is the same loss as `--force`. Ignored secrets are moved, never committed.
+4. A worktree the host's tool made is removed with the host's tool (`ExitWorktree`). Otherwise
+   `git worktree remove <path>` without `--force`. A refusal means files are at stake: go back to
    step 3; never add `--force`. Confirm with `git worktree list`.
 5. `git branch -d <branch>`. If git refuses because the branch is not fully merged, stop and report;
-   `-D` belongs to a confirmed discard only.
+   `-D` belongs to a confirmed discard, or to a squash-merged PR that passes the test in
+   [landing](../landing/guide.md).
 6. Leave other worktrees, stale or not, alone. `git worktree prune` touches every stale entry in the
    repository and needs its own request.
 
@@ -178,6 +203,9 @@ then `git branch -D <branch>`.
 | "The base is obviously main." | Check the plan, the notes and the fork point. A wrong base can look green. |
 | "Pull first so the merge is current." | Remote commits nobody asked for enter the base untested. Fetch to look, never pull. |
 | "The push was rejected; force it." | The remote has work you have not read. Fetch, read it, integrate or stop. |
+| "Status is clean, so nothing is lost." | Plain status hides ignored files, and the removal deletes them. Add `--ignored`. |
+| "I'll delete the leftover files first, then the removal passes." | They exist nowhere else. Show the list and ask. |
+| "The merged tree can't find a module, so the branch is broken." | Look at the lockfile in the merge. Install, then judge. |
 | "The worktree is under `.worktrees/`, so it is ours to delete." | Ownership is recorded, not read from a path. |
 | "The PR is open, so the worktree is clutter." | Review fixes happen there. It stays until the work lands. |
 | "I'll undo my merge with `reset --hard`." | Test with `--no-commit` and `git merge --abort`; a completed merge is the user's call. |
@@ -204,8 +232,8 @@ authority. Nothing here authorizes `git pull`, a force push, `reset --hard`, `--
 
 ## Provenance
 
-Adapted from Jesse Vincent's `finishing-a-development-branch` (obra/superpowers b36e082, MIT):
-the verify, detect, choose, execute, clean up order, the option menus, the typed `discard`
+Adapted from Jesse Vincent's `finishing-a-development-branch` (obra/superpowers 522986d, MIT):
+the verify, detect, choose, execute, clean up order, the question about never-committed files, the option menus, the typed `discard`
 confirmation, refusing `--force` on removal and the rationalization table. The test-before-commit
 merge, the evidence order for the base, the no-pull rule, ownership by record and the rejected-push
 procedure are Andino's. Notices: [license](../../references/license.md).
