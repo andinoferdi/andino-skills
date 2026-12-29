@@ -1,7 +1,7 @@
 # Planning task contract
 
-The plan and task templates, what each kind of step contains, readiness, density, and how plan
-state changes during execution. The workflow's `references/execution-plan.md` owns the
+The plan and task templates, what each kind of step contains, the rehearsal, readiness, density,
+and how plan state changes during execution. The workflow's `references/execution-plan.md` owns the
 checkpoint lifecycle (resolve it from the installed workflow root as the planning guide says);
 this file gives the planning content that goes into it. If the project already uses another
 plan shape, keep equivalent fields.
@@ -9,15 +9,17 @@ plan shape, keep equivalent fields.
 ## Plan template
 
 One file, saved where the planning guide's Prerequisites say. Replace every placeholder with an
-inspected fact, a decision with its reason, or a named blocked item. Delete a section only when
-the density table below allows it.
+inspected fact, a decision with its reason, or a named blocked item. Leave out a section that
+would only say "none" or repeat another; the [density table](#density) says what a small plan
+needs.
 
 ````markdown
 # <Feature> implementation plan
 
 Status: TODO | IN_PROGRESS | BLOCKED | DONE
 Plan Depth: LITE | STANDARD | DEEP
-Spec: <path to the accepted spec or design; the developer reads it with this plan>
+Spec: <path to the accepted spec or design; when the developer will not have it, put each
+  requirement's exact rule and texts in the task that builds it, once>
 Last Updated: <YYYY-MM-DD>
 
 ## Executive Snapshot
@@ -32,8 +34,12 @@ version floors, dependency limits, money or unit rules, data compatibility, word
 Every task implicitly includes this section.>
 
 ## Decisions the spec leaves open
-<One line each: the gap, the call made, the reason. The requester confirms these; the reply
-lists them.>
+<One line each: the gap, contradiction or wrong example, the call made, the reason. The requester
+confirms these; the reply lists them.>
+
+## Baseline and traps
+<Each project-wide command in the form that works, with today's result. Existing code or data that
+will mislead the developer.>
 
 ## Review Focus
 <Three to five inputs or conditions the spec implies but does not state, most likely to break
@@ -83,29 +89,32 @@ Acceptance: <literal input or state -> expected output or side effect; the failu
 
 Change Specification:
 - `path/existing.py::symbol`: today <inspected behaviour>; change to <result, with the exact
-  names, literals and error rules>.
+  names, literals and error rules>. File and symbol, never a bare line number.
 - `path/new.py` (proposed): <what it holds; signatures; the rule's logic when the signature and
   tests do not fix it>.
 
-Steps:
-- [ ] 1. Write the tests in `tests/test_x.py`:
+Steps, one behaviour at a time (with several tests, repeat 1 to 3 for each in the order given):
+- [ ] 1. Write the test in `tests/test_x.py`:
 
 ```python
-def test_specific_behaviour(self):
-    self.assertEqual(function(spec_input), spec_value)
+def test_specific_behaviour(self):   # catches <the wrong behaviour>
+    self.assertEqual(function(spec_input), spec_value)   # <how the value was worked out>
 ```
 
-- [ ] 2. RED: run `<test command>` from `<directory>`. Expect `test_specific_behaviour` to fail
-      with `<the assertion message>` (not an import or setup error).
+- [ ] 2. RED: run `<test command>` from `<directory>`. Expect `test_specific_behaviour` to
+      fail with `<the assertion message>`. A test that passes already is a guard: say what it protects.
 - [ ] 3. Make the change in the Change Specification.
-- [ ] 4. GREEN: rerun the same command; expect `<N tests, OK>`. Then run the full suite.
-- [ ] 5. Commit `<owned files>` (only when commits are authorized).
+- [ ] 4. GREEN: the named tests pass, then every project-wide check.
+- [ ] 5. Last task of a user-facing path: run `<real command>` on `<concrete data>`; expect exactly
+      `<output>`.
+- [ ] 6. Commit `<owned files>` (only when commits are authorized).
 
 Result / Evidence: Not run - planned checks only.
 ````
 
-Fields may share a line in a LITE plan. "Interfaces: none" is fine when a task changes no
-cross-task interface.
+Leave out Interfaces when a task changes no cross-task interface. When every task has the same lane
+and executor, write both once above the tasks instead of in each. A risk that a decision, trap or
+Review Focus line already covers needs no row under Risks.
 
 ## What a step contains
 
@@ -114,10 +123,10 @@ step carries what makes it unambiguous and nothing more:
 
 | Step | Carries |
 | --- | --- |
-| Test | The test's name and its assertions as code, with the spec's exact values, using the project's real fixtures and helpers. |
+| Test | Its name and assertions as code, with the spec's exact values or how a value was worked out, using the project's real fixtures and helpers; the wrong behaviour it catches. |
 | RED | The command, the working directory and the assertion that must fail. For a new module, a stub with the signature comes first so RED fails on behaviour. |
 | Change | The file and symbol, the exact signature, the literals the spec pins, and code only for logic the signature and tests do not fix. |
-| GREEN | The same command and the expected result (test count, OK, exit code or exact output). |
+| GREEN | The same command and the named tests that pass; exit code or exact output. No test totals. |
 | Reference to another task | That task's Interfaces line; never a copy of its code. |
 | Static artifact | The exact text or setting to add or replace, and the check that shows it (a grep, a parse, a rendered page). |
 
@@ -126,16 +135,28 @@ checks with their messages and exit codes; a schema, enum or config key; exact u
 Code that does not: bodies the signature and the tests already determine, imports, argument
 parser boilerplate, loops that only apply a stated rule, whole modules.
 
-Lines that decide nothing are gaps: "TBD", "as appropriate", "handle edge cases", "add
-validation", "write tests for the above", "follow the existing pattern" without the file and
-symbol, a type or function no task defines.
+Lines that decide nothing are gaps: "TBD", "as appropriate", a type or function no task defines,
+or any phrase the guide's "One reasonable thing" rule names.
 
-## Proportion
+## Rehearsal
 
-Compare the plan with the code it describes. When code blocks are most of the plan, replace
-bodies with signatures, tests and the rule's logic, then check each step still yields one
-reasonable thing. When a step needs the developer to guess a value, a name or an order, add it.
-Detail is spent on decisions, not on volume.
+The rehearsal shows that the plan works before someone spends a session on it.
+
+1. Copy the project's tracked files to a scratch folder outside the project. Reuse dependencies
+   already installed; install nothing. Use test data only, never live data, credentials or a real
+   service.
+2. Take the test code out of the saved plan file, so what you try is what the developer gets.
+3. Walk the tasks in plan order. In each: RED fails with the stated message, the roughest change
+   that follows the Change Specification turns it GREEN, every project-wide check passes, and the
+   end-to-end run prints the stated output. No step leaves behind a file the plan does not name.
+   For a guard, break the behaviour once and see it fail.
+4. When the run differs, find out which is wrong, the plan or the rough change. Correct the plan
+   and repeat from that task. When you had to decide something the plan does not say, add it.
+5. Delete the copy. Paste none of the rough code into the plan. Write one line under Baseline:
+   which tasks were rehearsed, on which runtime, and which were not and why.
+
+When a full rehearsal would take longer than the build is worth, rehearse the tasks that compute
+values, change stored data or remove something, and mark the rest as not rehearsed.
 
 ## Readiness and discovery
 
@@ -165,34 +186,33 @@ ready only for the READY ones. Independent ready tasks keep moving.
 
 | Density | Use when | Keep |
 | --- | --- | --- |
-| LITE | One or two tasks, one subsystem | Goal, spec, constraints, decisions, tasks, checks, NEXT ACTION; sections may merge |
+| LITE | One or two tasks, one subsystem | One page: goal with the request, decisions, traps, the task with its tests, RED, change, GREEN and end-to-end run. No board, coverage table, file map or section that says "none" |
 | STANDARD | Several dependent tasks or material decisions | Every section of the plan template |
 | DEEP | Migrations, cross-system work, costly mistakes | STANDARD plus decision evidence, rollback or staged gates, and fault or load checks for broad claims |
 
 File counts alone do not set density. Density never removes a READY task's tests, RED, GREEN or
-Change Specification.
+Change Specification. At any density, when code blocks other than tests are most of the plan,
+replace bodies with signatures and the rule's logic; when a step leaves a value, a name or an
+order to guess, add it.
 
 ## Coverage and integration
 
-Walk the spec, not the task titles. Every requirement has an owning task and a named check; every
-task serves a requirement, a Review Focus line or a named prerequisite. A helper test cannot
-prove behaviour that spans collaborators: test the public entry point where acceptance crosses
-modules. Place an integration check where slices meet, using the project's real commands. The
-last task of each user-facing path runs the real command on concrete data and states its exact
-expected output, worked out from the spec's rules; "check the output by hand" is not a check. Broad
+Walk the spec, not the task titles. Every task serves a requirement, a Review Focus line or a
+named prerequisite. A helper test cannot prove behaviour that spans collaborators: test the public
+entry point where acceptance crosses modules. "Check the output by hand" is not a check. Broad
 claims (durability, performance, concurrency) need their own fault or load condition and
 expected observation, or a narrower stated scope.
 
 The graph has unique IDs, existing dependencies and no cycles. Consumers use the producer's
-exact names, types and error rules. Tasks that share a file, fixture, schema or generated file
-run in sequence; parallel eligibility does not start workers.
+exact names, types and error rules. Tasks that share a fixture, schema or generated file run in
+sequence too; parallel eligibility does not start workers.
 
 ## State, drift and authority
 
-Planned checks stay separate from results. After execution, record in the owning task the
-command or action, the observed result, the tested content and environment, and limits. `DONE`
-needs that evidence and the project's quality floor, not a checked box or a worker's report. A
-`BLOCKED` task names its blocker. The board and the task blocks agree.
+Planned and rehearsed checks stay separate from results. After execution, record in the owning
+task the command, the observed result, the tested content and environment, and limits. `DONE`
+needs that evidence, not a checked box or a worker's report. A `BLOCKED` task names its blocker.
+The board and the task blocks agree.
 
 Completed evidence survives replanning unless drift invalidates it. A local correction updates
 the affected task; a changed interface invalidates its consumers and their evidence, which are
@@ -200,7 +220,5 @@ rebaselined before execution. Ask the user only when a change exceeds authority 
 requirement they own.
 
 Commits, a clean tree, tracker writes and publishing are not implicit acceptance criteria.
-Include a commit step only under existing authorization and stage only owned paths. A
-planning-only request ends at the saved plan; execution already authorized continues through
-plan-execution without a new approval ritual. `NEXT ACTION` names the next task, step and check,
-or `None - task complete` after verified completion.
+Include a commit step only under existing authorization and stage only owned paths. `NEXT ACTION`
+names the next task, step and check, or `None - task complete` after verified completion.

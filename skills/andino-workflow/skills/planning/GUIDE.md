@@ -14,13 +14,13 @@ Internal method ID: `andino-planning` (alias: `planning`).
 
 ## Purpose
 
-Turn accepted requirements into a saved plan that a developer who has not seen the spec, the
-code or this conversation can build task by task. Assume they write good code once they know
-the exact interface and the exact test. What they cannot know is what you decided: which files,
-which names and signatures, which values from the spec, which tests prove each task, what is
-still blocked and on whom. The plan writes those down and nothing more. The deliverable is the
-plan file in the [plan template](resources/contract.md#plan-template) and a short reply to the
-requester.
+Turn accepted requirements into a saved plan that a developer who has not seen this conversation
+can build task by task. Assume they write good code once they know the exact interface and the
+exact test. What they cannot know is what you decided: which files, which names and signatures,
+which values, which tests prove each task, what is blocked and on whom. The plan writes those
+down and nothing more, and it has been tried on a copy of the project before anyone builds from
+it. The deliverable is the plan file in the [plan template](resources/contract.md#plan-template)
+and a short reply to the requester.
 
 ## Trigger and non-trigger
 
@@ -58,113 +58,116 @@ authority; it starts no second plan.
 - Find the accepted requirements (spec, design, issue or the user's message) and read all of it.
 - Find the plan location: the user's path, the project's convention, otherwise
   `docs/exec-plans/active/<task>.md`. Reuse the plan for the same work and keep its decisions
-  and evidence. Never overwrite or rename another task's unfinished plan: use another path, or
-  stop and ask when the path is the same.
+  and evidence. Never overwrite or rename another task's unfinished plan, even one that looks
+  stale: use another path, or stop and ask when the path is the same.
 - Read the project instructions (`AGENTS.md`, `CLAUDE.md`, README) for commands, test style and
   the quality floor.
 
 ## Procedure
 
 Seven gates, in order. Each ends with a **Done when** line; do not start the next gate before it
-holds.
+holds. Edit only the plan, never the project's source, data or accepted spec.
 
-1. **Read the spec and the code.** Open every file the work will touch, its callers and its
-   tests. Note existing helpers the plan should reuse, test helpers and fixtures, the real test
-   command, and traps: a helper whose behaviour differs from its name, a shared file, a runtime
-   difference between the development machine and the target. Run the test suite once and
-   record the result. Edit only the plan, never source. Done when every file, symbol and command
-   the plan will name has been seen, and each fact you could not find is written down with
-   where you looked.
-2. **Settle the plan-wide decisions.** Write the Goal in one sentence, link the spec, and copy
-   its project-wide constraints verbatim into **Global Constraints**. List the gaps the spec
-   leaves open under **Decisions the spec leaves open**, each with your call and its reason, for
-   the requester to confirm. Turn each unknown into a blocked or discovery item: what is
-   missing, who provides it, what the rest of the plan does without it, and the seam where it
-   plugs in later. Never invent a format, file, command or value to fill a gap. Done when no
-   task needs a decision that is not either written in the plan or named as blocked.
-3. **Map files and slices.** List each file to create or modify with its one responsibility.
-   Cut the work into vertical slices, each running through the real entry point to something a
-   person or test can observe. Fold setup, configuration and documentation into the slice that
-   needs them. Split a task that touches more than about five files or two subsystems, or whose
-   title needs "and". Tasks that edit the same file run one after the other. Done when every
-   requirement belongs to a slice and no two tasks that may run together own the same file.
+1. **Read the code and run what it documents.** Open every file the work will touch, its callers
+   and its tests. Note helpers the plan should reuse and traps: a helper whose behaviour differs
+   from its name, a shared file, a runtime that differs between this machine and the target. Run
+   every project-wide check the project names (tests, type check, lint, build) exactly as written,
+   and record the result, including a command that fails as documented and the form that works.
+   Only read a script that changes data, deploys or reaches a service. Check what the spec assumes about stored data against the real data or
+   schema, read-only: missing values, duplicates, old formats. Done when every file, symbol and
+   command the plan will name has been seen or run, each assumption about data is checked, and
+   each fact you could not find is written down with where you looked.
+2. **Settle the plan-wide decisions.** Write the Goal in one sentence and copy the project-wide
+   constraints verbatim into **Global Constraints**. Recompute the spec's own examples. List each
+   gap, contradiction and wrong example under **Decisions the spec leaves open**, with your call
+   and its reason, for the requester to confirm; when a rule and its example disagree, follow the
+   rule. Leave the accepted spec file as it is: correcting it is the requester's decision. Stop
+   for an answer only when no task can proceed without it. Turn each unknown into a blocked or
+   discovery item: what is missing, who provides it, what the rest does without it, and the seam
+   where it plugs in later. Done when no task needs a decision that is not either written in the
+   plan or named as blocked.
+3. **Map files, slices and order.** List each file to create or modify with its one
+   responsibility. Cut the work into vertical slices, each running through the real entry point to
+   something a person or test can observe. Fold setup, configuration and documentation into the
+   slice that needs them. Split a task that touches more than about five files or two subsystems,
+   or whose title needs "and". Then walk the order: an interface is produced before a task
+   consumes it, and every caller moves before, or in the same task as, the removal of what it
+   calls. Tasks that edit the same file run one after the other. Done when every requirement
+   belongs to a slice, no two tasks that may run together own the same file, and the project's
+   checks can pass after every single task.
 4. **Write each task.** Read [the task contract](resources/contract.md), then fill the task
-   template for every slice: files, interfaces consumed and produced with exact signatures,
-   acceptance, and steps (test as code with the spec's values, RED with the exact command and
-   the assertion that must fail, the Change Specification, GREEN with the expected result).
-   Mark readiness (READY, NEEDS_DETAIL or WAITING_ON a discovery item) apart from status, and
-   give each task its lane and executor. Done when every READY task lets a developer write the
-   test, see it fail for the stated reason, make the change and see it pass, without asking
-   anything.
-5. **Close coverage and write the Review Focus.** Fill the coverage table: every requirement,
-   with its owning task and the named check. Then list three to five inputs or conditions the
-   spec implies but never states, most likely to break first (a boundary value, an empty or
-   zero input, a malformed argument, an old data file, a missing file), each with the behaviour
-   a reasonable person would expect, and add its test to the owning task. Then plan the
-   end-to-end check: the last task of each user-facing path runs the real command on concrete
-   data (a copy of the sample data or a temporary file) and states the exact output expected,
-   worked out from the spec's rules. Done when every requirement and every Review Focus line
-   points to a task and a check, and each end-to-end check lists its command, its data and its
-   exact expected output.
-6. **Review the plan as a fresh developer.** Read only the saved plan and the files it names,
-   and check: coverage against the spec; each step can produce exactly one reasonable thing;
-   names and signatures match between producer and consumer tasks; spec literals are copied
-   exactly; no task needs a later task to prove itself; each `worker` task can be built from its
-   text and the files it names alone; the plan holds no routine function bodies. Fix each finding in the plan. Done when the review finds nothing to fix and the plan
-   is still shorter than the code it describes.
+   template for every slice: files, interfaces with exact signatures, acceptance, the Change
+   Specification and the steps, one behaviour at a time. Point at code by file and symbol; line
+   numbers go wrong with the first edit. Mark readiness (READY, NEEDS_DETAIL or WAITING_ON a
+   discovery item) apart from status, and give tasks a lane and executor. Done when every
+   READY task lets a developer write the test, see it fail for the stated reason, make the change
+   and see it pass, without asking anything.
+5. **Close coverage and look for what breaks in use.** Map every requirement to its owning task
+   and named check. List three to five inputs or conditions the spec implies but never states,
+   most likely to break first (a boundary, an empty or zero input, a malformed argument, an old
+   data file, an output that cannot be written) in **Review Focus**, each with the behaviour a
+   reasonable person expects and its test in the owning task. End each user-facing path with a
+   run of the real command on concrete data and its exact expected output. Then play the accepted
+   rules forward: take one record through its whole life (created, changed, settled, removed) and
+   the result to the people and programs that use it. An amount that vanishes, a step nobody can
+   undo or a reader left on the old format goes in the reply, even when the spec allows it. Done
+   when every requirement and Review Focus line points to a task and a check, and the consequences
+   the requester may not expect are listed.
+6. **Rehearse the saved plan, then read it as a stranger.** Follow
+   [rehearsal](resources/contract.md#rehearsal): on a scratch copy outside the project, take the
+   tests from the saved plan file, walk the tasks in order with the roughest change that follows
+   each Change Specification, and see every RED, GREEN, project-wide check and end-to-end output
+   happen as written. Correct the plan where the run differs; the rough code stays out of it.
+   Then read only the plan: could a step produce two different things, does a name differ between
+   producer and consumer, does a sentence repeat or decide nothing? Done when the last run
+   matches the saved plan, each task you could not rehearse is marked with the reason, and the
+   reading finds nothing to fix.
 7. **Hand off.** Set one concrete NEXT ACTION. Reply to the requester in their words: where the
-   plan is, what is ready to build, what is blocked on them and exactly what you need from them,
-   and the decisions they should confirm. Recommend an execution method: manager-worker when the
-   worker tasks are large (building each clearly outweighs reading its diff, rerunning its check,
+   plan is, what is ready to build, what is blocked on them and exactly what you need, and the
+   decisions they should confirm. Recommend an execution method: manager-worker when the worker
+   tasks are large (building each clearly outweighs reading its diff, rerunning its check,
    recording and committing it) and the host can choose a model per agent; inline otherwise, with
    the reason, since short tasks cost more that way (delegation's host calibration). Keep a method
-   the user already chose. Report no planned check as run. A planning-only
-   request stops here. When execution is authorized, continue with
-   `skills/plan-execution/GUIDE.md`. Done when the reply names every blocker and every decision
-   that waits for the requester.
+   the user already chose. A planning-only request stops here. When execution is authorized,
+   continue with `skills/plan-execution/GUIDE.md`. Done when the reply names every blocker and
+   every decision that waits for the requester.
 
 ## Rules for every plan
 
-- **One reasonable thing.** A step is ready when the developer can write exactly one
-  reasonable thing from it. A step that decides nothing ("handle edge cases", "add validation",
-  "write tests for the above", "follow the existing pattern" without naming it) is a gap.
-- **Write the decisions, leave the routine.** Write what the developer cannot decide alone:
-  files, names and signatures, values from the spec, the tests that prove each task, and the
-  logic of a rule that the signature and tests do not fix (a formula, a rounding rule, a sort
-  key, the order of checks). Leave routine bodies to the developer. A plan longer than the code
-  it describes has written the code instead.
-- **Tests carry the values.** Test steps are code with the spec's exact numbers and strings. A
-  RED step names the assertion that must fail; an import error or a missing module is a setup
-  failure, not RED.
-- **The spec beats the plan.** When the code and the spec disagree, the plan follows the spec
-  and says so. A gap the spec leaves open goes to Decisions, never silently into a task.
-- **Real commands only.** Use the repository's own test and run commands, with the working
+- **One reasonable thing.** A step is ready when the developer can write exactly one reasonable
+  thing from it. "Handle edge cases", "add validation", "write tests for the above" and "follow
+  the existing pattern" without naming it decide nothing.
+- **Write the decisions, leave the routine.** Files, names, signatures, literals, tests, and the
+  logic the signature and tests do not fix (a formula, a rounding rule, a sort key, the order of
+  checks). A plan longer than the code it describes has written the code instead.
+- **Say it once.** Each fact has one home in the plan; everything else points to it.
+- **Tests carry the values and can fail.** Test steps are code with exact numbers and strings. A
+  value the spec does not state shows how it was worked out. Each test names, by its name or a
+  short comment, the wrong behaviour it catches.
+- **The spec beats the code.** When they disagree, the plan follows the spec and says so.
+- **Real commands only.** Use the project's own commands as you saw them work, with the working
   directory. Never prescribe a tool the project does not have.
-- **Planned is not run.** Every check in the plan reads as planned until someone runs it.
+- **Rehearsed is not built.** A run on the scratch copy proves the plan, not the project. Every
+  check in the plan stays open until someone runs it on the real change.
 
 ## Shortcuts that break plans
 
 | Shortcut | What to do instead |
 | --- | --- |
-| "Showing the full code is the clearest specification." | Give the signature, the tests and the rule's logic. Bodies the tests already fix are transcription. |
-| "The developer will know which tests to write." | Write the assertions as code with the spec's values. |
+| "The code is in my head, so the full body is the clearest specification." | Give the signature, the tests and the rule's logic. |
 | "RED: fails because the module doesn't exist." | That is setup. Create the stub first and name the assertion that fails. |
+| "The numbers look right, no need to try them." | Rehearse. Expected values, order and commands are where finished-looking plans fail. |
+| "GREEN: 58 tests pass." | Name the tests that must pass; a total is wrong as soon as anyone adds one. |
 | "The format isn't known, I'll assume a reasonable one." | Mark it blocked, say who provides it, and plan the seam. |
-| "The spec doesn't say; I'll pick something inside the task." | List it under Decisions the spec leaves open with your reason. |
-| "This helper already does it." | Read its body; reuse it only when it does exactly what the requirement says. |
-| "Edge cases are obvious." | Put the three to five most likely ones in Review Focus, each with its test. |
-| "The old plan in that folder is stale." | Its unchecked tasks may be in progress. Use another path or ask. |
+| "The spec has an obvious typo, I'll fix it there." | Leave the spec, state the call under Decisions, and raise it first in the reply. |
 | "I'll add a commit step to every task." | Only when commits are authorized. |
 
 ## Red flags
 
-- A code block that holds a full routine function body or a whole module.
-- A task whose title is a milestone ("build the API") with no files, tests or checks.
 - A format, column, flag or command that appears in no file and no spec.
-- RED steps that expect an ImportError or "module not found".
-- Two tasks that may run together editing the same file.
-- A reply that says something was built or tested.
-- Decisions the spec leaves open that are not in the reply.
+- A bare line number as the only pointer to code.
+- A one-line change with a plan of several pages.
+- A reply that calls the project built or tested, or hides that the plan was not rehearsed.
 
 ## Ownership and permission boundary
 
@@ -181,46 +184,35 @@ fields), `skills/tdd/GUIDE.md` (RED and GREEN) and `skills/plan-execution/GUIDE.
 and keep the templates here; do not claim it was loaded.
 
 A planning-only request ends with the saved plan and the reply. A plan grants no authority to
-implement, commit, push, publish, install, message anyone or delete anything. Reuse
-authorization already given; ask only for a missing decision or permission. Naming a tracker
-does not authorize creating issues. Preserve unrelated user changes.
+implement, commit, push, publish, install, message anyone or delete anything; the rehearsal's own
+scratch copy is the one thing you create and remove. Reuse authorization already given; ask only
+for a missing decision or permission. Naming a tracker does not authorize creating issues.
+Preserve unrelated user changes.
 
 ## Output
 
-The saved plan in the [plan template](resources/contract.md#plan-template): header with Goal,
-spec, status and readiness; Global Constraints; Decisions the spec leaves open; Review Focus;
-file map; Execution Board; coverage table; tasks in the
-[task template](resources/contract.md#task-template); blocked and discovery items; risks; one
-NEXT ACTION. LITE plans may merge sections; STANDARD and DEEP keep them all.
-
-Then the reply to the requester:
+The saved plan in the [plan template](resources/contract.md#plan-template), at the
+[density](resources/contract.md#density) the work needs, then the reply to the requester:
 
 ```text
 Plan: <path>
 Ready to build: <tasks>, in order <...>
 Execution: <manager-worker | inline> recommended - <reason>; workers: <lanes, tier, effort>
 Blocked on you: <item> - I need <exact thing> (for example a sample file with its columns)
-Decisions to confirm: <each decision the spec left open, with the call made>
-Not done: nothing is built or tested yet.
+Decisions to confirm: <mistakes in the spec first, then each gap, with the call made>
+Worth knowing: <consequences of the accepted rules; who must switch or check something, and when>
+Not done: nothing is built yet; the plan was rehearsed on a copy <all tasks | except ..., why>.
 ```
 
 ## Verification
 
-Before you hand off, confirm:
+Before you hand off, every gate's Done when line holds. Easiest to miss:
 
-- [ ] every gate's Done when line holds;
+- [ ] the plan uses each project command in the form that works;
 - [ ] every requirement has a task and a named check, and R-numbers match the spec;
-- [ ] every task has Lane and Executor, and the reply has the Execution line;
-- [ ] Global Constraints are verbatim and applied in the tasks they constrain;
-- [ ] every READY task has tests as code, a RED with its expected assertion failure, the change
-      and a GREEN with its expected result;
-- [ ] Review Focus has three to five lines, each with a test in its owning task;
-- [ ] each user-facing path ends with an end-to-end run of the real command on concrete data,
-      with its exact expected output;
-- [ ] names and signatures agree between producer and consumer tasks;
-- [ ] no routine function body or whole module is transcribed;
-- [ ] each unknown is a blocked or discovery item with who provides what;
-- [ ] the reply names every blocker and every decision to confirm, and claims nothing as run.
+- [ ] the project's checks passed after each task of the rehearsal, not only at the end;
+- [ ] the scratch copy is gone, and the project and the accepted spec are unchanged;
+- [ ] the reply names every blocker, decision and consequence, and what was not rehearsed.
 
 These checks are properties of the saved plan. How a model follows this skill stays
 NOT_VERIFIED without a real trial.
@@ -230,15 +222,15 @@ NOT_VERIFIED without a real trial.
 [The worked examples](resources/worked-example.md) carry one spec through all seven gates into a
 STANDARD plan, show a LITE plan, and show the anti-pattern with its fix.
 
-Anti-pattern: a 700-line plan that pastes every function body of the new module. It looks
-thorough, hides the four decisions that matter among two hundred lines of routine code, and goes
-stale with the first review comment. Replace the bodies with signatures, tests and the one
-formula they need.
+Anti-pattern: a 700-line plan that pastes every function body of the new module. It hides the
+four decisions that matter and goes stale with the first review comment.
 
 ## Fallback
 
 - No test suite: name the concrete check the project supports (a script run, a manual step with
   its expected output), or plan a test-setup task first; never invent a test command.
+- No rehearsal possible (no shell, a missing runtime, a service or device): check values by hand,
+  run what can run, and say in the plan and the reply what stayed untried.
 - No requester reachable: make the smallest reasonable call for each open decision, list it, and
   keep each unknown blocked.
 - The workflow package is unavailable: keep the templates here and say the checkpoint fields
@@ -246,7 +238,8 @@ formula they need.
 
 ## Local resources
 
-- [Task contract](resources/contract.md): plan and task templates, readiness, density, drift.
+- [Task contract](resources/contract.md): plan and task templates, rehearsal, readiness, density,
+  drift.
 - [Worked examples](resources/worked-example.md).
 - The three sub-resources in the [resource table](#select-a-resource-not-a-second-lifecycle).
 - MIT notices: [references/license.md](references/license.md).
@@ -299,12 +292,10 @@ if __name__ == "__main__":
 Adapted from Jesse Vincent's `writing-plans` (obra/superpowers, `skills/writing-plans`) and Addy
 Osmani's `planning-and-task-breakdown` with its definition-of-done reference
 (addyosmani/agent-skills), both MIT. From obra: the plan header, Global Constraints, Review
-Focus, the Interfaces block, the "one reasonable thing" test, the proportion rule and the
-self-review. From Addy: vertical slices, task sizing, checkpoints, the risks table, never
-overwriting an unfinished plan, and the rationalisations and red-flag lists. The Change
-Specification, readiness and discovery items, the coverage table, the fresh-developer review,
-Decisions the spec leaves open and the gates are Andino's. The comparison trial is recorded in
-the AI-RULES repository at `docs/validation/planning/trial.md`. MIT notices are in
-[references/license.md](references/license.md). From obra also: the execution-method choice at
-hand-off, as a recommendation. No upstream bootstrap, mandatory worker dispatch, automatic
-commits or approval ritual is imported.
+Focus, the Interfaces block, the "one reasonable thing" test, the proportion rule, the self-review
+and the execution-method choice at hand-off, as a recommendation. From Addy: vertical slices, task
+sizing, a working project after every task, the risks table, never overwriting an unfinished plan,
+and the rationalisations and red-flag lists. The Change Specification, readiness and discovery
+items, the coverage table, the baseline run, the rehearsal, Decisions the spec leaves open and the
+gates are Andino's. MIT notices are in [references/license.md](references/license.md). No upstream
+bootstrap, mandatory worker dispatch, automatic commits or approval ritual is imported.

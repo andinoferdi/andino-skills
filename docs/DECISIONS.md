@@ -1,5 +1,13 @@
 # Decisions
 
+- 2026-12-29: `andino-planning` tries a plan before handing it off: the planner walks the saved
+  plan's tasks on a scratch copy of the project, corrects what differs and says what was not
+  rehearsed. It also runs the project's own checks before planning, keeps the project working after
+  every task, points at code by symbol, and leaves an accepted spec unedited, raising a mistake in
+  the reply. In a comparison with the previous version, obra's `writing-plans` and Addy Osmani's
+  `planning-and-task-breakdown` (three planning tasks, two of them then built), every build passed
+  the same hidden tests, so the change rests on faults seen in real plans, not on a better score.
+
 - 2026-12-16: `andino-optimize-prompt` may add skills. When the user names none it
   adds only the skills and family methods the prompt needs; a paraphrase-only
   request adds nothing. It verifies named skills against the host, corrects
