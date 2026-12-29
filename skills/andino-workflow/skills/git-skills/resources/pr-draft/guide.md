@@ -5,9 +5,9 @@ permissions.
 
 ## Purpose
 
-Let a reviewer see what changed, why it is safe and what could go wrong, from the body alone. The
-body shows the change instead of narrating it, backs every claim with a run you observed, and
-says plainly when a merge cannot be undone. Writing the body is not permission to publish it.
+Let a reviewer of a pull request (a merge request, MR, on GitLab) see what changed, why it is safe
+and what could go wrong, from the body alone. The body shows the change instead of narrating it,
+backs every claim with a run you observed, and says plainly when a merge cannot be undone. Writing the body is not permission to publish it.
 
 ## Trigger and non-trigger
 
@@ -18,16 +18,19 @@ with the user's words) or answering review comments.
 
 ## Procedure
 
-1. **Read everything the reviewer will see.** The house template
-   (`.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/*`, `docs/` or
-   CONTRIBUTING), the ticket or plan the work came from, the full change
-   (`git log --oneline <base>..<head>`, `git diff --stat <base>...<head>`,
+1. **Read everything the reviewer will see.** The house rules for PR text (`AGENTS.md`, `CLAUDE.md`,
+   CONTRIBUTING) and template (`.github/pull_request_template.md`,
+   `.github/PULL_REQUEST_TEMPLATE/*`, `.gitlab/merge_request_templates/*`, `docs/`),
+   the ticket or plan the work came from, the full change (`git log --oneline <base>..<head>`, `git diff --stat <base>...<head>`,
    `git diff <base>...<head>`), and commits others pushed to the branch (`git fetch`, then
    `git log <head>..<remote>/<branch>`). Notes in those commits and in plan files can carry
-   blockers. Done when: you have the template headings, the ticket id, every changed file and every
-   note from others that bears on merging.
-2. **Fit the house template.** Keep every heading it has, in its order, and fill each one. Put
-   this guide's three parts where they fit: Summary under "What changed" or "Description",
+   blockers. Check the scope from `git log --oneline <base>..<head>`, not from memory: a branch cut
+   from another feature branch carries that branch's commits into the target. Commits that are not
+   this work go to the top of the body and the reply as a blocker, with the choice to retarget or
+   rebuild the branch. Done when: you have the template headings, the ticket id, every changed file,
+   every commit labelled as this work or not, and every note from others that bears on merging.
+2. **Fit the house template.** Its rules on length and extra sections win over this guide. Keep every
+   heading it has, in its order, and fill each one. Put this guide's three parts where they fit: Summary under "What changed" or "Description",
    Evidence under "How it was tested", Merge danger under "Risk", "Rollback plan" or a heading of
    its own. With no template, use the default in [the worked example](resources/worked-example.md).
    Done when: every house heading has content and none was removed or renamed.
@@ -58,7 +61,9 @@ with the user's words) or answering review comments.
    can check against the diff.
 4. **Give evidence you observed.** For each behaviour the change claims, show before and after
    from real runs: the exact command and the lines that matter. A screenshot beats words for a
-   visual change; test or console output is the standard otherwise. The "before" comes from the
+   visual change; attach it through the forge (`gh pr create --attach` or the comment box), never
+   commit it to the branch. Test or console output is the standard otherwise. Put a code block on its
+   own lines, not inside a list item: some forges flatten it. The "before" comes from the
    base: create a temporary detached worktree (`git worktree add --detach <tmp> <base>`), copy
    in the new or changed test files, run them and expect them to fail, then remove that worktree
    (you created it). When you could not observe the before state, write "Before: not observed"

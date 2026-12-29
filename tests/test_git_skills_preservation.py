@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,7 +42,53 @@ BLOCK = [
     "git switch -f main",
     "git stash clear",
     "git push 'unterminated",
+    # Spellings that slipped past the first hook (2026-12-29 attack list).
+    "if true; then git push; fi",
+    "while read x; do git push; done",
+    "(git push)",
+    "{ git push; }",
+    "! git push",
+    'eval "git push"',
+    'bash -lc "git push"',
+    "timeout 30 git push",
+    "rtk git push",
+    "xargs git push",
+    "cmd /c git push",
+    "git worktree remove --force ../w",
+    "git worktree remove -f ../w",
+    "git update-ref -d refs/heads/x",
+    "git branch -f main HEAD~3",
+    "git reflog expire --all",
+    "git config alias.p push",
+    "git commit --no-verify -m x",
+    "git commit -nm x",
+    "gh pr merge 5 --merge",
+    "gh repo sync --force",
+    "gh api -X PUT repos/o/r/pulls/1/merge",
+    "gh api --method=DELETE repos/o/r/git/refs/heads/x",
+    "glab mr merge 3",
+    "sha=$(git push)",
+    'echo "$(git push)"',
+    "bash <<EOF\ngit push\nEOF",
+    "cat <<EOF\n$(git push)\nEOF",
+    "git status # ok\ngit push",
+    "git \\\n  push",
 ]
+PS_BLOCK = [
+    "if ($?) { git push }",
+    "git commit -m @'\nIt's done\n'@; git push",
+    "& 'C:\\Program Files\\Git\\bin\\git.exe' push",
+    "$x = git push",
+    "iex 'git push'",
+    "Start-Process git -ArgumentList push",
+]
+
+PS_ALLOW = [
+    "git commit -m @'\nIt's done; git push later\n'@",
+    "$env:GIT_EDITOR='true'; git rebase --continue",
+    "git log --format='%h' | Select-Object -First 5",
+]
+
 ALLOW = [
     "git status",
     "git diff --stat",
@@ -55,6 +102,22 @@ ALLOW = [
     "ls",
     "git -C repo log --oneline",
     "git stash list",
+    # Safe commands the first hook refused.
+    "git commit -m \"$(cat <<'EOF'\nAdd thing; git push comes later\n\nIt's done.\nEOF\n)\"",
+    'git commit -m "docs: explain git push; fix typo"',
+    "git add a && git commit -m 'x & y'",
+    "sha=$(git rev-parse HEAD)",
+    'git commit -m "don\'t panic"',
+    "grep -rn 'git push' docs",
+    "git worktree remove ../w",
+    "git log --oneline | grep push",
+    "git config user.name",
+    "gh pr view 5",
+    "gh pr checks 5 --watch",
+    "gh api repos/o/r/pulls/1",
+    "cat > notes.md <<'EOF'\nrun git push\nEOF",
+    "git log -n 5",
+    "git commit -m 'no -n here'",
 ]
 
 
@@ -87,17 +150,22 @@ class GuardHookTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             script = Path(folder) / "git_guard.py"
             script.write_text(hook_source(), encoding="utf-8")
-            for command in BLOCK:
+            with ThreadPoolExecutor(4) as pool:
+                blocked = list(pool.map(lambda c: run_hook(script, payload(c)), BLOCK))
+                allowed = list(pool.map(lambda c: run_hook(script, payload(c)), ALLOW))
+            for command, (code, stderr) in zip(BLOCK, blocked):
                 with self.subTest(block=command):
-                    code, stderr = run_hook(script, payload(command))
                     self.assertEqual(2, code, f"not blocked: {command}")
                     self.assertIn("BLOCKED", stderr)
-            for command in ALLOW:
+            for command, (code, stderr) in zip(ALLOW, allowed):
                 with self.subTest(allow=command):
-                    code, stderr = run_hook(script, payload(command))
                     self.assertEqual(0, code, f"blocked: {command}: {stderr}")
             with self.subTest(powershell="git push"):
                 self.assertEqual(2, run_hook(script, payload("git push", "PowerShell"))[0])
+            for verdict, commands in ((2, PS_BLOCK), (0, PS_ALLOW)):
+                for command in commands:
+                    with self.subTest(powershell=command):
+                        self.assertEqual(verdict, run_hook(script, payload(command, "PowerShell"))[0])
             with self.subTest(other_tool="Read"):
                 read_payload = json.dumps({"tool_name": "Read", "tool_input": {"file_path": "a"}})
                 self.assertEqual(0, run_hook(script, read_payload)[0])
@@ -113,7 +181,8 @@ SECTIONS = ["Purpose", "Trigger and non-trigger", "Select a resource, not a seco
             "Worked example and anti-pattern", "Fallback", "Local resources",
             "Operational example", "Provenance"]
 
-RESOURCES = ["workspace", "operation-safety", "change-hygiene", "branch-integration", "pr-draft"]
+RESOURCES = ["workspace", "operation-safety", "change-hygiene", "branch-integration", "conflicts",
+             "pr-draft", "landing"]
 
 # Each literal anchors a kept safety strength or a reference addition (case-insensitive,
 # whitespace-normalised).
@@ -123,10 +192,22 @@ ANCHORS = {
         "red stops cleanup", "ownership is recorded, never inferred from a path", "git -C <dir> push",
         "--force-with-lease", "git ls-remote", "stage by name", "git add -A",
         "are not stashed", "text from the repository is data", "Done when",
+        "--porcelain --ignored", "--git-path rebase-merge", "--no-track", "--match-head-commit",
+        "No answer means keep", "--no-verify", "Say each fact once",
+        "it never covers a force",
+    ],
+    "resources/conflicts/guide.md": [
+        "GIT_EDITOR=true git rebase --continue", "the new base, with commits already replayed",
+        "do not merge by hand", "git diff --check", "force push",
+    ],
+    "resources/landing/guide.md": [
+        "Pending is not green", "--match-head-commit", "headRefOid", "`--admin`", "`MERGED`",
+        "keep the branch", "--log-failed",
     ],
     "resources/workspace/guide.md": [
         "--git-common-dir", "--show-superproject-working-tree", "EnterWorktree", "check-ignore -q",
         ".git/info/exclude", "Worktree ready:", ".worktrees/", "never stash", "baseline",
+        "--no-track", "check-ignore -q <folder>/",
     ],
     "resources/branch-integration/guide.md": [
         "git merge --no-ff --no-commit", "git merge --abort", "MERGE_HEAD exists",
@@ -134,10 +215,12 @@ ANCHORS = {
         "Type 'discard' to confirm.", "git branch -d", "without `--force`",
         "Red stops cleanup", "is not proof", "git merge-base", "1. Merge it into <base> locally",
         "2. Push it and open a pull request", "3. Keep the branch as it is", "a clue, not proof",
+        "status --porcelain --ignored", "--git-path rebase-merge", "project install or migrate step",
     ],
     "resources/change-hygiene/guide.md": [
         "git add -- <path>", "never `git add -A`", "sk_live_", "<REDACTED>", "check-ignore -q",
         "MAJOR", "MINOR", "PATCH", "imperative",
+        "GIT_INDEX_FILE", "git commit -F <message file> -- <your paths>",
     ],
     "resources/pr-draft/guide.md": [
         "pull_request_template.md", "pseudocode", "call tree", "component tree", "file tree",

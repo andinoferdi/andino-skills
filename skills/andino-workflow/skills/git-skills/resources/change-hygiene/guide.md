@@ -38,10 +38,13 @@ commits ([branch-integration](../branch-integration/guide.md)).
    paths and nothing appears in two groups.
 4. **Stage by name.** `git add -- <path> <path> ...` for the group. Never `git add -A`,
    `git add .` or `git commit -a` in a tree that holds files outside the group. Compare
-   `git diff --cached --name-only` with the group. Run the project's check on the staged content
-   when other edits sit in the tree (they can hide or cause a failure). Done when: the staged list
-   equals the group exactly.
-5. **Write the message.** Subject in the imperative, under 72 characters, naming the behaviour
+   `git diff --cached --name-only` with the group. When it lists more, someone else staged it: leave
+   it staged and follow [Work around someone else's changes](#work-around-someone-elses-changes).
+   Run the project's check on the staged content when other edits sit in the tree (they can hide or
+   cause a failure). Done when: the commit will hold the group exactly, and nothing else moved.
+5. **Write the message.** Follow the project's rules and the style of `git log --oneline -15`
+   (prefixes, ticket ids, language, trailers); without one, a subject in the imperative, under 72
+   characters, naming the behaviour
    ("Skip reminders for unsubscribed members", not "Update reminders.ts"). Body: why, the ticket
    or spec reference, anything a reviewer must not miss (a migration that drops data, a changed
    default), and the check you ran.
@@ -56,14 +59,46 @@ commits ([branch-integration](../branch-integration/guide.md)).
    Tests: npm test (128 passed)
    ```
 
-   Commit with `git commit -F <file>` or `-m` per paragraph. Done when: `git log -1 --stat` shows
-   the message and exactly the group's files.
+   Commit with `git commit -F <file>` or `-m` per paragraph. A failing commit hook is a finding: fix
+   its cause and commit again; `--no-verify` needs the user's words. Done when:
+   `git log -1 --stat` shows the message and exactly the group's files.
 6. **Decide the version and changelog** when the project publishes versions. MAJOR for a change
    consumers must adapt to (removed or renamed API, changed behaviour they rely on, including
    quirks), MINOR for an addition that keeps old use working, PATCH for a compatible fix. Write the
    changelog by impact (Breaking, Added, Fixed) with migration notes for each breaking entry.
-   Tagging and releasing need the user's words. Done when: the bump has a one-line reason tied to
+   Tag what was tested (`git tag -a v<version> <sha> -m "..."`) and push that tag by name; both need
+   the user's words. Done when: the bump has a one-line reason tied to
    observable behaviour.
+
+## Work around someone else's changes
+
+Whole files are yours, but the index holds more: add only your new files by name, then commit by
+path. Everything else stays staged as it was.
+
+```bash
+git add -- <your new files>
+git commit -F <message file> -- <your paths>
+```
+
+One file holds both your change and theirs: committing the path would take their lines too. Build
+the commit in a temporary index instead:
+
+```bash
+git diff -U1 -- <file> > all.patch      # keep only your hunks in mine.patch
+export GIT_INDEX_FILE="$(git rev-parse --absolute-git-dir)/index.partial"
+git read-tree HEAD
+git apply --cached mine.patch
+git add -- <your other files>
+git diff --cached                      # exactly your change
+git commit -F <message file>
+rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
+git reset -q -- <file> <your other files>   # refresh only these paths in the real index
+```
+
+Keep the patch files and any temporary index outside the commit and delete them after. Test the
+commit alone (`git worktree add --detach <tmp> HEAD`, run the check, remove that worktree), because
+the working tree still holds their edits. Then compare `git status` with the snapshot: their staged
+paths are still staged and their lines still unstaged.
 
 ## Output
 
@@ -81,6 +116,7 @@ Needs you: <a .gitignore line to add, a file whose owner is unclear, or nothing>
 | --- | --- |
 | "`git add -A`, then unstage what doesn't belong." | One missed path ships a secret or someone's draft. Stage by name. |
 | "The `.env.local` is untracked, so it's harmless." | Untracked and not ignored is one `git add .` from a leak. Warn the user. |
+| "I'll unstage their file and commit." | That changes their index. Commit by path. |
 | "I'll stash their edits so I can commit cleanly." | Stashing someone's work is a change to it. Stage around it instead. |
 | "'Update files' is fine, the diff explains it." | Reviewers and `git log` read subjects. Name the behaviour. |
 | "Tests pass in my tree." | With other edits present, the commit may not be what was tested. |
@@ -119,5 +155,5 @@ Expected output: `{"bump": "major", "errors": [], "git_mutated": false}`, and wi
 ## Provenance
 
 Adapted in original wording from Addy Osmani's `git-workflow-and-versioning`
-(addyosmani/agent-skills aeac41d4, MIT). Path labels, the secret check, the message example and
-staging by name are Andino's. Notices: [license](../../references/license.md).
+(addyosmani/agent-skills 39aa3f7, MIT). Path labels, the secret check, the message example,
+staging by name and the temporary index are Andino's. Notices: [license](../../references/license.md).
