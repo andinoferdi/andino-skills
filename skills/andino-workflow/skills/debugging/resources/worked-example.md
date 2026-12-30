@@ -136,9 +136,9 @@ tenant-a sees: tenant-a:config-7
 tenant-b sees: tenant-b:config-7
 ```
 
-Then the full suite runs and is compared with the run made before any change, the `[DEBUG-9b1c]`
-probe lines are deleted (searching for the tag finds none), and the diff holds only the cache
-key change and the new test.
+Then the project's suite, which takes seconds, runs and is compared with the run made before any
+change, the `[DEBUG-9b1c]` probe lines are deleted (searching for the tag finds none), and the diff
+holds only the cache key change and the new test.
 
 ## The report
 

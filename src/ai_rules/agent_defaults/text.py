@@ -113,6 +113,14 @@ TEXT = {
             "- Cari dulu, lalu baca bagian yang cocok saja; batasi baris, log dan keluaran perintah sebelum "
             "menjalankannya."
         ),
+        "guard_tests": (
+            "- Waktu test: saat menulis kode, jalankan hanya test yang terkait; saat satu task selesai, package yang "
+            "berubah; seluruh suite sekali saja, sebelum push, di kode final. Suite yang selesai di bawah satu menit "
+            "boleh kapan saja; saat planning jangan jalankan seluruh suite yang lebih lama dari itu. Mode lambat "
+            "seperti `-race` hanya untuk test terkait yang menyentuh konkurensi. Pakai ulang hasil selama kodenya "
+            "sama. Tanya dulu sebelum menjalankan test yang membuat satu fase memakai lebih dari 10 menit, dan "
+            "sebutkan test yang tidak dijalankan. Aturan proyek yang lebih sempit menang."
+        ),
         "guard_retry": (
             "- Ulangi hanya kegagalan sementara, paling banyak dua kali; selain itu ganti pendekatan atau "
             "laporkan penghambatnya."
@@ -253,6 +261,13 @@ TEXT = {
             "current one cannot give. Stop a search or fix loop when a round adds nothing new, or after three rounds."
         ),
         "guard_range": "- Search, then read only the matching range; cap rows, logs and command output before running.",
+        "guard_tests": (
+            "- Test time: while writing code run only the related tests; when a task closes, the packages it changed; "
+            "the full suite once, before the push, on the final code. A suite that finishes in under a minute may run "
+            "any time; planning runs no full suite that takes longer. Slow modes such as `-race` cover only related "
+            "tests that touch concurrency. Reuse a result while the code is the same. Ask before a run that takes a "
+            "phase past 10 minutes of testing, and name the tests that were not run. A narrower project rule wins."
+        ),
         "guard_retry": "- Retry only a transient failure, at most twice; otherwise change the approach or report the blocker.",
         "subagent": "## Subagents",
         "sub_delegation": (

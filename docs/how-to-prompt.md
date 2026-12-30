@@ -110,6 +110,7 @@ A prompt may use these labels in any order, language or spelling (`skill:`, `mod
 - Reuse a result instead of repeating a call on unchanged state; switch tools only for a signal the current one cannot give. Stop a search or fix loop when a round adds nothing new, or after three rounds.
 - Search, then read only the matching range; cap rows, logs and command output before running.
 - Retry only a transient failure, at most twice; otherwise change the approach or report the blocker.
+- Test time: while writing code run only the related tests; when a task closes, the packages it changed; the full suite once, before the push, on the final code. A suite that finishes in under a minute may run any time; planning runs no full suite that takes longer. Slow modes such as `-race` cover only related tests that touch concurrency. Reuse a result while the code is the same. Ask before a run that takes a phase past 10 minutes of testing, and name the tests that were not run. A narrower project rule wins.
 
 ## Subagents
 

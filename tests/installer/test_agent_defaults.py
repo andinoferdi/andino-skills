@@ -108,7 +108,8 @@ class AgentDefaultsTests(unittest.TestCase):
 
     def test_render_word_budget(self):
         from ai_rules.agent_defaults import render_block
-        for language, limit in (("en", 1375), ("id", 1280)):  # the strict rules added about 350 and 305 words
+        # The strict rules added about 350 and 305 words, the test-time line about 95 and 85.
+        for language, limit in (("en", 1470), ("id", 1370)):
             self.assertLess(len(render_block(language, *self._full()).split()), limit, language)
 
     def test_strict_rules_lead_every_variant(self):
@@ -155,6 +156,17 @@ class AgentDefaultsTests(unittest.TestCase):
                        "Retry only a transient failure, at most twice", "count the units first",
                        "orchestration loop in `andino-workflow`", "Default to none"):
             self.assertIn(phrase, block)
+
+    def test_test_runs_are_sized_in_every_variant(self):
+        from ai_rules.agent_defaults import render_block
+        for skills, mcps in (self._full(), (frozenset(), ())):
+            english, indonesian = render_block("en", skills, mcps), render_block("id", skills, mcps)
+            for phrase in ("the full suite once, before the push", "planning runs no full suite",
+                           "past 10 minutes", "name the tests that were not run"):
+                self.assertIn(phrase, english)
+            for phrase in ("seluruh suite sekali saja, sebelum push", "saat planning jangan jalankan seluruh suite",
+                           "lebih dari 10 menit", "sebutkan test yang tidak dijalankan"):
+                self.assertIn(phrase, indonesian)
 
     def test_generic_variants_keep_guards(self):
         from ai_rules.agent_defaults import render_block

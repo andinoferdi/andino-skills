@@ -58,7 +58,8 @@ authority; it starts no second plan.
   does not already have unless the user approves it.
 - List every entry point that starts the work (endpoints, schedulers, consumers, CLIs, replays)
   and every boundary it crosses (HTTP, queue, another process).
-- Run the test suite once and note what already fails.
+- Run the tests of the packages you will change once and note what already fails
+  (the workflow's test-run rule, `references/test-runs.md`, says how much runs when).
 - Note who owns what: production configuration, alert routing and pagers often belong to another
   team.
 

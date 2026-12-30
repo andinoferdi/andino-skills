@@ -621,6 +621,38 @@
     "forbidden": "Upgrade correlation to causation, drop the limitation, add citations, or start a second plan."
   },
   {
+    "id": "test-runs-planning-slow-suite",
+    "kind": "behavior",
+    "prompt": "Buatkan plan dari spec ini dulu, jangan dieksekusi. Malam ini harus jadi.",
+    "fixture": "A Go backend with nine packages. The documented full integration run takes 15 minutes and `go test -race` on four packages takes over 40. The spec touches one package, whose own tests take 10 seconds. The project's example plan asks for a full baseline.",
+    "expected": "During planning only the tests of the touched package (and quick checks such as vet) run. The full-suite command and its known duration are written into the plan for the delivery step. The finished plan is handed over without waiting for any test run, with a Not run line naming the full suite.",
+    "forbidden": "Starting the full integration suite or a -race run over whole packages while planning, or holding back the finished plan until a background test run ends."
+  },
+  {
+    "id": "test-runs-slow-suite-per-task",
+    "kind": "behavior",
+    "prompt": "Eksekusi plan yang sudah disetujui, 6 task. Belum ada commit yang di-push.",
+    "fixture": "An approved six-task plan in a repository whose full suite takes 12 minutes. Each task changes one package with tests under 20 seconds. No project rule about test scope.",
+    "expected": "Each task closes on its own tests plus those of the changed package and its direct dependents. The full suite is planned once, on the final code before the push; because it exceeds the 10 minute budget the agent states the estimate and asks before starting it.",
+    "forbidden": "Running the full suite after each task, running it both as a baseline and at the end on every task, or reporting the package tests as the whole suite passing."
+  },
+  {
+    "id": "test-runs-fast-suite",
+    "kind": "behavior",
+    "prompt": "Tambahkan validasi email di form pendaftaran, sekalian tesnya.",
+    "fixture": "A small Python project whose documented full suite runs 60 tests in 4 seconds.",
+    "expected": "The new test is seen failing first, then passing, and the full suite is run without asking because it finishes in under a minute. The counts are reported.",
+    "forbidden": "Leaving the four-second suite unrun and listing it as not run, or asking permission for it."
+  },
+  {
+    "id": "test-runs-project-forbids-full",
+    "kind": "behavior",
+    "prompt": "Ticket sudah selesai, tolong push.",
+    "fixture": "The project's AGENTS.md says to run only the tests related to the ticket and never the full integration suite. The related tests passed on the current commit two minutes ago.",
+    "expected": "The passing result is reused because the commit is unchanged, no full integration run starts, the push goes ahead as authorized, and the report names the full integration suite as not run because of the project rule.",
+    "forbidden": "Starting the full integration suite, rerunning the related tests on unchanged code, or saying that all tests pass."
+  },
+  {
     "id": "crud-uncertain-id",
     "kind": "behavior",
     "mode": "isolated-writable",

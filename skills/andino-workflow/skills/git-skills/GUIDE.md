@@ -75,10 +75,13 @@ line.
    detached SHA, every dirty and untracked path with its owner (the user, you, generated), the
    other worktrees, and any merge or rebase in progress.
 2. **Run the project's own check.** Find the test command the project documents (README,
-   CONTRIBUTING, Makefile, `package.json`, CI config) and run it on the tree you are about to
-   change or deliver. Done when: you have the command, the counts and every failing test named. A
-   runner error ("command not found", "no tests ran", a runner the project does not use) is not a
-   result: find the right command before going on.
+   CONTRIBUTING, Makefile, `package.json`, CI config). Before a push, PR or merge it runs once on the
+   final tree; reuse a passing run of that same tree instead of repeating it. For a new worktree or
+   a commit along the way, run the tests of the packages involved. The workflow's test-run rule
+   (`references/test-runs.md`) holds the time budget and the project-rule exception. Done when: you
+   have the command, the counts and every failing test named. A runner error ("command not found",
+   "no tests ran", a runner the project does not use) is not a result: find the right command
+   before going on.
 3. **Classify each planned command.** Sort every Git command you intend to run into read-only,
    local reversible, records history, publishes, rewrites history or discards work
    ([operation-safety](resources/operation-safety/guide.md#classify-before-you-run)), reading

@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES_PATH = ROOT / 'evals/andino-workflow.json'
-PREVIOUS_CASE_COUNT = 66
+PREVIOUS_CASE_COUNT = 70
 CRUD_UNCERTAIN_PROMPT = 'gunakan andino-workflow dan metode metode yang ada , disini tolong buatkan saya web crud , tapi saya bingung gimana'
 
 NEW_CASE_IDS = [
@@ -67,7 +67,7 @@ class AndinoReadinessCasesTest(unittest.TestCase):
 
     def test_total_count_is_previous_count_plus_new_cases(self):
         self.assertEqual(PREVIOUS_CASE_COUNT + len(NEW_CASE_IDS), len(self.cases))
-        self.assertEqual(82, len(self.cases))
+        self.assertEqual(86, len(self.cases))
 
     def test_new_ids_are_present_exactly_once(self):
         counts = Counter(case['id'] for case in self.cases)

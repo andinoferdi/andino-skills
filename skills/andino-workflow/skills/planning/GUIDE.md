@@ -71,8 +71,11 @@ holds. Edit only the plan, never the project's source, data or accepted spec.
 1. **Read the code and run what it documents.** Open every file the work will touch, its callers
    and its tests. Note helpers the plan should reuse and traps: a helper whose behaviour differs
    from its name, a shared file, a runtime that differs between this machine and the target. Run
-   every project-wide check the project names (tests, type check, lint, build) exactly as written,
-   and record the result, including a command that fails as documented and the form that works.
+   the project's quick checks (type check, lint, build) and the tests of the packages the plan
+   touches, exactly as written, and record the result, including a command that fails as
+   documented and the form that works. The full test suite runs here only when it finishes in
+   under a minute; otherwise write its command and known duration into the plan for delivery
+   (the workflow's test-run rule, `references/test-runs.md`).
    Only read a script that changes data, deploys or reaches a service. Check what the spec assumes about stored data against the real data or
    schema, read-only: missing values, duplicates, old formats. Done when every file, symbol and
    command the plan will name has been seen or run, each assumption about data is checked, and
@@ -116,12 +119,13 @@ holds. Edit only the plan, never the project's source, data or accepted spec.
 6. **Rehearse the saved plan, then read it as a stranger.** Follow
    [rehearsal](resources/contract.md#rehearsal): on a scratch copy outside the project, take the
    tests from the saved plan file, walk the tasks in order with the roughest change that follows
-   each Change Specification, and see every RED, GREEN, project-wide check and end-to-end output
+   each Change Specification, and see every RED, GREEN, task check and end-to-end output
    happen as written. Correct the plan where the run differs; the rough code stays out of it.
    Then read only the plan: could a step produce two different things, does a name differ between
    producer and consumer, does a sentence repeat or decide nothing? Done when the last run
    matches the saved plan, each task you could not rehearse is marked with the reason, and the
-   reading finds nothing to fix.
+   reading finds nothing to fix. A finished plan is handed over now, not after a test run that is
+   still going.
 7. **Hand off.** Set one concrete NEXT ACTION. Reply to the requester in their words: where the
    plan is, what is ready to build, what is blocked on them and exactly what you need, and the
    decisions they should confirm. Recommend an execution method: manager-worker when the worker
@@ -179,9 +183,9 @@ recursive workflow invocation.
 Resolve workflow-wide resources from the installed `andino-workflow` root: for a nested member,
 use its containing workflow package; for standalone `andino-planning`, use the
 sibling `andino-workflow` package. The canonical paths are `references/execution-plan.md` (checkpoint
-fields), `skills/tdd/GUIDE.md` (RED and GREEN) and `skills/plan-execution/GUIDE.md`
-(execution). Load only the guide the current gate needs. If the package is unavailable, say so
-and keep the templates here; do not claim it was loaded.
+fields), `references/test-runs.md` (which tests run when), `skills/tdd/GUIDE.md` (RED and GREEN)
+and `skills/plan-execution/GUIDE.md` (execution). Load only the guide the current gate needs. If
+the package is unavailable, say so and keep the templates here; do not claim it was loaded.
 
 A planning-only request ends with the saved plan and the reply. A plan grants no authority to
 implement, commit, push, publish, install, message anyone or delete anything; the rehearsal's own
@@ -210,7 +214,7 @@ Before you hand off, every gate's Done when line holds. Easiest to miss:
 
 - [ ] the plan uses each project command in the form that works;
 - [ ] every requirement has a task and a named check, and R-numbers match the spec;
-- [ ] the project's checks passed after each task of the rehearsal, not only at the end;
+- [ ] the task check passed after each task of the rehearsal, not only at the end;
 - [ ] the scratch copy is gone, and the project and the accepted spec are unchanged;
 - [ ] the reply names every blocker, decision and consequence, and what was not rehearsed.
 

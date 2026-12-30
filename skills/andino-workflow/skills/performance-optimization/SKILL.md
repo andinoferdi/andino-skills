@@ -54,7 +54,9 @@ authority; it starts no second plan.
 - Write the goal in the requester's words: the metric, the statistic that matches the complaint
   and the target, or the smallest change worth having when no target is given.
 - Find how the path runs here: the README, the benchmark or bench script, the tests.
-- Run the test suite once and record which tests already fail; read `git status`.
+- Run the tests of the slow path's packages once and record which already fail
+  (the workflow's test-run rule, `references/test-runs.md`, says how much runs when); read
+  `git status`.
 
 ## Procedure
 

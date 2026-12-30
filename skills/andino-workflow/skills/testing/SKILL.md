@@ -113,7 +113,9 @@ how data is reset. Read the spec or request behind the change, its diff, and the
 
    Do not fix it here, and do not loosen the check. When the request was only to test, report the
    failures with their destination and stop. When the request includes fixing, load the named skill
-   for each one. After a fix, restart the app and rerun the **whole** unchanged list. Done when:
+   for each one. After a fix, restart the app and rerun the **whole** unchanged list;
+   it is quick, while the code's own test suite follows the workflow's test-run rule
+   (`references/test-runs.md`). Done when:
    every failure has a destination, and after the last fix every row has a result from a run on
    the current code.
 8. **Clean up and report.** Stop the processes you started, by id, and check that the port is free.
