@@ -25,7 +25,8 @@ Do not select for:
 
 - Building and testing an executable skill end to end. `skill-maker` owns baseline runs,
   trigger probes and skill TDD, and applies these levers to the skill's wording.
-- ADRs, specs or glossaries written for people: `documentation-and-adrs`.
+- A single ADR, README, spec or glossary written for people: `documentation-and-adrs`. The
+  project document set, which includes some of these, stays here.
 - Rules a linter, formatter or type checker can enforce: move them into that tool.
 - Prose polish of text people read: `natural-writing`.
 - Notes for the current conversation only, or cuts made only to save length.
@@ -41,7 +42,7 @@ authority; it starts no second plan.
 | Auditing an existing document: checks, report, ledger, JSON | [audit rubric](resources/audit-rubric.md) | Writing a new document |
 | A step's end condition is vague, or agents finish steps early | [completion criteria](resources/completion-criteria.md) | Every step already ends on a clear, demanding criterion |
 | Starting a new document | [templates](resources/templates.md) | Revising an existing one |
-| Writing or auditing a repository's whole reference set (AGENTS.md, CLAUDE.md, CONTEXT.md, ADRs, open questions) | [project reference set](resources/templates.md#project-reference-set) | One document only |
+| Installing, adapting or auditing a repository's whole document set (AGENTS.md, CLAUDE.md, README.md and, when their condition holds, terms, architecture, standards, decisions, features, tracker) | [project document set](resources/project-docs/guide.md) | One document only |
 | Seeing one audit end to end | [worked example](resources/worked-example.md) | The procedure is already clear |
 | Seeing a whole reference set audited up to the owner's questions | [reference-set example](resources/reference-set-example.md) | One document only, or the procedure is already clear |
 
@@ -224,7 +225,8 @@ ends with a structural check you can adapt.
 reference set and ends on the owner's questions with no file changed.
 
 Anti-patterns: deleting guardrails or branch detail to look short; copying template slots
-that have no content; replacing a judgment criterion with a shell command that does not
+that have no content; creating a document because there is something to write rather than because
+its condition holds; replacing a judgment criterion with a shell command that does not
 test it; reporting a hunch as a proven no-op; rewriting a repository's existing reference
 documents before the owner approves; an ADR whose reason reads "not recorded".
 

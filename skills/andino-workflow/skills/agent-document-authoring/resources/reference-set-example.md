@@ -3,7 +3,7 @@
 A Go backend already had agent documents: a 522-line `AGENTS.md`, a 133-line `CONTEXT.md`,
 eight ADRs, a dated decision log in `docs/DECISIONS.md`, `docs/OPEN-QUESTIONS.md` and feature
 specs under `docs/specs/`. The owner asked for the reference set with the request in
-[templates](templates.md#project-reference-set). This example follows the first turn, which
+[project document set](project-docs/guide.md). This example follows the first turn, which
 ends on a proposal and the owner's questions and changes no file. Names are generalised from
 a real run.
 
@@ -67,7 +67,7 @@ the retired engine, and its migration folder. Nothing deleted.
 On a Next.js frontend, the request without the last four Constraints lines produced good
 content: `AGENTS.md` went from 161 lines to 47, every claim checked matched the code, and it
 raised 14 real questions. It also failed in four ways, each now a rule in
-[templates](templates.md#project-reference-set):
+[project document set](project-docs/guide.md):
 
 | Failure | Rule |
 | --- | --- |
