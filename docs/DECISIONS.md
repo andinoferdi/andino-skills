@@ -1,5 +1,20 @@
 # Decisions
 
+- 2026-12-30: `andino-agent-document-authoring` ships twelve skeletons for a repository's documents,
+  for agents and for people (`resources/project-docs/`, "Buat 12 sekaligus"). The owner asks for them
+  with one sentence and the agent adapts them to the project. Only `AGENTS.md`, `CLAUDE.md` and
+  `README.md` are always installed; each of the others needs a condition the agent can point at. A
+  council of five advisors and three reviewers rejected installing eight by default: a backend that
+  already had nearly every document contradicted itself in two of them. Code rules move from
+  `AGENTS.md` to `docs/STANDARDS.md` when the guide gets too long and are never copied. The skeletons
+  hold no project content, unlike the generic rules in `put-in-your-projects/` removed on 2026-11-27.
+  They are named `*.template.md` so an agent does not load them as live instructions. Trials on
+  copies of that backend, one Sonnet run each with the same request, cut its 543-line `AGENTS.md` to
+  315 lines with the earlier guide, 82 with the skeletons and 65 after one correction. The correction
+  keeps rules whose breach is costly in `AGENTS.md` only; rules stated in two files fell from about
+  ten to none. That last run also silently changed which schema source wins, so moving a rule may
+  not change it. That wording, and whether agents build better code with the set, is untested.
+
 - 2026-12-30: One rule sizes every test run (`andino-workflow/references/test-runs.md`, "Pakai
   rekomendasi"): related tests while editing, the changed packages when a task closes, the full
   suite once on the final code before delivery, none while planning, 10 minutes of test time per
