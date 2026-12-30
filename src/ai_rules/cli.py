@@ -726,7 +726,8 @@ def _defaults_results(args: argparse.Namespace, plan, *, apply: bool, hosts: lis
 
 def _ask_about_missing_blocks(args: argparse.Namespace, plan, screen) -> dict[Path, bool] | None:
     """Ask about each block setup wrote earlier that is gone now; None cancels setup."""
-    if not args.agent_defaults or args.replace_agent_defaults or Scope(args.scope) == Scope.PROJECT:
+    if (not getattr(args, "agent_defaults", None) or getattr(args, "replace_agent_defaults", False)
+            or Scope(args.scope) == Scope.PROJECT):
         return {}
     answers = {}
     for path, deleted in agent_defaults.missing_blocks(_defaults_targets(args, plan), args.state_dir):
