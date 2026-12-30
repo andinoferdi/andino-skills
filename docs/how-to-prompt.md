@@ -33,9 +33,11 @@ ai-rules setup --host claude-code --host codex --agent-defaults --defaults-langu
 
 The installer lists only the skills and MCP servers it finds on each host, keeps everything
 outside the markers untouched, and treats a block you edited as yours (`--replace-agent-defaults`
-overrides it after a backup). `ai-rules update` refreshes it after you add an MCP server,
-`ai-rules doctor` checks it, and `ai-rules remove --agent-defaults` takes it out. Antigravity
-CLI and IDE share `~/.gemini/AGENTS.md`; its MCP list comes from the IDE's
+overrides it after a backup). When a block it wrote earlier is gone, deleted file included,
+an interactive `setup` asks whether to reinstall it or skip it this time; a run without a
+terminal reports a conflict that names the command. `ai-rules update` refreshes it after you add
+an MCP server, `ai-rules doctor` checks it, and `ai-rules remove --agent-defaults` takes it out.
+Antigravity CLI and IDE share `~/.gemini/AGENTS.md`; its MCP list comes from the IDE's
 `~/.gemini/config/mcp_config.json`.
 
 <details>

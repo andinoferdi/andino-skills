@@ -180,8 +180,21 @@ def _backup(path: Path, state_dir: Path) -> Path:
     return backup
 
 
+def missing_blocks(targets: Iterable[DefaultsTarget], state_dir: Path) -> tuple[tuple[Path, bool], ...]:
+    """(path, whole file deleted) for each block setup recorded earlier that is gone now."""
+    files = read_state(state_dir)["files"]
+    missing = []
+    for target in targets:
+        if str(target.path) not in files:
+            continue
+        existing = _read(target.path)
+        if not BLOCK_RE.search(existing or ""):
+            missing.append((target.path, existing is None))
+    return tuple(missing)
+
+
 def _decide(target: DefaultsTarget, existing: str | None, record: dict | None,
-            replace_unmanaged: bool, block: str, newline: str) -> tuple[str, str, str | None]:
+            replace_unmanaged: bool, answer: bool | None, block: str, newline: str) -> tuple[str, str, str | None]:
     """Return (status, message, new_text) for one target file."""
     matches = list(BLOCK_RE.finditer(existing or ""))
     if len(matches) > 1:
@@ -191,10 +204,13 @@ def _decide(target: DefaultsTarget, existing: str | None, record: dict | None,
         new_text = block if not body.strip() else body.rstrip("\r\n") + newline * 2 + block
         if record is None:
             return "INSTALL", "", new_text
-        if replace_unmanaged:
+        if replace_unmanaged or answer:
             return "REPLACE", "reinstalled a block that was removed by hand", new_text
-        return ("CONFLICT", "managed block was removed by hand; use --replace-agent-defaults to reinstall "
-                "or remove --agent-defaults to forget it", None)
+        if answer is False:
+            return "SKIPPED", "left out this time; setup will ask again", None
+        gone = "the file was deleted" if existing is None else "the managed block was removed from the file"
+        return ("CONFLICT", f"{gone}; to reinstall run: andino setup --replace-agent-defaults "
+                f"(to forget it: andino remove --agent-defaults --host {target.hosts[0]} --yes)", None)
     match = matches[0]
     current = match.group(0)
     new_text = existing[:match.start()] + block + existing[match.end():]
@@ -206,13 +222,16 @@ def _decide(target: DefaultsTarget, existing: str | None, record: dict | None,
         return "ADOPT", "", None
     if replace_unmanaged:
         return "REPLACE", "", new_text
+    overwrite = "to overwrite it (backup kept) run: andino setup --replace-agent-defaults"
     if record:
-        return "CONFLICT", "edited locally; preserved", None
-    return "CONFLICT", "unrecorded block differs; rerun with --replace-agent-defaults (backup kept)", None
+        return "CONFLICT", f"edited locally; preserved, {overwrite}", None
+    return "CONFLICT", f"unrecorded block differs; preserved, {overwrite}", None
 
 
 def reconcile(targets: Iterable[DefaultsTarget], state_dir: Path, *, apply: bool,
-              replace_unmanaged: bool, home: Path) -> tuple[DefaultsResult, ...]:
+              replace_unmanaged: bool, home: Path,
+              answers: Mapping[Path, bool] | None = None) -> tuple[DefaultsResult, ...]:
+    """`answers` holds the reinstall (True) or skip (False) choice for blocks that are gone."""
     state = read_state(state_dir)
     results = []
     for target in targets:
@@ -220,7 +239,8 @@ def reconcile(targets: Iterable[DefaultsTarget], state_dir: Path, *, apply: bool
         newline = "\r\n" if existing and "\r\n" in existing else "\n"
         block = target.block.replace("\n", newline)
         record = state["files"].get(str(target.path))
-        status, message, new_text = _decide(target, existing, record, replace_unmanaged, block, newline)
+        answer = (answers or {}).get(target.path)
+        status, message, new_text = _decide(target, existing, record, replace_unmanaged, answer, block, newline)
         notes = [message] if message else []
         if "opencode" in target.hosts and existing is None and (home / ".claude/CLAUDE.md").is_file():
             notes.append(OPENCODE_NOTE)

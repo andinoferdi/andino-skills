@@ -1,6 +1,7 @@
 """Screen mode: the short, animated setup screen shown in an interactive terminal."""
 import contextlib
 import io
+import json
 import os
 import re
 import tempfile
@@ -21,7 +22,7 @@ from ai_rules.capabilities.adapters import StaticCapabilityAdapter
 from ai_rules.catalog import load_catalog
 from ai_rules.domain.models import InstallationPlan
 from ai_rules.domain.statuses import ReconciliationAction as Action
-from ai_rules.interactive import prompt_confirmation, prompt_selection
+from ai_rules.interactive import prompt_confirmation, prompt_missing_block, prompt_selection
 from ai_rules.events import WorkEvent
 from ai_rules.planning.renderer import plan_summary
 from ai_rules.profiles import load_profiles
@@ -159,6 +160,18 @@ class AnswerTests(unittest.TestCase):
         self.assertIn("◇ Agents    Codex", text)
         self.assertIn("◇ Profile   Minimal", text)
         self.assertIn("◇ Apply     yes", text)
+
+    def test_missing_block_question_takes_reinstall_or_skip_and_folds_it(self):
+        screen = make_screen(width=100)
+        claude = Path.home() / ".claude/CLAUDE.md"
+        with create_pipe_input() as pipe, create_app_session(input=pipe, output=DummyOutput()):
+            pipe.send_text("\r")
+            self.assertIs(True, prompt_missing_block(claude, deleted=True, screen=screen))
+            pipe.send_text("\x1b[B\r")
+            self.assertIs(False, prompt_missing_block(claude, deleted=False, screen=screen))
+        text = plain(screen.console.file.getvalue())
+        self.assertIn(f"◇ Missing   reinstall ~{os.sep}.claude{os.sep}CLAUDE.md", text)
+        self.assertIn(f"◇ Missing   skip ~{os.sep}.claude{os.sep}CLAUDE.md", text)
 
     def test_flags_print_answer_lines_and_a_short_source(self):
         screen = make_screen(width=100)
@@ -388,6 +401,24 @@ class OutroTests(unittest.TestCase):
         self.assertIn("3 installed", text)
         self.assertIn("Try: $focus $search-first $andino-workflow", text)
         self.assertIn("✓ Up to date in", plain(again.console.file.getvalue()))
+
+    def test_an_instruction_file_conflict_is_counted_in_the_title(self):
+        screen = make_screen(width=100)
+        with tempfile.TemporaryDirectory() as temp, patch.object(cli, "detect_screen", return_value=screen), \
+                patch.object(cli, "print_setup_banner"), patch.object(cli, "_home", return_value=Path(temp)), \
+                patch.object(cli, "_executor_for_plan", return_value=Mock(execute=Mock(return_value=Mock(results=())))), \
+                patch.object(cli, "_write_verified_lock", return_value=True), \
+                contextlib.redirect_stdout(io.StringIO()):
+            state = Path(temp) / "state"
+            state.mkdir()
+            recorded = {str(Path(temp) / ".claude/CLAUDE.md"): {"hosts": ["claude-code"], "language": "en",
+                                                              "sha256": "x", "created": True}}
+            (state / "agent-defaults.json").write_text(json.dumps({"schema_version": 1, "files": recorded}),
+                                                       encoding="utf-8")
+            code = cli.main(["setup", "--host", "claude-code", "--source", "bundled", "--yes", "--non-interactive",
+                             "--agent-defaults", "--state-dir", str(state)])
+        self.assertEqual(1, code)
+        self.assertIn("✗ 1 manual", plain(screen.console.file.getvalue()))
 
     def test_verbose_outro_adds_todays_closing_details(self):
         screen = make_screen(width=100)

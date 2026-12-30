@@ -11,6 +11,7 @@ from .core import (
     detect_skills,
     expand,
     format_result,
+    missing_blocks,
     plan_targets,
     read_state,
     reconcile,
@@ -21,6 +22,6 @@ from .text import DOMAIN_HINTS, MCP_NOTES
 
 __all__ = [
     "DOMAIN_HINTS", "END", "LANGUAGES", "MCP_NOTES", "START", "STATE_FILE", "DefaultsResult", "DefaultsTarget", "check",
-    "detect_mcp_servers", "detect_skills", "expand", "format_result", "plan_targets", "read_state",
+    "detect_mcp_servers", "detect_skills", "expand", "format_result", "missing_blocks", "plan_targets", "read_state",
     "reconcile", "remove", "render_block",
 ]
