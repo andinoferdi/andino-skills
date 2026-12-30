@@ -148,6 +148,11 @@ structural checks cannot establish unobserved behavior. The coordinator aggregat
 evidence and records final status; it cannot substitute a lighter check for a
 specialist's required proof. Preserve user changes, secrets and valid prior work.
 
+Size every test run with [test runs](references/test-runs.md): related tests while editing, the
+changed packages at the close of a task, the full suite once on the final code before delivery,
+no full suite while planning, and ask before a run that passes 10 minutes of test time in a
+phase. A project rule that narrows this wins. Name what was not run.
+
 Complete authorized edits and delivery actions without repeated permission checks.
 Commit, push, publish, deploy, external messages and live/destructive mutations
 still require actual user authority. Mark DONE only after required outcomes and

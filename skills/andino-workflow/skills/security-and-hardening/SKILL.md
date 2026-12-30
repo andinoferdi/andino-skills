@@ -41,9 +41,9 @@ a boundary control. This skill covers local defensive work only.
 
 Choose the mode from the request. A review is read-only. For a build, identify the allowed
 edits. Read the applicable policy, project instructions and entry points. Establish the initial
-working state and the permitted test command. Before editing, run the relevant baseline,
-including the full suite when the project permits it. Record existing failures and skipped
-checks. Use synthetic fixtures throughout.
+working state and the permitted test command. Before editing, run the tests of the packages you
+will change as the baseline; the workflow's test-run rule (`references/test-runs.md`) says how much
+runs when. Record existing failures and skipped checks. Use synthetic fixtures throughout.
 
 ## Procedure
 
@@ -77,10 +77,11 @@ briefly. If you encounter an unrelated boundary, flag it without expanding the t
    including new files, staged changes, generated output and replies. Test redaction with a
    synthetic sentinel. Report paths and counts only. Done when: coverage and result are
    recorded, with inaccessible artifacts or unavailable checks explicitly unverified.
-5. **Verify and hand over.** Run focused tests and the required suite. Compare with the
-   baseline, accounting for skips and pre-existing failures. Clear only your authorized
-   scratch artifacts. Done when: the report names the changes, policy decisions, checks,
-   remaining findings and limits, including untested deployment or concurrency assumptions.
+5. **Verify and hand over.** Run focused tests, then those of each changed package and its
+   direct callers; the full suite runs once, before delivery. Compare with the baseline, accounting
+   for skips and pre-existing failures. Clear only your authorized scratch artifacts. Done when:
+   the report names the changes, policy decisions, checks, remaining findings and limits, including
+   untested deployment or concurrency assumptions.
 
 ### Review
 

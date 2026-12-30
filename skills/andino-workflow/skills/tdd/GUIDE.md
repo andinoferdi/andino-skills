@@ -54,8 +54,10 @@ authority; it starts no second plan.
   (`scripts/test.py`, `make test`, `./gradlew test`). Write down the focused command for one test
   and the full-suite command, and use them for every run. A plain `pytest` or `npm test` is a
   guess until the repository confirms it.
-- Run the full suite once before changing anything and record which tests already fail.
-  Gate 6 compares against this run.
+- Run the tests of the packages you will change once before the first edit and record which already
+  fail; gate 6 compares against this run. Reuse a run an earlier phase made on this same code. How
+  much of the suite runs at each moment is the workflow's test-run rule
+  (`references/test-runs.md` in the installed `andino-workflow` root).
 - Read the glossary, ADRs and neighbouring tests for the area, so test names and fixtures use
   the project's words and helpers.
 - For a reported bug, run the reporter's command and keep the output that shows the symptom.
@@ -107,14 +109,16 @@ notes), not only in the final reply, and carry it into the record.
    strengthen it and repeat, or record the gap.
 5. **Refactor, only after every row is green.** Refactoring is optional and separate. Name the
    problem you saw (duplication, an unclear name, a tangled branch), change one thing, rerun the
-   suite, and repeat. Keep the seam, outputs, errors and side-effect order unchanged. Done when:
-   each refactor step was followed by a green suite run, or you recorded that no refactor was
-   needed. Stop and leave the code as it is if a test would have to change.
-6. **Verify the whole change.** Run the full suite with the repository's command and compare it
-   with the run from Prerequisites, naming every failure and whether it failed before your change.
+   changed package's tests, and repeat. Keep the seam, outputs, errors and side-effect order
+   unchanged. Done when: each refactor step was followed by a green run, or you recorded that no
+   refactor was needed. Stop and leave the code as it is if a test would have to change.
+6. **Verify the whole change.** Run the tests of every package you changed and of the packages that
+   call it directly, and compare them with the run from Prerequisites, naming every failure and
+   whether it failed before your change. The full suite runs once, on the final code before
+   delivery; until then report it as not run. A suite that finishes in under a minute runs now.
    For a bug, rerun the reporter's command and compare with what they expected. Read the diff for
    anything outside the change and its tests: scratch files, debug prints, a disabled or weakened
-   test, an unrequested feature. Done when: the suite result and the reporter's command (for a bug)
+   test, an unrequested feature. Done when: the test result and the reporter's command (for a bug)
    are shown, every failure is named as old or new, and the diff holds only the rows' changes,
    their tests and any documentation the change needs.
 
@@ -194,8 +198,9 @@ Slices:
   2. ...
 Proof for tests that passed at once: <test> fails on <pre-fix commit or break> (<line>);
   passes on current code; restored: <git status>
-Refactor: <what changed, suite run after> or none
-Verification: suite <counts; each failure named "failed before the change" or "new">;
+Refactor: <what changed, test run after> or none
+Verification: tests of <packages> <counts; each failure named "failed before the change" or "new">;
+  full suite <counts, or not run: why>;
   reporter's command -> <result> (bugs)
 Not done or not verified: <items, including choices made for the requester to confirm>
 ```
@@ -210,7 +215,8 @@ Before calling the change done, confirm:
 - [ ] each red was the predicted assertion, never a setup error;
 - [ ] expected values are literals worked out by hand;
 - [ ] doubles replace only slow or external boundaries, and assertions check outcomes;
-- [ ] the full suite ran with the repository's command and every failure is named old or new;
+- [ ] the tests of the changed packages and their callers ran, every failure is named old or new, and
+      the full suite has a result or is listed as not run;
 - [ ] the diff holds no scratch file, debug output, skipped test or unrequested change;
 - [ ] the reply ends with the record.
 

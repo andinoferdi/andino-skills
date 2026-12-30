@@ -36,8 +36,10 @@ unimplemented rather than guessing.
   owner.
 - **Order**: clarify first; then blocking items (breakage, security, data), then simple
   fixes, then complex ones. Fix one item at a time with its check. Each fixed defect gets a
-  regression test that fails on the old code and passes on the new code. Run the full suite
-  after the last fix and report the observed result.
+  regression test that fails on the old code and passes on the new code. After the
+  last fix, run the tests the fixes can affect, then the full suite once before the push
+  (`references/test-runs.md` in the installed `andino-workflow` root), and report the observed
+  result.
 - **Scope**: change only what the accepted items need. Leave unrelated files, untracked
   material and other people's edits alone.
 

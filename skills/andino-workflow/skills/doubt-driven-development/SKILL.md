@@ -69,7 +69,9 @@ authority; it starts no second plan.
 
 - Read the request, the artifact and what it touches: callers, guards, tests, the README or
   contract, ADRs. Note who will act on your answer and what they will do with it.
-- Run the existing tests once and record what already fails, so a later failure is attributable.
+- Run the existing tests of the packages in question once and record what already fails, so a later
+  failure is attributable (the workflow's test-run rule, `references/test-runs.md`, says how much
+  runs when).
 - Know whether you can start an isolated reviewer: the main session can, with the user's
   permission; a subagent cannot start another (see Fallback).
 - Work on copies. Never point an experiment at production data, a shared environment or the only

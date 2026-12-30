@@ -92,10 +92,12 @@ Finishing and removing worktrees belongs to [branch-integration](../branch-integ
    the ignored ones the project needs (`.env`) and ask before copying them. When the tests use a
    fixed port, a shared database or a common temporary folder, check that no other session holds it
    first. Run only the setup the project documents (its README or CONTRIBUTING install step, within
-   what the user allowed), then the project's own test command from inside the worktree. Name every failure and check the project's notes for
-   known issues; do not fix them here. A runner error ("command not found", "no tests ran") is not
-   a baseline: find the documented command. Done when: you have the command, the counts, and each
-   failing test named as known (with its issue reference) or unexplained.
+   what the user allowed), then, from inside the worktree, the tests of the packages the work will
+   touch (the project's whole suite when it finishes in under a minute). Name every failure and
+   check the project's notes for known issues; do not fix them here. A runner error ("command not
+   found", "no tests ran") is not a baseline: find the documented command. Done when: you have the
+   command, the counts, and each failing test named as known (with its issue reference) or
+   unexplained.
 6. **Report it ready** with the block below. When the baseline has unexplained failures, say so
    and ask whether to start anyway. Done when: every line of the block is filled from output you
    observed in steps 1 to 5.

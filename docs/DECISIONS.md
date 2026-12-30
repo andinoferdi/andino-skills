@@ -1,5 +1,16 @@
 # Decisions
 
+- 2026-12-30: One rule sizes every test run (`andino-workflow/references/test-runs.md`, "Pakai
+  rekomendasi"): related tests while editing, the changed packages when a task closes, the full
+  suite once on the final code before delivery, none while planning, 10 minutes of test time per
+  phase and a question before passing it. Members point to it instead of each asking for the full
+  suite; followed literally they added up to about twenty full runs in a six-task plan. In one
+  office session tests took 68 of 103 active minutes, and a finished plan waited 31 minutes for a
+  run. The full run before a push stays, because a subset picked by path can miss a break elsewhere;
+  a project rule may narrow it, as the owner's office workspace does. A suite under a minute runs any
+  time. `andino-testing` still reruns every live case after a fix. Layer 1 grows from 1,366 to 1,463
+  words in English and from 1,270 to 1,361 in Indonesian.
+
 - 2026-12-29: Outside a clone, `andino` runs the installer code of GitHub `main` and reads skills from
   that same commit ("Bangun sekarang"). It keeps a bare copy in `~/.ai-rules/origin.git`, so later
   runs fetch only changes instead of 95 MB. Offline it uses that copy and says so;

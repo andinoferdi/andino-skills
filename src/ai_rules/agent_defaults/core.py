@@ -77,7 +77,8 @@ def render_block(language: str, skills: frozenset[str], mcp_servers: tuple[str, 
         lines += [f"  - `{name}`: {MCP_NOTES.get(name, MCP_UNKNOWN)[language]}" for name in sorted(mcp_servers)]
     else:
         lines.append(t["mcp_none"])
-    lines += [t["mcp_missing"], t["mcp_data"], t["guard_reuse"], t["guard_range"], t["guard_retry"], ""]
+    lines += [t["mcp_missing"], t["mcp_data"], t["guard_reuse"], t["guard_range"], t["guard_retry"],
+              t["guard_tests"], ""]
     lines += [t["subagent"], "", t["sub_delegation"] if "andino-delegation" in skills else t["sub_generic"],
               t["sub_approve"], t["sub_limits"], t["sub_retry"], ""]
     lines += [t["reporting"], "", t["focus"] if "focus" in skills else t["focus_generic"],

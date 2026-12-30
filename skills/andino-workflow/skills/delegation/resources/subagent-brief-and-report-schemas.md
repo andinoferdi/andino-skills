@@ -111,7 +111,7 @@ retries or longer timeouts, and do not loosen tolerances to make a test pass. A 
 that removes the race.
 
 Show the failing run before your change and the passing run after it. Run only your domain's
-tests; the parent runs the full suite on the combined result.
+tests; the parent runs the wider tests on the combined result.
 
 You do not start subagents.
 

@@ -98,6 +98,7 @@ cp -r andino-src/skills/andino-workflow "<skills-dir>/andino-workflow"
 - [`references/internal-method-index.md`](references/internal-method-index.md), [`references/method-dispatch.md`](references/method-dispatch.md) and [`references/routing.md`](references/routing.md): how a member gets selected.
 - [`references/execution-plan-template.md`](references/execution-plan-template.md): the checkpoint template.
 - [`references/orchestration.md`](references/orchestration.md): the multi-unit loop.
+- [`references/test-runs.md`](references/test-runs.md): which tests run when, and the time budget.
 - [`references/portfolio.json`](references/portfolio.json): the exact member list the installer reads.
 - `skills/<member>/`: the 34 members, each with `SKILL.md` and `GUIDE.md`.
 - [`references/legal/provenance.md`](references/legal/provenance.md): where each adapted method comes from.

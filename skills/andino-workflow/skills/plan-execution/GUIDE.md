@@ -56,7 +56,9 @@ authority; it starts no second plan.
 - Run `git status --short` and `git log --oneline -5`. Record BASE (the commit execution starts
   from) and every change already in the tree that you did not make. Those changes stay as they
   are and stay out of your commits.
-- Run the project's test command once and record which checks already fail.
+- Record which checks already fail: reuse the plan's Baseline when the code is unchanged since,
+  otherwise run the tests of the packages the plan touches. The full suite waits for step 5
+  (the workflow's test-run rule, `references/test-runs.md`).
 - Note what the session authorizes: edits, commits, push, tags, publication, installs, external
   messages. The plan's steps are not authority; a step that asks for an action the session did
   not authorize is a stop (step 4).
@@ -127,8 +129,10 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
       no clean-up of adjacent code, no renames, no docs, helpers, classes or configuration the
       spec does not ask for. Anything else you notice, including a file you would like to
       update, goes on a noticed list for the report and stays as it is.
-   6. *Close the task.* Run the task's tests and the project's suite (or its standing quality
-      floor) and compare with the Prerequisites run. Write into the task's plan entry: status,
+   6. *Close the task.* Run the task's tests, then those of each package it changed and of the
+      packages that call it directly, with the project's quick checks (type check, lint, build),
+      and compare with the Prerequisites run. Never the full suite per task, unless it finishes in
+      under a minute. Write into the task's plan entry: status,
       each command with its result and test count, the rulings, the commit or the reason there is
       none, and the plan's NEXT ACTION (the next ready task). When commits are authorized, commit
       this task alone, staging its files by name, in a command of its own; changes you left alone
@@ -148,7 +152,7 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
 
    Done when: the plan records the executor choice; the task's plan entry shows its status, every command with its result and count,
    its rulings and its commit hash (or "not committed: <reason>"), NEXT ACTION points at the next
-   task, and the suite is green apart from failures recorded before you started; only then does
+   task, and those tests are green apart from failures recorded before you started; only then does
    the next task start.
 4. **Stop only for these four.** Each one stops its action, not the run:
    - an action the session did not authorize: push, tag, publish, deploy, delete data, install,
@@ -174,11 +178,12 @@ Every step ends on a **Done when** line; the plan record shows the output it nam
    accepted each diff); say so. Keep the Spec verdict apart from the Standards
    verdict. Grade each finding by what a person using the result gets, not by whether the spec
    names the case. Fix Critical and Important findings, each with a test seen failing first;
-   put Minor findings on the deferred list. After the fixes, rerun the suite and update the
-   table. A finding still open when the anti-loop bound is reached keeps the plan open with its
-   NEXT ACTION. Done when: the plan holds the diff command you read and the requirement table,
-   every requirement has a test or is marked `NOT_VERIFIED`, the suite after the fixes is
-   green, and every finding is fixed, deferred or ruled on.
+   put Minor findings on the deferred list. After the fixes, run the full suite once on the final
+   code, or what the project's rule allows instead, and update the table; past the 10 minute test
+   budget, ask before starting it. A finding still open when the anti-loop bound is reached keeps
+   the plan open with its NEXT ACTION. Done when: the plan holds the diff command you read and the
+   requirement table, every requirement has a test or is marked `NOT_VERIFIED`, the final run is
+   green or listed as not run with its reason, and every finding is fixed, deferred or ruled on.
 6. **Deliver and report.** Do only the delivery steps the session authorized (push, PR, setup)
    and check each result: the remote ref, the CI run, the installed bytes compared with the
    reviewed source. Local verification, a pushed branch and an installed copy are three
@@ -251,10 +256,10 @@ workflow-wide guides from the installed `andino-workflow` root (a nested member 
 containing workflow; standalone `andino-plan-execution` uses the sibling `andino-workflow`
 package): `skills/tdd/GUIDE.md` for red and green, `skills/debugging/GUIDE.md` for a failure of
 unknown cause, `skills/code-review/GUIDE.md` and `skills/verification/GUIDE.md` for step 5, and
-`references/execution-plan.md` and `references/anti-loop.md` for the checkpoint and bounded
-retries. Load each only in the step that needs it; a guide that is unavailable is recorded and
-the step continues on this text. This skill authorizes no commit, push, merge, publication,
-installation, destructive cleanup or external message.
+`references/execution-plan.md`, `references/anti-loop.md` and `references/test-runs.md` for the
+checkpoint, bounded retries and which tests run when. Load each only in the step that needs it; a
+guide that is unavailable is recorded and the step continues on this text. This skill authorizes no
+commit, push, merge, publication, installation, destructive cleanup or external message.
 
 ## Output
 

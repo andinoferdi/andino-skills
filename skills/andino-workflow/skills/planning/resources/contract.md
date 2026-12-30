@@ -38,8 +38,10 @@ Every task implicitly includes this section.>
 confirms these; the reply lists them.>
 
 ## Baseline and traps
-<Each project-wide command in the form that works, with today's result. Existing code or data that
-will mislead the developer.>
+<Each project-wide command in the form that works, with today's result or "not run while planning"
+and its known duration. Name the task check (type check, lint, build and the tests of the packages a
+task changes) and the delivery check (the full suite, once, before the push, or what the project
+rule allows instead). Existing code or data that will mislead the developer.>
 
 ## Review Focus
 <Three to five inputs or conditions the spec implies but does not state, most likely to break
@@ -104,7 +106,7 @@ def test_specific_behaviour(self):   # catches <the wrong behaviour>
 - [ ] 2. RED: run `<test command>` from `<directory>`. Expect `test_specific_behaviour` to
       fail with `<the assertion message>`. A test that passes already is a guard: say what it protects.
 - [ ] 3. Make the change in the Change Specification.
-- [ ] 4. GREEN: the named tests pass, then every project-wide check.
+- [ ] 4. GREEN: the named tests pass, then the task check from Baseline.
 - [ ] 5. Last task of a user-facing path: run `<real command>` on `<concrete data>`; expect exactly
       `<output>`.
 - [ ] 6. Commit `<owned files>` (only when commits are authorized).
@@ -147,7 +149,7 @@ The rehearsal shows that the plan works before someone spends a session on it.
    service.
 2. Take the test code out of the saved plan file, so what you try is what the developer gets.
 3. Walk the tasks in plan order. In each: RED fails with the stated message, the roughest change
-   that follows the Change Specification turns it GREEN, every project-wide check passes, and the
+   that follows the Change Specification turns it GREEN, the task check passes, and the
    end-to-end run prints the stated output. No step leaves behind a file the plan does not name.
    For a guard, break the behaviour once and see it fail.
 4. When the run differs, find out which is wrong, the plan or the rough change. Correct the plan
@@ -155,7 +157,8 @@ The rehearsal shows that the plan works before someone spends a session on it.
 5. Delete the copy. Paste none of the rough code into the plan. Write one line under Baseline:
    which tasks were rehearsed, on which runtime, and which were not and why.
 
-When a full rehearsal would take longer than the build is worth, rehearse the tasks that compute
+The rehearsal's test runs share planning's 10 minute test budget. When a full rehearsal would pass it
+or take longer than the build is worth, rehearse the tasks that compute
 values, change stored data or remove something, and mark the rest as not rehearsed.
 
 ## Readiness and discovery

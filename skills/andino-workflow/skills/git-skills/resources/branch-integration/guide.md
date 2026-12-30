@@ -30,12 +30,12 @@ quotes it.
    (`git rev-parse -q --verify MERGE_HEAD`, and a folder at `git rev-parse --git-path rebase-merge`
    or `--git-path rebase-apply`; never look in `.git/` directly from a worktree), and record
    `git rev-parse HEAD`. Uncommitted changes that belong to the work go through change-hygiene
-   first; other people's files stay where they are. Then run the project's own test command, the
-   one in its README, CONTRIBUTING, Makefile, `package.json` or CI config. A "command not found",
-   "no tests ran" or a different runner than the project uses is not a result: find the right
-   command. Done when: you have the candidate SHA and the test output on that SHA. If any test
-   fails that did not fail on the base, stop here and report the failures; do not offer
-   integration options.
+   first; other people's files stay where they are. Then run the project's own test command, or reuse
+   its passing run on this exact SHA: the one in its README, CONTRIBUTING, Makefile, `package.json`
+   or CI config. A "command not found", "no tests ran" or a different runner than the project uses
+   is not a result: find the right command. Done when: you have the candidate SHA and the test
+   output on that SHA. If any test fails that did not fail on the base, stop here and report the
+   failures; do not offer integration options.
 2. **Find the base from evidence.** In this order: the user's words or the accepted plan, spec or
    ticket; branch notes in the repository (a plan file naming the base, `branch.<name>.description`);
    the fork point (`git merge-base <candidate> <base>` for each plausible base, and

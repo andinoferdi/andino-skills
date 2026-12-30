@@ -104,19 +104,21 @@ Done when every source is listed by path for the Scope line, or its absence is r
 - Read the affected tests before the implementation. For each, write down what it observes
   and which wrong implementation would still pass it.
 - Check the author's verification story: what ran, what passed, what was only claimed.
-- Run tests and probes on the reviewed bytes. When the checkout is not exactly the reviewed
-  snapshot (another branch checked out, uncommitted or untracked edits outside the scope),
-  export the head to a disposable directory and work there:
+- Run tests and probes on the reviewed bytes: the tests that cover the change and its direct
+  callers. A CI run or author's run on the same head SHA is the full-suite evidence; without one,
+  the workflow's test-run rule (`references/test-runs.md`) sizes yours. When the checkout is not
+  exactly the reviewed snapshot (another branch checked out, uncommitted or untracked edits outside
+  the scope), export the head to a disposable directory and work there:
 
   ```bash
   tmp=$(mktemp -d) && git archive <head> | tar -x -C "$tmp"
-  # run the suite and probes inside "$tmp"; rm -rf "$tmp" when done
+  # run the covering tests and probes inside "$tmp"; rm -rf "$tmp" when done
   ```
 
   For a work-in-progress review the working tree is the snapshot; use it read-only.
 - **Mutation probe.** In the disposable copy, flip one condition the change adds (`>=` to
-  `>`, drop a negation, `and` to `or`), run the suite, then restore. A mutant that stays
-  green is a missing test: name the input that would catch it.
+  `>`, drop a negation, `and` to `or`), run the tests that cover it, then restore. A mutant that
+  stays green is a missing test: name the input that would catch it.
 
 Done when every test result you will cite came from the reviewed bytes and each test's blind
 spot is written down.
@@ -201,8 +203,8 @@ read everything, restate each item, verify each claim against the code, judge it
 codebase, reply, then implement. Clarify unclear items before implementing anything they
 touch. A decision the owner already made outranks a reviewer's preference: take the
 question to the owner and leave the code as decided. Push back once with evidence, then
-escalate. Each fixed defect gets a regression test that fails on the old code, and the full
-suite runs at the end.
+escalate. Each fixed defect gets a regression test that fails on the old code. After the last
+fix, run the tests the fixes can affect; the full suite runs once, before the push.
 
 ## Rules for every review
 

@@ -92,7 +92,10 @@ record. Anything more goes through the six gates; the record quotes each **Done 
    there (for the reason it guards) and its pass on the current code.
 5. **Re-check after the last change.** Any edit, including a fix you made while verifying,
    makes earlier results stale for everything it can affect. After your final edit rerun those
-   checks and the full suite, then read `git status` and the diff: only intended changes, no
+   checks. The full suite runs once, on the final code before delivery: here when no push, PR or
+   merge follows, otherwise reuse or make that one run (the workflow's test-run rule,
+   `references/test-runs.md`; a project rule that narrows it wins). Name a suite that did not run.
+   Then read `git status` and the diff: only intended changes, no
    copies, probe files, stash entries or build output you did not mean to leave. Done when: the
    last check you report ran after the last edit, and `git status` matches what you report.
 6. **Decide and report.** Give each claim one status: passed, failed, fixed (what failed, what

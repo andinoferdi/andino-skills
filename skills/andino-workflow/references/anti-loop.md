@@ -30,12 +30,11 @@ token accounting, unload MCP schemas or change the model on every host.
 Stop acquiring context when the next decision is sufficiently grounded, unless
 acceptance, risk or contradictory evidence needs another check. Resume when new
 evidence warrants it. A failed behavioral check calls for diagnosis, not repeated
-unchanged verification. Rerun after relevant changes; stop when acceptance is
-proven, an actual budget/stop condition is reached or a deterministic blocker
-prevents progress. Checkpoint the gap and continue independent authorized work.
-For multi-unit work, write finished units to the checkpoint in batches
-([orchestration](orchestration.md)); results held only in context are lost at a
-usage limit.
+unchanged verification. Size test runs with [test runs](test-runs.md). Rerun after relevant
+changes; stop when acceptance is proven, an actual budget/stop condition is reached or a
+deterministic blocker prevents progress. Checkpoint the gap and continue independent authorized
+work. For multi-unit work, write finished units to the checkpoint in batches
+([orchestration](orchestration.md)); results held only in context are lost at a usage limit.
 
 Concise checkpoints and responses point to full required artifacts. Compress
 redundancy and completed history only when decisions/evidence remain recoverable.

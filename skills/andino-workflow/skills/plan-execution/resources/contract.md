@@ -98,8 +98,9 @@ authority.
   rulings as facts; otherwise a separate self-review, disclosed as not independent.
 - Verdicts: Spec and Standards kept apart. Findings graded by the effect on a person using the
   result. Critical and Important fixed, each with a test seen failing first; Minor deferred
-  with a reason. After the fixes the suite reruns and the requirement table is updated. Loops
-  end on the anti-loop rules; a pass limit never turns an open finding into DONE.
+  with a reason. After the fixes the full suite runs once on the final code (or what the project's
+  rule allows) and the requirement table is updated. Loops end on the anti-loop rules; a pass limit
+  never turns an open finding into DONE.
 
 ## Delivery and report (step 6)
 

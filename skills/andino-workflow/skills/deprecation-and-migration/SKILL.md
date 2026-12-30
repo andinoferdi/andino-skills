@@ -66,7 +66,8 @@ authority; it starts no second plan.
 - Read the deploy and ownership notes the project keeps (deploy docs, service catalog,
   consumer or partner lists, CODEOWNERS, cron or job definitions) and the migration tool's
   behaviour: which files it applies, in which order, and whether a rollback runs `down`.
-- Run the test suite once before changing anything and note what already fails.
+- Run the tests of the packages you will change once and note what already fails
+  (the workflow's test-run rule, `references/test-runs.md`, says how much runs when).
 
 ## Procedure
 
