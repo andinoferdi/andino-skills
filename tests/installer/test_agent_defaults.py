@@ -382,6 +382,97 @@ class AgentDefaultsTests(unittest.TestCase):
         self.assertIn("REMOVED", out)
         self.assertFalse((self.home / ".claude/CLAUDE.md").exists())
 
+    def setup_interactively(self, answer, *argv):
+        """A plain `andino setup` at a terminal; `answer` is what the missing-block question returns."""
+        from ai_rules.interactive import InteractiveSelection
+        selection = InteractiveSelection(("claude-code",), "minimal", ())
+        with patch.object(cli, "prompt_selection", return_value=selection), \
+             patch.object(cli, "prompt_agent_defaults", return_value=(True, "en")), \
+             patch.object(cli, "prompt_missing_block", return_value=answer, create=True) as asked, \
+             patch.object(cli, "prompt_confirmation", return_value=True), \
+             patch.object(cli, "_actual_state", return_value={}), \
+             patch.object(cli, "_executor_for_plan", return_value=self._stub_executor()), \
+             patch.object(cli, "print_setup_banner"):
+            code, out = self.run_cli("setup", "--source", "bundled", *argv)
+        return code, out, asked
+
+    def installed_then_deleted(self):
+        self.test_setup_apply_writes_block()
+        claude = self.home / ".claude/CLAUDE.md"
+        claude.unlink()
+        return claude
+
+    def test_interactive_setup_reinstalls_a_deleted_file_when_asked_to(self):
+        claude = self.installed_then_deleted()
+        code, out, asked = self.setup_interactively(True)
+        self.assertEqual(0, code, out)
+        self.assertTrue(claude.is_file(), out)
+        self.assertIn("# Working defaults for every task", claude.read_text(encoding="utf-8"))
+        asked.assert_called_once_with(claude, deleted=True, screen=None)
+
+    def test_interactive_setup_skips_a_deleted_file_and_asks_again(self):
+        claude = self.installed_then_deleted()
+        for _run in range(2):
+            code, out, asked = self.setup_interactively(False)
+            self.assertEqual(0, code, out)
+            self.assertIn("agent-defaults -> claude-code: SKIPPED", out)
+            self.assertFalse(claude.exists())
+            asked.assert_called_once()
+
+    def test_cancelling_the_question_changes_nothing(self):
+        claude = self.installed_then_deleted()
+        code, out, _asked = self.setup_interactively(None)
+        self.assertEqual(0, code, out)
+        self.assertIn("setup cancelled; no changes made", out)
+        self.assertFalse(claude.exists())
+
+    def test_reinstalling_a_removed_block_keeps_the_rest_of_the_file(self):
+        claude = self.installed_then_deleted()
+        claude.write_bytes(b"@RTK.md\n")
+        code, out, asked = self.setup_interactively(True)
+        self.assertEqual(0, code, out)
+        self.assertTrue(claude.read_text(encoding="utf-8").startswith("@RTK.md\n\n<!-- ai-rules:"))
+        asked.assert_called_once_with(claude, deleted=False, screen=None)
+
+    def test_no_question_when_nothing_is_missing_or_the_flag_already_answers(self):
+        self.test_setup_apply_writes_block()
+        _code, _out, asked = self.setup_interactively(True)
+        asked.assert_not_called()
+        (self.home / ".claude/CLAUDE.md").unlink()
+        for flag in ("--replace-agent-defaults", "--dry-run"):
+            _code, _out, asked = self.setup_interactively(True, flag)
+            asked.assert_not_called()
+
+    def apply_without_a_terminal(self):
+        with patch.object(cli, "_executor_for_plan", return_value=self._stub_executor()):
+            return self.run_cli("setup", "--host", "claude-code", "--source", "bundled", "--yes",
+                                "--non-interactive", "--agent-defaults")
+
+    def test_a_missing_block_message_says_what_happened_and_what_to_run(self):
+        claude = self.installed_then_deleted()
+        code, out = self.apply_without_a_terminal()
+        self.assertEqual(1, code, out)
+        self.assertIn("the file was deleted; to reinstall run: andino setup --replace-agent-defaults", out)
+        self.assertIn("andino remove --agent-defaults --host claude-code --yes", out)
+        claude.write_bytes(b"@RTK.md\n")
+        code, out = self.apply_without_a_terminal()
+        self.assertIn("the managed block was removed from the file", out)
+
+    def test_an_edited_block_message_names_the_command(self):
+        self.test_setup_apply_writes_block()
+        claude = self.home / ".claude/CLAUDE.md"
+        claude.write_text(claude.read_text(encoding="utf-8").replace("## Permissions", "## Mine"), encoding="utf-8")
+        code, out = self.apply_without_a_terminal()
+        self.assertEqual(1, code, out)
+        self.assertIn("edited locally; preserved, to overwrite it (backup kept) run: andino setup "
+                      "--replace-agent-defaults", out)
+
+    def test_forgetting_a_deleted_file_succeeds(self):
+        self.installed_then_deleted()
+        code, out = self.run_cli("remove", "--agent-defaults", "--host", "claude-code", "--yes")
+        self.assertIn("ABSENT", out)
+        self.assertEqual(0, code, out)
+
 
 if __name__ == "__main__":
     unittest.main()

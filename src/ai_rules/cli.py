@@ -19,7 +19,8 @@ from ai_rules.domain.statuses import InstalledOwnership, ReconciliationAction, S
 from ai_rules.execution import Executor
 from ai_rules.hosts.adapters import build_host_adapters
 from ai_rules.hosts.invocation import all_invocation_paths, install_invocation, invocation_paths, invocation_ready, reconcile_invocations
-from ai_rules.interactive import prompt_agent_defaults, prompt_confirmation, prompt_selection, render_setup_summary
+from ai_rules.interactive import (prompt_agent_defaults, prompt_confirmation, prompt_missing_block, prompt_selection,
+                                  render_setup_summary)
 from ai_rules.planning import render_plan
 from ai_rules.platform import detect_environment, project_state_root, state_root
 from ai_rules.profiles import load_profiles
@@ -165,6 +166,11 @@ def cmd_setup(args: argparse.Namespace) -> int:
     args._reporter = progress
     with progress:
         plan = _resolve_from_args(args)
+    if interactive and not args.dry_run:
+        args._block_answers = _ask_about_missing_blocks(args, plan, screen)
+        if args._block_answers is None:
+            _say(screen, "Cancelled · nothing changed", "setup cancelled; no changes made")
+            return 0
     all_current = interactive and plan.targets and all(target.action == ReconciliationAction.NO_OP for target in plan.targets)
     if all_current:
         args.yes = True
@@ -271,15 +277,16 @@ def _screen_result(args: argparse.Namespace, plan, execution, progress: SetupPro
             where = f"{names.get(target['host'], target['host'])} / {target['capability']}"
             if target["status"] == "FAILED" and where not in problems:
                 problems[where] = Problem("failed", where, str(target["verification"]))
+    tally = dict(progress.tally())
     for item in defaults or ():
         if item.status in {"CONFLICT", "FAILED"}:
-            where = _display_path(item.path)
-            problems.setdefault(where, Problem("manual" if item.status == "CONFLICT" else "failed", where, item.message))
+            kind, where = "manual" if item.status == "CONFLICT" else "failed", _display_path(item.path)
+            tally[kind] = tally.get(kind, 0) + 1
+            problems.setdefault(where, Problem(kind, where, item.message))
     hosts = list(dict.fromkeys(target.host_id for target in plan.targets))
     commands = tuple(dict.fromkeys(target.capability_id for target in plan.targets
                                    if catalog.require_capability(target.capability_id).ownership.value == "FIRST_PARTY"))
     prefix = "$" if hosts == ["codex"] else "/"
-    tally = progress.tally()
     backups = args.state_dir / "backups"
     replaced = any(tally[key] for key in ("updated", "replaced", "repaired", "downgraded"))
     return Result(progress.elapsed(), tally, tuple(problems.values()), verified, commands, prefix,
@@ -340,7 +347,7 @@ def cmd_remove(args: argparse.Namespace) -> int:
         apply = args.yes and not args.dry_run
         for item in agent_defaults.remove(args.state_dir, paths=paths, apply=apply):
             print(agent_defaults.format_result(item, preview=not apply))
-            defaults_removed += item.status == "REMOVED"
+            defaults_removed += item.status in {"REMOVED", "ABSENT"}  # a gone block is forgotten, not a failure
     for host_id in (_hosts(args.hosts) if args.capabilities else ()):
         root = adapters[host_id].skill_target(Scope(args.scope), args.project_root)
         for capability_id in args.capabilities:
@@ -712,17 +719,34 @@ def _defaults_results(args: argparse.Namespace, plan, *, apply: bool, hosts: lis
     """Reconcile (or preview) the defaults block; None when defaults are off or the scope is project."""
     if not getattr(args, "agent_defaults", None) or Scope(args.scope) == Scope.PROJECT:
         return None
+    return agent_defaults.reconcile(_defaults_targets(args, plan, hosts=hosts), args.state_dir, apply=apply,
+                                    replace_unmanaged=getattr(args, "replace_agent_defaults", False),
+                                    home=_home(), answers=getattr(args, "_block_answers", None))
+
+
+def _ask_about_missing_blocks(args: argparse.Namespace, plan, screen) -> dict[Path, bool] | None:
+    """Ask about each block setup wrote earlier that is gone now; None cancels setup."""
+    if (not getattr(args, "agent_defaults", None) or getattr(args, "replace_agent_defaults", False)
+            or Scope(args.scope) == Scope.PROJECT):
+        return {}
+    answers = {}
+    for path, deleted in agent_defaults.missing_blocks(_defaults_targets(args, plan), args.state_dir):
+        answer = prompt_missing_block(path, deleted=deleted, screen=screen)
+        if answer is None:
+            return None
+        answers[path] = answer
+    return answers
+
+
+def _defaults_targets(args: argparse.Namespace, plan, *, hosts: list[str] | None = None):
     catalog = load_catalog()
     planned: dict[str, set[str]] = {}
     for target in (plan.targets if plan else ()):
         planned.setdefault(target.host_id, set()).add(target.capability_id)
     host_ids = hosts if hosts is not None else _hosts(args.hosts)
-    targets = agent_defaults.plan_targets([catalog.require_host(h) for h in host_ids], _home(),
-                                          getattr(args, "defaults_language", None), planned,
-                                          agent_defaults.read_state(args.state_dir)["files"])
-    return agent_defaults.reconcile(targets, args.state_dir, apply=apply,
-                                    replace_unmanaged=getattr(args, "replace_agent_defaults", False),
-                                    home=_home())
+    return agent_defaults.plan_targets([catalog.require_host(h) for h in host_ids], _home(),
+                                       getattr(args, "defaults_language", None), planned,
+                                       agent_defaults.read_state(args.state_dir)["files"])
 
 
 def _profile_capabilities(profile_id: str) -> list[str]:

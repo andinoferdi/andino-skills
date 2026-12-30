@@ -186,3 +186,7 @@
 - 2026-11-22: CI and the promote clone pin only `origin/<skill>`, as CI always had.
   Tests that read a local branch name keep skipping on runners; reviving them is
   tracked in [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md).
+
+- 2026-12-30: A defaults block setup wrote earlier that is gone now is never put back silently.
+  Interactive setup asks to reinstall or skip it; a run without a terminal keeps reporting a
+  conflict that names the command.

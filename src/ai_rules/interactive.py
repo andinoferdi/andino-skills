@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 import shutil
 from typing import Callable, Mapping, Sequence
 
@@ -244,6 +245,23 @@ def prompt_agent_defaults(*, screen=None) -> tuple[bool, str | None] | None:
         install, language = choice
         screen.rewrite_answer("Defaults", LANGUAGE_NAMES.get(language, "on") if install else "off", rows=sum(rows))
     return choice
+
+
+def prompt_missing_block(path: Path, *, deleted: bool, screen=None) -> bool | None:
+    """Reinstall a defaults block setup wrote earlier that is gone now? None cancels."""
+    import questionary
+
+    from ai_rules.banner import _display_path
+
+    shown = _display_path(path)
+    message = (f"{shown} was deleted. Reinstall the working defaults?" if deleted
+               else f"The working defaults were removed from {shown}. Reinstall them?")
+    choices = [questionary.Choice("Reinstall", value=True), questionary.Choice("Skip this time", value=False)]
+    answer = questionary.select(message, choices=choices, **_look(screen)).ask()
+    if screen is not None and answer is not None:
+        screen.rewrite_answer("Missing", f"{'reinstall' if answer else 'skip'} {shown}",
+                              rows=screen.prompt_rows(message, _shown(choices, answer)))
+    return answer
 
 
 def confirm_execution(confirm: Callable[[str], bool | None]) -> bool:
