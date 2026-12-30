@@ -18,10 +18,10 @@ from .core import (
     remove,
     render_block,
 )
-from .text import DOMAIN_HINTS, MCP_NOTES
+from .text import DOMAIN_MAP, MCP_NOTES, MEMBER_MAP
 
 __all__ = [
-    "DOMAIN_HINTS", "END", "LANGUAGES", "MCP_NOTES", "START", "STATE_FILE", "DefaultsResult", "DefaultsTarget", "check",
-    "detect_mcp_servers", "detect_skills", "expand", "format_result", "missing_blocks", "plan_targets", "read_state",
-    "reconcile", "remove", "render_block",
+    "DOMAIN_MAP", "END", "LANGUAGES", "MCP_NOTES", "MEMBER_MAP", "START", "STATE_FILE", "DefaultsResult",
+    "DefaultsTarget", "check", "detect_mcp_servers", "detect_skills", "expand", "format_result", "missing_blocks",
+    "plan_targets", "read_state", "reconcile", "remove", "render_block",
 ]

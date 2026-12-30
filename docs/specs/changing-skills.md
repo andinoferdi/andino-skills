@@ -68,14 +68,17 @@ One PR:
 4. `scripts/validate_skills.py`: add the id to `RUNTIME_SKILLS` (a family with
    internal methods gets its own validator instead, like `threejs-skills`).
 5. `evals/<id>.json`: at least one `behavior` and one `negative-trigger` case.
-6. `docs/ci-coverage.md` coverage map and the README tables.
+6. `src/ai_rules/agent_defaults/text.py`: one entry in `DOMAIN_MAP`, in both languages, then
+   refresh the block in `docs/how-to-prompt.md`. A new `andino-workflow` member goes in
+   `MEMBER_MAP`; many hosts hide skill descriptions, so this map tells an agent when to use it.
+7. `docs/ci-coverage.md` coverage map and the README tables.
 
 Done when `python -m unittest tests/test_skill_registry_consistency.py` and
 `python scripts/ci_checks.py` pass.
 
 ## Removing a skill
 
-Reverse the six steps in one PR, and delete tests and fixtures that exist only
+Reverse the seven steps in one PR, and delete tests and fixtures that exist only
 for that skill (`tests/test_<id>.py`, `tests/installer/test_<id>.py`,
 `evals/<id>*.json`). Installed copies stay on users' machines; setup no longer
 offers the skill. Done under the same two checks.

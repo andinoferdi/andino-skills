@@ -11,34 +11,40 @@ coordination contract, not a replacement procedure for every specialist.
 
 ## Strict rules
 
-These hold for every task, heavy or light, in every phase and member. No guard, density,
-routing row or skill below weakens them; only the user can, by saying so in the task.
+These hold for every task, in every phase and member. No guard, density, routing row or skill
+below weakens them; only the user can, by saying so in the task. Size the task first:
+
+| Size | You can tell because | Do |
+| --- | --- | --- |
+| Small | A question, or an edit with one obvious result, such as a typo, a rename or a value the user gave | Do it directly: no research and no stop. |
+| Normal | The result is clear, the change is easy to undo and it stays inside one part of the project | Read the project, look up what it does not answer, say the plan in a few lines, then carry on. |
+| Large | Several results would fit, or it adds a feature, page, dependency, public interface or data change, crosses parts of the project or is hard to undo | Research, report, then wait for the user's review. |
+
+Unsure between two sizes: take the larger. Work that outgrows its size moves up, with one line
+saying so.
 
 1. **Full effort, whatever the limit.** A usage, context or session limit that is running low
    never shrinks the work: the user would rather continue in a next session than receive a
    compressed result. Do every part asked for at full depth, with no stub, skipped check or
    summary standing in for the work. If the limit may cut the run off, keep the same quality,
    save finished parts and the NEXT ACTION to the checkpoint as you go, and say what is left.
-2. **Research before you build.** What the model remembers is a lead, not evidence. Before
-   designing, writing or fixing anything beyond a small edit, also when the task looks standard,
-   the spec is complete or you feel sure, read the project, then activate `search-first` and
-   find people who already solved the same problem: earlier implementations and open source
-   code, official docs, issue threads and Stack Overflow, and earlier studies for academic work
-   (`skripsi-skill` owns the thesis method). Before you report or write, open at least two of
-   the pages found (a repository, doc, answer or paper) with a web fetch tool or browser; a
-   search snippet does not count. Follow what is shown to work there, and name any page that
-   failed to open. A working solution already in the project is the find: reuse it. For a bug,
-   `debugging` proves the cause first; research then covers the fix. With no search tool, say so
-   and mark what stays unverified.
-3. **Report, then wait.** After that research and before changing anything, tell the user what
-   you understood, the link of each page you opened and what it showed, what you will do, the
-   questions that matter and your recommendation, then stop for their review. One review covers
-   the run: an approved design or plan is that review, so later phases and workers do not stop
-   again for it. `just do it` removes only this pause: the research still happens and its pages
-   go in the final report.
-
-A small edit has one obvious result, such as a typo, a rename or a value the user gave. It and a
-plain question need neither the research nor the stop.
+2. **Research before you build.** What the model remembers is a lead, not evidence. Read the
+   project first: a working solution there is the find, so reuse it. Then activate
+   `search-first` for every large task, also when the task looks standard, the spec is complete
+   or you feel sure, and for anything that rests on a library, an API, a legal or business rule,
+   or a method the project does not show. Find people who already solved the same problem:
+   earlier implementations and open source code, official docs, issue threads and Stack Overflow,
+   and earlier studies for academic work (`skripsi-skill` owns the thesis method). Before you
+   report or write, open at least two of the pages found (a repository, doc, answer or paper) with
+   a web fetch tool or browser; a search snippet does not count. Follow what is shown to work
+   there, and name any page that failed to open. For a bug, `debugging` proves the cause first;
+   research then covers the fix. With no search tool, say so and mark what stays unverified.
+3. **Report, then wait** (large tasks). After that research and before changing anything, tell the
+   user what you understood, the link of each page you opened and what it showed, what you will
+   do, the questions that matter and your recommendation, then stop for their review. One review
+   covers the run: an approved design or plan is that review, so later phases and workers do not
+   stop again for it. `just do it` removes only this pause: the research still happens and its
+   pages go in the final report.
 
 ## Ownership and precedence
 

@@ -10,6 +10,12 @@ from ai_rules import cli
 from ai_rules.catalog import load_catalog
 
 
+def every_skill():
+    from ai_rules.agent_defaults import DOMAIN_MAP, MEMBER_MAP
+    return frozenset(name for _label, entries in MEMBER_MAP + DOMAIN_MAP for name, _text in entries) | {
+        "andino-workflow", "focus"}
+
+
 class AgentDefaultsTests(unittest.TestCase):
     def setUp(self):
         self._temp = tempfile.TemporaryDirectory()
@@ -37,13 +43,13 @@ class AgentDefaultsTests(unittest.TestCase):
         block = render_block("id", frozenset({"andino-workflow", "focus", "threejs-skills"}), ("graphify",))
         self.assertTrue(block.startswith(START + "\n# Aturan kerja bawaan untuk semua tugas\n"))
         self.assertTrue(block.endswith(END + "\n"))
-        self.assertIn("  - `graphify`: peta relasi kode untuk basis kode besar.", block)
+        self.assertIn("- MCP yang terpasang di host ini: `graphify` (peta relasi kode; cek ulang ke kodenya).", block)
         self.assertNotIn("`playwright`", block)
         self.assertIn("`threejs-skills`", block)
         self.assertNotIn("`impeccable`", block)
         self.assertNotIn("`search-first`", block)
         self.assertNotIn("`clone-website`", block)
-        self.assertIn("Pakai subagen hanya jika lebih efektif", block)  # no andino-delegation
+        self.assertIn("pakai hanya jika lebih efektif", block)  # no andino-delegation
         self.assertNotIn("`andino-delegation`", block)
 
     def test_render_english(self):
@@ -56,20 +62,20 @@ class AgentDefaultsTests(unittest.TestCase):
 
     def test_render_is_reference_for_task_prompts(self):
         from ai_rules.agent_defaults import render_block
-        for language, heading in (("id", "## Cara membaca prompt tugas"), ("en", "## Reading a task prompt")):
+        for language, heading in (("id", "## Baca prompt tugas"), ("en", "## Read the task prompt")):
             block = render_block(language, frozenset(), ())
             self.assertIn(heading, block)
-            positions = [block.index(f"- `{slot}`:") for slot in
-                         ("Skills", "Tools/MCP", "Mode", "Task", "Context/evidence", "Done when", "Constraints")]
+            positions = [block.index(f"- {slot}:") for slot in
+                         ("`Skills`, `Tools/MCP`", "`Mode`", "`Task`", "`Context/evidence`", "`Done when`",
+                          "`Constraints`")]
             self.assertEqual(sorted(positions), positions)
             for mode in ("`brainstorm first`", "`plan only`", "`just do it`"):
                 self.assertIn(mode, block)
 
     def test_each_language_stays_in_its_language(self):
         import re
-        from ai_rules.agent_defaults import DOMAIN_HINTS, MCP_NOTES, render_block
-        skills = frozenset(name for required, _ in DOMAIN_HINTS for name in required) | {
-            "andino-workflow", "andino-delegation", "focus", "search-first", "ponytail"}
+        from ai_rules.agent_defaults import MCP_NOTES, render_block
+        skills = every_skill()
         mcps = tuple(MCP_NOTES) + ("custom-server",)
         english_words = {"the", "and", "if", "with", "when", "only", "fallback", "member", "connect",
                          "source", "codebase", "screenshot", "performance", "network", "default"}
@@ -101,30 +107,71 @@ class AgentDefaultsTests(unittest.TestCase):
 
     @staticmethod
     def _full():
-        from ai_rules.agent_defaults import DOMAIN_HINTS
-        skills = frozenset(n for required, _ in DOMAIN_HINTS for n in required) | {
-            "andino-workflow", "andino-delegation", "focus", "search-first", "ponytail"}
-        return skills, ("chrome-devtools", "context7", "graphify", "playwright", "rea")
+        return every_skill(), ("chrome-devtools", "context7", "graphify", "playwright", "rea")
 
     def test_render_word_budget(self):
         from ai_rules.agent_defaults import render_block
-        # The strict rules added about 350 and 305 words, the test-time line about 95 and 85.
-        for language, limit in (("en", 1470), ("id", 1370)):
+        # The skill map takes about 400 of these words; it is what an agent sees on a host that hides descriptions.
+        for language, limit in (("en", 1600), ("id", 1480)):
             self.assertLess(len(render_block(language, *self._full()).split()), limit, language)
 
-    def test_strict_rules_lead_every_variant(self):
+    def test_size_and_always_rules_lead_every_variant(self):
         from ai_rules.agent_defaults import render_block
         rules = {
-            "en": ("## Strict rules", "**Full effort, whatever the limit.**", "**Research before you build.**",
-                   "**Report, then wait.**", "## Reading a task prompt"),
-            "id": ("## Aturan ketat", "**Usaha penuh, berapa pun sisa limit.**", "**Riset sebelum membuat.**",
-                   "**Lapor, lalu tunggu.**", "## Cara membaca prompt tugas"),
+            "en": ("## Which instruction wins", "## Size the task first", "## Always",
+                   "**Full effort, whatever the limit.**", "**Research before you build.**", "**Report, then wait**",
+                   "**Cause before fix.**", "## Pick the skill", "## Read the task prompt"),
+            "id": ("## Instruksi mana yang menang", "## Ukur tugasnya dulu", "## Selalu",
+                   "**Usaha penuh, berapa pun sisa limit.**", "**Riset sebelum membuat.**", "**Lapor, lalu tunggu**",
+                   "**Penyebab sebelum perbaikan.**", "## Pilih skill", "## Baca prompt tugas"),
         }
         for language, phrases in rules.items():
             for skills in (frozenset(), self._full()[0]):
                 block = render_block(language, skills, ())
                 positions = [block.index(phrase) for phrase in phrases]
                 self.assertEqual(sorted(positions), positions, language)
+
+    def test_only_a_large_task_waits_for_review(self):
+        # In 24 trial runs one gate for every task stopped 5 of 6 clear, reversible ones; three sizes stopped none
+        # of them and still stopped every large one.
+        from ai_rules.agent_defaults import render_block
+        for language, small, normal, large, waits in (
+                ("en", "| Small |", "| Normal |", "| Large |", "wait for the user's review"),
+                ("id", "| Kecil |", "| Biasa |", "| Besar |", "tunggu tinjauan user")):
+            for skills in (frozenset(), self._full()[0]):
+                rows = {key: next(line for line in render_block(language, skills, ()).splitlines()
+                                  if line.startswith(key)) for key in (small, normal, large)}
+                self.assertIn(waits, rows[large])
+                self.assertNotIn(waits, rows[small])
+                self.assertNotIn(waits, rows[normal])
+
+    def test_research_covers_large_tasks_and_unknown_rules(self):
+        from ai_rules.agent_defaults import render_block
+        for skills in (frozenset(), self._full()[0]):
+            block = render_block("en", skills, ())
+            for phrase in ("for every large task, also when the project seems to answer it or you feel sure",
+                           "a legal or business rule", "open at least two of the pages found",
+                           "A search snippet does not count"):
+                self.assertIn(phrase, block)
+
+    def test_skill_map_lists_each_installed_skill_and_drops_the_rest(self):
+        from ai_rules.agent_defaults import DOMAIN_MAP, MEMBER_MAP, render_block
+        names = [name for _label, entries in MEMBER_MAP + DOMAIN_MAP for name, _text in entries]
+        self.assertEqual(sorted(set(names)), sorted(names), "a skill has one place in the map")
+        for language in ("en", "id"):
+            full = render_block(language, *self._full())
+            for name in names:
+                self.assertIn(f"`{name}`", full)
+            one = render_block(language, frozenset({"andino-workflow", "andino-handoff"}), ())
+            self.assertEqual(1, sum(line.startswith("- **") and "\u00b7" not in line and "`andino-handoff`" in line
+                                    for line in one.splitlines()))
+            self.assertNotIn("`andino-planning`", one)
+            self.assertNotIn("{}", full)
+
+    def test_mcp_server_without_a_note_is_only_named(self):
+        from ai_rules.agent_defaults import render_block
+        self.assertIn("- MCP servers installed on this host: `custom`, `rea` (reverse engineering of local artifacts).\n",
+                      render_block("en", frozenset(), ("rea", "custom")))
 
     def test_no_line_undoes_the_strict_rules(self):
         from ai_rules.agent_defaults import render_block
@@ -137,9 +184,9 @@ class AgentDefaultsTests(unittest.TestCase):
     def test_honesty_line_in_every_variant(self):
         from ai_rules.agent_defaults import render_block
         for skills in (frozenset(), self._full()[0]):
-            self.assertIn("- Judge the user's claims on evidence, not on how they are framed:",
+            self.assertIn("Judge a claim, the user's or your own, on evidence, and change position only for new",
                           render_block("en", skills, ()))
-            self.assertIn("- Nilai klaim user dari bukti, bukan dari cara klaim itu disampaikan:",
+            self.assertIn("Nilai klaim, milik user maupun milikmu, dari buktinya, dan ubah posisi hanya kalau",
                           render_block("id", skills, ()))
 
     def test_subagent_limit_is_concurrent_and_raisable(self):
@@ -152,7 +199,7 @@ class AgentDefaultsTests(unittest.TestCase):
     def test_guards_and_orchestration_present(self):
         from ai_rules.agent_defaults import render_block
         block = render_block("en", *self._full())
-        for phrase in ("## Tools and budget", "Stop a search or fix loop", "read only the matching range",
+        for phrase in ("## Tools", "Stop a search or fix loop", "read only the matching range",
                        "Retry only a transient failure, at most twice", "count the units first",
                        "orchestration loop in `andino-workflow`", "Default to none"):
             self.assertIn(phrase, block)
@@ -180,24 +227,18 @@ class AgentDefaultsTests(unittest.TestCase):
     def test_duplicates_merged(self):
         from ai_rules.agent_defaults import render_block
         block = render_block("en", *self._full())
-        self.assertEqual(1, block.count("real check"))
-        self.assertNotIn("MCP servers the user names", block)
-        self.assertNotIn("Do not install or connect new MCP servers", block)
-        self.assertIn("installs (packages or MCP servers)", block)
-        self.assertLess(block.index("Keep every skill, phase and order the user names"),
-                        block.index("beyond these, load only the skills the task needs"))
+        for once in ("open at least two", "never claim it was used", "installs (packages or MCP servers)",
+                     "Keep every skill, phase and order the user names"):
+            self.assertEqual(1, block.count(once), once)
 
     def test_prompt_guide_layer_one_block_matches_renderer(self):
         import re
-        from ai_rules.agent_defaults import DOMAIN_HINTS, render_block
+        from ai_rules.agent_defaults import render_block
         readme = (Path(__file__).resolve().parents[2] / "docs/how-to-prompt.md").read_text(encoding="utf-8")
         shown = re.search(r"```markdown\n(<!-- ai-rules:global-defaults:start -->.*?"
                           r"<!-- ai-rules:global-defaults:end -->\n)```",
                           readme.replace("\r\n", "\n"), re.S).group(1)
-        skills = frozenset(n for required, _ in DOMAIN_HINTS for n in required) | {
-            "andino-workflow", "andino-delegation", "focus", "search-first", "ponytail"}
-        mcps = ("chrome-devtools", "context7", "graphify", "playwright", "rea")
-        self.assertEqual(render_block("en", skills, mcps), shown)
+        self.assertEqual(render_block("en", *self._full()), shown)
 
     def test_detect_mcp_formats(self):
         from ai_rules.agent_defaults import detect_mcp_servers
@@ -258,7 +299,7 @@ class AgentDefaultsTests(unittest.TestCase):
     def test_edited_block_is_conflict(self):
         self._apply(["claude-code"])
         claude = self.home / ".claude/CLAUDE.md"
-        edited = claude.read_text(encoding="utf-8").replace("## Izin", "## Izin saya")
+        edited = claude.read_text(encoding="utf-8").replace("## Tanya dulu", "## Izin saya")
         claude.write_text(edited, encoding="utf-8")
         result = self._apply(["claude-code"])[0]
         self.assertEqual("CONFLICT", result.status)
@@ -461,7 +502,7 @@ class AgentDefaultsTests(unittest.TestCase):
     def test_an_edited_block_message_names_the_command(self):
         self.test_setup_apply_writes_block()
         claude = self.home / ".claude/CLAUDE.md"
-        claude.write_text(claude.read_text(encoding="utf-8").replace("## Permissions", "## Mine"), encoding="utf-8")
+        claude.write_text(claude.read_text(encoding="utf-8").replace("## Ask first", "## Mine"), encoding="utf-8")
         code, out = self.apply_without_a_terminal()
         self.assertEqual(1, code, out)
         self.assertIn("edited locally; preserved, to overwrite it (backup kept) run: andino setup "
