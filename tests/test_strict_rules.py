@@ -18,8 +18,18 @@ class StrictRulesTest(unittest.TestCase):
     def test_workflow_states_the_rules_before_routing(self):
         positions = [self.workflow.index(text) for text in (
             "## Strict rules", "**Full effort, whatever the limit.**", "**Research before you build.**",
-            "**Report, then wait.**", "## Ownership and precedence", "## Select work methods first")]
+            "**Report, then wait** (large tasks).", "## Ownership and precedence", "## Select work methods first")]
         self.assertEqual(sorted(positions), positions)
+
+    def test_only_a_large_task_stops_for_review(self):
+        # One gate for every task stopped 5 of 6 clear, reversible ones in a trial.
+        self.assertLess(self.workflow.index("| Large |"), self.workflow.index("**Full effort"))
+        self.assertIn("say the plan in a few lines, then carry on", self.workflow)
+        self.assertIn("**Report, then wait** (large tasks).", self.search)
+        self.assertIn("A smaller task that needed research carries on without the stop", self.search)
+        for text in (self.workflow, self.search):
+            for sign in ("a legal or business rule", "public interface or data change", "hard to undo"):
+                self.assertIn(sign, text)
 
     def test_low_usage_never_shrinks_the_work(self):
         self.assertIn("running low never shrinks the work", self.workflow)
@@ -44,7 +54,8 @@ class StrictRulesTest(unittest.TestCase):
 
     def test_small_edits_stay_direct(self):
         for text in (self.workflow, self.search):
-            self.assertIn("A small edit has one obvious result, such as a typo, a rename or a value the user gave", text)
+            self.assertIn("one obvious result, such as a typo, a rename or a value the user gave", text)
+        self.assertIn("Do it directly: no research and no stop.", self.workflow)
 
 
 if __name__ == "__main__":

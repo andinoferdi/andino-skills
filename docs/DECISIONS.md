@@ -1,5 +1,18 @@
 # Decisions
 
+- 2026-12-30: Layer 1 is rewritten around three task sizes ("Perbaiki, uji, terapkan"). Small work is
+  done directly, normal work states its plan in a few lines and carries on, and only a large task
+  (several possible results, a new feature, page, dependency, public interface or data change, or
+  hard to undo) is researched, reported and held for review. This replaces "Berhenti di tugas nyata"
+  of 2026-12-29 in Layer 1, `andino-workflow` and `search-first`. In 24 Sonnet runs on a small sample
+  project the old text finished 1 of 6 normal tasks in one turn and the draft 6 of 6, while both held
+  all 4 large ones. Research still needs two opened pages, for every large task and for anything that
+  rests on a library, an API or a legal or business rule. Domain skills are loaded without asking
+  first, except `council`. A map now names every `andino-*` member with its trigger, because Claude
+  Code cuts skill descriptions to a budget and Codex lists names only; in the trial both texts found
+  the skills with a hidden description, so the map's gain is not shown. Layer 1 goes from 1,463 to
+  1,581 words in English and from 1,361 to 1,462 in Indonesian.
+
 - 2026-12-30: `andino-agent-document-authoring` ships twelve skeletons for a repository's documents,
   for agents and for people (`resources/project-docs/`, "Buat 12 sekaligus"). The owner asks for them
   with one sentence and the agent adapts them to the project. Only `AGENTS.md`, `CLAUDE.md` and

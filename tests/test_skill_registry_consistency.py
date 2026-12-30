@@ -8,6 +8,7 @@ See AGENTS.md, "Adding or removing a skill".
 
 import importlib.util
 import json
+import sys
 import unittest
 from pathlib import Path
 
@@ -65,6 +66,20 @@ class SkillRegistryConsistencyTests(unittest.TestCase):
             self.assertEqual(set(skills) - known, set(), f"profiles.json {profile}")
         self.assertEqual(set(self.catalog) - set(profiles["everything"]), set(),
                          "add these skills to the everything profile in profiles.json")
+
+    def test_agent_defaults_map_covers_every_skill_and_member(self):
+        # Hosts can list skills by name only, so this map is where an agent reads when a skill applies.
+        sys.path.insert(0, str(ROOT / "src"))
+        self.addCleanup(sys.path.remove, str(ROOT / "src"))
+        from ai_rules.agent_defaults import DOMAIN_MAP, MEMBER_MAP
+        mapped = {name for _label, entries in MEMBER_MAP + DOMAIN_MAP for name, _text in entries}
+        members = {f"andino-{name}" for name in
+                   load(SKILLS / "andino-workflow/references/portfolio.json")["members"]}
+        named_by_rules = {"andino-workflow", "focus"}
+        self.assertEqual((members | self.folders) - named_by_rules - mapped, set(),
+                         "add these skills to MEMBER_MAP or DOMAIN_MAP in src/ai_rules/agent_defaults/text.py")
+        self.assertEqual({name for name in mapped if name.startswith("andino-")} - members, set(),
+                         "remove these retired members from MEMBER_MAP")
 
 
 if __name__ == "__main__":

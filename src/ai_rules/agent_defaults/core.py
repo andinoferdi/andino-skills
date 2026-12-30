@@ -16,7 +16,7 @@ from typing import Iterable, Mapping
 from ai_rules.domain.models import Host
 from ai_rules.state import atomic_write_json, read_json
 
-from .text import DOMAIN_HINTS, MCP_NOTES, MCP_UNKNOWN, TEXT
+from .text import DOMAIN_MAP, MCP_NOTES, MEMBER_MAP, TEXT
 
 START = "<!-- ai-rules:global-defaults:start -->"
 END = "<!-- ai-rules:global-defaults:end -->"
@@ -49,41 +49,53 @@ def expand(path: str, home: Path) -> Path:
     return Path(path.replace("~", str(home), 1))
 
 
+def _map_lines(groups, skills: frozenset[str], language: str) -> list[str]:
+    lines = []
+    for label, entries in groups:
+        parts = [text[language].format(f"`{name}`") if "{}" in text[language] else f"{text[language]} `{name}`"
+                 for name, text in entries if name in skills]
+        if parts:
+            lines.append(f"- **{label[language]}:** " + " · ".join(parts))
+    return lines
+
+
+def _mcp_line(t: Mapping, servers: Iterable[str], language: str) -> str:
+    items = [f"`{name}` ({MCP_NOTES[name][language]})" if name in MCP_NOTES else f"`{name}`"
+             for name in sorted(servers)]
+    return f"{t['mcp_intro']} {', '.join(items)}."
+
+
 def render_block(language: str, skills: frozenset[str], mcp_servers: tuple[str, ...]) -> str:
     if language not in LANGUAGES:
         raise ValueError(f"unsupported agent-defaults language: {language}")
     t = TEXT[language]
-    lines = [START, t["title"], "", t["intro"], ""]
-    lines += [t["strict"], "", t["strict_intro"], "", t["strict_effort"], t["strict_research"], t["strict_report"], ""]
-    lines += [t["slots"], "", t["slots_intro"], "",
-              t["slot_skills"], t["slot_tools"], t["slot_mode"], t["slot_task"], t["slot_context"],
-              t["slot_done"], t["slot_constraints"], ""]
-    workflow = "andino-workflow" in skills
-    lines += [t["flow"], "", t["workflow"] if workflow else t["workflow_generic"],
-              t["orchestration"] if workflow else t["orchestration_generic"], t["direct"], t["debug"], ""]
-    lines += [t["skills"], "", t["named"], t["conflict"]]
-    if "ponytail" in skills:
-        lines.append(t["ponytail"])
-    if "design-taste-frontend" in skills:
-        lines.append(t["design_taste"])
-    if "search-first" in skills:
-        lines.append(t["search_first"])
-    hints = [text[language] for required, text in DOMAIN_HINTS if all(name in skills for name in required)]
-    if hints:
-        lines += [t["domain_intro"], *hints]
-    lines += ["", t["tools"], "", t["builtin"]]
-    if mcp_servers:
-        lines.append(t["mcp_intro"])
-        lines += [f"  - `{name}`: {MCP_NOTES.get(name, MCP_UNKNOWN)[language]}" for name in sorted(mcp_servers)]
-    else:
-        lines.append(t["mcp_none"])
-    lines += [t["mcp_missing"], t["mcp_data"], t["guard_reuse"], t["guard_range"], t["guard_retry"],
-              t["guard_tests"], ""]
-    lines += [t["subagent"], "", t["sub_delegation"] if "andino-delegation" in skills else t["sub_generic"],
-              t["sub_approve"], t["sub_limits"], t["sub_retry"], ""]
-    lines += [t["reporting"], "", t["focus"] if "focus" in skills else t["focus_generic"],
-              t["honest"], t["ask"], t["report"], ""]
-    lines += [t["permissions"], "", t["perm"], t["perm_destructive"], t["perm_secrets"], END]
+
+    def pick(key: str, skill: str) -> str:
+        return t[key] if skill in skills else t[f"{key}_generic"]
+
+    members = _map_lines(MEMBER_MAP, skills, language)
+    domains = _map_lines(DOMAIN_MAP, skills, language)
+    lines = [START, t["title"], ""]
+    lines += [t["wins"], "", *t["wins_list"], "", t["wins_limit"], ""]
+    lines += [t["size"], "", *t["size_table"], "", t["size_rule"], ""]
+    lines += [t["always"], "", t["effort"], pick("research", "search-first"), t["report"],
+              pick("cause", "andino-debugging"), t["evidence"], t["scope"], ""]
+    lines += [t["skills"], "", t["map_intro"] if members or domains else t["map_none"], ""]
+    if "andino-workflow" in skills:
+        lines += [t["members_intro"], ""]
+    if members:
+        lines += [*members, ""]
+    if domains:
+        lines += [t["domain_intro"], "", *domains, ""]
+    lines += [t["named"], "",
+              t["conflict"] + (t["conflict_example"] if "design-taste-frontend" in skills else ""), ""]
+    lines += [t["slots"], "", t["slots_intro"], "", *t["slot_list"], ""]
+    lines += [t["tools"], "", t["builtin"],
+              _mcp_line(t, mcp_servers, language) if mcp_servers else t["mcp_none"],
+              t["mcp_missing"], *t["tool_list"], pick("units", "andino-workflow"), ""]
+    lines += [t["subagent"], "", pick("sub", "andino-delegation"), *t["sub_list"], ""]
+    lines += [t["done"], "", t["done_check"], t["done_tests"], pick("done_report", "focus"), ""]
+    lines += [t["ask"], "", t["ask_intro"], "", *t["ask_list"], END]
     return "\n".join(lines) + "\n"
 
 

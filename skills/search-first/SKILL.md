@@ -1,6 +1,6 @@
 ---
 name: search-first
-description: Use before designing, writing or fixing anything beyond a small edit, and when reusable functionality, a dependency or integration choice, unfamiliar or version-sensitive APIs, maintenance decisions, documented alternatives or distinct external troubleshooting uncertainty need investigation; also for explicit technical or general factual research (official sources, news, regulation, markets, published claims) and source-grounded answers. Skip trivial edits, settled local answers, root-cause debugging alone and thesis writing.
+description: Use before any large task (a new feature, page, dependency, public interface or data change, or anything hard to undo), and when reusable functionality, a dependency or integration choice, unfamiliar or version-sensitive APIs, maintenance decisions, documented alternatives or distinct external troubleshooting uncertainty need investigation; also for explicit technical or general factual research (official sources, news, regulation, markets, published claims) and source-grounded answers. Skip trivial edits, settled local answers, root-cause debugging alone and thesis writing.
 ---
 
 # Search First
@@ -18,8 +18,13 @@ supplies the instruments and permissions; this skill supplies the method.
 ## Strict rule: research before you build
 
 What the model remembers is a lead, not evidence: the strongest model can be outdated or wrong.
-This rule holds however sure you are, however standard the task looks, however complete the spec
-is and however little usage is left; only the user can lift it ("skip research").
+This rule covers every large task, and any task that rests on a library, an API, a legal or
+business rule, or a method the project does not show. It holds however sure you are, however
+standard the task looks, however complete the spec is and however little usage is left; only the
+user can lift it ("skip research").
+
+A large task has several results that would fit, adds a feature, page, dependency, public
+interface or data change, crosses parts of the project, or is hard to undo.
 
 1. **Look for people who already solved it.** After the project's own code, search for earlier
    implementations and open source code, official docs, issue threads and Stack Overflow, and
@@ -32,11 +37,12 @@ is and however little usage is left; only the user can lift it ("skip research")
    name any page that failed to open.
 3. **Decide from what you found.** Link the finding behind each main choice. Where you depart
    from what worked for others, say why. When nothing was found, say where you looked.
-4. **Report, then wait.** Before anything is changed, tell the user what you understood, the
-   link of each page you opened and what it showed, what you will do, the questions that matter
-   and your recommendation, then stop for their review. An approved plan needs no second review,
-   and `just do it` removes only this pause: the research still happens and its pages go in the
-   final report.
+4. **Report, then wait** (large tasks). Before anything is changed, tell the user what you
+   understood, the link of each page you opened and what it showed, what you will do, the
+   questions that matter and your recommendation, then stop for their review. An approved plan
+   needs no second review, and `just do it` removes only this pause: the research still happens
+   and its pages go in the final report. A smaller task that needed research carries on without the
+   stop, and its pages go in the final report.
 
 A small edit has one obvious result, such as a typo, a rename or a value the user gave. It needs
 neither the research nor the stop.
