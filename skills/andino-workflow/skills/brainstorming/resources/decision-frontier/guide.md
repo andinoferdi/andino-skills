@@ -1,6 +1,6 @@
 # Map decisions across sessions
 
-Internal method ID: `andino-decision-map` (aliases: `decision-map`, `wayfinder`).
+Internal method ID: `decision-map` (alias: `wayfinder`).
 
 ## Purpose and selection
 

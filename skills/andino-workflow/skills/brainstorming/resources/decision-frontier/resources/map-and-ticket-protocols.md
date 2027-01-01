@@ -1,6 +1,6 @@
 # Decision Map & Ticket Protocols
 
-This document defines the canonical schemas, templates, and operational lifecycle protocols for `andino-decision-map`.
+This document defines the canonical schemas, templates, and operational lifecycle protocols of the decision map.
 
 ---
 
@@ -8,7 +8,7 @@ This document defines the canonical schemas, templates, and operational lifecycl
 
 A decision map is an **epistemic tool** for reducing uncertainty across multi-session initiatives. It is not an implementation task backlog.
 
-| Task Backlog (`andino-planning`) | Decision Map (`andino-decision-map`) |
+| Task Backlog (`andino-planning`) | Decision Map (this guide) |
 |---|---|
 | **Objective**: Produce code deliverables. | **Objective**: Produce decisions that make code trivial. |
 | **Premise**: Direction, interfaces, and architecture are settled. | **Premise**: Destination is known, but consequential branches remain unsettled. |

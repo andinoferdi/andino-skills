@@ -1,3 +1,8 @@
+---
+name: andino-testing
+description: Use when a built change has to be proven in the running app and not only in unit tests, such as testing an API or endpoint with Bruno, Postman, Hurl or another real tool, running a saved end-to-end suite such as Playwright, or a live check after TDD or before a merge. Operates under Andino Workflow governance.
+---
+
 # Run the change's cases against the running app with the project's own tool
 
 Internal method ID: `andino-testing` (alias: `testing`).

@@ -1,5 +1,24 @@
 # Decisions
 
+- 2027-01-01: A family member has one instruction file, `GUIDE.md`. `andino-workflow` members used to
+  ship `SKILL.md` and a `GUIDE.md` with the same body, and setup installed both inside the family
+  folder. Codex walks six levels and does not stop at a `SKILL.md`, so it listed all 34 members twice
+  (71 entries for 37 skills in Codex CLI 0.177.4). Setup now installs the guide as the `SKILL.md` of
+  `andino-<id>`; the portfolio's installer protocol is 2, and setup still reads the older layout.
+  Removed in the same cleanup, approved by the owner: 16 `contract.md` files that repeated the guide
+  beside them and one that only pointed to it, three relocation records, `check_andino_reliability.py`
+  (it read no method from the real package) with its two eval files, the one-off skripsi importer, 149
+  Three.js READMEs and 67 `agents/openai.yaml` that no host read. The upstream sources those READMEs
+  named are now a table in the family's `references/license.md`.
+
+- 2027-01-01: A skill keeps every license, notice and provenance record in one file,
+  `references/license.md`, with each license text in full and the files it covers. The separate files
+  in `references/legal/` and the notices beside Three.js assets and examples are gone. The cost: an
+  example or asset folder copied on its own no longer carries its notice, so the family `SKILL.md`
+  and the license file say to copy the matching section too. `andino-workflow` members keep their own
+  `references/license.md`. In the same cleanup the download scripts, the old migration scripts and the
+  family standard (now `CONTRIBUTING.md`) were removed.
+
 - 2027-01-01: macOS installer tests no longer run on pull requests or pushes to `main`; they run
   nightly, on manual dispatch and on release tags. GitHub could not provide macOS runners often
   enough: 10 of the 12 red runs since 2026-12-01 were a macOS job cancelled after 15 minutes
@@ -57,6 +76,13 @@
   keeps rules whose breach is costly in `AGENTS.md` only; rules stated in two files fell from about
   ten to none. That last run also silently changed which schema source wins, so moving a rule may
   not change it. That wording, and whether agents build better code with the set, is untested.
+
+- 2026-12-30: A correction that arrives a second time must leave a guard behind ("Kerjakan perbaikan
+  kecil"). `andino-workflow` now routes it to the existing prevention-review guide, which ranks the
+  fix: structure, then a check, then text. The guide was reachable only through an explicit
+  retrospective. Neither S-Stack nor pstack is imported: the first is a company coding standard, the
+  second overlaps the existing members and its "never block on the human" rule contradicts
+  "report, then wait".
 
 - 2026-12-30: One rule sizes every test run (`andino-workflow/references/test-runs.md`, "Pakai
   rekomendasi"): related tests while editing, the changed packages when a task closes, the full

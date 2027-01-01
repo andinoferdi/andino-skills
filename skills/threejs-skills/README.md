@@ -95,12 +95,13 @@ example files sit deep inside this folder.
 
 - [`SKILL.md`](SKILL.md): when the family applies, the target decision and how a method gets selected.
 - [`references/specialists.md`](references/specialists.md): index and triggers for all 149 methods.
-- `skills/<method-id>/`: the 149 method guides, each with its own `README.md` and `GUIDE.md`.
+- `skills/<method-id>/`: the 149 methods, each described by its `GUIDE.md`.
 - The verification inventory with file hashes lives in the repository, not in the installed folder:
   [`threejs_inventory.json`](https://github.com/andinoferdi/andino-skills/blob/main/src/ai_rules/verification/data/threejs_inventory.json).
 
 </details>
 
-MIT, see [`references/legal/license.md`](references/legal/license.md). Third-party material keeps its
-own license (MIT, CC0 or GPL) in a notice beside each bundled resource. The [MengTo collection](https://github.com/MengTo/Skills/tree/0d4beb614874d973328f16e54c0aab50e0e8f55b/agent-skills)
-contributes to 113 guides, each with its own MIT notice.
+MIT, see [`references/license.md`](references/license.md). That file also holds every
+third-party notice (MIT, CC0 and GPL) with the files each one covers; copy the matching section
+along with any asset you copy. The [MengTo collection](https://github.com/MengTo/Skills/tree/0d4beb614874d973328f16e54c0aab50e0e8f55b/agent-skills)
+contributes to 113 guides under MIT.

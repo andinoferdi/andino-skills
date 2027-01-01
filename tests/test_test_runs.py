@@ -50,9 +50,9 @@ class TestRunsRule(unittest.TestCase):
 
     def test_members_point_to_the_rule_in_both_files(self):
         for member in MEMBERS:
-            for name in ("SKILL.md", "GUIDE.md"):
-                with self.subTest(member=member, file=name):
-                    self.assertIn("`references/test-runs.md`", flat(WORKFLOW / "skills" / member / name))
+            name = "GUIDE.md"
+            with self.subTest(member=member, file=name):
+                self.assertIn("`references/test-runs.md`", flat(WORKFLOW / "skills" / member / name))
 
     def test_no_member_asks_for_its_own_full_run(self):
         gone = ("Run the full suite once before changing anything", "Run the test suite once before changing anything",

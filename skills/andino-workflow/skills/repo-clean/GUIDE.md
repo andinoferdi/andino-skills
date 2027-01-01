@@ -1,3 +1,8 @@
+---
+name: andino-repo-clean
+description: Use when asked to clean a repository of leftover whole files or folders (test output, coverage and build leftovers, caches, old plans, specs, trial notes, temporary reports), or to find which files nothing uses and are safe to delete. Operates under Andino Workflow governance.
+---
+
 # Clean a repository of files nothing uses, with proof and the owner's pick
 
 Internal method ID: `andino-repo-clean` (alias: `repo-clean`).

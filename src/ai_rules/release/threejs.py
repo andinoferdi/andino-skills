@@ -1,8 +1,8 @@
 """Native skill entry points backed by a single installed Three.js resource tree."""
 from dataclasses import replace
-import re
 from pathlib import Path
 
+from ai_rules.domain.skill_metadata import parse_skill_metadata
 from ai_rules.domain.models import Operation
 from ai_rules.domain.statuses import ReconciliationAction, ReconciliationAssessment, TargetStatus
 from ai_rules.hosts.invocation import invocation_body, invocation_paths
@@ -12,19 +12,19 @@ from ai_rules.release.family import FamilyPlan, exists
 def entrypoint(guide):
     name = guide.parent.name
     text = guide.read_text(encoding="utf-8-sig")
-    match = re.match(r"---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n", text)
-    if (not re.fullmatch(r"(?:threejs|nixie-fx)(?:-[a-z0-9]+)+", name)
-            or name == "threejs-skills" or len(name) > 64 or not match or match[1] != name):
+    fields, errors = parse_skill_metadata(text, name)
+    if errors or not name.startswith(("threejs-", "nixie-fx-")) or name == "threejs-skills":
         raise ValueError(f"Invalid Three.js method identity or metadata: {guide}")
+    description = fields["description"]
     body = (
-        f"{match[0]}\n# {name}\n\n"
+        f"---\nname: {name}\ndescription: {description}\n---\n\n# {name}\n\n"
         f"Read [the {name} guide](../threejs-skills/skills/{name}/GUIDE.md) in full. "
         "Resolve all scripts, assets and references from the guide's directory. "
         "Use this method directly for the current request. For visual work, establish "
         "the target style and renderer first. Report the method used and observed checks. "
         "If the guide is missing or restricted, report it as unavailable and stop there.\n"
     )
-    return body.encode("utf-8"), match[2]
+    return body.encode("utf-8"), description
 
 
 class ThreejsEntries(FamilyPlan):

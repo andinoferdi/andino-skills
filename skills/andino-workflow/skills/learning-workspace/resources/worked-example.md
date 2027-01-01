@@ -1,6 +1,6 @@
 # Worked example: one learner, two sessions
 
-Operates under Andino Workflow governance. This follows [the skill](../SKILL.md) for a learner
+Operates under Andino Workflow governance. This follows the skill for a learner
 who wants to understand safe retries for a payments service. The conversation is condensed; the
 files are the ones the steps produce. A runnable version of the files closes the page.
 
@@ -56,9 +56,7 @@ retry identity.
 
 The block below writes the session-1 files plus the session-2 record into the current folder,
 checks them the way the lesson checklist does, and writes `result.json`. It uses only Python's
-standard library. Run it in an empty, disposable folder. The repository's
-`scripts/check_andino_matt_methods.py` runs this exact block in a temporary folder and compares
-the result and files with its own expected values.
+standard library. Run it in an empty, disposable folder.
 
 ```python
 from pathlib import Path

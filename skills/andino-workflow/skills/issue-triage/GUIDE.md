@@ -1,3 +1,8 @@
+---
+name: andino-issue-triage
+description: Use when a maintainer asks what needs attention on the issue tracker, asks to look at or triage an issue or an external pull request, or asks to move a tracker item to a triage state. Operates under Andino Workflow governance.
+---
+
 # Turn incoming issues and pull requests into decisions and briefs
 
 Internal method ID: `andino-issue-triage` (alias: `issue-triage`).

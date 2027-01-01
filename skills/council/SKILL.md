@@ -7,7 +7,7 @@ description: Analyze meaningful decisions through five independent advisors, ano
 
 Council is a decision-analysis specialist inspired by [LLM Council](https://github.com/aiwithremy/claude-skills-llm-council) and Andrej Karpathy's [llm-council](https://github.com/karpathy/llm-council). It examines a real choice from five deliberately different angles, has the answers critiqued without revealing their authors, and produces a useful decision. A council is not a fact oracle, a substitute for verification, or automatic approval for action.
 
-## Relationship to AI-RULES
+## Relationship to Andino Skills
 
 - **Andino Workflow** retains scope, investigation, task routing, tool permissions, planning, implementation, verification, and durable checkpoints when active. Council returns a decision artifact and next action; it never creates a parallel lifecycle or changes an agreed scope on its own.
 - **Focus** controls presentation. Resolve and activate an installed Focus skill through the host's authorized skill mechanism when available, and honor the full `A. PRIORITAS`, `human-language-indonesia.md`, and `human-language-english.md` references it provides. Reuse a valid active Focus context. Council does not replace or silently rewrite these references.
@@ -92,4 +92,4 @@ Produce a report file only when the user asks for one. Include advisor or review
 
 ## Provenance
 
-The five-advisor lenses, anonymous peer review and chairman synthesis are inspired by [aiwithremy/claude-skills-llm-council](https://github.com/aiwithremy/claude-skills-llm-council) by Ole Lehmann. The ranked peer review is inspired by Andrej Karpathy's [llm-council](https://github.com/karpathy/llm-council). Neither repository declares a license, so no text or code from them is reproduced here. This AI-RULES text is written independently for the Council, Focus and Andino Workflow contracts and is released under the [MIT license](references/legal/license.md).
+The five-advisor lenses, anonymous peer review and chairman synthesis are inspired by [aiwithremy/claude-skills-llm-council](https://github.com/aiwithremy/claude-skills-llm-council) by Ole Lehmann. The ranked peer review is inspired by Andrej Karpathy's [llm-council](https://github.com/karpathy/llm-council). Neither repository declares a license, so no text or code from them is reproduced here. This Andino Skills text is written independently for the Council, Focus and Andino Workflow contracts and is released under the [MIT license](references/license.md).

@@ -91,7 +91,7 @@ class SearchFirstSetupTests(unittest.TestCase):
         self.git("config", "user.name", "Fixture")
         self.git("config", "user.email", "fixture@example.invalid")
         workflow = self.repo / "skills/andino-workflow"
-        self.workflow_members = {"andino-" + p.parent.name for p in (workflow / "skills").glob("*/SKILL.md")}
+        self.workflow_members = {"andino-" + p.parent.name for p in (workflow / "skills").glob("*/GUIDE.md")}
         portfolio = json.loads((workflow / "references/portfolio.json").read_text(encoding="utf-8"))
         self.assertEqual({"andino-" + name for name in portfolio["members"]}, self.workflow_members)
         self.workflow_installation = {"andino-workflow", "focus", "search-first"} | self.workflow_members
@@ -122,28 +122,28 @@ class SearchFirstSetupTests(unittest.TestCase):
             self.assertNotEqual(0, result, output.getvalue())
         return output.getvalue()
 
+    # tests/test_andino_family_installation.py repeats this for the bundled source.
     def test_actual_packages_install_on_all_hosts_and_repeat_preserves_files(self):
-        for source in ("latest", "bundled"):
-            for host, adapter in build_host_adapters(self.catalog.hosts).items():
-                with self.subTest(source=source, host=host):
-                    project = self.root / source / host
-                    self.run_setup(project, "--capability", "andino-workflow", host=host, source=source)
-                    root = adapter.skill_target(Scope.PROJECT, project)
-                    self.assertEqual(self.workflow_installation,
-                                     {p.name for p in root.iterdir()})
-                    skill = root / "search-first"
-                    expected_files = set(self.git("ls-tree", "-r", "--name-only", "main:skills/search-first").splitlines())
-                    self.assertTrue({"SKILL.md", "README.md", "references/legal/license.md"}.issubset(expected_files))
-                    self.assertEqual(expected_files, set(contents(skill)))
-                    for name in expected_files:
-                        self.assertEqual(self.git("show", f"main:skills/search-first/{name}"),
-                                         (skill / name).read_text(encoding="utf-8"))
-                    for command in invocation_paths(adapter, Scope.PROJECT, "search-first", project):
-                        self.assertTrue(invocation_ready(command))
-                        self.assertIn((skill / "SKILL.md").as_posix(), command.read_text(encoding="utf-8"))
-                    before = {p.relative_to(skill): p.stat().st_mtime_ns for p in skill.rglob("*") if p.is_file()}
-                    self.assertIn("NO_OP", self.run_setup(project, "--capability", "andino-workflow", host=host, source=source))
-                    self.assertEqual(before, {p.relative_to(skill): p.stat().st_mtime_ns for p in skill.rglob("*") if p.is_file()})
+        for host, adapter in build_host_adapters(self.catalog.hosts).items():
+            with self.subTest(host=host):
+                project = self.root / "latest" / host
+                self.run_setup(project, "--capability", "andino-workflow", host=host)
+                root = adapter.skill_target(Scope.PROJECT, project)
+                self.assertEqual(self.workflow_installation,
+                                 {p.name for p in root.iterdir()})
+                skill = root / "search-first"
+                expected_files = set(self.git("ls-tree", "-r", "--name-only", "main:skills/search-first").splitlines())
+                self.assertTrue({"SKILL.md", "README.md", "references/license.md"}.issubset(expected_files))
+                self.assertEqual(expected_files, set(contents(skill)))
+                for name in expected_files:
+                    self.assertEqual(self.git("show", f"main:skills/search-first/{name}"),
+                                     (skill / name).read_text(encoding="utf-8"))
+                for command in invocation_paths(adapter, Scope.PROJECT, "search-first", project):
+                    self.assertTrue(invocation_ready(command))
+                    self.assertIn((skill / "SKILL.md").as_posix(), command.read_text(encoding="utf-8"))
+                before = {p.relative_to(skill): p.stat().st_mtime_ns for p in skill.rglob("*") if p.is_file()}
+                self.assertIn("NO_OP", self.run_setup(project, "--capability", "andino-workflow", host=host))
+                self.assertEqual(before, {p.relative_to(skill): p.stat().st_mtime_ns for p in skill.rglob("*") if p.is_file()})
 
     def test_standalone_latest_updates_without_touching_unrelated_skills(self):
         project = self.root / "standalone"
@@ -180,7 +180,7 @@ class SearchFirstSetupTests(unittest.TestCase):
         self.assertEqual("User installation", alias.read_text())
         self.assertFalse((project / ".agents/skills/search-first").exists())
 
-    def test_embedded_bundle_installs_pinned_files_without_git_fallback(self):
+    def test_embedded_bundle_installs_its_own_files_without_git_fallback(self):
         bundle = self.root / "embedded"
         shutil.copytree(self.repo / "skills/search-first", bundle)
         project = self.root / "frozen"

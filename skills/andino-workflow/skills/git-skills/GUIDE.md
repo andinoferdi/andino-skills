@@ -1,3 +1,8 @@
+---
+name: andino-git-skills
+description: Use when setting up an isolated worktree, committing, pushing, merging, rebasing or finishing a branch, resolving a merge conflict, landing a pull request (PR) or merge request (MR) once CI is green, cleaning up worktrees or branches, recovering from a failed merge or a rejected push, writing a PR or MR description, or adding a guard against destructive Git commands. Operates under Andino Workflow governance.
+---
+
 # Keep Git work safe from workspace to pull request
 
 Internal method ID: `andino-git-skills` (alias: `git-skills`).

@@ -1,7 +1,7 @@
 # Capability coexistence and provenance
 
 Andino coordinates selection, shared progress and resource guards. The selected
-member, AI-RULES sibling or installed external skill owns its full method,
+member, Andino Skills sibling or installed external skill owns its full method,
 required resources, artifact structure/detail and technical checks. A methodology skill, an MCP
 instrument and local verification may complement one another when each answers a
 distinct actual need. Availability is not a reason to load a second discipline.

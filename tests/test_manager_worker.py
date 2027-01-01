@@ -35,7 +35,7 @@ class PhraseCase(unittest.TestCase):
 
 class ConcurrencyLimit(PhraseCase):
     def test_delegation_states_default_raise_and_total(self):
-        for rel in ('SKILL.md', 'GUIDE.md', 'resources/contract.md'):
+        for rel in ('GUIDE.md', 'resources/contract.md'):
             text = flat(read(WF / 'skills/delegation' / rel))
             with self.subTest(rel=rel):
                 self.has('3 agents run at once by default', text.replace('subagents', 'agents'), rel)
@@ -56,15 +56,15 @@ class DelegationManagerWorker(PhraseCase):
     D = WF / 'skills/delegation'
 
     def test_cost_gate_weighs_tier_price(self):
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            text = flat(read(self.D / rel))
-            self.has('manager-worker', text, rel)
-            self.has("times the tier's price", text, rel)
-            self.has('independent of the author', text, rel)
+        rel = 'GUIDE.md'
+        text = flat(read(self.D / rel))
+        self.has('manager-worker', text, rel)
+        self.has("times the tier's price", text, rel)
+        self.has('independent of the author', text, rel)
 
     def test_lane_continuation(self):
         self.has('the next task of its lane', flat(read(self.D / 'resources/contract.md')), 'contract.md')
-        self.has('one worker per lane task', flat(read(self.D / 'SKILL.md')), 'SKILL.md')
+        self.has('one worker per lane task', flat(read(self.D / 'GUIDE.md')), 'GUIDE.md')
 
     def test_usage_stop(self):
         contract = flat(read(self.D / 'resources/contract.md'))
@@ -83,7 +83,7 @@ class DelegationManagerWorker(PhraseCase):
                  read(self.D / 'resources/host-cost-calibration.md'), 'calibration')
 
     def test_fallbacks(self):
-        self.has('no manager-worker offer', flat(read(self.D / 'SKILL.md')), 'SKILL.md')
+        self.has('no manager-worker offer', flat(read(self.D / 'GUIDE.md')), 'GUIDE.md')
 
 
 class PlanningHandoff(PhraseCase):
@@ -97,10 +97,10 @@ class PlanningHandoff(PhraseCase):
         self.has('complete code or is one mechanical file', flat(contract), 'contract.md')
 
     def test_reply_recommends_a_method(self):
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            text = read(self.P / rel)
-            self.has('Execution: <manager-worker | inline> recommended', text, rel)
-            self.has('Keep a method the user already chose', flat(text), rel)
+        rel = 'GUIDE.md'
+        text = read(self.P / rel)
+        self.has('Execution: <manager-worker | inline> recommended', text, rel)
+        self.has('Keep a method the user already chose', flat(text), rel)
 
     def test_worked_example(self):
         example = read(self.P / 'resources/worked-example.md')
@@ -112,29 +112,29 @@ class ExecutorChoice(PhraseCase):
     E = WF / 'skills/plan-execution'
 
     def test_offer_conditions(self):
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            text = flat(read(self.E / rel))
-            self.has('**Choose the executor, then execute one task at a time.**', text, rel)
-            for phrase in ('the host can set a model per agent', 'the session runs a stronger tier',
-                           'the remaining worker tasks are large', 'unless the user asks for workers',
-                           'make the offer in [executor](resources/executor.md)'):
-                self.has(phrase, text, rel)
-            self.has('Keep a method the user already chose', text, rel)
-            self.has('only question before the first task', text, rel)
-            self.lacks('Starting subagents for tasks', text, rel)
+        rel = 'GUIDE.md'
+        text = flat(read(self.E / rel))
+        self.has('**Choose the executor, then execute one task at a time.**', text, rel)
+        for phrase in ('the host can set a model per agent', 'the session runs a stronger tier',
+                       'the remaining worker tasks are large', 'unless the user asks for workers',
+                       'make the offer in [executor](resources/executor.md)'):
+            self.has(phrase, text, rel)
+        self.has('Keep a method the user already chose', text, rel)
+        self.has('only question before the first task', text, rel)
+        self.lacks('Starting subagents for tasks', text, rel)
 
     def test_manager_worker_branch(self):
-        text = with_executor('SKILL.md')
-        self.has("rerun the task's check yourself", text, 'SKILL.md')
-        self.has('Workers do not commit', text, 'SKILL.md')
-        self.has('five at most', text, 'SKILL.md')
-        self.has('a new session resumes at step 2', text, 'SKILL.md')
+        text = with_executor('GUIDE.md')
+        self.has("rerun the task's check yourself", text, 'GUIDE.md')
+        self.has('Workers do not commit', text, 'GUIDE.md')
+        self.has('five at most', text, 'GUIDE.md')
+        self.has('a new session resumes at step 2', text, 'GUIDE.md')
 
     def test_old_plan_without_executor_lines(self):
-        self.has('written without `Executor` lines', with_executor('SKILL.md'), 'SKILL.md')
+        self.has('written without `Executor` lines', with_executor('GUIDE.md'), 'GUIDE.md')
 
     def test_records(self):
-        self.has('Executor and branch: <inline', read(self.E / 'SKILL.md'), 'SKILL.md')
+        self.has('Executor and branch: <inline', read(self.E / 'GUIDE.md'), 'GUIDE.md')
         contract = flat(read(self.E / 'resources/contract.md'))
         self.has('- Executor:', contract, 'contract.md')
         self.has('- Built by:', contract, 'contract.md')
@@ -163,27 +163,27 @@ class TrialResult(PhraseCase):
     """The 2026-11-29 trial: five short tasks cost 37% more as manager-worker, at equal quality."""
 
     def test_offer_needs_large_tasks(self):
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            text = with_executor(rel)
-            self.has('the remaining worker tasks are large', text, rel)
-            self.has('whenever the user asks for it', text, rel)
-            self.has('a session that authorized only commits still gets it', text, rel)
-            self.has('Only commits are authorized', text, rel)
-            self.lacks('at least two READY worker tasks', text, rel)
+        rel = 'GUIDE.md'
+        text = with_executor(rel)
+        self.has('the remaining worker tasks are large', text, rel)
+        self.has('whenever the user asks for it', text, rel)
+        self.has('a session that authorized only commits still gets it', text, rel)
+        self.has('Only commits are authorized', text, rel)
+        self.lacks('at least two READY worker tasks', text, rel)
 
     def test_planning_recommends_by_size(self):
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            text = flat(read(WF / 'skills/planning' / rel))
-            self.has('manager-worker when the worker tasks are large', text, rel)
-            self.lacks('two or more READY worker tasks', text, rel)
+        rel = 'GUIDE.md'
+        text = flat(read(WF / 'skills/planning' / rel))
+        self.has('manager-worker when the worker tasks are large', text, rel)
+        self.lacks('two or more READY worker tasks', text, rel)
 
     def test_measured_runs_recorded(self):
         calibration = flat(read(WF / 'skills/delegation/resources/host-cost-calibration.md'))
         self.has('Measured manager-worker runs (Claude Code 2.1.331, 2026-11-29', calibration, 'calibration')
         self.has('$1.86-1.99', calibration, 'calibration')
         self.lacks('Measured manager-worker runs: none yet', calibration, 'calibration')
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            self.has('37% more', flat(read(WF / 'skills/delegation' / rel)), rel)
+        rel = 'GUIDE.md'
+        self.has('37% more', flat(read(WF / 'skills/delegation' / rel)), rel)
 
 
 class OneWorkerAtATime(PhraseCase):
@@ -191,24 +191,24 @@ class OneWorkerAtATime(PhraseCase):
     E = WF / 'skills/plan-execution'
 
     def test_plan_execution_runs_one_worker_at_a_time(self):
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            text = with_executor(rel)
-            self.has('One worker builds at a time', text, rel)
-            self.lacks('the most running at once', text, rel)
+        rel = 'GUIDE.md'
+        text = with_executor(rel)
+        self.has('One worker builds at a time', text, rel)
+        self.lacks('the most running at once', text, rel)
 
     def test_only_the_parent_writes_the_plan(self):
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            text = with_executor(rel)
-            self.has('Only you write the plan', text, rel)
-            self.has('a worker carries 3.2-3.5', text, rel)
-            self.lacks('a worker carries 3.1-3.5', text, rel)
+        rel = 'GUIDE.md'
+        text = with_executor(rel)
+        self.has('Only you write the plan', text, rel)
+        self.has('a worker carries 3.2-3.5', text, rel)
+        self.lacks('a worker carries 3.1-3.5', text, rel)
 
     def test_delegation_lanes_take_turns_in_plan_execution(self):
-        for rel in ('SKILL.md', 'GUIDE.md', 'resources/frontier-and-dag-protocols.md'):
+        for rel in ('GUIDE.md', 'resources/frontier-and-dag-protocols.md'):
             self.has('one worker builds at a time', flat(read(WF / 'skills/delegation' / rel)), rel)
 
     def test_planning_reply_names_no_concurrency(self):
-        for rel in ('SKILL.md', 'GUIDE.md', 'resources/worked-example.md'):
+        for rel in ('GUIDE.md', 'resources/worked-example.md'):
             self.lacks('at once:', flat(read(WF / 'skills/planning' / rel)), rel)
 
 
@@ -217,48 +217,37 @@ class ReviewWording(PhraseCase):
     E = WF / 'skills/plan-execution'
 
     def test_manager_worker_commits_only_when_authorized(self):
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            text = with_executor(rel)
-            self.has('commit it when commits are authorized', text, rel)
-            self.lacks('already recorded and committed', text, rel)
+        rel = 'GUIDE.md'
+        text = with_executor(rel)
+        self.has('commit it when commits are authorized', text, rel)
+        self.lacks('already recorded and committed', text, rel)
         contract = flat(read(WF / 'skills/delegation/resources/contract.md'))
         self.has('committed when commits are authorized', contract, 'contract.md')
         self.lacks('recorded in the plan and committed', contract, 'contract.md')
 
     def test_planning_recommendation_is_not_a_choice(self):
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            text = with_executor(rel)
-            self.has('a planning recommendation is not a choice', text, rel)
-            self.lacks("the plan's hand-off already chose", text, rel)
+        rel = 'GUIDE.md'
+        text = with_executor(rel)
+        self.has('a planning recommendation is not a choice', text, rel)
+        self.lacks("the plan's hand-off already chose", text, rel)
 
     def test_executor_offer_is_a_stop(self):
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            text = flat(read(self.E / rel))
-            stops = text.split('**Stop only for these four.**')[1].split('**Review the whole change')[0]
-            where = f'step 4 of {rel}'
-            self.has('start subagents', stops, where)
-            self.has('The executor offer in step 3 is this stop', stops, where)
-            self.has('a run with no one to answer it works inline', stops, where)
+        rel = 'GUIDE.md'
+        text = flat(read(self.E / rel))
+        stops = text.split('**Stop only for these four.**')[1].split('**Review the whole change')[0]
+        where = f'step 4 of {rel}'
+        self.has('start subagents', stops, where)
+        self.has('The executor offer in step 3 is this stop', stops, where)
+        self.has('a run with no one to answer it works inline', stops, where)
 
     def test_review_is_not_independent_of_the_plan(self):
-        for rel in ('SKILL.md', 'GUIDE.md'):
-            text = flat(read(self.E / rel))
-            review = text.split('**Review the whole change against the spec.**')[1].split('**Deliver and report.**')[0]
-            self.has('independent of the author, not of the plan', review, f'step 5 of {rel}')
-            output = text.split('## Output')[1].split('## Verification')[0]
-            self.has('self-review after manager-worker (independent of the author, not of the plan)',
-                     output, f'Output of {rel}')
-
-
-class GuideMirrorsSkill(unittest.TestCase):
-    """PR 62 review S6: a rule changed in only one of the two files is caught."""
-
-    def test_guide_equals_skill_body(self):
-        for member in ('delegation', 'plan-execution', 'planning'):
-            folder = WF / 'skills' / member
-            with self.subTest(member=member):
-                self.assertEqual(body(read(folder / 'SKILL.md')), body(read(folder / 'GUIDE.md')).lstrip('\n'),
-                                 f'{member}: the GUIDE.md body must equal the SKILL.md body')
+        rel = 'GUIDE.md'
+        text = flat(read(self.E / rel))
+        review = text.split('**Review the whole change against the spec.**')[1].split('**Deliver and report.**')[0]
+        self.has('independent of the author, not of the plan', review, f'step 5 of {rel}')
+        output = text.split('## Output')[1].split('## Verification')[0]
+        self.has('self-review after manager-worker (independent of the author, not of the plan)',
+                 output, f'Output of {rel}')
 
 
 if __name__ == '__main__':

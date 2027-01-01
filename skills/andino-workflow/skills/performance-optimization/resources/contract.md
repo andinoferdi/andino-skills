@@ -1,7 +1,7 @@
 # Performance optimization supporting contract
 
 Supporting contract for `andino-performance-optimization`. Operates under Andino Workflow
-governance. The gates live in [the skill](../SKILL.md); this file states what each must leave
+governance. The gates live in the skill; this file states what each must leave
 behind and what each record field means.
 
 ## Invariants

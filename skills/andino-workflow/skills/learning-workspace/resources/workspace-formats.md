@@ -1,7 +1,7 @@
 # Workspace formats
 
 Formats for the files of a learning workspace. Operates under Andino Workflow governance; the
-steps that write these files are in [the skill](../SKILL.md). Paths below are relative to the
+steps that write these files are in the skill. Paths below are relative to the
 learner's workspace folder, never to this skill's folder.
 
 ## Layout

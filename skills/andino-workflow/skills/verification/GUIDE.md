@@ -1,3 +1,7 @@
+---
+name: andino-verification
+description: Use before saying work is done, fixed, passing, ready or safe to merge in any wording; before a commit, PR, merge, tag, release, handoff or moving to the next task; when accepting a worker's, agent's or colleague's report, fix or test; and when reporting an install, publication or deployment. Operates under Andino Workflow governance.
+---
 
 # Prove every completion claim against the current result
 

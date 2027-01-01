@@ -19,7 +19,7 @@ class PlanningPreservationTest(unittest.TestCase):
                 self.assertIn(phrase, text)
 
     def test_strengths_stay(self):
-        self.assert_phrases("SKILL.md", [
+        self.assert_phrases("GUIDE.md", [
             "Decisions the spec leaves open", "Review Focus", "Global Constraints",
             "blocked or discovery item", "Never overwrite or rename another task's unfinished plan",
             "leave the routine", "Keep a method the user already chose"])
@@ -28,7 +28,7 @@ class PlanningPreservationTest(unittest.TestCase):
             "exit check", "| LITE |", "| STANDARD |", "| DEEP |"])
 
     def test_rules_from_real_plan_failures(self):
-        self.assert_phrases("SKILL.md", [
+        self.assert_phrases("GUIDE.md", [
             "exactly as written, and record the result",
             "Only read a script that changes data, deploys or reaches a service",
             "against the real data or schema",
@@ -43,7 +43,7 @@ class PlanningPreservationTest(unittest.TestCase):
             "break the behaviour once and see it fail"])
 
     def test_reply_tells_what_was_not_rehearsed(self):
-        for relative in ("SKILL.md", "resources/worked-example.md"):
+        for relative in ("GUIDE.md", "resources/worked-example.md"):
             self.assert_phrases(relative, ["Worth knowing:", "the plan was rehearsed on a copy"])
 
     def test_links_and_anchors_resolve(self):
@@ -54,12 +54,12 @@ class PlanningPreservationTest(unittest.TestCase):
                         self.assertTrue((path.parent / target).exists())
         headings = re.findall(r"^## (.+)$", (PLANNING / "resources/contract.md").read_text(encoding="utf-8"), re.M)
         slugs = {re.sub(r"[^a-z0-9 -]", "", h.lower()).replace(" ", "-") for h in headings}
-        for anchor in re.findall(r"contract\.md#([\w-]+)", (PLANNING / "SKILL.md").read_text(encoding="utf-8")):
+        for anchor in re.findall(r"contract\.md#([\w-]+)", (PLANNING / "GUIDE.md").read_text(encoding="utf-8")):
             with self.subTest(anchor=anchor):
                 self.assertIn(anchor, slugs)
 
     def test_no_pointer_to_records_outside_the_repository(self):
-        self.assertNotIn("docs/validation/planning", flat("SKILL.md"))
+        self.assertNotIn("docs/validation/planning", flat("GUIDE.md"))
 
 
 if __name__ == "__main__":

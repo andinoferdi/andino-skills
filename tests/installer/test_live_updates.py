@@ -67,10 +67,10 @@ class LiveUpdateTests(unittest.TestCase):
         self.git(self.remote, "add", ".")
         self.git(self.remote, "commit", "-m", content)
 
-    def add_member(self, body):
+    def add_member(self, body, entry="SKILL.md"):
         member = self.pkg / "skills/plan-execution"
         member.mkdir(parents=True, exist_ok=True)
-        (member / "SKILL.md").write_text(f"---\nname: andino-plan-execution\n---\n{body}\n")
+        (member / entry).write_text(f"---\nname: andino-plan-execution\n---\n{body}\n")
         return member
 
     def run_cli(self, *extra, command="setup"):
@@ -254,6 +254,44 @@ class LiveUpdateTests(unittest.TestCase):
         result, output = self.run_cli()
         self.assertEqual(0, result, output)
         self.assertIn("NO_OP", output)
+
+    def test_guide_member_is_one_skill_and_is_recognised_without_records(self):
+        self.add_member("first body", "GUIDE.md")
+        self.commit("guide member")
+        result, output = self.run_cli()
+        self.assertEqual(0, result, output)
+        skills = self.target.parent
+        native = skills / "andino-plan-execution"
+        self.assertEqual("---\nname: andino-plan-execution\n---\nfirst body\n", (native / "SKILL.md").read_text())
+        self.assertEqual(["SKILL.md"], [path.name for path in native.iterdir()])
+        self.assertEqual(["SKILL.md"], [path.relative_to(self.target).as_posix()
+                                        for path in self.target.rglob("SKILL.md")])
+        result, output = self.run_cli()
+        self.assertEqual(0, result, output)
+        self.assertIn("NO_OP", output)
+        shutil.rmtree(self.state)  # only the source history can prove the files are ours
+        self.add_member("second body", "GUIDE.md")
+        self.commit("guide member update")
+        result, output = self.run_cli()
+        self.assertEqual(0, result, output)
+        self.assertIn("second body", (native / "SKILL.md").read_text())
+
+    def test_member_moving_to_the_guide_layout_drops_the_old_copies(self):
+        member = self.add_member("old body")
+        self.add_member("old body", "GUIDE.md")
+        self.commit("two files")
+        result, output = self.run_cli()
+        self.assertEqual(0, result, output)
+        native = self.target.parent / "andino-plan-execution"
+        self.assertEqual({"SKILL.md", "GUIDE.md"}, {path.name for path in native.iterdir()})
+        (member / "SKILL.md").unlink()
+        self.add_member("new body", "GUIDE.md")
+        self.commit("one file")
+        result, output = self.run_cli()
+        self.assertEqual(0, result, output)
+        self.assertEqual(["SKILL.md"], [path.name for path in native.iterdir()])
+        self.assertIn("new body", (native / "SKILL.md").read_text())
+        self.assertFalse((self.target / "skills/plan-execution/SKILL.md").exists())
 
     def test_recorded_native_member_updates_without_source_history(self):
         import hashlib

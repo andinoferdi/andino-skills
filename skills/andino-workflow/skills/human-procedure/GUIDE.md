@@ -1,6 +1,16 @@
+---
+name: andino-human-procedure
+description: Use when a required step needs human dashboard access, secret entry or another action the agent cannot perform. Operates under Andino Workflow governance.
+---
+
 # Prepare steps only a person can do
 
-Internal method ID: `human-procedure`. Stable technique adapted to Andino ownership.
+Internal method ID: `andino-human-procedure` (alias: `human-procedure`).
+
+> **Andino Workflow Member Skill**
+> Operates under Andino Workflow: proportional investigation, evidence-based
+> decisions, one durable checkpoint and clean handoff. Do not invoke the workflow
+> recursively. Loading this resource changes neither tools nor permissions.
 
 ## Purpose
 
@@ -159,8 +169,7 @@ true, after reconciling any effect they are unsure about.
 Andino coordinates selection, shared progress, resource guards and final status from evidence.
 This skill owns its full procedure, required resources, artifact detail and technical
 checks. Coordinator brevity/density never truncates these. User/project authority,
-Focus/research/domain boundaries and real invocation controls still apply. Native
-`andino-human-procedure` and this guide expose one method, without recursive workflow invocation.
+Focus/research/domain boundaries and real invocation controls still apply. Using this guide does not invoke the workflow recursively.
 
 Existing scope authorization persists. Local examples use disposable data; real Git mutations,
 external messages/tracker writes, credentials, global setup, deployments and recurring jobs
@@ -196,8 +205,8 @@ Before handing off, check that:
 - [ ] the reply holds the five hand-off items.
 
 These are properties of the artifact. How a model behaves with this skill is shown only by a
-trial: the comparison record is in the AI-RULES repository at
-`docs/validation/human-procedure/trial.md`.
+trial: the comparison record is in the
+repository history: [trial record](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/human-procedure/trial.md).
 
 ## Worked example and anti-pattern
 

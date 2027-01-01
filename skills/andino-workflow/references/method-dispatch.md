@@ -9,7 +9,7 @@ a second catalog, a new plan or an instruction to activate every method.
 Andino coordinates selection, dependency handoff, shared progress, permissions and
 resource guards. The selected skill owns its complete procedure, required resource
 reads, artifact structure/detail and technical checks. This applies equally to
-native Andino members, AI-RULES siblings and relevant installed external skills.
+native Andino members, Andino Skills siblings and relevant installed external skills.
 MCP/native tools execute actual operations; they do not replace a selected method.
 
 Follow the loaded method rather than just announcing it or producing a coordinator

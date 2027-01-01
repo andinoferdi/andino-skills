@@ -12,7 +12,7 @@ A growing monolith application faces session storage saturation in PostgreSQL. T
 Because this effort involves database migrations, security policies, cache topology decisions, and fallback strategies, it cannot be settled in a single session.
 
 ### Step 1: Chart the Map (Initial State)
-The agent initiates `andino-decision-map` and generates the single-canvas file at `docs/decision-maps/distributed-session-store/map.md`:
+The agent opens the decision map and generates the single-canvas file at `docs/decision-maps/distributed-session-store/map.md`:
 
 ```markdown
 # Decision Map: Distributed Session Storage Migration

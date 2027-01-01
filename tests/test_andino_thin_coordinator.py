@@ -1,4 +1,4 @@
-"""Package boundaries of the consolidated 31-member andino-workflow runtime; fresh consumer evidence is separate."""
+"""Package boundaries of the andino-workflow runtime."""
 import json
 import os
 from pathlib import Path
@@ -31,19 +31,15 @@ class ThinCoordinatorContracts(unittest.TestCase):
         return json.loads(self.files['references/portfolio.json'])['members']
 
     def test_all_member_techniques_survive_ownership_migration(self):
-        # The 31-member consolidation rewrote member bodies, so the pre-consolidation
-        # baseline no longer applies; the portfolio is the member source of truth.
         guides = {path.split('/')[1] for path in self.files if re.fullmatch(r'skills/[^/]+/GUIDE.md', path)}
         self.assertEqual(sorted(self.members()), sorted(guides))
         for member in self.members():
-            for path in (f'skills/{member}/GUIDE.md', f'skills/{member}/SKILL.md'):
-                with self.subTest(path=path):
-                    self.assertTrue(self.files[path].strip())
-                    for phrase in OLD_OWNERSHIP:
-                        self.assertNotIn(phrase, self.files[path])
-            skill = self.files[f'skills/{member}/SKILL.md']
-            self.assertRegex(skill, rf'(?m)^name: andino-{re.escape(member)}\r?$')
-            self.assertIn('> **Andino Workflow Member Skill**', skill)
+            with self.subTest(member=member):
+                guide = self.files[f'skills/{member}/GUIDE.md']
+                for phrase in OLD_OWNERSHIP:
+                    self.assertNotIn(phrase, guide)
+                self.assertRegex(guide, rf'(?m)^name: andino-{re.escape(member)}\r?$')
+                self.assertIn('> **Andino Workflow Member Skill**', guide)
 
     def test_guard_inventory_and_artifact_exception_are_explicit(self):
         guards = self.files['references/anti-loop.md']
@@ -59,11 +55,11 @@ class ThinCoordinatorContracts(unittest.TestCase):
     def test_registry_and_host_do_not_deny_member_native_identity(self):
         index = self.files['references/internal-method-index.md']
         public = index.split('## Selective resources')[0]
-        linked = re.findall(r'\(\.\./skills/([^/]+)/SKILL.md\)', public)
+        linked = re.findall(r'\(\.\./skills/([^/]+)/GUIDE.md\)', public)
         self.assertEqual(sorted(self.members()), sorted(linked))
         self.assertNotIn('not native skills', index)
         host = self.files['references/invocation-adapter.md']
-        self.assertIn('native `andino-<id>` SKILL.md', host)
+        self.assertIn('native skill `andino-<id>`', host)
         self.assertIn('explicit native provider', host)
 
 

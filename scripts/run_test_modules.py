@@ -1,8 +1,9 @@
 """Run each test module of a folder in its own process, several at a time.
 
-The installer tests spend most of their time on subprocesses and file access, and
-every module works in its own temporary folders, so modules can overlap. A module
-is the unit: its tests still run one after another in one process.
+The tests spend most of their time on subprocesses and file access, and every
+module works in its own temporary folders, so modules can overlap. A module is the
+unit: its tests still run one after another in one process. Modules import the
+ai_rules package of this checkout, also when another copy is installed.
 """
 
 import argparse
@@ -15,12 +16,17 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
 def run_module(folder: Path, name: str) -> tuple[int, str, float]:
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(
+        filter(None, [str(ROOT / "src"), str(ROOT / "tests"), os.environ.get("PYTHONPATH")])))
     command = [sys.executable, "-m", "unittest", "discover", "-s", str(folder), "-p", name]
     if sys.version_info >= (3, 12):
         command += ["--durations", "10"]
     started = time.monotonic()
-    done = subprocess.run(command, capture_output=True, text=True, errors="replace")
+    done = subprocess.run(command, capture_output=True, text=True, errors="replace", env=env)
     return done.returncode, done.stdout + done.stderr, time.monotonic() - started
 
 

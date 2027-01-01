@@ -107,7 +107,7 @@ need the user's words for that action.
 
 - [Worked example](resources/worked-example.md): a full body for a change with a one-way door,
   and the default template.
-- [Credits](resources/credits.md): source of the visual menu.
+- [Credits](../../references/license.md): source of the visual menu.
 
 ## Provenance
 

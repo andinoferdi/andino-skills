@@ -1,3 +1,8 @@
+---
+name: andino-code-review
+description: Use when reviewing a pull request, branch, commit range, work in progress (including untracked files), pasted diff or agent handoff; when asking someone else to review a change; or when responding to review feedback. Operates under Andino Workflow governance.
+---
+
 # Review a change against its spec and the repository's standards
 
 Internal method ID: `andino-code-review` (alias: `code-review`).
@@ -29,13 +34,13 @@ the code.
 
 ## Select a resource, not a second lifecycle
 
-| Current need | Resource | Exclusion |
+| Current need | Resource | Skip when |
 | --- | --- | --- |
-| Write the brief for an independent reviewer | [requesting-review](resources/requesting-review.md) | Reviewing the change yourself |
-| Act on review comments as the author | [receiving-review](resources/receiving-review.md) | Writing a review |
-| Name a structural remedy; judge change size, dead code or dependencies | [review-craft](resources/review-craft.md) | Formatting that tooling enforces |
-| Security or performance triggers in the diff | [checklists](resources/checklists.md) | A full audit: use `andino-security-and-hardening` or `andino-performance-optimization` |
-| A complete review with its proof | [worked-example](resources/worked-example.md) | None |
+| Write the brief for an independent reviewer | [requesting-review](resources/requesting-review.md) | You review the change yourself |
+| Act on review comments as the author | [receiving-review](resources/receiving-review.md) | You are writing the review |
+| Name a structural remedy; judge change size, dead code or dependencies | [review-craft](resources/review-craft.md) | Tooling enforces it, such as formatting |
+| Security or performance triggers in the diff | [checklists](resources/checklists.md) | A full audit is asked: use `andino-security-and-hardening` or `andino-performance-optimization` |
+| A complete review with its proof | [worked-example](resources/worked-example.md) | The steps are already clear |
 
 ## Prerequisites
 

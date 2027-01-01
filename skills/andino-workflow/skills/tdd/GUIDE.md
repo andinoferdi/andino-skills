@@ -1,3 +1,7 @@
+---
+name: andino-tdd
+description: Use when a feature, bug fix or behavior change needs a test that fails before the change, when a regression test is requested for behavior that already works, or when code is pasted with a request to change it or test it. Operates under Andino Workflow governance.
+---
 
 # Build each behavior through a test you watched fail
 

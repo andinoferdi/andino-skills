@@ -63,31 +63,13 @@ python -m pip install -e .
 andino setup
 ```
 
-Install once. After that, `andino setup` works from any folder and always brings the newest version from
-GitHub `main`. Inside the clone it uses the clone as it is, so there you run `git pull` first. Keep the
-clone where it is: `-e` starts the command from that folder.
+Keep the clone where it is. The editable install (`-e`) uses its Python code.
+Inside a clone, `andino setup` reads that clone's skills, including uncommitted edits.
+Outside a clone, it gets the latest installer and skills from GitHub `main`.
 
 Setup asks for your agent and a profile; pick **Minimal** the first time. Start a new agent session
 and the skills are ready: `/andino-workflow` in Claude Code, OpenCode and Antigravity,
 `$andino-workflow` in Codex. `andino` and `ai-rules` are the same command.
-
-<details>
-<summary>No Python? Use the standalone binary</summary>
-
-Download the binary for your system from
-[Releases](https://github.com/andinoferdi/andino-skills/releases/latest)
-(`ai-rules-windows-x64.exe`, `ai-rules-macos-arm64` or `ai-rules-linux-x64`), check it against
-`SHA256SUMS`, and run it with the same commands:
-
-```sh
-# Windows (PowerShell)
-.\ai-rules-windows-x64.exe setup
-
-# macOS / Linux
-chmod +x ai-rules-linux-x64 && ./ai-rules-linux-x64 setup
-```
-
-</details>
 
 <details>
 <summary>Windows: keep the clone path short</summary>
@@ -271,10 +253,14 @@ upstream plugins are not needed. External services still need their own tools an
 
 - Code, installer and documentation on `main`: [MIT License](LICENSE), copyright 2026 andinoferdi.
 - The Andino Skills name and logo follow the [brand guide](docs/brand/README.md); please do not alter the mark.
-- `andino-workflow` adapts techniques from Addy Osmani's Agent Skills, Matt Pocock's skills and Superpowers ([provenance](skills/andino-workflow/references/legal/provenance.md)).
+- `andino-workflow` adapts techniques from Addy Osmani's Agent Skills, Matt Pocock's skills and Superpowers ([provenance](skills/andino-workflow/references/license.md)).
 - `focus` credits [Ayoub Ghriss's i-have-adhd](https://github.com/ayghri/i-have-adhd); `search-first` credits [Affaan Mustafa's ECC Search First](https://github.com/affaan-m/ECC/blob/main/.kiro/skills/search-first/SKILL.md); `council` draws on [Ole Lehmann's](https://github.com/aiwithremy/claude-skills-llm-council) and [Andrej Karpathy's](https://github.com/karpathy/llm-council) LLM councils.
 - `threejs-skills` keeps the MIT, CC0 and GPL notices of its upstream resources.
-- Adding or removing a skill touches a few more files than editing one; the steps are in [AGENTS.md](AGENTS.md).
+
+## Contributing
+
+Start with the [contributor guide](CONTRIBUTING.md) for setup and checks.
+Use the prompts to [create a skill](make-skill.md) or [improve one](enhance-skill.md).
 
 ## Made by Andino
 

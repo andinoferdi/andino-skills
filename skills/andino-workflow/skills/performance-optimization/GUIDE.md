@@ -1,3 +1,7 @@
+---
+name: andino-performance-optimization
+description: Use when something is measurably slow or heavy (response time, page load or Core Web Vitals, memory growth, CPU, startup), a performance budget or benchmark fails, a query, connection pool or cache is suspected, performance artifacts are provided, or someone asks to make code faster. Operates under Andino Workflow governance.
+---
 
 # Measure, change one thing, keep only proven gains
 

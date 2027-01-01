@@ -61,7 +61,7 @@ def sha256(path: Path) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build and checksum the standalone AI-RULES executable")
+    parser = argparse.ArgumentParser(description="Build and checksum the standalone Andino Skills executable")
     parser.add_argument("--output", type=Path, default=Path("dist"))
     parser.add_argument("--skip-build", action="store_true")
     parser.add_argument("--asset-name", help="published filename (defaults to the PyInstaller filename)")

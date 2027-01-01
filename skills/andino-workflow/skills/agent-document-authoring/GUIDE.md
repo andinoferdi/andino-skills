@@ -1,3 +1,8 @@
+---
+name: andino-agent-document-authoring
+description: Use when writing, auditing, trimming or restructuring a document another agent reads, such as AGENTS.md, CLAUDE.md, a SKILL.md body or description, a context pointer or a disclosed reference, when installing or adapting a project's document set (agent guide, README, architecture, standards, decisions) in a repository, or when choosing how a skill is invoked or split. Operates under Andino Workflow governance.
+---
+
 # Write documents agents follow the same way every run
 
 Internal method ID: `andino-agent-document-authoring` (aliases: `agent-document-authoring`, `writing-for-agents`).
@@ -195,6 +200,15 @@ paired with what to do instead.
   beat the default (*be thorough*) is a no-op; the fix is a stronger word (*relentless*) or
   a more demanding criterion.
 
+## Red flags
+
+- guardrails or branch detail deleted so the document looks short;
+- a template slot copied without content, or a document created because there is something to
+  write rather than because its condition holds;
+- a judgment criterion replaced with a shell command that does not test it;
+- a hunch reported as a proven no-op;
+- a repository's existing reference documents rewritten before the owner approves.
+
 ## Ownership and permission boundary
 
 Andino coordinates selection, shared progress, resource guards and final status from
@@ -213,8 +227,11 @@ publication or installation authority.
 
 ## Verification
 
-Every pointer target exists, every step ends on a completion criterion and every original
-rule has a ledger verdict. These are properties of the document. Whether agents behave
+- [ ] Every pointer target exists.
+- [ ] Every step ends on a completion criterion.
+- [ ] Every original rule has a ledger verdict.
+
+These are properties of the document. Whether agents behave
 better needs a with-and-without trial on a real task, which `skill-maker` runs for skills.
 
 ## Worked example and anti-pattern
@@ -224,11 +241,7 @@ ends with a structural check you can adapt.
 [The reference-set example](resources/reference-set-example.md) audits a repository's whole
 reference set and ends on the owner's questions with no file changed.
 
-Anti-patterns: deleting guardrails or branch detail to look short; copying template slots
-that have no content; creating a document because there is something to write rather than because
-its condition holds; replacing a judgment criterion with a shell command that does not
-test it; reporting a hunch as a proven no-op; rewriting a repository's existing reference
-documents before the owner approves; an ADR whose reason reads "not recorded".
+Anti-pattern: an ADR whose reason reads "not recorded".
 
 ## Fallback
 

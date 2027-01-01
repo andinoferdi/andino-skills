@@ -83,9 +83,16 @@ class SingleThreejsFamilyTests(unittest.TestCase):
         text = (ROOT / 'skills/threejs-skills/SKILL.md').read_text(encoding='utf-8')
         inventory = json.loads((ROOT / 'src/ai_rules/verification/data/threejs_inventory.json').read_text())
         adapted = {s['name'] for s in inventory['skills']
-                   if 'references/legal/mengto-skills-license.md' in s['license_notices']}
+                   if 'mengto-skills' in s['license_notices']}
         self.assertEqual(113, len(adapted))
         self.assertEqual(set(), {m for m in adapted if f'`{m}`' not in text})
+
+    def test_family_license_names_every_method_that_carries_a_notice(self):
+        text = (ROOT / 'skills/threejs-skills/references/license.md').read_text(encoding='utf-8')
+        inventory = json.loads((ROOT / 'src/ai_rules/verification/data/threejs_inventory.json').read_text(encoding='utf-8'))
+        noticed = {s['name'] for s in inventory['skills'] if s['license_notices']}
+        self.assertEqual(set(), {m for m in noticed
+                                 if not re.search(rf'(?m)^### {m}$|`{m}`|`skills/{m}/', text)})
 
     def test_root_contract_requires_target_and_selection_record(self):
         text = (ROOT / 'skills/threejs-skills/SKILL.md').read_text(encoding='utf-8')

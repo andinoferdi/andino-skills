@@ -34,6 +34,12 @@ from ai_rules.screen import UNICODE, Problem, Result, Screen, defaults_summary, 
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 
 
+def setUpModule():
+    # Rich reads TERM while rendering. A dumb terminal suppresses cursor moves
+    # and uses 80 columns even when the fake console specifies a narrower width.
+    unittest.enterModuleContext(patch.dict(os.environ, {"TERM": "xterm-256color"}))
+
+
 def plain(text):
     return ANSI.sub("", text)
 

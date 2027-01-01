@@ -85,15 +85,8 @@ class PackageValidationTest(unittest.TestCase):
             'README.md': '# Workflow',
             'SKILL.md': '---\nname: andino-workflow\ndescription: Task workflow\n---\n',
             'references/portfolio.json': '{}',
-            'references/portfolio-consumer-cases.json': '[]',
-            'references/portfolio-consumer-oracles.json': '{}',
-            'references/project-setup/relocation-evidence.json': '{}',
             'references/project-setup/guide.md': '# Setup',
-            'references/workflow-advice/contract.md': '# Advice',
-            'docs/exec-plans/active/delegation-quality.md': '# Plan',
-            'scripts/verify_delegation_quality.py': 'pass',
-            'scripts/test_delegation_task_brief.py': 'pass',
-            'scripts/relocate_portfolio_resources.py': 'pass',
+            'references/workflow-advice/guide.md': '# Advice',
         }
         for script in ('delegation-workspace', 'delegation_workspace.py',
                        'task-brief', 'task_brief.py', 'review-package', 'review_package.py'):
@@ -104,34 +97,32 @@ class PackageValidationTest(unittest.TestCase):
         files['skills/writing-tickets/scripts/other.py'] = '# helper'
         self.assertTrue(package_files(files, 'andino-workflow'))
 
-    def test_consolidation_metadata_is_a_regular_resource(self):
-        for skill in ('focus', 'search-first'):
-            with self.subTest(skill=skill):
-                files = {'README.md': f'# {skill}',
-                         'SKILL.md': f'---\nname: {skill}\ndescription: Skill\n---\n',
-                         'references/legal/provenance.json': '{}'}
-                self.assertEqual([], package_files(files, skill))
-                self.assertTrue(any('non-regular' in error for error in package_files(
-                    files, skill, {'references/legal/provenance.json': '120000'})))
-
-    def test_consolidation_metadata_stays_rejected_for_other_skills(self):
-        files = {'README.md': '# Council',
-                 'SKILL.md': '---\nname: council\ndescription: Decisions\n---\n',
-                 'references/legal/provenance.json': '{}'}
-        self.assertIn('council: unexpected runtime file: references/legal/provenance.json',
-                      package_files(files, 'council'))
-
     def test_andino_layout_expansion_still_rejects_unknown_or_unsafe_files(self):
         for path in ('scripts/tool.exe', 'scripts/install.py', 'scripts/../private.py',
                      'scripts/.cache/test_secret.py', 'references/private.json',
                      'references/project-setup/SKILL.md', 'references/legal/skill.md',
-                     'skills/delegation/scripts/unknown.sh', 'docs/random.md'):
+                     'skills/delegation/scripts/unknown.sh', 'docs/random.md',
+                     'docs/exec-plans/active/plan.md', 'scripts/test_members.py',
+                     'references/portfolio-consumer-cases.json', 'skills/tdd/README.md'):
             with self.subTest(path=path):
                 files = {'README.md': '# Workflow',
                          'SKILL.md': '---\nname: andino-workflow\ndescription: Task workflow\n---\n',
                          path: 'not allowed'}
                 self.assertTrue(any('unexpected runtime file' in error
                                     for error in package_files(files, 'andino-workflow')))
+
+    def test_a_member_keeps_one_guide_that_its_resources_do_not_link(self):
+        files = {'README.md': '# Workflow',
+                 'SKILL.md': '---\nname: andino-workflow\ndescription: Task workflow\n---\n',
+                 'skills/tdd/GUIDE.md': '---\nname: andino-tdd\ndescription: Test first\n---\n',
+                 'skills/tdd/resources/example.md': '# Example\n'}
+        self.assertEqual([], package_files(files, 'andino-workflow'))
+        second = dict(files, **{'skills/tdd/SKILL.md': files['skills/tdd/GUIDE.md']})
+        self.assertIn('andino-workflow: nested native SKILL.md is forbidden: skills/tdd/SKILL.md',
+                      package_files(second, 'andino-workflow'))
+        linked = dict(files, **{'skills/tdd/resources/example.md': '[procedure](../GUIDE.md#procedure)\n'})
+        self.assertTrue(any('breaks in the installed skill' in error
+                            for error in package_files(linked, 'andino-workflow')))
 
     def test_fenced_template_links_are_not_package_links(self):
         for fence in ('```', '~~~', '````'):
@@ -191,6 +182,26 @@ class PackageValidationTest(unittest.TestCase):
     def test_invalid_frontmatter_fails(self):
         files = {"SKILL.md": "---\nname example\ndescription: Useful example\n---\n"}
         self.assertTrue(any("frontmatter" in error for error in package_files(files, "example")))
+
+    def test_only_name_and_description_are_supported_at_both_levels(self):
+        root = "---\nname: andino-workflow\ndescription: Pick a method\n---\n"
+        member = "---\nname: andino-tdd\ndescription: Test a change\n---\n"
+        files = {"README.md": "# Workflow", "SKILL.md": root, "skills/tdd/GUIDE.md": member}
+        self.assertEqual([], package_files(files, "andino-workflow"))
+        for path in ("SKILL.md", "skills/tdd/GUIDE.md"):
+            with self.subTest(path=path):
+                changed = files[path].replace("description:", "extra: test\ndescription:")
+                errors = package_files({**files, path: changed}, "andino-workflow")
+                self.assertTrue(any("unexpected frontmatter field: extra" in e for e in errors), errors)
+
+    def test_member_name_limit_includes_installed_prefix(self):
+        slug = "x" * 58
+        files = {
+            "README.md": "# Workflow",
+            "SKILL.md": "---\nname: andino-workflow\ndescription: Pick a method\n---\n",
+            f"skills/{slug}/GUIDE.md": f"---\nname: andino-{slug}\ndescription: Do a task\n---\n",
+        }
+        self.assertTrue(any("invalid portable name" in e for e in package_files(files, "andino-workflow")))
 
     def test_wrong_identity_fails(self):
         files = {"SKILL.md": "---\nname: another\ndescription: Useful example\n---\n"}

@@ -7,7 +7,7 @@ name: Rerun jobs without a runner
 
 on:
   workflow_run:
-    workflows: [Validate skills, Build AI-RULES releases]
+    workflows: [Validate skills, Build Andino Skills releases]
     types: [completed]
 
 permissions: {}

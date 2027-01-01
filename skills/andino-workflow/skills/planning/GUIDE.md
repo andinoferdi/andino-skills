@@ -177,8 +177,7 @@ holds. Edit only the plan, never the project's source, data or accepted spec.
 
 Andino coordinates selection, shared progress, resource guards and final status from evidence.
 This skill owns its procedure, templates and checks; coordinator brevity never shortens the
-plan's required content. Native `andino-planning` and this guide expose one method, without
-recursive workflow invocation.
+plan's required content. Using this guide does not invoke the workflow recursively.
 
 Resolve workflow-wide resources from the installed `andino-workflow` root: for a nested member,
 use its containing workflow package; for standalone `andino-planning`, use the

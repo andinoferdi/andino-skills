@@ -1,3 +1,8 @@
+---
+name: andino-learning-workspace
+description: Use when the user asks to be taught or to learn a concept, tool or skill, now in the conversation or over several sessions, names a folder for learning materials, or continues a learning workspace (a MISSION.md with lessons or learning records). Operates under Andino Workflow governance.
+---
+
 # Teach so the learner can do something new, and keep what they learned
 
 Internal method ID: `andino-learning-workspace` (alias: `learning-workspace`).
@@ -36,21 +41,6 @@ Do not select for:
   `human-procedure`.
 - Reminders, schedules, accounts, subscriptions or course purchases: never from this skill.
 
-## Choose the route first
-
-Pick the route from the request and the folder before writing anything.
-
-| The user | Route | Files |
-| --- | --- | --- |
-| Asks a factual question | Direct answer | None |
-| Wants to understand something now ("explain", "teach me quickly") | [Quick lesson](#quick-lesson-in-the-conversation) | None |
-| Says the last explanation did not land | [Repair](#repair-an-explanation-that-did-not-land) | None |
-| Wants to learn over sessions, names a folder, or continues a workspace | [Workspace](#workspace-procedure) | Only in the learning folder |
-| Asks to scaffold or renumber course exercises | [course exercises](resources/course-exercises/guide.md) | In the course repository |
-
-No file is written outside the workspace route. When a quick lesson turns into a goal that
-spans sessions, offer the workspace in one line and create it only after the user says yes.
-
 ## Select a resource, not a second lifecycle
 
 Load only the resource the current step names. It runs inside this procedure and current
@@ -75,7 +65,24 @@ authority; it starts no second plan.
 - Know whether you can search and fetch the web in this session. A workspace lesson needs
   sources; without web access, say which claims you could not check.
 
-## Quick lesson in the conversation
+## Procedure
+
+### Choose the route first
+
+Pick the route from the request and the folder before writing anything.
+
+| The user | Route | Files |
+| --- | --- | --- |
+| Asks a factual question | Direct answer | None |
+| Wants to understand something now ("explain", "teach me quickly") | [Quick lesson](#quick-lesson-in-the-conversation) | None |
+| Says the last explanation did not land | [Repair](#repair-an-explanation-that-did-not-land) | None |
+| Wants to learn over sessions, names a folder, or continues a workspace | [Workspace](#workspace-procedure) | Only in the learning folder |
+| Asks to scaffold or renumber course exercises | [course exercises](resources/course-exercises/guide.md) | In the course repository |
+
+No file is written outside the workspace route. When a quick lesson turns into a goal that
+spans sessions, offer the workspace in one line and create it only after the user says yes.
+
+### Quick lesson in the conversation
 
 1. **Explain with their case.** Say what the thing is, how it works in the user's own situation
    (their endpoint, their query, their example), one concrete worked example, and the mistake
@@ -93,7 +100,7 @@ authority; it starts no second plan.
    several sessions, offer the workspace in one line. Done when the gap they showed is closed or
    named.
 
-## Repair an explanation that did not land
+### Repair an explanation that did not land
 
 1. **Start from what it means for them.** First sentence: what the idea lets them do or decide
    in practice. Then the context the earlier explanation skipped, exactly one concrete example
@@ -105,7 +112,7 @@ authority; it starts no second plan.
 2. **Check it landed.** End with one question that makes them use the idea (compare two cases,
    predict a result), not "is it clear now?". Done when that question is the last line.
 
-## Workspace procedure
+### Workspace procedure
 
 Each step ends on a "Done when" line naming what must exist before the next step. Formats are in
 [workspace formats](resources/workspace-formats.md); lesson and asset contracts in
@@ -177,7 +184,7 @@ Each step ends on a "Done when" line naming what must exist before the next step
    Done when the message names the files, the lesson path and that first step within that
    length.
 
-## Continuing a workspace
+### Continuing a workspace
 
 - **Evidence.** When the user answers, explains or practises, give feedback first. Write a
   learning record only for demonstrated understanding (they explained or applied it correctly
@@ -355,5 +362,6 @@ strength, retrieval, spacing and interleaving, short HTML lessons with shared co
 reference documents, quiz rules and community routing. Andino's own: the route table with the
 quick lesson and repair, sources before claims with named gaps, health and safety limits, per-user
 isolation, no schedules or accounts, the Markdown fallback and course exercises. The comparison
-trial is recorded in the AI-RULES repository at `docs/validation/learning-workspace/trial.md`.
+trial is in the
+repository history: [trial record](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/learning-workspace/trial.md).
 Upstream bootstrap, hooks, installers and automatic commits are not imported.

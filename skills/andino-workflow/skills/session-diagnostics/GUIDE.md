@@ -1,3 +1,8 @@
+---
+name: andino-session-diagnostics
+description: Use when the user asks why an agent session went wrong or what it did, such as repeated work, an ignored plan, an unexpected action or tool, a false done claim, slowness or token cost, or wants a scrubbed transcript or a skill bug report built from a current or past session. Operates under Andino Workflow governance.
+---
+
 # Explain what happened in an agent session, with evidence
 
 Internal method ID: `andino-session-diagnostics` (alias: `session-diagnostics`).
@@ -330,5 +335,5 @@ checklists and thresholds, the report and case structure, the redaction policy w
 audit, and the issue step. Nothing specific to superpowers is included: its issue tracker,
 install paths and workspace are replaced by the repository that owns the involved skill and
 `~/.andino/session-diagnostics/`. The three evidence statuses, the cause discipline, the quick
-path, the gates and the resources are Andino's. The comparison trial is recorded in the
-AI-RULES repository at `docs/validation/session-diagnostics/trial.md`.
+path, the gates and the resources are Andino's. The comparison trial is in the
+repository history: [trial record](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/session-diagnostics/trial.md).

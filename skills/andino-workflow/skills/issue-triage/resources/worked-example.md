@@ -71,9 +71,7 @@ the project does this, so a later request for Markdown export must not look reje
 ## Run the example
 
 This example uses only Python's standard library and writes inside the current working
-directory. Read the code, then run it only in a fresh disposable directory. The main
-repository's `scripts/check_andino_matt_methods.py --runtime-root <package>` executes this exact
-block in a TemporaryDirectory and independently checks the semantic results. No project files,
+directory. Read the code, then run it only in a fresh disposable directory. No project files,
 index, external services or credentials are needed.
 
 ```python

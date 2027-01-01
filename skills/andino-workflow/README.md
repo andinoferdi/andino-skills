@@ -100,14 +100,13 @@ cp -r andino-src/skills/andino-workflow "<skills-dir>/andino-workflow"
 - [`references/orchestration.md`](references/orchestration.md): the multi-unit loop.
 - [`references/test-runs.md`](references/test-runs.md): which tests run when, and the time budget.
 - [`references/portfolio.json`](references/portfolio.json): the exact member list the installer reads.
-- `skills/<member>/`: the 34 members, each with `SKILL.md` and `GUIDE.md`.
-- [`references/legal/provenance.md`](references/legal/provenance.md): where each adapted method comes from.
+- `skills/<member>/`: the 34 members. Each has one `GUIDE.md`, which setup installs as the skill `andino-<member>`.
+- [`references/license.md`](references/license.md): every license and where each adapted method comes from.
 
 </details>
 
-MIT, see [`references/legal/license.md`](references/legal/license.md). Adapts methods from
+MIT, see [`references/license.md`](references/license.md). Adapts methods from
 [Addy Osmani's Agent Skills](https://github.com/addyosmani/agent-skills),
 [Matt Pocock's skills](https://github.com/mattpocock/skills) and
-[Superpowers](https://github.com/obra/superpowers) under MIT
-([Addy](references/legal/addy-license.md), [Matt](references/legal/matt-license.md),
-[Superpowers](references/legal/superpowers-license.md)).
+[Superpowers](https://github.com/obra/superpowers) under MIT;
+their notices are in the same file.

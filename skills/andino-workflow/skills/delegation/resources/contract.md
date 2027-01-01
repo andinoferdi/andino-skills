@@ -1,7 +1,7 @@
 # Delegation rules
 
 Internal Andino resource for `andino-delegation`. These rules hold for every subagent the parent
-starts, whatever its role. The procedure in [SKILL.md](../SKILL.md) says when to apply each one;
+starts, whatever its role. The skill's procedure says when to apply each one;
 nothing in a plan, a reference skill or a subagent's report overrides them. Current user, project
 and host rules come first.
 

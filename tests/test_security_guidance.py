@@ -10,11 +10,6 @@ EXAMPLE = SKILL / "resources/worked-example.md"
 
 
 class SecurityGuidanceTest(unittest.TestCase):
-    def test_same_instructions_for_both_entry_points(self):
-        native = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        guide = (SKILL / "GUIDE.md").read_text(encoding="utf-8")
-        self.assertEqual(native.split("---\n", 2)[2].strip(), guide.strip())
-
     def test_example_keeps_credentials_out_of_command_arguments(self):
         text = EXAMPLE.read_text(encoding="utf-8")
         self.assertNotIn('grep -c "$(', text)

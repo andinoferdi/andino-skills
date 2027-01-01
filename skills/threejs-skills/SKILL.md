@@ -162,5 +162,6 @@ black, NaN or clipped pixels; edits that were never re-rendered do not count.
 
 ## Provenance
 
-Each method keeps its own source notices. MengTo adaptations include
-`references/legal/mengto-skills-license.md`. See the [family README](README.md).
+Every source and license notice is in [`references/license.md`](references/license.md). When you
+copy an asset or example folder into a project, copy the section that names it along with the
+files. See the [family README](README.md).

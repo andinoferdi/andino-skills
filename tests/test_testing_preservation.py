@@ -26,7 +26,7 @@ SECTIONS = ["Purpose", "Trigger and non-trigger", "Select a resource, not a seco
             "Operational example", "Provenance"]
 
 ANCHORS = {
-    "SKILL.md": [
+    "GUIDE.md": [
         "the project's own tool", "writes no unit tests and changes no production code",
         "take every row: same\n   number, same input, same expected value",
         "needs the user's yes", "never from the code or from a reply you just saw", "QUESTION",
@@ -70,13 +70,8 @@ def read(rel):
 
 
 class TestingPreservation(unittest.TestCase):
-    def test_guide_mirrors_skill_body(self):
-        skill = read("SKILL.md")
-        self.assertTrue(skill.startswith("---\nname: andino-testing\ndescription: Use when "))
-        self.assertEqual(skill.split("\n---\n", 1)[1].lstrip("\n"), read("GUIDE.md"))
-
     def test_sections_in_order(self):
-        headings = re.findall(r"^## (.+)$", FENCE.sub("", read("SKILL.md")), re.M)
+        headings = re.findall(r"^## (.+)$", FENCE.sub("", read("GUIDE.md")), re.M)
         positions = []
         for section in SECTIONS:
             match = [i for i, h in enumerate(headings) if h.startswith(section)]
@@ -92,7 +87,7 @@ class TestingPreservation(unittest.TestCase):
                     self.assertIn(anchor, text)
 
     def test_every_step_ends_on_done_when(self):
-        procedure = read("SKILL.md").split("## Procedure", 1)[1].split("\n## ", 1)[0]
+        procedure = read("GUIDE.md").split("## Procedure", 1)[1].split("\n## ", 1)[0]
         steps = re.split(r"^\d\. ", procedure, flags=re.M)[1:]
         self.assertEqual(8, len(steps))
         for number, step in enumerate(steps, 1):
@@ -116,7 +111,7 @@ class TestingPreservation(unittest.TestCase):
                     self.assertTrue((path.parent / target).exists())
 
     def test_operational_example_runs_and_fails_when_negated(self):
-        block = re.search(r"```python andino-operational-example\n(.*?)```", read("SKILL.md"), re.S)
+        block = re.search(r"```python andino-operational-example\n(.*?)```", read("GUIDE.md"), re.S)
         self.assertIsNotNone(block)
         with tempfile.TemporaryDirectory() as temp:
             script = Path(temp) / "example.py"
@@ -129,10 +124,10 @@ class TestingPreservation(unittest.TestCase):
 
     def test_neighbours_route_here(self):
         for member in ("tdd", "debugging", "verification", "browser-testing-with-devtools"):
-            for name in ("SKILL.md", "GUIDE.md"):
-                text = (SKILL.parent / member / name).read_text(encoding="utf-8")
-                with self.subTest(member=member, file=name):
-                    self.assertIn("`testing`", text.split("## Select a resource", 1)[0])
+            name = "GUIDE.md"
+            text = (SKILL.parent / member / name).read_text(encoding="utf-8")
+            with self.subTest(member=member, file=name):
+                self.assertIn("`testing`", text.split("## Select a resource", 1)[0])
 
     def test_workflow_routes_here(self):
         for rel in ("SKILL.md", "references/method-dispatch.md"):

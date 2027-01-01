@@ -15,9 +15,12 @@ import re
 import shutil
 import uuid
 
+from ai_rules.domain.skill_metadata import valid_skill_name
 from ai_rules.hosts.invocation import invocation_paths, invocation_body
 
 FAMILY = 'andino-workflow'
+# 1: a member folder holds its own SKILL.md. 2: it holds GUIDE.md, which setup installs as SKILL.md.
+PROTOCOLS = (1, 2)
 
 
 def linked(path):
@@ -103,28 +106,52 @@ def fingerprint(path):
     return {'kind': 'tree', 'entries': entries}
 
 
+def native_entries(entries):
+    """Files of a member folder under the names a host loads: GUIDE.md becomes SKILL.md.
+
+    The family folder keeps GUIDE.md, because Codex lists every SKILL.md below a skills
+    folder and would show the member twice.
+    """
+    if 'SKILL.md' in entries:
+        return entries
+    return {'SKILL.md' if name == 'GUIDE.md' else name: value for name, value in entries.items()}
+
+
+def copy_native(source, target):
+    shutil.copytree(source, target)
+    if not (target / 'SKILL.md').is_file():
+        (target / 'GUIDE.md').rename(target / 'SKILL.md')
+
+
+def _member_entries(bundle):
+    """Map each packaged member to the file that holds its instructions."""
+    found = {path.parent.name: path for path in (bundle / 'skills').glob('*/GUIDE.md')}
+    found.update({path.parent.name: path for path in (bundle / 'skills').glob('*/SKILL.md')})
+    return found
+
+
 def manifest(bundle):
     path = bundle / 'references/portfolio.json'
+    entries = _member_entries(bundle)
     if not path.exists():
         # Legacy packages install only members actually present; no inferred retirement.
-        members = sorted(p.name for p in (bundle / 'skills').glob('*/SKILL.md') for p in [p.parent])
-        return {'members': members, 'retired': [], 'resources': []}
+        return {'members': sorted(entries), 'retired': [], 'resources': []}
     value = json.loads(path.read_text(encoding='utf-8'))
-    if value.get('schema_version') != 1 or value.get('installer_protocol') != 1:
-        raise ValueError('Unsupported portfolio schema or installer protocol (supported: 1)')
+    if value.get('schema_version') != 1 or value.get('installer_protocol') not in PROTOCOLS:
+        raise ValueError('Unsupported portfolio schema or installer protocol '
+                         f'(supported: {", ".join(map(str, PROTOCOLS))}); update the installer and run setup again')
     for field in ('members', 'retired'):
         names = value.get(field)
-        if (not isinstance(names, list) or any(not isinstance(n, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', n)
+        if (not isinstance(names, list) or any(not isinstance(n, str) or not valid_skill_name('andino-' + n)
                                               or n.startswith('andino-') for n in names)
                 or len(set(names)) != len(names)):
             raise ValueError(f'Invalid portfolio {field}: expected unique unprefixed slugs')
     if set(value['members']) & set(value['retired']):
         raise ValueError('Portfolio active and retired members overlap')
-    actual = {p.parent.name for p in (bundle / 'skills').glob('*/SKILL.md')}
-    if actual != set(value['members']):
+    if set(entries) != set(value['members']):
         raise ValueError('Portfolio members differ from packaged entrypoints')
     for name in value['members']:
-        body = (bundle / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8-sig')
+        body = entries[name].read_text(encoding='utf-8-sig')
         if not re.search(rf'^name:\s*andino-{re.escape(name)}\s*$', body, re.M):
             raise ValueError(f'Portfolio member identity mismatch: {name}')
     resources = value.get('resources')
@@ -265,6 +292,7 @@ class FamilyPlan:
         self.desired = {}
         self.kinds = {}
         self.ids = {}
+        self.native = set()
         self._collect()
         self.before = {}
         self.after = {}
@@ -288,6 +316,7 @@ class FamilyPlan:
         for name in self.portfolio['members']:
             identifier = 'andino-' + name
             self._artifact(self.root / identifier, self.bundle / 'skills' / name, identifier)
+            self.native.add((self.root / identifier).absolute())
         for name in self.portfolio['retired']:
             identifier = 'andino-' + name
             self._artifact(self.root / identifier, None, identifier)
@@ -333,6 +362,8 @@ class FamilyPlan:
                     desired = {'kind': 'tree', 'entries': {'SKILL.md': desired}}
             else:
                 desired = fingerprint(source)
+                if path in self.native:
+                    desired['entries'] = native_entries(desired['entries'])
             self.after[path] = desired
         self.inventory_before = fingerprint(self.inventory_path)
 
@@ -386,7 +417,7 @@ class FamilyPlan:
                     else:
                         stage.write_bytes(source)
                 elif source is not None:
-                    shutil.copytree(source, stage)
+                    (copy_native if target in self.native else shutil.copytree)(source, stage)
                 if source is not None and fingerprint(stage) != after:
                     raise ValueError('Staged family artifact differs from planned source')
                 changes.append({'target': str(target), 'stage': str(stage), 'backup': str(backup), 'before': before, 'after': after})

@@ -1,10 +1,16 @@
+---
+name: andino-constraint-driven-development
+description: Use when a project has no written quality bar, when asked to set up constraints, quality gates or standards, when an agent keeps adding suppressions, skipping tests or loosening thresholds to get to green, when CI checks exist but nobody knows which ones block, when a coverage, performance or accessibility number is needed without a known value, or before agents run unattended. Operates under Andino Workflow governance.
+---
 
 # Write the quality bar down and stop agents lowering it
 
 Internal method ID: `andino-constraint-driven-development` (alias: `constraint-driven-development`).
 
 > **Andino Workflow Member Skill**
-> Operates under Andino Workflow governance: proportional investigation, evidence-based decisions, single durable checkpoints, and anti-loop guards. Selected skills own their full procedures, resource contracts, and verification checks. Do not re-invoke `andino-workflow` recursively.
+> Operates under Andino Workflow: proportional investigation, evidence-based
+> decisions, one durable checkpoint and clean handoff. Do not invoke the workflow
+> recursively. Loading this resource changes neither tools nor permissions.
 
 Turn "good enough to ship" into a numbered `CONSTRAINTS.md` with a command behind every number, and
 block the moves an agent makes to turn a red check green without fixing anything.

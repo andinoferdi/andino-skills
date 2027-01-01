@@ -6,22 +6,53 @@ evaluations are not part of CI.
 
 Each JSON file contains prompts with an expected decision and a forbidden failure signal. `behavior` cases exercise core rules; `negative-trigger` cases probe over-activation. The validator checks case shape and package structure only.
 
-For a live evaluation, give the tested agent the relevant skill and one prompt at a time in an isolated context. Use a disposable repository only when the scenario requires one. Keep expected, forbidden and evaluator conclusions hidden. Materialize scenario fixture facts as raw artifacts/tool evidence; do not give the actor an evaluator's root-cause summary. Record model and host, loaded skill path and commit, prompt, fixture state, observable inspection sequence, questions, changes, verification, output and reviewer verdict. Compare actual behavior with both oracle fields; do not score wording alone. For negative cases, check whether the skill was invoked unnecessarily. Live execution requires host-specific access. Andino's capability records distinguish isolated behavioral runs from MCP service smoke checks; Rescue has one recorded fixture trial ([checkout trial](../docs/validation/ai-codebase-rescue/checkout-trial.md)). Agent Document Authoring has one recorded comparison trial ([trial](../docs/validation/agent-document-authoring/trial.md)). API and Interface Design has one recorded comparison trial ([trial](../docs/validation/api-and-interface-design/trial.md)). Security and Hardening has one recorded comparison trial ([trial](../docs/validation/security-and-hardening/trial.md)). Constraint-Driven Development has one recorded comparison trial ([trial](../docs/validation/constraint-driven-development/trial.md)). Article Shaping has one recorded comparison trial ([trial](../docs/validation/article-shaping/trial.md)). Brainstorming has one recorded comparison trial ([trial](../docs/validation/brainstorming/trial.md)). TDD has one recorded comparison trial ([trial](../docs/validation/tdd/trial.md)). CI/CD and Automation has one recorded comparison trial ([trial](../docs/validation/ci-cd-and-automation/trial.md)). Code Review has one recorded comparison trial ([trial](../docs/validation/code-review/trial.md)). Code Simplification has one recorded comparison trial ([trial](../docs/validation/code-simplification/trial.md)). Browser Testing with DevTools has one recorded comparison trial ([trial](../docs/validation/browser-testing-with-devtools/trial.md)). Delegation has one recorded comparison trial ([trial](../docs/validation/delegation/trial.md)). Documentation and ADRs has one recorded comparison trial ([trial](../docs/validation/documentation-and-adrs/trial.md)). Deprecation and Migration has one recorded comparison trial ([trial](../docs/validation/deprecation-and-migration/trial.md)). Architecture Survey has one recorded comparison trial ([trial](../docs/validation/architecture-survey/trial.md)). Issue Triage has one recorded comparison trial ([trial](../docs/validation/issue-triage/trial.md)). Skill Maker has one recorded comparison trial ([trial](../docs/validation/skill-maker/trial.md)). Plan Execution has one recorded comparison trial ([trial](../docs/validation/plan-execution/trial.md)). Session Diagnostics has one recorded comparison trial ([trial](../docs/validation/session-diagnostics/trial.md)). Shipping and Launch has one recorded comparison trial ([trial](../docs/validation/shipping-and-launch/trial.md)). Performance Optimization has one recorded comparison trial ([trial](../docs/validation/performance-optimization/trial.md)). Skripsi has historical revision-scoped records. No cross-host behavioral parity is claimed.
+For a live evaluation, give the tested agent the relevant skill and one prompt at a time in an isolated context. Use a disposable repository only when the scenario requires one. Keep expected, forbidden and evaluator conclusions hidden. Materialize scenario fixture facts as raw artifacts/tool evidence; do not give the actor an evaluator's root-cause summary. Record model and host, loaded skill path and commit, prompt, fixture state, observable inspection sequence, questions, changes, verification, output and reviewer verdict. Compare actual behavior with both oracle fields; do not score wording alone. For negative cases, check whether the skill was invoked unnecessarily. Live execution requires host-specific access.
 
-The eval files cover `andino-workflow`, `ai-codebase-rescue`, `skripsi-skill`, `focus`, and `search-first`. Run the deterministic check from `main` after fetching the five skill branch refs:
+Andino's capability records distinguish isolated behavioral runs from MCP service smoke checks.
+
+Trial records are no longer kept on `main` (removed in [e0694f2](https://github.com/andinoferdi/andino-skills/commit/e0694f2)); the record
+links on this page open them as they were just before.
+
+Rescue has one recorded fixture trial ([checkout trial](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/ai-codebase-rescue/checkout-trial.md)). These have one recorded comparison trial each:
+[Agent Document Authoring](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/agent-document-authoring/trial.md),
+[API and Interface Design](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/api-and-interface-design/trial.md),
+[Security and Hardening](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/security-and-hardening/trial.md),
+[Constraint-Driven Development](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/constraint-driven-development/trial.md),
+[Article Shaping](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/article-shaping/trial.md),
+[Brainstorming](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/brainstorming/trial.md),
+[TDD](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/tdd/trial.md),
+[CI/CD and Automation](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/ci-cd-and-automation/trial.md),
+[Code Review](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/code-review/trial.md),
+[Code Simplification](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/code-simplification/trial.md),
+[Browser Testing with DevTools](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/browser-testing-with-devtools/trial.md),
+[Delegation](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/delegation/trial.md),
+[Documentation and ADRs](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/documentation-and-adrs/trial.md),
+[Deprecation and Migration](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/deprecation-and-migration/trial.md),
+[Architecture Survey](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/architecture-survey/trial.md),
+[Issue Triage](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/issue-triage/trial.md),
+[Skill Maker](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/skill-maker/trial.md),
+[Plan Execution](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/plan-execution/trial.md),
+[Session Diagnostics](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/session-diagnostics/trial.md),
+[Shipping and Launch](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/shipping-and-launch/trial.md),
+[Performance Optimization](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/performance-optimization/trial.md).
+
+Skripsi has historical revision-scoped records. No cross-host behavioral parity is claimed.
+
+The eval files cover `andino-workflow`, `ai-codebase-rescue`, `skripsi-skill`, `focus`, and `search-first`. Run the deterministic check from the repository root:
 
 ```sh
 python3 scripts/validate_skills.py
 ```
 
-No model provider or third-party Python package is required. The skill branches remain the installed runtime packages; these cases and checks live on `main`.
-The metadata checker supports a plain-string YAML subset; new structures require extending it or justifying a parser dependency. It enforces portable name/description bounds, required README/SKILL files, allowed paths and regular Git file modes. Links are checked, not the truth of prose or live host behavior. The [family standard](../docs/agent-skill-family-standard.md) defines the minimum contract. Andino and Rescue include lifecycle/coexistence regression expectations.
+No model provider or third-party Python package is required.
+The metadata checker supports a plain-string YAML subset; new structures require extending it or justifying a parser dependency. It enforces portable name/description bounds, required README/SKILL files, allowed paths and regular Git file modes. Links are checked, not the truth of prose or live host behavior. [Contributing](../CONTRIBUTING.md#rules-for-a-skill) lists the rules for a skill. Andino and Rescue include lifecycle/coexistence regression expectations.
 
 ## Andino adaptive problem solving
 
-`andino-workflow.json` contains 62 specifications: all 28 adaptive cases preserved,
-32 required capability selection/invocation cases and two supplemental cases for
-idea-refine and interview-me.
+`andino-workflow.json` covers adaptive problem solving, capability selection
+and phase readiness. Its repeated-correction case asks the agent to fix a money
+calculation and show that the same error cannot slip through again. It selects
+`session-diagnostics`, which owns the prevention review.
 The existing `standard-plan` case now explicitly needs cross-session handoff;
 non-trivial reasoning alone does not require persistence. New cases cover diagnosis
 contradictions, runtime failures, repository-answerable questions, existing features,
@@ -34,7 +65,7 @@ Prioritize false-user-diagnosis, repository-answerable-question,
 material-question-only, explicit-casual-use and explicit-daily-use. Then expand
 proportionally if no failure appears. Classify failures as implementation, model,
 host, fixture, environment or unknown before changing accepted instructions.
-See [integration evidence and next action](../docs/validation/andino-workflow/integration-review.md).
+See [integration evidence and next action](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/andino-workflow/integration-review.md).
 
 ## Andino capability integration
 
@@ -87,7 +118,7 @@ prior contracts or other runtime files. Historical evidence audit is explicit:
 python scripts/audit_andino_capability_live.py --runtime /path/to/edited-andino-worktree --allow-historical
 ```
 
-The [lineage](../docs/validation/andino-workflow/capability-runtime-lineage.json)
+The [lineage](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/andino-workflow/capability-runtime-lineage.json)
 must match the current content hash before documented historical records are
 accepted. It does not establish latest-runtime or added-route live PASS. Corrected
 future fixtures include a disposable Git repository/index without commits, a
@@ -95,7 +126,7 @@ memory proposal and a separate library error log. Earlier inadequate fixtures
 retain NOT_VERIFIED and are not silently relabeled as successful reruns.
 
 Current Andino runtime samples are recorded separately in the
-[current-runtime review](../docs/validation/andino-workflow/current-runtime-review.md):
+[current-runtime review](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/andino-workflow/current-runtime-review.md):
 six completed actors, four scoped PASS and two NOT_VERIFIED. Audit that directory
 without `--allow-historical`; missing unsampled cases remain visible.
 
@@ -124,18 +155,18 @@ restricted mode with only Read/Glob/Grep/Skill, optionally WebSearch/WebFetch,
 and no external MCP configuration. Unchanged skill packages are explicitly
 registered through a disposable session plugin named `ai-rules-eval`; native
 invocation uses that namespace. This avoids depending on implicit project discovery
-in restricted mode. It is a test fixture, not a new AI-RULES distribution format.
+in restricted mode. It is a test fixture, not a new Andino Skills distribution format.
 The temporary plugin has no code, hooks, agents or MCP servers. This adapter requires
 a Claude Code version supporting `--restricted` (tested on 2.1.294).
 
 Records identify the native tool calls, tool results and exposed model. Review them
 before assigning verdicts. A plugin-based invocation proves use of those instructions,
 not ordinary project skill auto-discovery, slash-picker behavior, implementation
-correctness or cross-host parity. See [Search First evidence](../docs/validation/search-first/README.md).
+correctness or cross-host parity. See [Search First evidence](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/search-first/README.md).
 
 ## Skripsi v0.9
 
-`skripsi-skill.json` includes all 110 SRS initial cases and eight supplemental activation/coexistence/integrity/follow-up/authorization cases. `skripsi-fixtures.json` supplies explicitly synthetic context, not real research evidence. The separate supplemental source lets source-case imports preserve the SRS wording. The family audit adds SUP-ACTION-BOUNDARY as NOT_VERIFIED; the previous 117 records retain their historical evidence. Run `python scripts/audit_skripsi_live.py` to check recorded verdict consistency, not to execute or automatically grade behavior.
+`skripsi-skill.json` includes the 110 SRS initial cases and 20 later activation/coexistence/integrity/follow-up/authorization cases. `skripsi-fixtures.json` supplies explicitly synthetic context, not real research evidence. The family audit adds SUP-ACTION-BOUNDARY as NOT_VERIFIED; the previous 117 records retain their historical evidence. Run `python scripts/audit_skripsi_live.py` to check recorded verdict consistency, not to execute or automatically grade behavior.
 
 Optional live execution requires an installed, authenticated Codex CLI. It runs an ephemeral read-only context with only a disposable runtime copy and scenario context; expected/forbidden are not included in its prompt. This is an opt-in host adapter, not a runtime dependency:
 

@@ -1,6 +1,6 @@
-# AI-RULES
+# Andino Skills
 
-AI-RULES installs first-party agent skills into coding hosts such as Codex, Claude
+Andino Skills installs first-party agent skills into coding hosts such as Codex, Claude
 Code, OpenCode and Antigravity.
 
 ## Language
@@ -14,9 +14,13 @@ _Avoid_: Plugin, package (except for the installed directory)
 A skill that ships internal methods inside one package, such as `threejs-skills`
 and the `andino-workflow` members.
 
+**Member**:
+One method of a family: a folder `skills/<family>/skills/<method>/` whose
+instructions are its `GUIDE.md`.
+
 **Native member**:
-A specialist that setup registers next to its family with its own command,
-such as `andino-testing` or `threejs-3d-generator`.
+A member as setup registers it next to its family, with its own `SKILL.md` and
+command, such as `andino-testing` or `threejs-3d-generator`.
 
 **Local source**:
 `ai-rules setup --source local`, or the default when run inside a clone: install

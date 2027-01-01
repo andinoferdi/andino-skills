@@ -62,4 +62,5 @@ plan and report observed checks separately from untested claims.
 
 ## Supporting notes
 
+- [Example](examples/index.html)
 - [References](references/REFERENCES.md)

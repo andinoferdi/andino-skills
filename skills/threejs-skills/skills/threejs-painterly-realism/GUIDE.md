@@ -5,26 +5,11 @@ description: Build or art-direct walkable Three.js environments in Kasumidera’
 
 # Kasumidera ultra-realism
 
-## AI-RULES integration
-
-Use this specialist only for the domain need described above. Ordinary frontend
-work without that need is excluded. Inspect the project's actual Three.js and
-renderer versions before applying examples; examples are not compatibility claims.
-Use this guide through its native entry point or the threejs-skills router.
-Resolve scripts, examples and references from this guide's folder. For a sibling,
-use its native entry point or the router's authorized ../<method-id>/GUIDE.md.
-An absent sibling is optional guidance, not an installation dependency.
-Never bypass explicit-only or denied invocation controls by reading another path.
-Load the minimum relevant specialists at the phase where they are needed.
-
-When Andino Workflow is active it owns the single execution plan, checkpoints,
-handoff and DONE decision. Focus owns communication; Search First owns relevant
-solution/API research. Return domain results, evidence, limitations and recommended
-actions to that existing context. Without Andino use the host's normal task context.
-Provider job journals and render-resource lifecycles are technical state, not a
-second task lifecycle. Installation, discovery, activation and observed use differ.
-External services, paid generation, delegation and publication need applicable
-task authorization; this skill grants none.
+Use this method directly or through the threejs-skills router. Resolve paths
+from this guide's directory. Respect host restrictions on sibling methods.
+Check project versions before using examples. Get authorization for installs,
+downloads, paid services, delegation and publication. Keep the existing task
+plan and report observed checks separately from untested claims.
 
 A vermilion gate frames a pale valley. Honey-colored boards lead to a dark timber doorway. From across the ravine, the bridge reads as one red stroke. From a step away, you can follow a peg through a board to the beam carrying it. Build for both distances. The painterly quality comes from the arrangement of light, color and silhouettes. The sense of reality comes from what the player can walk around, under and across.
 

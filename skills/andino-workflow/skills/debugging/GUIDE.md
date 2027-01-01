@@ -1,3 +1,7 @@
+---
+name: andino-debugging
+description: Use when a test or build fails, output is wrong, a regression or slowdown appears, a failure is intermittent or a bug is reported, including when the cause looks obvious from pasted code or a stack trace. Operates under Andino Workflow governance.
+---
 
 # Prove the cause of a failure before fixing it
 

@@ -81,12 +81,24 @@ class RunTestModulesTests(unittest.TestCase):
         self.assertEqual(0, code, output)
         self.assertRegex(output, r"(?s)Slowest tests:\n\s+0\.\d+s\s+test_slow_one")
 
-    def test_ci_checks_runs_the_installer_group_through_this_runner(self):
+    def test_modules_import_this_checkout_even_when_another_copy_is_installed(self):
+        body = PASSING.replace("import unittest", "import unittest\n    import ai_rules", 1).replace(
+            "pass", "self.assertEqual('checkout', getattr(ai_rules, 'COPY', 'checkout'))")
+        with tempfile.TemporaryDirectory() as other:
+            package = Path(other, "ai_rules")
+            package.mkdir()
+            (package / "__init__.py").write_text("COPY = 'another installation'\n", encoding="utf-8")
+            code, output = self.run_modules({"test_a.py": body}, env={"PYTHONPATH": other})
+        self.assertEqual(0, code, output)
+
+    def test_ci_checks_runs_both_groups_through_this_runner(self):
         spec = importlib.util.spec_from_file_location("ci_checks", SCRIPT.with_name("ci_checks.py"))
         ci_checks = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(ci_checks)
-        commands = [command for _, command in ci_checks.steps(Path("unused"), "installer")]
-        self.assertEqual([[sys.executable, "scripts/run_test_modules.py", "tests/installer"]], commands)
+        commands = [command for _, command in ci_checks.steps(Path("unused"), "all")
+                    if "scripts/run_test_modules.py" in command]
+        self.assertEqual([[sys.executable, "scripts/run_test_modules.py", folder]
+                          for folder in ("tests", "tests/installer")], commands)
 
     def test_a_failure_with_characters_the_console_lacks_is_still_reported(self):
         # A Windows runner prints in cp1252, which has no character for this byte.

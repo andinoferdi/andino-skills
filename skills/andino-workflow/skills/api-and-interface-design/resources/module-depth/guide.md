@@ -2,6 +2,8 @@
 
 This guide defines the comprehensive methodology for designing deep modules, placing architectural seams, maximizing caller leverage, and structuring testable software boundaries under Andino Workflow governance.
 
+[The contract](contract.md) holds the gates, red flags and an offline check; [the leverage rubric](resources/leverage-rubric-and-catalogs.md) scores a design; [the worked example](resources/worked-example.md) shows one refactoring.
+
 ---
 
 ## 1. Foundations: The Philosophy of Deep Modules

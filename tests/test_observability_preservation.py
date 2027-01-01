@@ -21,12 +21,11 @@ SECTIONS = ["Purpose", "Trigger and non-trigger", "Select a resource, not a seco
             "Worked example and anti-pattern", "Fallback", "Local resources",
             "Operational example", "Provenance"]
 
-# sha256 of the operational example code. scripts/check_andino_addy_methods.py mutates one string
-# in it and the recorded expected outputs depend on it, so the code must not change.
+# sha256 of the operational example code. Change it only with a deliberate edit of that example.
 PROBE_SHA256 = "24661d01f2c090d07716c5e7e95e2b311906c283e9798ffd2d110c78da39a909"
 
 ANDINO_ANCHORS = {
-    "SKILL.md": [
+    "GUIDE.md": [
         "before your first edit", "On-call questions:", "terminal outcome", "attempt",
         "Audit path", "observed, failed, unavailable or not applicable", "label combinations",
         "sampling", "PROPOSED", "ticket", "explicit authorization", "entry point",
@@ -44,7 +43,7 @@ REFERENCE_ANCHORS = {
     ],
     "resources/telemetry-checklist.md": ["RED", "USE", "Dashboards", "Pre-launch gate", "W3C",
                                          "page", "ticket"],
-    "SKILL.md": ["Shortcuts", "Red flags", "symptom", "cause"],
+    "GUIDE.md": ["Shortcuts", "Red flags", "symptom", "cause"],
 }
 
 FENCE = re.compile(r"^```.*?^```[^\n]*$", re.M | re.S)
@@ -59,7 +58,7 @@ def prose(text):
 
 
 def body(text):
-    """SKILL.md text after the closing frontmatter line."""
+    """GUIDE.md text after the closing frontmatter line."""
     parts = text.split("\n---\n", 1)
     return parts[1].lstrip("\n") if text.startswith("---\n") and len(parts) == 2 else text
 
@@ -75,7 +74,7 @@ def flat(text):
 
 class ObservabilityPreservationTests(unittest.TestCase):
     def test_sections_in_sibling_order(self):
-        found = re.findall(r"^## (.+?)\s*$", prose(body(read("SKILL.md"))), re.M)
+        found = re.findall(r"^## (.+?)\s*$", prose(body(read("GUIDE.md"))), re.M)
         position = 0
         for name in SECTIONS:
             matches = [i for i, heading in enumerate(found) if heading.startswith(name)]
@@ -84,37 +83,33 @@ class ObservabilityPreservationTests(unittest.TestCase):
             position = matches[0]
 
     def test_procedure_steps_have_done_when(self):
-        procedure = section(read("SKILL.md"), "Procedure")
+        procedure = section(read("GUIDE.md"), "Procedure")
         steps = re.split(r"^\d+\. ", procedure, flags=re.M)[1:]
         self.assertGreaterEqual(len(steps), 5)
         for number, step in enumerate(steps, 1):
             self.assertIn("Done when", step, f"step {number} has no completion check")
 
     def test_first_gate_asks_for_questions_before_editing(self):
-        procedure = section(read("SKILL.md"), "Procedure")
+        procedure = section(read("GUIDE.md"), "Procedure")
         first = re.split(r"^\d+\. ", procedure, flags=re.M)[1]
         self.assertIn("on-call questions", first.lower())
         self.assertIn("before your first edit", flat(first))
 
     def test_output_template_starts_with_the_questions(self):
-        output = read("SKILL.md").split("## Output", 1)[1]
+        output = read("GUIDE.md").split("## Output", 1)[1]
         template = output.split("```text\n", 1)[1].split("\n```", 1)[0]
         self.assertTrue(template.startswith("On-call questions:"), template[:60])
 
-    def test_guide_mirrors_skill(self):
-        self.assertTrue(body(read("SKILL.md")) == read("GUIDE.md").lstrip("\n"),
-                        "GUIDE.md must equal the SKILL.md body")
-
     def test_skill_length_budget(self):
-        self.assertLessEqual(len(read("SKILL.md").splitlines()), 320)
+        self.assertLessEqual(len(read("GUIDE.md").splitlines()), 320)
 
     def test_operational_example_unchanged(self):
-        for rel in ("SKILL.md", "GUIDE.md"):
-            text = read(rel)
-            code = text.split("```python andino-operational-example\n", 1)[1].split("\n```", 1)[0]
-            with self.subTest(file=rel):
-                self.assertEqual(hashlib.sha256(code.encode()).hexdigest(), PROBE_SHA256)
-                self.assertIn('set(labels)-{"route","status_class","provider"}', code)
+        rel = "GUIDE.md"
+        text = read(rel)
+        code = text.split("```python andino-operational-example\n", 1)[1].split("\n```", 1)[0]
+        with self.subTest(file=rel):
+            self.assertEqual(hashlib.sha256(code.encode()).hexdigest(), PROBE_SHA256)
+            self.assertIn('set(labels)-{"route","status_class","provider"}', code)
 
     def test_andino_anchors(self):
         self._anchors(ANDINO_ANCHORS)
@@ -123,7 +118,7 @@ class ObservabilityPreservationTests(unittest.TestCase):
         self._anchors(REFERENCE_ANCHORS)
 
     def test_resources_linked(self):
-        skill = read("SKILL.md")
+        skill = read("GUIDE.md")
         resources = sorted(p.name for p in (SKILL / "resources").glob("*.md"))
         self.assertEqual(resources, ["signal-recipes.md", "telemetry-checklist.md",
                                      "worked-example.md"])

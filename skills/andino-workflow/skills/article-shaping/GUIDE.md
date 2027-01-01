@@ -1,3 +1,8 @@
+---
+name: andino-article-shaping
+description: Use when the user has raw material such as notes, fragments, a brain dump or a transcript and wants it shaped into an article, essay or post together with them, or asks for writing-beats or writing-shape. Operates under Andino Workflow governance.
+---
+
 # Shape raw material into an article with its author
 
 Internal method ID: `andino-article-shaping` (aliases: `article-shaping`, `writing-beats`, `writing-shape`).

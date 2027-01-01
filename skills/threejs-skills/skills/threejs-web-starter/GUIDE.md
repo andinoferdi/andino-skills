@@ -104,4 +104,5 @@ requestAnimationFrame(animate);
 
 ## Supporting notes
 
+- [Example](examples/index.html)
 - [References](references/REFERENCES.md)

@@ -63,7 +63,7 @@ SOFTWARE.
 
 The confirmed / inferred from code / unverified evidence labels and the rule that
 target-changing actions need approval follow the evidence contract of this source. The text
-here is written independently and changed for AI-RULES; it is not the original author's
+here is written independently and changed for Andino Skills; it is not the original author's
 release. The author's LICENSE and NOTICE follow unchanged.
 
 ```text

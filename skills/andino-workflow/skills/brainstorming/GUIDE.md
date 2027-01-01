@@ -1,3 +1,8 @@
+---
+name: andino-brainstorming
+description: Use when the goal, success criteria or a consequential product or architecture choice is open, or the user asks to brainstorm, interview, grill or stress-test a design. Operates under Andino Workflow governance.
+---
+
 # Find out what the user wants before anything is built
 
 Internal method ID: `andino-brainstorming` (aliases: `brainstorming`, `interview-me`, `grilling`, `grill-me`, `grill-with-docs`).
@@ -141,7 +146,7 @@ Offer an ADR only for a confirmed, hard-to-reverse trade-off that would surprise
 a future reader. Record the reason and consequence after confirmation, within the
 project's writing permissions. Use the [relevant format](resources/adr-and-glossary-template.md).
 
-## Shortcuts and red flags
+## Shortcuts that skip the decision
 
 | Shortcut | Correction |
 | --- | --- |
@@ -149,6 +154,12 @@ project's writing permissions. Use the [relevant format](resources/adr-and-gloss
 | “The name tells me what it does.” | Check actual behavior before recommending a dependent choice. |
 | “They said yes.” | Check what was shown and what else changed in that message. |
 | “The spike works, I'll keep building on it.” | A production change needs its own decision and authorization. |
+
+## Red flags
+
+- a question whose answer is already in the conversation or the project;
+- a dependent question asked before its prerequisite is settled;
+- implementation, scaffolding or an install before the design is approved.
 
 ## Ownership and permission boundary
 

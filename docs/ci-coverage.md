@@ -21,14 +21,15 @@ one. It has four jobs:
   Ubuntu/Python 3.11 and Windows/Python 3.12, only when `changes` says so, and
   always on the nightly run, manual dispatch and release calls. This checks the
   declared Python floor and platform-specific paths, including the Windows
-  junction regression. `scripts/run_test_modules.py` runs each test module in its
-  own process, one per CPU, and lists the slowest tests (Python 3.12 and later).
-  On Windows the temporary folder is on the D: drive when the runner has one.
+  junction regression. On Windows the temporary folder is on the D: drive when the runner has one.
 - `installer-macos`: the same tests on macOS/Python 3.12, only on the nightly run,
   manual dispatch and release tags. Since November 2026 GitHub often finds no
   macOS runner and cancels the job after 15 minutes
   ([runner-images 15291](https://github.com/actions/runner-images/issues/15291)),
   so a macOS-only regression now shows up after the merge. Review in March 2027.
+
+Both test groups go through `scripts/run_test_modules.py`: each test module runs in
+its own process, one per CPU, and the slowest tests are listed (Python 3.12 and later).
 
 [`rerun-unacquired.yml`](../.github/workflows/rerun-unacquired.yml) runs after
 either workflow ends without success, except for pull requests. It reruns the
@@ -79,8 +80,8 @@ rejects unsafe paths and non-regular Git entries.
 
 | Component / source | Automated evidence | Outside that evidence |
 | --- | --- | --- |
-| Every first-party skill | Shared layout from [Skill layout](specs/changing-skills.md#skill-layout): top-level folders, `references/legal/`, README heading order and install commands (`tests/test_skill_layout.py`) | Whether the shared layout changes how well agents follow a skill |
-| `andino-workflow` | Package structure/links; capability registry and evaluation schemas; deterministic regression tests | Agent routing, actual procedure use and cross-host behavior |
+| Every first-party skill | Shared layout from [Skill layout](specs/changing-skills.md#skill-layout): top-level folders, `references/license.md`, README heading order and install commands (`tests/test_skill_layout.py`) | Whether the shared layout changes how well agents follow a skill |
+| `andino-workflow` | Package structure/links; one layout for every member; every file of every member installed on all five hosts, each skill name once; capability registry and evaluation schemas; deterministic regression tests | Agent routing, actual procedure use and cross-host behavior |
 | `ai-codebase-rescue` | Package structure/links and evaluation schemas | Quality of a real rescue investigation |
 | `skripsi-skill` | Package structure/links, evaluation schemas and requirement-ownership audit | Research validity and substantive agent behavior |
 | `focus` | Package structure/links, evaluation schemas, and the static shape contract (required sections including Honest verdicts, at most 2,500 words, at least 8 paired Bad/Good examples, per-language reference loading, restate-state rule) | Whether generated responses follow the communication contract or judge claims honestly |

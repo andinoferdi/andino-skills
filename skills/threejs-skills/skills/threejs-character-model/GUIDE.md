@@ -118,3 +118,7 @@ Reference build: `HTML Pages/heroine/` (`face.js`, `motion.js`, `hands.js`, each
 - Set `frustumCulled = false` on the skinned mesh and recompute its bounding box after posing, or the grounding and culling use the bind pose.
 - A face or hand shader whose program key is shared with the body material caches the wrong program; give each patched material its own `customProgramCacheKey`.
 - Check `uptime` first. Captures slow down when other sessions load the machine; at load averages of 100–250 they still finished in a few minutes, so run them in the background and wait rather than debug.
+
+## Supporting notes
+
+- [Example](examples/index.html)

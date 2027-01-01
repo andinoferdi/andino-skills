@@ -6,7 +6,7 @@ or a glossary entry when a term is resolved. Check writing permissions first.
 
 ## Design document
 
-For a bounded change use the short chat design in the [main guide](../GUIDE.md#output).
+For a bounded change use the short chat design in the skill's Output section.
 Write a full design for a builder without the chat history. Use the project's spec location
 or, where permitted, `docs/specs/YYYY-MM-DD-<topic>-design.md`.
 

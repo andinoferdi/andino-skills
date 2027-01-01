@@ -1,4 +1,4 @@
-# PyInstaller release spec for the standalone AI-RULES control plane.
+# PyInstaller release spec for the standalone Andino Skills control plane.
 from pathlib import Path
 
 from PyInstaller.utils.hooks import collect_data_files
