@@ -8,7 +8,8 @@ instruction following and native host discovery need separate human observation.
 
 [`validate-skills.yml`](../.github/workflows/validate-skills.yml) runs on pull
 requests and pushes to `main`, daily, by manual dispatch, and when called by the
-release workflow. It has three jobs:
+release workflow. A newer commit on a pull request cancels the run of the older
+one. It has four jobs:
 
 - `skills` (Ubuntu, Python 3.12, every run): `ci_checks.py --group skills`, the
   package, schema, traceability and release-staging checks plus every test in
@@ -17,10 +18,22 @@ release workflow. It has three jobs:
 - `changes`: decides whether installer files changed (`src/`, `tests/installer/`,
   `pyproject.toml`, `packaging/`, the release/CI scripts, workflows).
 - `installer`: `tests/installer` (installer code with fixture data) on
-  Ubuntu/Python 3.11, Windows/Python 3.12 and macOS/Python 3.12, only when
-  `changes` says so, and always on the nightly run, manual dispatch and release
-  calls. This checks the declared Python floor and platform-specific paths,
-  including the Windows junction regression.
+  Ubuntu/Python 3.11 and Windows/Python 3.12, only when `changes` says so, and
+  always on the nightly run, manual dispatch and release calls. This checks the
+  declared Python floor and platform-specific paths, including the Windows
+  junction regression. `scripts/run_test_modules.py` runs each test module in its
+  own process, one per CPU, and lists the slowest tests (Python 3.12 and later).
+  On Windows the temporary folder is on the D: drive when the runner has one.
+- `installer-macos`: the same tests on macOS/Python 3.12, only on the nightly run,
+  manual dispatch and release tags. Since November 2026 GitHub often finds no
+  macOS runner and cancels the job after 15 minutes
+  ([runner-images 15291](https://github.com/actions/runner-images/issues/15291)),
+  so a macOS-only regression now shows up after the merge. Review in March 2027.
+
+[`rerun-unacquired.yml`](../.github/workflows/rerun-unacquired.yml) runs after
+either workflow ends without success, except for pull requests. It reruns the
+failed jobs when every cancelled job never got a runner and no job failed on its
+own, at most twice per run.
 
 A pull request that only edits a skill or docs therefore runs the `skills` job
 alone; a skill change that breaks an installer fixture is still caught nightly.
@@ -37,7 +50,7 @@ mechanisms.
 The release chain is:
 
 ```text
-shared validation + installer matrix
+shared validation + installer on Ubuntu, Windows and (on a tag or dispatch) macOS
                  |
                  v
 Windows / macOS / Linux builds
@@ -75,7 +88,7 @@ rejects unsafe paths and non-regular Git entries.
 | `council` | Package structure/links, evaluation schemas and installer regressions | Independent advice, meaningful review and decision quality |
 | `natural-writing` | Package structure/links, evaluation schemas and deterministic package regressions | Naturalness, audience fit and preservation of meaning in generated prose |
 | `threejs-skills` | Router, native specialist entry points, resource inventory, binary signatures and scenario schemas | Live routing, rendering, visual quality and host execution |
-| Installer/CLI on `main` | `tests/installer` fixtures on three OS/Python combinations; real-skill installs in `tests/` | Native Codex/Claude/OpenCode/Antigravity discovery and actual invocation |
+| Installer/CLI on `main` | `tests/installer` fixtures on Ubuntu and Windows per pull request, macOS nightly and on release; real-skill installs in `tests/` | Native Codex/Claude/OpenCode/Antigravity discovery and actual invocation |
 | Frozen distribution | `build_release.py --stage-only` validates every first-party bundle exported from `skills/`; every executable build validates its actual staged inputs again | Semantic quality of the skill prose |
 | Executable releases | Three OS builds, help smoke, bundled installation without Git, every resource compared with its frozen source, verified lock targets and checksums | Native host behavior, every architecture and every supported Python version |
 | Optional external skills/MCP services | Relevant local contract and fixture checks only | Installation, connectivity or live behavior of external services |
@@ -94,7 +107,7 @@ python scripts/ci_checks.py --group installer
 ```
 
 `ci_checks.py` runs the steps in order and stops at the first failure; without
-`--group` it runs both groups (about 13 minutes). Release staging exports the
+`--group` it runs both groups. Release staging exports the
 committed `skills/` folder, so commit a skill change before trusting that step.
 
 Use a new output directory for each staging attempt: an existing `bundles`
@@ -143,9 +156,9 @@ Evidence or reproduction steps:
 ## Hosted policy and audit limits
 
 Workflow dependencies enforce the release sequence within a run. They do not
-configure repository branch protection or rulesets. To make PR merging depend on
-all new coverage, the hosted policy must require `validate` and all three
-`Installer (...)` checks. Read-only inspection on 2026-10-29 returned `Branch not
+configure repository branch protection or rulesets. A hosted policy that makes
+merging depend on these checks must not require the macOS job, which does not run
+on pull requests. Read-only inspection on 2027-01-01 returned `Branch not
 protected` for classic `main` protection and an empty effective rules list. No
 hosted settings were changed: the configured checks do not currently require a
 successful run before merging to `main`. Inspect the actual check names after the

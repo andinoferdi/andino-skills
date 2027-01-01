@@ -6,8 +6,9 @@ tests it affects are always checked together.
 Groups:
   skills     skill packages, validators and every test in tests/ that reads real
              skill content (run on every pull request)
-  installer  tests/installer: installer code with fixture data (CI runs it on
-             three operating systems when installer files change)
+  installer  tests/installer: installer code with fixture data, one process per
+             test module (CI runs it on Linux and Windows when installer files
+             change, and on macOS too nightly, by hand and on release)
   all        both (default)
 """
 
@@ -33,7 +34,7 @@ def steps(staging: Path, group: str = "all", root: Path = ROOT) -> list[tuple[st
         ("Validate frozen release bundles",
          [py, "scripts/build_release.py", "--stage-only", "--output", str(staging)]),
     ]
-    installer = [("Test installer regressions", [py, "-m", "unittest", "discover", "-s", "tests/installer"])]
+    installer = [("Test installer regressions", [py, "scripts/run_test_modules.py", "tests/installer"])]
     return {"skills": skills, "installer": installer, "all": skills + installer}[group]
 
 

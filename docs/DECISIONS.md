@@ -1,5 +1,13 @@
 # Decisions
 
+- 2027-01-01: macOS installer tests no longer run on pull requests or pushes to `main`; they run
+  nightly, on manual dispatch and on release tags. GitHub could not provide macOS runners often
+  enough: 10 of the 12 red runs since 2026-12-01 were a macOS job cancelled after 15 minutes
+  without a runner, and in the recorded history a macOS test never failed on its own. A second
+  workflow reruns such jobs, at most twice. Installer test modules now run in parallel. Review in
+  March 2027: GitHub announced more macOS capacity for January and February
+  ([discussion 211885](https://github.com/orgs/community/discussions/211885)).
+
 - 2027-01-01: The `WebBased` branch is retired: the owner deleted it ("semua yang berhubungan
   tentang webbased hapus aja"). The Focus reference check that compared `priority-a.md` with it,
   the pinned commit, the CI fetch step, `--webbased-ref`, its tests and the `webbased` Focus eval
