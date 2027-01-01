@@ -30,7 +30,7 @@ Do not select for:
 
 - an ordinary task prompt: do the task instead;
 - polishing prose that is not a task prompt: `natural-writing`;
-- a prompt for a web chatbot without skills: WebBased module R.
+- a prompt for a web chatbot without skills: this member targets coding agents.
 
 ## Select a resource, not a second lifecycle
 
@@ -289,8 +289,8 @@ if __name__ == '__main__':
 
 ## Provenance
 
-Original Andino member. The fact-preservation and material-assumption rules adapt module R of the
-WebBased branch of this repository ([references/license.md](references/license.md)). The task
+Original Andino member. The fact-preservation and material-assumption rules adapt the author's
+earlier chatbot prompt optimizer ([references/license.md](references/license.md)). The task
 checklists, checked project facts, verification step and diagnosis table were added after a blind
 comparison with the ECC, GitHub awesome-copilot, Sentry and Hashaam101 prompt optimizers, recorded in
 `docs/validation/optimize-prompt/` of the AI-RULES repository; no text from those skills is copied.

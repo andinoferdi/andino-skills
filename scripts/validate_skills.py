@@ -279,28 +279,6 @@ def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SK
     return errors
 
 
-def focus_reference_drift(files, source):
-    """Focus's A. PRIORITAS must equal the A block in WebBased's README.
-
-    The language references live only in Focus, so they are not compared.
-    """
-    normalize = lambda text: text.replace("\r\n", "\n")
-    try:
-        readme = normalize(source["README.md"])
-        section = readme.split("## A. PRIORITAS\n", 1)[1]
-        fenced = section.split("````text\n", 1)[1]
-        readme_priority, closing, _ = fenced.partition("````")
-        if not closing:
-            raise ValueError("unterminated README A fence")
-    except (KeyError, ValueError, IndexError) as exc:
-        return [f"focus: missing or malformed WebBased communication source: {exc}"]
-    name = "references/priority-a.md"
-    # Ignore the presentation blank lines around README's fenced text only.
-    if name not in files or normalize(files[name]).strip("\n") != readme_priority.strip("\n"):
-        return [f"focus: missing or drifted bundled reference: {name}"]
-    return []
-
-
 FOCUS_HEADINGS = ("## Activation and priority", "## Load the bundled language references",
                   "## Why the shape matters", "## Length budget", "## What to cut",
                   "## Shape rules", "## Honest verdicts", "## When to break the shape", "## Pre-send check")
@@ -416,7 +394,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skills-dir", type=Path, default=ROOT / "skills",
                         help="folder holding one directory per skill (default: skills/ in this checkout)")
-    parser.add_argument("--webbased-ref", help="WebBased commit or ref whose README A. PRIORITAS Focus must match")
     args = parser.parse_args()
     errors = []
     try:
@@ -430,10 +407,7 @@ def main():
             errors.extend(package_files(files, skill, modes))
             if skill == "focus":
                 errors.extend(focus_contract(files))
-                if args.webbased_ref:
-                    source = {"README.md": git("show", f"{args.webbased_ref}:README.md")}
-                    errors.extend(focus_reference_drift(files, source))
-        except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+        except (ValueError, OSError) as exc:
             errors.append(str(exc))
     for skill in EVAL_SKILLS:
         errors.extend(eval_cases(skill))
@@ -443,8 +417,6 @@ def main():
     print(f"PASS: {len(RUNTIME_SKILLS)} skill packages, metadata, relative links, and {len(EVAL_SKILLS)} eval schemas")
     print("Live behavioral evaluation: NOT VERIFIED")
     print(f"PASS: one Three.js router with {len(THREEJS_SKILLS)-1} specialist guides")
-    if args.webbased_ref:
-        print(f"PASS: Focus A. PRIORITAS matches WebBased {args.webbased_ref[:12]}")
     return 0
 
 

@@ -184,7 +184,6 @@ Setup never overwrites a skill you edited by hand inside an agent's skill folder
 | [natural-writing](skills/natural-writing) | Prose without the usual AI tells, with facts, numbers and citations untouched. | Articles, docs, thesis chapters |
 | [skripsi-skill](skills/skripsi-skill) | Thesis chapters, supervisor revisions, citation checks and sidang prep, with no invented evidence. | Skripsi, tesis, disertasi |
 | [threejs-skills](skills/threejs-skills) | 149 specialists. Call `$threejs-3d-generator` directly or let the router choose. | 3D scenes, shaders, browser games |
-| [WebBased](https://github.com/andinoferdi/andino-skills/tree/WebBased) branch | A. PRIORITAS and 7 daily modules to upload or paste into Claude.ai, ChatGPT or Gemini. | Web chatbots |
 
 Setup profiles pick a bundle for you:
 

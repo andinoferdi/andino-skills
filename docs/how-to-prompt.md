@@ -343,11 +343,3 @@ Constraints:
 ```
 
 None of these examples names a workflow member such as `andino-planning`; the workflow picks them from `Mode` and **Done when**. Naming them yourself works too.
-
-### In web chatbots
-
-Claude.ai (every plan) and Gemini (personal Google accounts) can upload skills; ChatGPT can only on Business, Enterprise, Healthcare and Edu plans. The [WebBased](https://github.com/andinoferdi/andino-skills/tree/WebBased) branch holds what a daily chat needs:
-
-1. **A. PRIORITAS**, the writing rules that play the role of Layer 1. Set it once in each chatbot's instructions (Claude: Settings > Your Claude > Instructions; Gemini: Settings > Personal Intelligence > Instructions for Gemini; ChatGPT: a project's Instructions, or custom instructions on Plus and above), or paste it at the start of a chat.
-2. Seven daily modules, each a folder with one `SKILL.md`: D paraphrase, E hiking-route research, G calories and body composition, H written-exam answers, R prompt optimizer, S story timeline, U best challenger. Upload a folder as a skill where the chatbot allows it, or paste the file into the chat.
-3. To turn rough notes into a Layer 2 prompt for a coding agent, use module **R**, then paste the result into the agent.

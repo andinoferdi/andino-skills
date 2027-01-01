@@ -1,5 +1,13 @@
 # Decisions
 
+- 2027-01-01: The `WebBased` branch is retired: the owner deleted it ("semua yang berhubungan
+  tentang webbased hapus aja"). The Focus reference check that compared `priority-a.md` with it,
+  the pinned commit, the CI fetch step, `--webbased-ref`, its tests and the `webbased` Focus eval
+  case are removed; `skills/focus/references/priority-a.md`, identical to the branch's last A
+  block, is now the only source of A. PRIORITAS. The README row, the web chatbot section of
+  `docs/how-to-prompt.md` and the module R pointers in `andino-optimize-prompt` go too. Older
+  entries and ADR 0002 stay as the record; what they say about `WebBased` no longer applies.
+
 - 2027-01-01: `andino-plan-execution` is shortened from 25,633 to under 20,000 characters ("Rewrite
   and trial"), because Claude Code may keep only the start of a skill after a compaction. Executor
   details and the evidence-reuse example move to `resources/`. New rules: a branch before the first

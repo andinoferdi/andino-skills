@@ -32,10 +32,6 @@ _Avoid_: Pin, promote (retired with the branch-per-skill layout)
 `ai-rules setup --source bundled`: the skills packaged inside a release
 executable (in a clone without packaged skills, the clone's `skills/` folder).
 
-**Validation ref**:
-A pinned commit of another branch used only by checks, never installed.
-`WebBased` holds the A. PRIORITAS text that the Focus reference check compares.
-
 **Skill checks / installer checks**:
 The two groups of `scripts/ci_checks.py`. Skill checks read real skill content;
 installer checks use fixture data.
