@@ -248,6 +248,12 @@ report template with exhaustive rulings and deferred lists. Evidence identity, `
 the single plan checkpoint and the delivery distinctions are kept from the earlier Andino text.
 The comparison trial is recorded in `docs/validation/plan-execution/trial.md`.
 
+The 2027-01-01 rewrite of `plan-execution` re-reads both sources (agent-skills abeb209, superpowers
+522986d) with their open issues. The body fits under 20,000 characters, because Claude Code may keep
+only the start of a skill after a compaction; executor details and the evidence-reuse example move to
+`resources/`. The run card, the branch rule, the closing checks, the evidence labels, the two-way review
+table and the stop on a smaller result are Andino's answers to failures reported there.
+
 The 2026-11-26 upgrade of `security-and-hardening` re-reads Addy Osmani's
 `security-and-hardening` (addyosmani/agent-skills 6502129) and adds Phoenix Security's
 `security-reviewer` (Security-Phoenix-demo/security-skills-claude-code 40ace4a) and Riyan

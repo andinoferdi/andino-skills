@@ -19,6 +19,12 @@ def body(text):
     return parts[1].lstrip('\n') if text.startswith('---\n') and len(parts) == 2 else text
 
 
+def with_executor(rel):
+    """plan-execution text plus the executor file it loads for manager-worker."""
+    folder = WF / 'skills/plan-execution'
+    return flat(read(folder / rel) + ' ' + read(folder / 'resources/executor.md'))
+
+
 class PhraseCase(unittest.TestCase):
     def has(self, phrase, text, where=''):
         self.assertTrue(phrase in text, f'{phrase!r} missing in {where}')
@@ -109,23 +115,26 @@ class ExecutorChoice(PhraseCase):
         for rel in ('SKILL.md', 'GUIDE.md'):
             text = flat(read(self.E / rel))
             self.has('**Choose the executor, then execute one task at a time.**', text, rel)
-            self.has('the host can set a model per agent', text, rel)
+            for phrase in ('the host can set a model per agent', 'the session runs a stronger tier',
+                           'the remaining worker tasks are large', 'unless the user asks for workers',
+                           'make the offer in [executor](resources/executor.md)'):
+                self.has(phrase, text, rel)
             self.has('Keep a method the user already chose', text, rel)
             self.has('only question before the first task', text, rel)
             self.lacks('Starting subagents for tasks', text, rel)
 
     def test_manager_worker_branch(self):
-        text = flat(read(self.E / 'SKILL.md'))
+        text = with_executor('SKILL.md')
         self.has("rerun the task's check yourself", text, 'SKILL.md')
         self.has('Workers do not commit', text, 'SKILL.md')
         self.has('five at most', text, 'SKILL.md')
         self.has('a new session resumes at step 2', text, 'SKILL.md')
 
     def test_old_plan_without_executor_lines(self):
-        self.has('written without `Executor` lines', flat(read(self.E / 'SKILL.md')), 'SKILL.md')
+        self.has('written without `Executor` lines', with_executor('SKILL.md'), 'SKILL.md')
 
     def test_records(self):
-        self.has('Executor: <inline', read(self.E / 'SKILL.md'), 'SKILL.md')
+        self.has('Executor and branch: <inline', read(self.E / 'SKILL.md'), 'SKILL.md')
         contract = flat(read(self.E / 'resources/contract.md'))
         self.has('- Executor:', contract, 'contract.md')
         self.has('- Built by:', contract, 'contract.md')
@@ -155,7 +164,7 @@ class TrialResult(PhraseCase):
 
     def test_offer_needs_large_tasks(self):
         for rel in ('SKILL.md', 'GUIDE.md'):
-            text = flat(read(WF / 'skills/plan-execution' / rel))
+            text = with_executor(rel)
             self.has('the remaining worker tasks are large', text, rel)
             self.has('whenever the user asks for it', text, rel)
             self.has('a session that authorized only commits still gets it', text, rel)
@@ -183,13 +192,13 @@ class OneWorkerAtATime(PhraseCase):
 
     def test_plan_execution_runs_one_worker_at_a_time(self):
         for rel in ('SKILL.md', 'GUIDE.md'):
-            text = flat(read(self.E / rel))
+            text = with_executor(rel)
             self.has('One worker builds at a time', text, rel)
             self.lacks('the most running at once', text, rel)
 
     def test_only_the_parent_writes_the_plan(self):
         for rel in ('SKILL.md', 'GUIDE.md'):
-            text = flat(read(self.E / rel))
+            text = with_executor(rel)
             self.has('Only you write the plan', text, rel)
             self.has('a worker carries 3.2-3.5', text, rel)
             self.lacks('a worker carries 3.1-3.5', text, rel)
@@ -209,7 +218,7 @@ class ReviewWording(PhraseCase):
 
     def test_manager_worker_commits_only_when_authorized(self):
         for rel in ('SKILL.md', 'GUIDE.md'):
-            text = flat(read(self.E / rel))
+            text = with_executor(rel)
             self.has('commit it when commits are authorized', text, rel)
             self.lacks('already recorded and committed', text, rel)
         contract = flat(read(WF / 'skills/delegation/resources/contract.md'))
@@ -218,7 +227,7 @@ class ReviewWording(PhraseCase):
 
     def test_planning_recommendation_is_not_a_choice(self):
         for rel in ('SKILL.md', 'GUIDE.md'):
-            text = flat(read(self.E / rel))
+            text = with_executor(rel)
             self.has('a planning recommendation is not a choice', text, rel)
             self.lacks("the plan's hand-off already chose", text, rel)
 

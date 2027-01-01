@@ -15,8 +15,8 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def procedure(runtime, identity, marker):
-    path = runtime / 'skills' / identity / 'GUIDE.md'
+def procedure(runtime, identity, marker, source='GUIDE.md'):
+    path = runtime / 'skills' / identity / source
     blocks = re.findall(r'```python ' + re.escape(marker) + r'\n(.*?)\n```',
                         path.read_text(encoding='utf-8'), re.S)
     if len(blocks) != 1:
@@ -70,11 +70,11 @@ def check_new_method(runtime, method):
                 method, sort_keys=True, separators=(',', ':')).encode()).hexdigest()}
 
 
-def check_policy(runtime, identity, expression, expected, mutation):
-    result = exercise(procedure(runtime, identity, 'evolution-example'),
+def check_policy(runtime, identity, expression, expected, mutation, source='GUIDE.md'):
+    result = exercise(procedure(runtime, identity, 'evolution-example', source),
                       expression, expected, mutation)
     return {'id': identity, **result,
-            'guide_sha256': digest(runtime / 'skills' / identity / 'GUIDE.md')}
+            'guide_sha256': digest(runtime / 'skills' / identity / source)}
 
 
 def policy_checks(runtime):
@@ -111,7 +111,8 @@ def policy_checks(runtime):
          {'reusable': ['base', 'docs', 'ui'], 'rerun': []},
          {'reusable': [], 'rerun': ['base', 'docs', 'ui']},
          {'reusable': [], 'rerun': ['base', 'docs', 'ui']}],
-        ("old.get('check') == now.get('check')", 'True')))
+        ("old.get('check') == now.get('check')", 'True'),
+        source='resources/evidence-reuse.md'))
     checks.append(check_policy(runtime, 'browser-testing-with-devtools',
         "[select_evidence(['navigation', 'screenshot'], host), select_evidence(['navigation', 'network'], host), select_evidence(['screenshot'], {}), select_evidence(['screenshot', 'network'], {'instruments': [{'name': 'capture', 'available': True, 'authorized': True, 'capabilities': ['screenshot']}]}), select_evidence(['screenshot'], dict(host, native={'available': True, 'authorized': False, 'capabilities': ['screenshot']})), select_evidence(['interaction'], {'instruments': [{'name': 'existing-tests', 'available': True, 'authorized': True, 'capabilities': ['interaction']} ]})]",
         [{'tools': ['native'], 'missing': []},

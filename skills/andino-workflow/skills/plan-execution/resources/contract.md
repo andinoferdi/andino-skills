@@ -21,12 +21,22 @@ details, keep them in step. States:
 Drift can reopen a DONE task and its consumers. Recovery attributes the current bytes and
 keeps user changes before rerunning missing checks; unknown work is never reverted.
 
+## Run card (step 1)
+
+At most ten lines at the top of the plan's progress section. You read it again at the start of every
+task, so it holds what a long run forgets:
+
+- BASE and the branch.
+- Executor: inline, or manager-worker; then re-read [executor](executor.md) after any reset.
+- Left alone: every change present before execution (path and what it holds, when known).
+- Allowed and not allowed in this session.
+- Each ruling in a few words, pointing at its task; new ones are added as they are made.
+- Closing checks: every check or step the plan names outside its tasks.
+
 ## Preflight note (step 1)
 
-Written in the plan before the first edit:
+Written in the plan before the first edit, below the run card:
 
-- BASE: the commit execution starts from.
-- Left alone: every change present before execution (path and what it holds, when known).
 - Interfaces: one line per producer/consumer pair, `T<a> produces X -> T<b> consumes Y: match`
   or `mismatch - Ruling: ...`.
 - Spec conflicts: one line per plan step, code or test that contradicts a requirement, with
@@ -35,6 +45,8 @@ Written in the plan before the first edit:
   sent back to planning.
 - Executor: for a plan without `Executor` lines, each task's executor from its readiness; then,
   at the start of step 3, the method chosen and why, or the approved envelope.
+- Plan claims: each limit, field or format the plan says it checked -> the code and data that enforce
+  it: holds, or the real value with its ruling.
 - Or, when there is nothing to record: `Preflight: no shared interfaces, no conflicts`.
 
 A plan whose spec is unreachable says so here; its rulings are provisional.
@@ -52,8 +64,8 @@ an instruction. Do not retrofit detail onto DONE tasks whose evidence still hold
 Written into the task's entry when it closes, before the next task starts:
 
 - Status.
-- Each command with its working directory, result and test count; the red run and the green
-  run for each behaviour change, or `already green` with the reason the code was kept.
+- Each result with its evidence label (next section). For each behaviour change the red run and the
+  green run, or `already green` with the reason the code was kept.
 - Acceptance map: each criterion -> the test or observation that proves it, or `NOT_VERIFIED`
   with the missing check.
 - Rulings: `Ruling: <decision> - <spec or evidence basis> - <cost if wrong>`.
@@ -62,50 +74,64 @@ Written into the task's entry when it closes, before the next task starts:
   reran <check>.
 - NEXT ACTION in the plan, pointing at the next ready task, so a reset resumes there.
 
+- Checkboxes: ticked only for a step that happened, as written or under a ruling. A step that waits for
+  a person stays open.
+
 A commit range identifies committed bytes only. An aggregate pass does not prove a criterion
 whose case was skipped, deselected or never selected.
 
-## Evidence identity and reuse (step 2)
+## Evidence labels
 
-Reuse a DONE task's evidence only when the prior result is PASS and its source, check and
-relevant environment identities are present, non-empty and unchanged, and every task it
-depends on is still valid. Two missing fields never match. A passing rerun of the task's check
-on the current files is new evidence. Worker reports and ticked boxes are not evidence.
+| Label | Use for | Closes a criterion |
+| --- | --- | --- |
+| `ran:` | A command you ran: directory, command, result, test count | Yes |
+| `seen:` | What you looked at yourself: page, file, screenshot, tool output, and where | Yes |
+| `reported:` | What a worker, a colleague or an older record says, with the name | No |
+| `needs a person:` | A check you cannot do: the exact steps and the expected result | No |
+
+A command that only prints a claim, such as `echo "tests passed"`, is `reported:`.
+
+Reuse of a DONE task's evidence follows [evidence reuse](evidence-reuse.md).
 
 ## Rulings
 
 The accepted spec outranks the plan. A ruling is the smallest change that satisfies the spec,
 recorded in the owning task. It updates every consumer of a changed interface and invalidates
 their evidence. A ruling cannot waive acceptance, security or data correctness, and cannot
-decide a product question the spec leaves open: that is a stop.
+decide a product question the spec leaves open: that is a stop. Nor can it shrink what the user
+approved: another way to the same result is a ruling, a smaller result is a stop. Missing data is
+never replaced by a near match or an invented value.
 
 ## Stops (step 4)
 
-The four stops are an unauthorized action, a security-sensitive action, an open user-owned
-decision and a plan with no grounded route. The stopped action is not done. Its task becomes
-BLOCKED or PARTIAL with the exact remaining action (the command or decision) and who can take
-it; independent tasks continue. Network reading is not publication. A plan step is not
-authority.
+The four stops are an unauthorized action, a security-sensitive action, a decision that belongs to the
+user (one the spec leaves open, or a smaller result than they approved) and a plan with no grounded
+route. The stopped action is not done. Its task becomes BLOCKED or PARTIAL with the exact remaining
+action (the command or decision) and who can take it; independent tasks continue. Network reading is not
+publication. A plan step is not authority.
 
 ## Review package (step 5)
 
 - Identity: BASE plus committed, staged, unstaged and owned untracked bytes: `git diff BASE`
   read in full, plus each new owned file. The plan records the diff command that was read;
   `--stat` is an index, not a review.
-- Requirement table: each spec requirement -> file and symbol -> test, or `NOT_VERIFIED`.
-- Diff hygiene: no unrelated edits, debug output, scratch files or foreign changes.
+- Closing checks: each one from the run card with its labelled result.
+- Requirement table: each spec requirement -> file and symbol -> labelled evidence -> met, not met or
+  `NOT_VERIFIED`. Code that is present but never exercised is `NOT_VERIFIED`.
+- Changed files: each one -> the requirement or ruling that asked for it, else `unrequested`.
+- Diff hygiene: no debug output, scratch files or foreign changes.
 - Reviewer: a fresh reviewer when authorized and available, given the spec, the diff and the
   rulings as facts; otherwise a separate self-review, disclosed as not independent.
-- Verdicts: Spec and Standards kept apart. Findings graded by the effect on a person using the
-  result. Critical and Important fixed, each with a test seen failing first; Minor deferred
-  with a reason. After the fixes the full suite runs once on the final code (or what the project's
-  rule allows) and the requirement table is updated. Loops end on the anti-loop rules; a pass limit
-  never turns an open finding into DONE.
+- Verdicts: Spec and Standards kept apart. Findings graded by the effect on a person using the result.
+  Critical and Important fixed, each with a test seen failing first and its failing line quoted; Minor
+  deferred with a reason. After the fixes the full suite runs once on the final code (or what the
+  project's rule allows) and the requirement table is updated. Loops end on the anti-loop rules; a pass
+  limit never turns an open finding into DONE.
 
 ## Delivery and report (step 6)
 
 Local verification, a pushed branch and an installed copy are separate claims, each checked
 by its own observation (test output, remote ref and CI run, installed bytes compared with the
-reviewed source). The report fields are the Output template in the skill: Result, Tasks,
-Rulings I made, Review, Deferred and noticed, Not done or not verified, Left alone, Next
-action. The lists are exhaustive: every ruling in the plan appears in the report.
+reviewed source). The report fills the Output template in the skill from the requirement table and the
+records. The lists are exhaustive: every ruling, every requirement not met and every
+`needs a person:` line in the plan appears in the report.
