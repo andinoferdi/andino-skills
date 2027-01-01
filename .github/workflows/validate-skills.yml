@@ -10,6 +10,11 @@ on:
     - cron: '17 3 * * *'
 permissions:
   contents: read
+# A newer commit on a pull request stops the run of the older one. Every other
+# event gets its own group, so nothing else is cancelled or queued.
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   changes:
     name: Decide which checks run
@@ -35,7 +40,7 @@ jobs:
           if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             echo installer=true >> "$GITHUB_OUTPUT"; exit 0
           fi
-          if git diff --name-only "$BASE" "$HEAD" | grep -qE '^(src/|tests/installer/|pyproject\.toml|packaging/|scripts/(build_release|smoke_release|ci_checks)\.py|\.github/workflows/)'; then
+          if git diff --name-only "$BASE" "$HEAD" | grep -qE '^(src/|tests/installer/|pyproject\.toml|packaging/|scripts/(build_release|smoke_release|ci_checks|run_test_modules)\.py|\.github/workflows/)'; then
             echo installer=true >> "$GITHUB_OUTPUT"
           else
             echo installer=false >> "$GITHUB_OUTPUT"
@@ -71,8 +76,6 @@ jobs:
             python: '3.11'
           - os: windows-latest
             python: '3.12'
-          - os: macos-latest
-            python: '3.12'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -80,7 +83,38 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
+      - name: Put temporary files on D, the faster disk of Windows runners
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (Test-Path 'D:\') {
+            New-Item -ItemType Directory -Force 'D:\Temp' | Out-Null
+            'TEMP=D:\Temp', 'TMP=D:\Temp' | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          } else {
+            Write-Output 'No D drive on this runner; keeping the default TEMP.'
+          }
       - name: Install AI-RULES package
         run: python -m pip install --editable .
       - name: Test installer regressions
-        run: python -m unittest discover -s tests/installer
+        run: python scripts/ci_checks.py --group installer
+
+  # macOS stays off pull requests and pushes to main: since November 2026 GitHub
+  # often finds no macOS runner and cancels the job after 15 minutes, which turns
+  # a good change red. Nightly runs, manual runs and release tags still test it.
+  # Review in March 2027 (docs/DECISIONS.md).
+  installer-macos:
+    name: Installer (macos-latest, Python 3.12)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install AI-RULES package
+        run: python -m pip install --editable .
+      - name: Test installer regressions
+        run: python scripts/ci_checks.py --group installer

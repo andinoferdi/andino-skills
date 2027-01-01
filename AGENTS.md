@@ -51,9 +51,10 @@ Follow [docs/specs/changing-skills.md](docs/specs/changing-skills.md) in one PR.
 - `python scripts/ci_checks.py --group skills`: skill packages, validators and
   every test in `tests/` (they read real skill content).
 - `python scripts/ci_checks.py --group installer`: `tests/installer/`, the
-  installer with fixture data. CI runs it on Linux, Windows and macOS only when
-  installer files change, plus nightly, on manual dispatch and on release.
-- `python scripts/ci_checks.py` runs both. The full run takes about 13 minutes.
+  installer with fixture data, one process per test module. CI runs it on Linux
+  and Windows when installer files change, and on all three systems nightly, on
+  manual dispatch and on release. macOS is not run on pull requests.
+- `python scripts/ci_checks.py` runs both.
 - To install a pushed branch before it is merged, run setup outside a clone with
   `AI_RULES_SOURCE_BRANCH=<branch>` set; the installer code comes from that branch too.
 - What CI proves and what it cannot: [docs/ci-coverage.md](docs/ci-coverage.md).
