@@ -5,9 +5,8 @@ This maintainer contract is not a runtime skill or router.
 ## Ownership and distribution
 
 `main` owns the skills in `skills/<id>/`, family documentation, validators, tests,
-evals and CI. WebBased holds A. PRIORITAS and the daily chatbot modules. Keep quality
-artifacts and records out of skill packages and out of WebBased. Each runtime has
-README.md, SKILL.md and useful supporting files.
+evals and CI. Keep quality artifacts and records out of skill packages. Each runtime
+has README.md, SKILL.md and useful supporting files.
 
 Multi-package families can share one skill folder using each capability's validated
 `source.subpath`. Each selected subtree must be independently installable with its
@@ -95,13 +94,10 @@ and host controls, retaining stricter research ethics/access gates.
 
 ## Minimum quality and release verification
 
-Focus bundles A. PRIORITAS, which must equal the A block in WebBased's README at
-the pinned commit, and its own Indonesian/English style references, which live
-only in Focus. Main's validator accepts
-`--webbased-ref` to compare A with any WebBased commit and `--skills-dir` to check
-another skills folder; neither is a runtime dependency or an automatic overwrite.
-CI fetches WebBased and checks the pinned commit, so merge a change to A in WebBased
-first and move the pin in the `main` PR that changes Focus. Loading all three
+Focus bundles A. PRIORITAS and its own Indonesian/English style references; all
+three live only in Focus. Main's validator accepts `--skills-dir` to check another
+skills folder; it is neither a runtime dependency nor an automatic overwrite.
+Loading all three
 references is a skill instruction, not an enforced hook; package and installer
 checks cannot establish model compliance. Preserve instruction hierarchy, style-only
 examples, user overrides and the existing Focus/Andino ownership boundary.

@@ -9,13 +9,9 @@ Groups:
   installer  tests/installer: installer code with fixture data (CI runs it on
              three operating systems when installer files change)
   all        both (default)
-
-The WebBased drift check needs the pinned WebBased commit locally:
-`git fetch origin WebBased`.
 """
 
 import argparse
-import json
 import os
 import subprocess
 import sys
@@ -23,18 +19,13 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "src/ai_rules/release/data/release_manifest.json"
-
-
-def webbased_commit(root: Path = ROOT) -> str:
-    return json.loads((root / MANIFEST.relative_to(ROOT)).read_text(encoding="utf-8"))["validation_refs"]["WebBased"]["commit"]
 
 
 def steps(staging: Path, group: str = "all", root: Path = ROOT) -> list[tuple[str, list[str]]]:
     py = sys.executable
     skill_tests = sorted(path.stem for path in (root / "tests").glob("test_*.py"))
     skills = [
-        ("Validate skill packages", [py, "scripts/validate_skills.py", "--webbased-ref", webbased_commit(root)]),
+        ("Validate skill packages", [py, "scripts/validate_skills.py"]),
         ("Validate Three.js inventory and scenario schemas", [py, "scripts/validate_threejs_family.py"]),
         ("Validate capability evaluation schemas", [py, "scripts/validate_andino_capabilities.py"]),
         ("Test skills and validators", [py, "-m", "unittest", *skill_tests]),
@@ -52,14 +43,6 @@ def run(root: Path = ROOT, runner=subprocess.run, group: str = "all") -> tuple[b
     # tests/ on the path lets unittest load the top-level test modules by name.
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(
         filter(None, [str(root / "src"), str(root / "tests"), os.environ.get("PYTHONPATH")])))
-    try:
-        webbased = webbased_commit(root)
-        subprocess.run(["git", "cat-file", "-e", f"{webbased}^{{commit}}"], cwd=root, check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    except (OSError, KeyError, ValueError, subprocess.CalledProcessError):
-        if group != "installer":
-            print("FAIL: the pinned WebBased commit is missing; run git fetch origin WebBased", file=sys.stderr)
-            return False, "Fetch WebBased"
     with tempfile.TemporaryDirectory(prefix="ai-rules-ci-") as temp:
         for name, command in steps(Path(temp) / "frozen-bundles", group, root):
             print(f"==> {name}", flush=True)

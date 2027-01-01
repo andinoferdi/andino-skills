@@ -6,7 +6,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_skills import package_files, eval_cases, focus_reference_drift, directory_files, focus_contract, FOCUS_HEADINGS, FOCUS_MAX_WORDS
+from validate_skills import package_files, eval_cases, directory_files, focus_contract, FOCUS_HEADINGS, FOCUS_MAX_WORDS
 
 
 class FocusContractTest(unittest.TestCase):
@@ -57,51 +57,13 @@ class FocusContractTest(unittest.TestCase):
         self.assertIn("focus: diagnosis wording outside the provenance line", self.errors(skill))
 
 
-class FocusReferenceTest(unittest.TestCase):
+class LocalPackageTest(unittest.TestCase):
     def setUp(self):
-        self.source = {
-            'README.md': '# Template\n\n## A. PRIORITAS\n\n````text\nA. PRIORITAS\n\nComplete rules.\n````\n\n## Modul\nOther rules.\n',
-        }
         self.files = {
             'references/priority-a.md': 'A. PRIORITAS\n\nComplete rules.\n',
             'references/human-language-indonesia.md': '# Indonesia\nAll examples.\n',
             'references/human-language-english.md': '# English\nAll examples.\n',
         }
-
-    DRIFT = ['focus: missing or drifted bundled reference: references/priority-a.md']
-
-    def test_matching_a_passes_with_readme_as_only_source(self):
-        self.assertEqual([], focus_reference_drift(self.files, self.source))
-
-    def test_language_references_are_not_compared_with_webbased(self):
-        self.files['references/human-language-indonesia.md'] += 'Contoh baru.\n'
-        self.assertEqual([], focus_reference_drift(self.files, self.source))
-
-    def test_changed_a_is_rejected(self):
-        self.files['references/priority-a.md'] = 'A. PRIORITAS\n\nPartial rules.\n'
-        self.assertEqual(self.DRIFT, focus_reference_drift(self.files, self.source))
-
-    def test_missing_a_copy_is_rejected(self):
-        del self.files['references/priority-a.md']
-        self.assertEqual(self.DRIFT, focus_reference_drift(self.files, self.source))
-
-    def test_truncated_priority_is_rejected(self):
-        self.files['references/priority-a.md'] = 'A. PRIORITAS\n'
-        self.assertTrue(focus_reference_drift(self.files, self.source))
-
-    def test_missing_source_section_is_rejected(self):
-        self.source['README.md'] = '# No A section\n'
-        self.assertTrue(focus_reference_drift(self.files, self.source))
-
-    def test_unterminated_source_fence_is_rejected(self):
-        self.source['README.md'] = '## A. PRIORITAS\n\n````text\nA. PRIORITAS\n\nComplete rules.\n'
-        self.assertTrue(focus_reference_drift(self.files, self.source))
-
-    def test_line_endings_are_portable_but_wording_is_not_normalized(self):
-        self.files = {name: body.replace('\n', '\r\n') for name, body in self.files.items()}
-        self.assertEqual([], focus_reference_drift(self.files, self.source))
-        self.files['references/priority-a.md'] = self.files['references/priority-a.md'].replace('Complete', 'Partial')
-        self.assertTrue(focus_reference_drift(self.files, self.source))
 
     def test_local_package_includes_untracked_references(self):
         with tempfile.TemporaryDirectory() as temporary:

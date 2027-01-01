@@ -1,11 +1,4 @@
 {
   "schema_version": 2,
-  "channel": "stable",
-  "validation_refs": {
-    "WebBased": {
-      "branch": "WebBased",
-      "commit": "84406ba0d96ef1ea45dfd0e81888ab3a395f7d8f",
-      "purpose": "Focus communication reference drift check"
-    }
-  }
+  "channel": "stable"
 }

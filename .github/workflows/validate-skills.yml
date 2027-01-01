@@ -52,8 +52,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Fetch the WebBased commit used by the Focus reference check
-        run: git fetch --no-tags origin WebBased
       - name: Install AI-RULES package
         run: python3 -m pip install --editable .
       - name: Run skill checks against skills/
