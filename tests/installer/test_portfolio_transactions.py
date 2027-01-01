@@ -30,6 +30,14 @@ def bundle(root, members, retired=(), protocol=1):
 
 
 class PortfolioTransactionTests(unittest.TestCase):
+    def test_native_name_limit_counts_the_workflow_prefix_before_installing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = bundle(root / 'source', ['x' * 58])
+            with self.assertRaisesRegex(ValueError, 'Invalid portfolio members'):
+                install_first_party_bundle(source, root / 'skills', 'andino-workflow', root / 'state')
+            self.assertFalse((root / 'skills/andino-workflow').exists())
+
     def test_upgrade_retires_only_owned_explicit_member(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

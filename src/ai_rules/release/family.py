@@ -15,6 +15,7 @@ import re
 import shutil
 import uuid
 
+from ai_rules.domain.skill_metadata import valid_skill_name
 from ai_rules.hosts.invocation import invocation_paths, invocation_body
 
 FAMILY = 'andino-workflow'
@@ -114,7 +115,7 @@ def manifest(bundle):
         raise ValueError('Unsupported portfolio schema or installer protocol (supported: 1)')
     for field in ('members', 'retired'):
         names = value.get(field)
-        if (not isinstance(names, list) or any(not isinstance(n, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', n)
+        if (not isinstance(names, list) or any(not isinstance(n, str) or not valid_skill_name('andino-' + n)
                                               or n.startswith('andino-') for n in names)
                 or len(set(names)) != len(names)):
             raise ValueError(f'Invalid portfolio {field}: expected unique unprefixed slugs')

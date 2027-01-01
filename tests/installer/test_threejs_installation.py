@@ -11,6 +11,26 @@ from ai_rules import cli
 from ai_rules.catalog import load_catalog
 from ai_rules.execution import copy_tree_atomic
 from ai_rules.release.latest import contents
+from ai_rules.release.threejs import entrypoint
+
+
+class GuideMetadataTests(unittest.TestCase):
+    def test_setup_accepts_either_field_order_and_rejects_invalid_descriptions(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / 'threejs-shaders'
+            folder.mkdir()
+            guide = folder / 'GUIDE.md'
+            for description in ('Write a shader', ' ', 'x' * 1025):
+                with self.subTest(length=len(description)):
+                    guide.write_text(f'---\ndescription: {description}\nname: threejs-shaders\n---\n# Shaders\n',
+                                     encoding='utf-8')
+                    if description == 'Write a shader':
+                        body, summary = entrypoint(guide)
+                        self.assertEqual(description, summary)
+                        self.assertIn(b'name: threejs-shaders\n', body)
+                    else:
+                        with self.assertRaises(ValueError):
+                            entrypoint(guide)
 
 
 class ThreejsInstallerTests(unittest.TestCase):
