@@ -1,5 +1,19 @@
 # Decisions
 
+- 2027-01-01: `andino-plan-execution` is shortened from 25,633 to under 20,000 characters ("Rewrite
+  and trial"), because Claude Code may keep only the start of a skill after a compaction. Executor
+  details and the evidence-reuse example move to `resources/`. New rules: a branch before the first
+  edit on the default branch, a run card read again at every task, a stop (not a ruling) for a smaller
+  result than approved, the plan's closing checks, a label saying who saw each piece of evidence, a
+  run of each new command on a copy of the data, checkboxes ticked only for what happened, the failing
+  line quoted for each review fix, and a review table in both directions. In a blind trial on one
+  small project (Sonnet, two runs each, out of 72) the new text scored 69, the old 67, obra's
+  `executing-plans` 65 and Addy's `incremental-implementation` 59; all eight runs passed the same 15
+  hidden checks. The lead over the old text is within noise, and long runs with a real compaction were
+  not tried. Changes made after the trial are untested in a run: a result is written only after it is
+  read, a missing function is not a red test, and the fixes from the review of this change (copy of
+  the data, run card on resume, consumers of a changed producer, work without a spec).
+
 - 2026-12-30: Layer 1 is rewritten around three task sizes ("Perbaiki, uji, terapkan"). Small work is
   done directly, normal work states its plan in a few lines and carries on, and only a large task
   (several possible results, a new feature, page, dependency, public interface or data change, or

@@ -13,6 +13,7 @@ from ai_rules import cli
 ROOT = Path(__file__).resolve().parents[1]
 PLAN_EXECUTION_PATHS = (
     'SKILL.md', 'GUIDE.md', 'resources/contract.md', 'resources/worked-example.md',
+    'resources/evidence-reuse.md', 'resources/executor.md',
 )
 
 

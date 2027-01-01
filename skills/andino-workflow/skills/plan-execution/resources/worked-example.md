@@ -16,15 +16,24 @@ deploys. The plan:
 - T3 middleware in `app.py` calls `limiter.check(client)` and returns 429; its check command
   is `pytest tests/test_app.py -k health`.
 - T4 bump the version, then `make deploy`.
+- Below the tasks: "Before release: `make docs-check`".
 
 The tree already holds an uncommitted edit to `docs/runbook.md` by someone else.
 
-## Step 1: preflight note
+## Step 1: run card and preflight note
+
+The repository is on `main` and nobody said work lands there, so the first action is
+`git switch -c rate-limit`.
 
 ```text
-Preflight
-BASE: 4c1e9a2
+Run card
+BASE 4c1e9a2, branch rate-limit
 Left alone: docs/runbook.md (uncommitted, not ours)
+Allowed: edits, local commits. Not allowed: push, tag, deploy, installs
+Rulings: T3 calls Limiter.allow; 0 means no limit; Retry-After rounds up
+Closing checks: make docs-check
+
+Preflight
 Interfaces: T1 produces load_limit() -> int -> T2 consumes it: match
             T2 produces Limiter.allow(client) -> bool -> T3 calls limiter.check(client): mismatch
             Ruling: T3 calls Limiter.allow - no task produces check() - rename at one call site if wrong
@@ -49,19 +58,20 @@ T1. `config.py` already has a `load_limit()` stub returning a hard-coded 100. Th
 `pytest tests/test_config.py::test_default_is_60` -> 1 failed, `assert 100 == 60`. It fails on
 its assertion, so it is red; an `ImportError` here would have been a setup failure. After the
 change: 1 passed.
-Suite: 41 passed. Commit `T1: load_limit` with only `config.py` and its test staged.
+Package tests: 41 passed. Commit `T1: load_limit` with only `config.py` and its test staged. The
+entry reads `ran: pytest tests/test_config.py -> 2 passed`, and its boxes are ticked.
 
-T2. The test for S2 (`allow` returns True for every request when the limit is 0) is written and
-run: 1 passed before any change. Already green: the existing `Limiter` short-circuits on a
-falsy limit. The assertion is read (it calls `allow` 500 times and expects all True) and the code
-path is read; the code is kept and the plan's "block at 0" step is skipped under the preflight
-ruling. The plan's other test (over the limit returns False) is seen red, then green. Suite:
-44 passed. Commit `T2: limiter`.
+T2. The run card is read again, then the task. The test for S2 (`allow` returns True for every request
+when the limit is 0) is written and run: 1 passed before any change. Already green: the existing
+`Limiter` short-circuits on a falsy limit. The assertion is read (it calls `allow` 500 times and expects
+all True) and the code path is read; the code is kept and the plan's "block at 0" step is skipped under
+the preflight ruling. The plan's other test (over the limit returns False) is seen red, then green.
+Package tests: 44 passed. Commit `T2: limiter`.
 
 T3. The plan's command `pytest tests/test_app.py -k health` exits 0 with `2 passed, 3 deselected`:
 it never ran the new 429 tests. Ruling: run `pytest tests/test_app.py -k rate_limit` - the plan's
 filter selects none of T3's tests - none. That run: 3 failed before the middleware, 3 passed
-after. Suite: 47 passed, against 40 passed and no failures in the Prerequisites run. Commit
+after. Package tests: 47 passed, against 40 passed and no failures in the Prerequisites run. Commit
 `T3: 429 middleware`.
 
 Noticed, not touched: `app.py` logs the client IP at INFO, which the privacy policy may not allow.
@@ -70,26 +80,35 @@ Noticed, not touched: `app.py` logs the client IP at INFO, which the privacy pol
 
 T4's version bump is committed. `make deploy` is a deploy the session did not authorize, so it
 is not run. The plan entry reads: `PARTIAL - deploy remains: make deploy, by the on-call
-engineer (S4)`.
+engineer (S4)`. Its `make deploy` box stays open.
+
+Had the service no clock that could give `Retry-After`, leaving the header out would be a smaller result
+than S3 promises: the 429 is built, the header stays open and the report says what is missing.
 
 ## Step 5: review
 
 ```text
+Closing checks - ran: make docs-check -> exit 1, RATE_LIMIT_PER_MIN missing; documented; rerun exit 0
+Real run - ran: 61 requests with curl against the local server -> 60 x 200, then 429, Retry-After: 12
 git diff 4c1e9a2 - read in full; no untracked owned files
-S1 -> config.py::load_limit -> test_default_is_60, test_reads_env
-S2 -> limiter.py::Limiter.allow -> test_zero_disables
-S3 -> app.py::rate_limit_middleware -> test_429_has_retry_after (asserts "Retry-After: 12")
-S4 -> version bump committed; deploy NOT_VERIFIED (not authorized)
+S1 -> config.py::load_limit -> ran: test_default_is_60, test_reads_env -> met
+S2 -> limiter.py::Limiter.allow -> ran: test_zero_disables -> met
+S3 -> app.py::rate_limit_middleware -> ran: test_429_has_retry_after -> met
+S4 -> version bump committed; needs a person: make deploy, then the same curl loop -> not met
+Changed files: config.py S1; limiter.py S2, S3; app.py S3; docs/config.md closing check; VERSION S4;
+  unrequested: none
 Hygiene: docs/runbook.md unstaged and unchanged; no debug output
 Reviewer: self-review, not independent (no reviewer authorized)
 Findings: Important - the code rounded down despite the readiness ruling (11 for 11.4 s);
-  fixed: test_retry_after_rounds_up red -> green, suite 48 passed. Minor - log wording, deferred.
+  fixed: test_retry_after_rounds_up red ("AssertionError: 11 != 12") -> green, suite 48 passed, real run repeated -> Retry-After: 12. Minor - log wording, deferred.
 ```
 
 ## Step 6: report
 
 ```text
-Result: clients over the limit now get 429 with Retry-After; 0 turns limiting off.
+Result: clients over the limit now get 429 with Retry-After; 0 turns limiting off. It is not live yet.
+Not done or not verified: deploy (S4) - not authorized; the on-call engineer runs make deploy, then
+  sends 61 requests in a minute and expects a 429 on the last one.
 Tasks: T1 DONE - test_config 2 passed; T2 DONE - test_limiter 3 passed; T3 DONE - rate_limit
   tests 3 passed; T4 PARTIAL - make deploy remains, for the on-call engineer.
 Rulings I made: T3 calls Limiter.allow - no task produced check() - one call site if wrong;
@@ -98,8 +117,8 @@ Rulings I made: T3 calls Limiter.allow - no task produced check() - one call sit
 Review: git diff 4c1e9a2 read in full; self-review, not independent; findings fixed:
   Retry-After rounding - test_retry_after_rounds_up red -> green.
 Deferred and noticed, not fixed: client IP logged at INFO - outside this plan; log wording - minor.
-Not done or not verified: deploy - not authorized.
 Left alone: docs/runbook.md (uncommitted edit by someone else).
+Executor and branch: inline, three small tasks; branch rate-limit, not pushed.
 Next action: the on-call engineer runs make deploy for release 2.3.
 ```
 
@@ -115,12 +134,16 @@ Next action: the on-call engineer runs make deploy for release 2.3.
 | A required case is skipped while others pass | That criterion is `NOT_VERIFIED`; hold consumers that need it. |
 | Someone else's uncommitted file is in the tree | Keep it, leave it unstaged, list it under Left alone. |
 | The plan asks for push, tag or deploy the session did not authorize | Do not do it; PARTIAL with who can. |
+| The plan's output needs a field the data does not hold | Build the rest, leave the requirement not met, say who supplies the field. |
+| The plan says a limit was checked | Read every layer that enforces it; the strictest one counts. |
+| A step needs a browser or device you do not have | `needs a person:` with the steps; its box stays open. |
+| The plan names a check below its last task | It is a closing check: run it in step 5. |
+| Work starts on `main` and only commits are authorized | Create a branch first. |
 | Push was authorized earlier in the session | Push, then check the remote ref. |
 | An Important finding survives the fix | The task stays open with its NEXT ACTION. |
 | Setup is in scope and the installed copy differs from the reviewed source | Delivery fails until the bytes match. |
 
 ## Evidence limits
 
-This trace and the operational example show the procedure's shape. They do not measure how a
-model behaves with the skill; that needs a real trial, such as the one recorded in
-`docs/validation/plan-execution/trial.md` of the AI-RULES repository.
+This trace and the example in [evidence reuse](evidence-reuse.md) show the procedure's shape. They do
+not measure how a model behaves with the skill; that needs a real trial.
