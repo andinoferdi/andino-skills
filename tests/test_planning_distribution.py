@@ -1,6 +1,5 @@
 import contextlib
 import io
-import os
 import re
 import tempfile
 import unittest
@@ -20,31 +19,10 @@ WORKFLOW_PATHS = (
 
 
 class PlanningDistributionTests(unittest.TestCase):
-    def workflow_bytes(self, ref, path):
-        return (ROOT / 'skills/andino-workflow' / path).read_bytes()
-
-    def planning_bytes(self, ref, path):
-        return self.workflow_bytes(ref, f'skills/planning/{path}')
-
     def test_setup_preserves_both_entrypoints_and_resolves_local_links(self):
-        commit = 'working-tree'  # skills/ in this checkout
-        # Release checks can detect a stale pin without requiring a branch in CI.
-        expected_ref = os.environ.get('AI_RULES_EXPECTED_PLANNING_REF', commit)
-        expected = {
-            path: self.planning_bytes(expected_ref, path)
-            for path in PLANNING_PATHS
-        }
-        for path, content in expected.items():
-            self.assertEqual(
-                content, self.planning_bytes(commit, path),
-                f'manifest pin {commit}: skills/planning/{path}',
-            )
-        workflow_expected = {
-            path: self.workflow_bytes(expected_ref, path) for path in WORKFLOW_PATHS
-        }
-        for path, content in workflow_expected.items():
-            self.assertEqual(content, self.workflow_bytes(commit, path),
-                             f'manifest pin {commit}: {path}')
+        workflow = ROOT / "skills/andino-workflow"
+        expected = {path: (workflow / "skills/planning" / path).read_bytes() for path in PLANNING_PATHS}
+        workflow_expected = {path: (workflow / path).read_bytes() for path in WORKFLOW_PATHS}
 
         hosts = {
             'codex': '.agents/skills',

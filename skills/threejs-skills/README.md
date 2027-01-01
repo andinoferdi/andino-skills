@@ -101,6 +101,7 @@ example files sit deep inside this folder.
 
 </details>
 
-MIT, see [`references/legal/license.md`](references/legal/license.md). Third-party material keeps its
-own license (MIT, CC0 or GPL) in a notice beside each bundled resource. The [MengTo collection](https://github.com/MengTo/Skills/tree/0d4beb614874d973328f16e54c0aab50e0e8f55b/agent-skills)
-contributes to 113 guides, each with its own MIT notice.
+MIT, see [`references/license.md`](references/license.md). That file also holds every
+third-party notice (MIT, CC0 and GPL) with the files each one covers; copy the matching section
+along with any asset you copy. The [MengTo collection](https://github.com/MengTo/Skills/tree/0d4beb614874d973328f16e54c0aab50e0e8f55b/agent-skills)
+contributes to 113 guides under MIT.

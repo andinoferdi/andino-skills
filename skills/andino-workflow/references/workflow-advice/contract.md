@@ -125,5 +125,5 @@ The example demonstrates advice only; it does not establish Council's host avail
 
 Adapted in original wording from the audited local snapshot path
 `mattpocock/skills:skills/engineering/ask-matt/SKILL.md`. The snapshot identity
-and license are recorded in [the package provenance record](../../references/legal/provenance.md);
+and license are recorded in [the package provenance record](../license.md);
 Andino routing and lifecycle ownership remain authoritative.

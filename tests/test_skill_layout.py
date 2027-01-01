@@ -1,8 +1,7 @@
 """Every first-party skill uses the same shell, described in docs/specs/changing-skills.md.
 
 The test reads the real skills/ folder: the top-level entries, where license and
-provenance files live, and the README heading order. Method content inside
-SKILL.md and the internal skills/<method>/ folders is out of scope here.
+provenance files live, README headings and the two families' entry points.
 """
 
 import re
@@ -15,7 +14,7 @@ SKILLS = ROOT / "skills"
 ALLOWED_TOP_LEVEL = {"SKILL.md", "README.md", "references", "scripts", "assets", "skills"}
 README_SECTIONS = ["Try it", "What's inside", "When to use it", "Install",
                    "Works with", "Files and license"]
-LEGAL_NAME = re.compile(r"(license|provenance)", re.I)
+LEGAL_NAME = re.compile(r"(licen[sc]e|provenance|third.party|^gpl)", re.I)
 
 
 def skill_dirs():
@@ -39,6 +38,36 @@ def section(text, name, keep_code=False):
 
 
 class SkillLayoutTests(unittest.TestCase):
+    def test_workflow_guides_match_the_native_instructions(self):
+        members = SKILLS / "andino-workflow/skills"
+        for member in sorted(members.iterdir()):
+            with self.subTest(member=member.name):
+                native = (member / "SKILL.md").read_text(encoding="utf-8")
+                guide = (member / "GUIDE.md").read_text(encoding="utf-8")
+                body = native.split("\n---\n", 1)[1].lstrip("\n")
+                self.assertTrue(guide.lstrip("\n") == body,
+                                f"Sync {member.name}/GUIDE.md with the body of SKILL.md")
+                self.assertTrue((member / "references/license.md").is_file())
+                sections = headings(body, 2)
+                for section_name in ("Purpose", "Trigger and non-trigger", "Output", "Verification"):
+                    self.assertIn(section_name, sections)
+
+    def test_threejs_guides_and_readmes_are_usable_from_a_clone(self):
+        members = SKILLS / "threejs-skills/skills"
+        for member in sorted(members.iterdir()):
+            with self.subTest(member=member.name):
+                guide = (member / "GUIDE.md").read_text(encoding="utf-8")
+                readme = (member / "README.md").read_text(encoding="utf-8")
+                self.assertEqual([member.name], headings(readme, 1))
+                self.assertTrue(headings(guide, 2), "Add a level-2 section to the guide")
+                self.assertIn(f"${member.name}", readme)
+                self.assertIn(f"/{member.name}", readme)
+                self.assertIn("](GUIDE.md)", readme)
+                self.assertIn("threejs-skills/references/license.md", readme)
+                install = next(line for line in readme.splitlines() if line.startswith("ai-rules setup "))
+                self.assertIn("--capability threejs-skills", install)
+                self.assertNotIn("--source latest", install, "Let setup read local edits in a clone")
+
     def test_every_skill_found(self):
         self.assertGreaterEqual(len(skill_dirs()), 1)
 
@@ -52,14 +81,14 @@ class SkillLayoutTests(unittest.TestCase):
                     if path.exists():
                         self.assertTrue(any(path.iterdir()), f"empty {folder}/")
 
-    def test_legal_files_live_in_references_legal(self):
+    def test_notices_live_in_references_license(self):
         for skill in skill_dirs():
             with self.subTest(skill=skill.name):
-                self.assertTrue((skill / "references/legal/license.md").is_file())
+                self.assertTrue((skill / "references/license.md").is_file())
+                # Family members may keep their own references/license.md; nothing else.
                 stray = [str(path.relative_to(skill)) for path in skill.rglob("*")
                          if path.is_file() and LEGAL_NAME.search(path.name)
-                         and path.relative_to(skill).parts[0] != "skills"
-                         and path.parent != skill / "references/legal"]
+                         and (path.name, path.parent.name) != ("license.md", "references")]
                 self.assertEqual([], stray)
 
     def test_readme_sections_follow_the_template(self):
@@ -74,7 +103,7 @@ class SkillLayoutTests(unittest.TestCase):
                 self.assertIn(f"/{skill.name}", try_it, "Claude Code invocation")
                 self.assertIn(f"${skill.name}", try_it, "Codex invocation")
                 self.assertIn("| Use it for | Skip it for |", section(text, "When to use it"))
-                self.assertIn("references/legal/license.md", section(text, "Files and license"))
+                self.assertIn("references/license.md", section(text, "Files and license"))
                 self.assertNotRegex(without_code(text), r"(?m)^---\s*$")
 
     def test_readme_install_commands_use_main(self):

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from natural_writing_checker import checker_path, load_checker  # noqa: E402
 
-# The checker ships in the natural-writing skill (scripts/check.py); main tests the pinned copy.
+# The checker ships in the natural-writing skill (scripts/check.py); the tests read it from this checkout.
 _checker = load_checker()
 check, FAIL, NEEDS_REVIEW, PASS, WARNING = (_checker.check, _checker.FAIL, _checker.NEEDS_REVIEW,
                                             _checker.PASS, _checker.WARNING)

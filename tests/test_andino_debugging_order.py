@@ -1,14 +1,13 @@
-"""Debugging-guide load order of the andino-workflow runtime branch.
+"""Debugging-guide load order of the andino-workflow checkout.
 
 A host may read the runtime and the task files in one parallel batch, before any
 SKILL.md body text is in context. Only the frontmatter description is visible at
 that point, so it carries the ordering; the Claude safe-mode harness must show it
-the way native skill discovery would. ANDINO_RUNTIME_REF picks the ref.
+the way native skill discovery would. ANDINO_RUNTIME_DIR can select a candidate folder.
 """
 
 import os
 import re
-import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -17,17 +16,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from run_andino_capability_eval import entry_metadata, skill_metadata
 
-REF = os.environ.get('ANDINO_RUNTIME_REF', 'andino-workflow')
+WORKFLOW = Path(os.environ.get("ANDINO_RUNTIME_DIR") or ROOT / "skills/andino-workflow")
 
 
-def show(ref, path):
-    directory = os.environ.get('ANDINO_RUNTIME_DIR') or str(ROOT / 'skills/andino-workflow')
-    if directory and ref == REF:
-        return (Path(directory) / path).read_text(encoding='utf-8')
-    result = subprocess.run(['git', 'show', f'{ref}:{path}'], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
-    if result.returncode:
-        raise unittest.SkipTest(f'{ref}:{path} unavailable')
-    return result.stdout.replace('\r\n', '\n')
+def show(path):
+    return (WORKFLOW / path).read_text(encoding="utf-8")
 
 
 def flat(text):
@@ -41,8 +34,8 @@ def description(skill):
 class DebuggingOrderContractTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.skill = show(REF, 'SKILL.md')
-        cls.routing = show(REF, 'references/routing.md')
+        cls.skill = show('SKILL.md')
+        cls.routing = show('references/routing.md')
 
     def test_description_orders_runtime_and_guide_before_task_files(self):
         text = description(self.skill)
@@ -66,7 +59,7 @@ class DebuggingOrderContractTest(unittest.TestCase):
 class HarnessEntryMetadataTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.files = {'SKILL.md': show(REF, 'SKILL.md')}
+        cls.files = {'SKILL.md': show('SKILL.md')}
 
     def test_claude_safe_mode_shows_the_entry_description(self):
         metadata = entry_metadata('claude-code', 'isolated', self.files, {})

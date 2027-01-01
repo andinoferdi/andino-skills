@@ -114,7 +114,7 @@ Full pipeline, one frame plus a 1 px readback: 7.4-7.9 ms at 1440x900 x1, 16.5 m
 ## Recipes adapted from MengTo/Skills
 
 Read the one reference for the need in view; each keeps its source's rules, checks
-and runnable example. Notices: `references/legal/mengto-skills-license.md`.
+and runnable example. Notices: `references/license.md` in the threejs-skills family folder.
 
 | Need | Reference | Runnable example |
 | --- | --- | --- |

@@ -1,8 +1,3 @@
----
-name: andino-planning
-description: Use when accepted requirements, an approved design or a spec need an implementation plan, a task breakdown or a writing-plans step before code is written, so that another developer can build the work without the conversation. Operates under Andino Workflow governance.
----
-
 # Write a plan another developer can build from without asking
 
 Internal method ID: `andino-planning` (alias: `planning`).

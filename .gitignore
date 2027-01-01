@@ -1,44 +1,39 @@
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
+.venv/
+venv/
+
+# Build and release output
 build/
 dist/
 /release/
 /src/ai_rules/release/data/bundles/
-.venv/
-venv/
+
+# Secrets
 .env
 .env.*
 !.env.example
-.ai-rules/
-/kirim gpt/
+
+# Editors and operating system
 .vscode/
 .idea/
-Braintorming Dengan Gpt.txt
-Prompt.txt
-GRAND-PLAN.md
-.playwright-mcp/
-ULTIMATE-PROMPT.md
+.DS_Store
+Thumbs.db
 
-# Skill branch worktrees (see AGENTS.md)
+# Agent and tool files on your own machine
+.claude/
+/.agents/
+.ai-rules/
+.impeccable/
+.playwright-mcp/
+graphify-out/
 .worktrees/
 
 # Notes, plans and records stay out (AGENTS.md, "What goes in the repository").
-# Files already tracked here stay tracked: changing-skills.md and data the checks read.
+# A data file the checks read is added with `git add -f`.
+/docs/exec-plans/
 /docs/specs/*
 !/docs/specs/changing-skills.md
 /docs/validation/
-
-# Removed as unused; keep them from coming back
-/docs/threejs/
-/evals/threejs-routing-fixtures.json
-/evals/threejs-single-family-fixtures.json
-/scripts/build_skripsi_traceability.py
-/scripts/capture_andino_preflight.py
-/scripts/check_andino_superpowers_methods.py
-/scripts/grade_andino_behavior.py
-/scripts/integrate_andino_methods.py
-/scripts/prepare_andino_behavior.py
-/scripts/prepare_threejs_family.py
-/docs/exec-plans/
-/docs/prompt-examples.md

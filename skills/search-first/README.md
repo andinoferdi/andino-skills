@@ -91,17 +91,14 @@ instructions, and the agent never installs a search provider just to make resear
 - [`references/report-contract.md`](references/report-contract.md): the Quick and Full report shapes.
 - [`references/online-research.md`](references/online-research.md): query and source rules for online work.
 - [`references/sourced-answer/guide.md`](references/sourced-answer/guide.md) and [`references/version-contract/guide.md`](references/version-contract/guide.md): resources for sourced answers and version-sensitive changes.
-- [`references/legal/provenance.json`](references/legal/provenance.json): source identities and the absorption map.
+- [`references/license.md`](references/license.md): source identities and the absorption map.
 
 </details>
 
-MIT, see [`references/legal/license.md`](references/legal/license.md). Adapted from
+MIT, see [`references/license.md`](references/license.md). Adapted from
 [ECC Search First](https://github.com/affaan-m/ECC/blob/main/.kiro/skills/search-first/SKILL.md) by
-Affaan Mustafa ([notice](references/legal/ecc-license.md)), with stop rules and the report shape from
-[shimo4228/search-first](https://github.com/shimo4228/search-first)
-([notice](references/legal/shimo-license.md)), source tiers from
-[robertnowell/deep-research](https://github.com/robertnowell/deep-research)
-([notice](references/legal/robertnowell-license.md)) and the fact-versus-inference split from
-[ericgandrade/claude-superskills](https://github.com/ericgandrade/claude-superskills)
-([notice](references/legal/ericgandrade-license.md)). Absorbed Matt Pocock and Addy Osmani material
-keeps its notices ([Matt](references/legal/matt-license.md), [Addy](references/legal/addy-license.md)).
+Affaan Mustafa, with stop rules and the report shape from
+[shimo4228/search-first](https://github.com/shimo4228/search-first), source tiers from
+[robertnowell/deep-research](https://github.com/robertnowell/deep-research) and the fact-versus-inference split from
+[ericgandrade/claude-superskills](https://github.com/ericgandrade/claude-superskills). Absorbed Matt Pocock and Addy Osmani material
+keeps its notices. All notices are in that license file.

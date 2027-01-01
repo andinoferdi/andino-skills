@@ -309,13 +309,13 @@ or cross-host success.
 
 Adapted by AI-RULES from Affaan Mustafa's
 [ECC Search First](https://github.com/affaan-m/ECC/blob/main/.kiro/skills/search-first/SKILL.md)
-([MIT](references/legal/ecc-license.md)). The question-type stop rules, step 0,
+([MIT, every notice](references/license.md)). The question-type stop rules, step 0,
 Adopt default with stop conditions, report shape and skip line are adapted from
 [shimo4228/search-first](https://github.com/shimo4228/search-first)
-([MIT](references/legal/shimo-license.md)). Source tiers, red flags and confidence
+(MIT). Source tiers, red flags and confidence
 labels are adapted from [robertnowell/deep-research](https://github.com/robertnowell/deep-research)
-([MIT](references/legal/robertnowell-license.md)). The evidence-ledger distinction
+(MIT). The evidence-ledger distinction
 between sourced facts and inference draws on
 [ericgandrade/claude-superskills](https://github.com/ericgandrade/claude-superskills)
-([MIT](references/legal/ericgandrade-license.md)). AI-RULES content is released
-under the [MIT license](references/legal/license.md).
+(MIT). AI-RULES content is released
+under the MIT license.

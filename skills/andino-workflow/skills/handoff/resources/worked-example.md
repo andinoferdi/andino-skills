@@ -21,9 +21,7 @@ was not given, so the handoff says so.
 ## Run the example
 
 The block uses only Python's standard library and writes inside the current working
-directory. Read it, then run it in a fresh, disposable directory. The repository's
-`scripts/check_andino_matt_methods.py --runtime-root <package>` runs this exact block in a
-temporary directory and checks its results independently.
+directory. Read it, then run it in a fresh, disposable directory.
 
 ```python
 from pathlib import Path

@@ -49,7 +49,7 @@ Lead with the root cause or the measured bottleneck. Then files changed, baselin
 ## Recipes adapted from MengTo/Skills
 
 Read the one reference for the need in view; each keeps its source's rules, checks
-and runnable example. Notices: `references/legal/mengto-skills-license.md`.
+and runnable example. Notices: `references/license.md` in the threejs-skills family folder.
 
 | Need | Reference | Runnable example |
 | --- | --- | --- |

@@ -89,7 +89,7 @@ cp -r andino-src/skills/council "<skills-dir>/council"
 
 </details>
 
-MIT, see [`references/legal/license.md`](references/legal/license.md). Inspired by
+MIT, see [`references/license.md`](references/license.md). Inspired by
 [Ole Lehmann's LLM Council](https://github.com/aiwithremy/claude-skills-llm-council) and
 [Andrej Karpathy's llm-council](https://github.com/karpathy/llm-council); no text or code from them
 is included.

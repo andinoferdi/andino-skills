@@ -137,7 +137,7 @@ class IssueTriagePreservationTests(unittest.TestCase):
 
     def test_worked_example_keeps_one_python_block(self):
         blocks = re.findall(r"```python\n(.*?)\n```", read("resources/worked-example.md"), re.S)
-        self.assertEqual(1, len(blocks), "check_andino_matt_methods.py needs exactly one block")
+        self.assertEqual(1, len(blocks), "the worked example keeps exactly one python block")
 
     def test_operational_example_runs(self):
         match = re.search(r"^```python andino-operational-example\n(.*?)^```", read("SKILL.md"),

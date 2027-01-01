@@ -1,6 +1,5 @@
 import contextlib
 import io
-import os
 import re
 import tempfile
 import unittest
@@ -19,22 +18,9 @@ CODE_SIMPLIFICATION_PATHS = (
 
 
 class CodeSimplificationDistributionTests(unittest.TestCase):
-    def code_simplification_bytes(self, ref, path):
-        # ref is kept for the optional comparison env var; content comes from skills/.
-        return (ROOT / 'skills/andino-workflow' / 'skills/code-simplification' / path).read_bytes()
-
     def test_setup_preserves_both_entrypoints_and_resolves_local_links(self):
-        commit = 'working-tree'  # skills/ in this checkout
-        expected_ref = os.environ.get('AI_RULES_EXPECTED_CODE_SIMPLIFICATION_REF', commit)
-        expected = {
-            path: self.code_simplification_bytes(expected_ref, path)
-            for path in CODE_SIMPLIFICATION_PATHS
-        }
-        for path, content in expected.items():
-            self.assertEqual(
-                content, self.code_simplification_bytes(commit, path),
-                f'manifest pin {commit}: skills/code-simplification/{path}',
-            )
+        source = ROOT / 'skills/andino-workflow/skills/code-simplification'
+        expected = {path: (source / path).read_bytes() for path in CODE_SIMPLIFICATION_PATHS}
 
         hosts = {
             'codex': '.agents/skills',

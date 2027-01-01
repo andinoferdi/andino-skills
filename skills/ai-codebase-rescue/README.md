@@ -83,9 +83,9 @@ cp -r andino-src/skills/ai-codebase-rescue "<skills-dir>/ai-codebase-rescue"
 - [`references/safety-net-techniques.md`](references/safety-net-techniques.md): characterization tests, known-bug pins, seams.
 - [`references/refactoring-moves.md`](references/refactoring-moves.md): step discipline and named moves.
 - [`references/rescue-report.md`](references/rescue-report.md) and [`references/worked-example.md`](references/worked-example.md): the report and one complete run.
-- [`references/legal/provenance.md`](references/legal/provenance.md): adapted sources and their notices.
+- [`references/license.md`](references/license.md): every license and the adapted sources.
 
 </details>
 
-MIT, see [`references/legal/license.md`](references/legal/license.md). Material adapted from Rune and
-Wondel.ai is used under their MIT licenses; see [provenance](references/legal/provenance.md).
+MIT, see [`references/license.md`](references/license.md). Material adapted from Rune and
+Wondel.ai is used under their MIT licenses, kept in the same file.

@@ -1,6 +1,11 @@
 # Prepare steps only a person can do
 
-Internal method ID: `human-procedure`. Stable technique adapted to Andino ownership.
+Internal method ID: `andino-human-procedure` (alias: `human-procedure`).
+
+> **Andino Workflow Member Skill**
+> Operates under Andino Workflow: proportional investigation, evidence-based
+> decisions, one durable checkpoint and clean handoff. Do not invoke the workflow
+> recursively. Loading this resource changes neither tools nor permissions.
 
 ## Purpose
 

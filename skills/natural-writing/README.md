@@ -90,5 +90,5 @@ cp -r andino-src/skills/natural-writing "<skills-dir>/natural-writing"
 
 </details>
 
-MIT, see [`references/legal/license.md`](references/legal/license.md). Ideas, not text, were informed by
+MIT, see [`references/license.md`](references/license.md). Ideas, not text, were informed by
 humanizer-id, naskah-id, bahasa-skills, bahasa-indonesia-skill, asd-ste100-skill and SimpleEnglish.

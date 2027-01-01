@@ -13,7 +13,7 @@ skills/<id>/
   SKILL.md           required: the runtime contract the agent loads
   README.md          required: the human page, with the headings below
   references/        supporting documents the agent reads on demand
-    legal/           required: every license notice and provenance record
+    license.md       required: every license notice and provenance record
   scripts/           optional: runnable helpers the skill calls
   assets/            optional: templates copied into the user's work
   skills/<method>/   optional: internal methods of a family skill
@@ -21,12 +21,21 @@ skills/<id>/
 
 - No other top-level entries. Add `scripts/`, `assets/` or `skills/` only when
   the skill uses them; never create an empty folder.
-- `references/legal/license.md` is the MIT notice for AI-RULES-authored content.
-  A third-party source gets `references/legal/<source>-license.md`. Absorbed
-  material is recorded in `references/legal/provenance.json` or `provenance.md`.
-  No license or provenance file lives anywhere else in the skill's top level.
-- Internal method folders (`skills/<method>/`) keep their family's own layout,
-  checked by the family validator.
+- `references/license.md` is the one license file of a skill: the MIT notice for
+  AI-RULES-authored content first, then one section per third-party notice (full
+  text, and the files it covers) and the record of absorbed material. No other
+  license, notice or provenance file, also not beside an asset or example. A
+  family member may keep its own `references/license.md`.
+- For an Andino member, edit `skills/<method>/SKILL.md` first. Its installed
+  name is `andino-<method>`, including the prefix in the 64-character limit.
+  Copy its body without frontmatter to `GUIDE.md` for workflow routing.
+  The layout test compares the two paths, so both callers get the same instructions.
+- Three.js specialists use `skills/<method>/GUIDE.md` with frontmatter. Setup
+  generates native commands from these guides. Keep a short README with both
+  invocations, a link to the guide, project setup and the family license.
+  Let setup detect the clone so contributors can exercise local changes.
+  When a file changes, update its `runtime_sha256` in the inventory using
+  LF line endings for text. Keep the original source digest.
 - `SKILL.md` frontmatter holds only `name` and `description`. Its body headings
   stay specific to the method.
 
@@ -43,7 +52,7 @@ because the README is copied into installed skill folders.
 | `## When to use it` | A table with the columns `Use it for` and `Skip it for`. |
 | `## Install` | The `ai-rules setup --capability <id> --host <host>` command, then a collapsed manual install that copies `skills/<id>/` from `main`. |
 | `## Works with` | Who owns what when other skills are active. |
-| `## Files and license` | A collapsed list of `SKILL.md`, the main references and the legal files, then the license line linking `references/legal/license.md`. |
+| `## Files and license` | A collapsed list of `SKILL.md`, the main references and the license file, then the license line linking `references/license.md`. |
 
 Do not separate sections with `---` rules.
 

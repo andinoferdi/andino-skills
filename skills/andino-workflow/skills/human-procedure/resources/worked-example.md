@@ -27,9 +27,7 @@ to reconcile it. A dashboard toggle with no copied value still gets its own Done
 
 Use a fresh disposable directory. The fixture assumes the operator has
 confirmed the labels on a fictional dashboard. The `.invalid` address is a
-placeholder for this offline exercise. The main repository's
-`scripts/check_andino_matt_methods.py --runtime-root <package>` executes the
-Python block and checks the generated files. Python standard library only.
+placeholder for this offline exercise. Python standard library only.
 
 ```python
 from pathlib import Path

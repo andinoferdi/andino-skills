@@ -21,8 +21,7 @@ SECTIONS = ["Purpose", "Trigger and non-trigger", "Select a resource, not a seco
             "Worked example and anti-pattern", "Fallback", "Local resources",
             "Operational example", "Provenance"]
 
-# sha256 of the operational example code. scripts/check_andino_addy_methods.py mutates one string
-# in it and the recorded expected outputs depend on it, so the code must not change.
+# sha256 of the operational example code. Change it only with a deliberate edit of that example.
 PROBE_SHA256 = "24661d01f2c090d07716c5e7e95e2b311906c283e9798ffd2d110c78da39a909"
 
 ANDINO_ANCHORS = {

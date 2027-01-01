@@ -1,30 +1,57 @@
-Skill name=
-Reference skill=
+# Create a skill or workflow member
 
-Use andino-workflow, andino-skill-maker, andino-brainstorming, search-first, focus, and andino-agent-document-authoring.
+- Proposed skill name = [name]
+- Reference skill = [repository URL or local path]
+- Example request = [a task the skill should handle]
 
-I really like [reference skill] and want to create a similar skill called [skill name] in andino-skills. Before creating it, check whether the repo already has a skill or member that does something similar. If it does, tell me, because enhancing it may be better than creating a new one.
+## Research before editing
 
-Study [reference skill] through its repo, issues, and change history. Find out what makes its output good, and which problems have been reported so they don't happen again in [skill name]. Don't copy it wholesale. Check its license first, and if you take any part of it, add the attribution.
+Use `andino-workflow`, `andino-skill-maker`, `andino-brainstorming`, `search-first`,
+`focus` and `andino-agent-document-authoring`. Read `AGENTS.md` and
+`docs/specs/changing-skills.md` in this clone. Work on a contributor branch from
+the latest upstream `main`. Preserve other people's changes.
 
-I own andino-skills and want [skill name] to be at least on par with, or even better than, [reference skill]. Prove it by comparing the results with no skill, with [skill name], and with [reference skill] on the same tasks, then report the results as they are. If needed, use the `council` skill to decide on the best approach. Also recommend whether [skill name] fits better as a standalone skill in `skills/` or as a member of andino-workflow, and let me choose. Make sure the layout and style are consistent with the other skills.
+Check the catalog and existing members for overlapping triggers. If improving
+an existing skill would serve this request better, explain the overlap. Otherwise
+compare a standalone skill with a family member and recommend where it belongs.
+Let me choose the direction.
 
-Once the direction and solution are clear, write a plan with the andino-planning skill, then implement it right away with the andino-plan-execution skill. Follow `AGENTS.md` and `docs/specs/changing-skills.md`, including the registration so the skill shows up in `ai-rules setup`. If it becomes a member of andino-workflow, follow the pattern of the existing members, including their routing. Verify the result with the andino-verification skill. After that, use the andino-git-skills skill to commit, push to a new branch, open a PR to `main`, and merge once CI is green, because `ai-rules setup` installs skills from `main`. Finally, run `ai-rules setup` so the new skill is ready to use.
+Study the reference implementation, its issues, fixes and license. Open the
+relevant source files and at least two primary sources. Identify which decisions
+improve results, what fails and how the proposed skill would handle those cases.
+Write original instructions and credit any permitted adaptations.
 
-Whenever you consider a subagent, whether for implementation, research, review, verification, council, or any other workflow, use the andino-delegation skill. Use subagents only when they are actually more effective than doing the work yourself. Every subagent has a large start-up cost, so do small work, or work closely tied to your context, yourself. Choose the model and reasoning effort yourself based on each task's complexity, risk, and needs. Pick the lowest model that is safe for the task.
+Report your findings with links, open questions, proposed changes and the tests
+you would use. Wait for my review before editing. If a design trade-off warrants
+`council`, explain why first.
 
-Before running any subagent, state the number of agents and each one's task, model, and effort, then wait for my approval. Run at most 3 subagents at the same time. Never use max effort, don't put every agent on the strongest model or on high effort, and don't rerun a failed or stopped agent without asking first.
+## After approval
 
-I understand this is a challenging task, but don't hold back just because your usage limit
-is about to run out. Give it your all. If you run out of usage, we can continue in the
-next session.
+Use `andino-planning` and `andino-plan-execution` to implement the approved
+direction. Keep the family's layout and invocation rules. Update registration,
+routing, tests, inventories and evals affected by the change together. Keep
+third-party notices in the appropriate `references/license.md`.
 
-Before you start: you are not a smart or perfect AI, you are a "dumb" AI. The way to become
-smart and perfect is to do deep research first to determine the best components,
-implementation methods, algorithms, architecture, assets and solutions for this need. Find
-people who have faced similar problems and learn how they solved them. Don't rely only on
-your own knowledge. Base your decisions on what your research shows.
+Define success before writing the skill. Include a direct request, a realistic
+edge case and a near miss that should leave the skill inactive. Compare the same
+tasks without a skill, with the new skill and with the reference. Show the
+observed differences, including any regressions. Mark unrun comparisons explicitly.
 
-After the research, tell me what you have understood so far, your findings with their
-sources, what you are going to do, the important questions that are still unclear, and your
-recommendation. Wait for my review before you start working.
+Use `andino-verification`. Try `ai-rules setup` from the clone in an isolated
+project as shown in `CONTRIBUTING.md`. Run `python scripts/ci_checks.py --group skills`
+and the installer checks if affected. Use `andino-git-skills` for delivery.
+When authorized, commit the reviewed paths, run `python scripts/ci_checks.py`
+on that commit, push the branch and open a PR to `main`. Report the PR and CI
+status. Merging releases the change to users. Wait for green CI and explicit
+merge approval. Ask before installing anything into my normal environment.
+
+## Delegation and continuity
+
+Work inline by default. If independent work would benefit from subagents,
+use `andino-delegation`. Give the count, each task, model and effort, and wait
+for approval. Use the lowest suitable settings, at most three agents at once,
+never max effort or all agents on the strongest model or high effort. Ask before
+retrying a failed or stopped agent.
+
+If a session limit approaches, record completed checks, outstanding work and
+the next action so the next session can continue at the same quality.

@@ -1,6 +1,11 @@
 # Optimize a raw task prompt
 
-Internal method ID: `optimize-prompt`. Native entrypoint: `andino-optimize-prompt`.
+Internal method ID: `andino-optimize-prompt` (alias: `optimize-prompt`).
+
+> **Andino Workflow Member Skill**
+> Operates under Andino Workflow: proportional investigation, evidence-based
+> decisions, one durable checkpoint and clean handoff. Do not invoke the workflow
+> recursively. Loading this resource changes neither tools nor permissions.
 
 ## Purpose
 

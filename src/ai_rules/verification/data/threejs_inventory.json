@@ -62,7 +62,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "4a20e7731ec905fee7f534fa6220ba96090ef068275d0cbc3dcf9087758107eb"
+          "sha256": "4a20e7731ec905fee7f534fa6220ba96090ef068275d0cbc3dcf9087758107eb",
+          "runtime_sha256": "17812df6f4be46f43ead09d8ab1696a2b0a1c42f03a78f8361aa92e03a689956"
         }
       ]
     },
@@ -118,7 +119,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "0e0b98a177b94410d0e77a98d0b5f1b2a36aba634dbb02cbda40b3e53f67d27c"
+          "sha256": "0e0b98a177b94410d0e77a98d0b5f1b2a36aba634dbb02cbda40b3e53f67d27c",
+          "runtime_sha256": "60922d6629103bde29991e010bbdd092bf47cce0e3fcfb87e0987831bf22dff4"
         }
       ]
     },
@@ -186,7 +188,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "b26bc854bae18b943d6ad7fca36e6c4f3580d41f98c19667e79779ca997602a3"
+          "sha256": "b26bc854bae18b943d6ad7fca36e6c4f3580d41f98c19667e79779ca997602a3",
+          "runtime_sha256": "02ac8fb700b983e666e2900d8437efa2c8433421086aa7eafdc6a04d8c8faacf"
         },
         {
           "path": "scripts/probe_asset_credentials.sh",
@@ -282,7 +285,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "371f0eb06fd060c63c8981e2a87153a4e051ae74e467d8e81e5371fc1c88c028"
+          "sha256": "371f0eb06fd060c63c8981e2a87153a4e051ae74e467d8e81e5371fc1c88c028",
+          "runtime_sha256": "8853800df66de0f704fe7e1e04a9fd3193e07a02c2f44246d6c109965bee4a41"
         },
         {
           "path": "scripts/probe_asset_credentials.sh",
@@ -296,8 +300,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md",
-        "references/legal/three-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -340,21 +344,8 @@
           "bytes": 688,
           "sha256": "7d6546c74cefd3f0cbc088b0e8d3d2c89165fca85065953437bee3b66a4e3eb5",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/three-license.md",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "ee6a1faa55f9db6f51d0787afc3f217c628b30495ac3d32c1f4a48de58227486"
         }
       ],
       "added_files": [],
@@ -366,7 +357,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -374,21 +365,16 @@
           "bytes": 2414,
           "sha256": "61a4ff80325d675ed36bb59e2df585cab179cbfacc88c978aa93c2ff259724a0",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "4f23da5204766d114c460c9083c061c1ee4128d0e8e48ec103e9f70e2381275b"
         },
         {
           "path": "README.md",
           "bytes": 668,
           "sha256": "ba0f917b3a523611b94364dc89f2090d0b1ced940a4749f7133c85d666640336",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "59f58e6c94831447a36e87a539bf62c1236e40fb813b30737aaf7a29eaad1b14"
         }
       ],
       "added_files": [],
@@ -400,7 +386,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -415,14 +401,8 @@
           "bytes": 662,
           "sha256": "b785f2a24f19aee637ac868709d216247d231732fd6af92457e54c819000e7bf",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "be426afbeb3171edc907084d0498f5c7aa7209a705acc642515577612f5dd6a8"
         },
         {
           "path": "references/sign.jpg",
@@ -448,7 +428,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -463,14 +443,8 @@
           "bytes": 654,
           "sha256": "953d3e889b195e89938e2981b4f658f4607583819d6f1ff28eaa8db3cf9c38cc",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "154295f0ff7a8ef05bf805dd3609f41045c20cf59a9ba8ec9bc816bc7775083e"
         },
         {
           "path": "references/MOVES.md",
@@ -496,7 +470,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -539,14 +513,8 @@
           "bytes": 674,
           "sha256": "0161a34dc1cc2f41cb596fb748a4221a74fee749b36544c2e5203f05a56780f1",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "41bf0b4766b949c0212bcbe1bf48514b0982248136364a62013fa17fab08cd1d"
         },
         {
           "path": "scripts/bake_field.py",
@@ -565,7 +533,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -580,14 +548,8 @@
           "bytes": 700,
           "sha256": "951e55a51cefeebf8fd6330a050cb7e052a903988be5e9bade118b44d7876897",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "e999d334d22b38c219338b4d761d35b01e1b5550998229d7a5489bf8d12a1e7c"
         }
       ],
       "added_files": [],
@@ -617,7 +579,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "977d097accd4f9134995edd0f034be17b4f4a6134c4e017debd68b3b12dac3c3"
+          "sha256": "977d097accd4f9134995edd0f034be17b4f4a6134c4e017debd68b3b12dac3c3",
+          "runtime_sha256": "a33b06b39f06588f565b64f37a4ff269cc4673bee9d6a467e4cd22b556b22dde"
         }
       ]
     },
@@ -630,7 +593,7 @@
         "threejs-volumetric-clouds"
       ],
       "license_notices": [
-        "assets/lut-aerial-perspective/THIRD_PARTY_LICENSES.md"
+        "asset-notice"
       ],
       "files": [
         {
@@ -672,14 +635,6 @@
           "kind": "binary",
           "findings": [],
           "runtime_sha256": "fd818649a3cc3607d4ad2b953be1bbb30177378addbd2e6a3bea05adec78c229"
-        },
-        {
-          "path": "assets/lut-aerial-perspective/THIRD_PARTY_LICENSES.md",
-          "bytes": 1218,
-          "sha256": "75f6194a2c36abc1cd61404273b1b9c35598ce51fe6c0f6a6312de1e7d287546",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "75f6194a2c36abc1cd61404273b1b9c35598ce51fe6c0f6a6312de1e7d287546"
         },
         {
           "path": "assets/lut-aerial-perspective/transmittance.bin",
@@ -1438,7 +1393,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "ba1321f487febebf163d52be46e8b9d157fa08b8d80798c2e0bcebd7c8c7beb4"
+          "sha256": "ba1321f487febebf163d52be46e8b9d157fa08b8d80798c2e0bcebd7c8c7beb4",
+          "runtime_sha256": "7058686b8e9bf0afd37a004c1af63547e49ac5373d26445ca52d923835f7917e"
         }
       ]
     },
@@ -1450,7 +1406,7 @@
         "threejs-game-director"
       ],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -1483,22 +1439,19 @@
           "sha256": "7602dd274c1bbf24d943e06c6f3aa38de738e9c3a7a120e3118649b8bcc154bb",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "a1e3d9d8da31f0eade3247695f616ae3ecf5b878c7db2afa28f51a55297e72ff",
+          "runtime_sha256": "b5683cfae7b6e16de56b3692b5d5c4c656f935188be82525a06e496bc515db4b",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "fd7ad8f471bedfc8f0a356ab1498b0b9dd488f8ced8fcf1ff26394e451a89e57"
+          "sha256": "fd7ad8f471bedfc8f0a356ab1498b0b9dd488f8ced8fcf1ff26394e451a89e57",
+          "runtime_sha256": "ae82a5567efe48262f13c3eaf53bf5585f57737634d24f272ca46c8f5e521c16"
         },
         {
           "path": "references/audio-feedback.md",
           "sha256": "286b57269cb6ac93a08a3938cc8e5b993e5a0928491756cf2dca59df98364e45"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "sha256": "86440db100a0d6086e186962cfbaa548fb2d79508ca198b6e54a9b623fe4cf0a"
         },
         {
           "path": "scripts/probe_asset_credentials.sh",
@@ -1512,7 +1465,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -1520,21 +1473,16 @@
           "bytes": 2275,
           "sha256": "900e4b16e0bff1c67d6850a7f5df4b29b017fac407104d90c4ac622b3e2f7181",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "9e9c0486e6fafcdaa7a31764c7069cb2e42b0a052ecf1b68a2bb0a4ff1ae6f11"
         },
         {
           "path": "README.md",
           "bytes": 649,
           "sha256": "73291710d955ed9dddb40662dc93e24c1d3acd476fbff519f343854f9e380775",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "557f673b023f8e257624249eedd992a402574dda275323743b2b85da5ad9967c"
         }
       ],
       "added_files": [],
@@ -1546,7 +1494,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -1561,14 +1509,8 @@
           "bytes": 661,
           "sha256": "3db9e445d9a58199a3fc8e3025cf062c2909c130d4d75b859b65d9803f253ae1",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "8193243db9fe936f3e597e81bcf97a8024f47d7ad1faf2838f487d8d9c1f5d24"
         }
       ],
       "added_files": [],
@@ -1580,7 +1522,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -1616,14 +1558,8 @@
           "bytes": 645,
           "sha256": "8795986f1af6c9a1f40438882c4ddc85b3ea24ac8254fc6f42c4ca77f8040d6b",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "6db31c999756cb09c591e7c52fd6a1f9daf2228458b4a82e98a16dc4191b818a"
         }
       ],
       "added_files": [],
@@ -1635,7 +1571,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -1650,14 +1586,8 @@
           "bytes": 707,
           "sha256": "05060935d8e8f71f19bd0f72bfa3f67cfb941247ef821fc7932328122c9c573d",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "3eb9537e70c3639e2044f205d25bd54dcc3d68b08eba0906ce8d1d0c24e9da90"
         }
       ],
       "added_files": [],
@@ -1703,7 +1633,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "6e3e2b714a5aaa9a4128720063a435b497ca9dc2462a86fd94484b448403061f"
+          "sha256": "6e3e2b714a5aaa9a4128720063a435b497ca9dc2462a86fd94484b448403061f",
+          "runtime_sha256": "6c403fd3065a9fe5fd02c2890a99de7dd9a04a3b275fdb259bc8824111e33fd1"
         }
       ]
     },
@@ -1713,7 +1644,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -1728,14 +1659,8 @@
           "bytes": 663,
           "sha256": "8a89cea944f7e59b997c493d7a40a2cab036112a05d1f0cc5ca599485977a177",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "8adca9908d08c18e9a770b488722f69e157b80be27853304962e7db6414aa0cf"
         },
         {
           "path": "references/room.jpg",
@@ -1761,7 +1686,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -1776,19 +1701,13 @@
           "bytes": 663,
           "sha256": "91f13fd3d7d47c084056ad4a0c57685c0eb4fd73b100014aef874504abf2dfc0",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "8fd75d42a2e5921e3d25cce54efe4c41f6ffaa98d632280e230ec669ee7c6514"
         },
         {
           "path": "references/FIT.md",
           "bytes": 4863,
           "sha256": "6cef48d700ace45e6d0c2159acaa38c88b03f6d28c73b80f150ec1fb3b65bb08",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
           "kind": "text",
           "findings": []
         },
@@ -1809,7 +1728,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -1831,14 +1750,8 @@
           "bytes": 685,
           "sha256": "e1ae31e9aaa83d0f22473f9868a80a7e207306c20b4a965cac40b0e88c702d67",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "058fe21339806ca77481fef69ef9a1cb73cdc4c2b5da823491345cec15eca89e"
         },
         {
           "path": "scripts/garage-loadout.mjs",
@@ -1857,7 +1770,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -1879,14 +1792,8 @@
           "bytes": 678,
           "sha256": "31f138b44c0797a0c703ef814f5d4cc7cee26dcb621e97ad19c80a049ca21d4b",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "b1a464aa02c7b908de8b591713666adb5880b5830a13b66f6f77ac458e0b888f"
         }
       ],
       "added_files": [],
@@ -1898,7 +1805,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -1920,14 +1827,8 @@
           "bytes": 701,
           "sha256": "046f8372307a0df0b89178abffb2b4178f380ca00e7a8badbd04304415d084ab",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "999fb0a5defa7d0ab2a4c18044dd159cef196b009fd2230dbbbda2527e46e618"
         }
       ],
       "added_files": [],
@@ -1939,7 +1840,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -1954,14 +1855,8 @@
           "bytes": 653,
           "sha256": "63efe5f18d1daf20b65707257ba1fd0a59f9969c2f9929d33bb6a9e4c313b3a4",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "7b986c286f5033196f39e27d3021532f8c86c25bb87b07f481ba499801f4399c"
         },
         {
           "path": "scripts/cooking.mjs",
@@ -1987,7 +1882,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -2002,14 +1897,8 @@
           "bytes": 645,
           "sha256": "6669d84d616362aea5963dc1d776f72a179eeadab2de45abecff4e63ded970ca",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "320601265cc94c0b7bc31976ee45483fca3a74117e32379c6965e99ae2eb180c"
         },
         {
           "path": "scripts/farming.mjs",
@@ -2035,7 +1924,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -2050,14 +1939,8 @@
           "bytes": 662,
           "sha256": "00dfb656226e2214f71b81dfda7f59babd1fc64ba612e08f6d7761709fda95b0",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "5a1e6a87be615d8dc96cb1e5c8c3edde2df9fb09c5303d37bd20fd20bae817a2"
         },
         {
           "path": "scripts/fishing.mjs",
@@ -2083,7 +1966,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -2105,14 +1988,8 @@
           "bytes": 703,
           "sha256": "f3bcfdd0dacc93dcf5c6705e261e22db6edf1abef1cbf299781e0b763d2435cb",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "a922b793d431faab6d41cdb71899a0ec87bd88db01e667cdda3b443c610b55bc"
         },
         {
           "path": "scripts/street-frame.mjs",
@@ -2131,7 +2008,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -2146,20 +2023,14 @@
           "bytes": 651,
           "sha256": "f32967d1bae4c78d96fe4b0b4e1e6044ec2e5ba33dfc2dab2cbccf3bb2ca5436",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "a4f8d8b91740a7b48bf3dc1ced3587915107a53c67771d51d2033eb5b9562ce3"
         },
         {
           "path": "references/books.jpg",
           "bytes": 71033,
           "sha256": "64c54be001d0b15d77026be4eaba6a5c5e743f34cf6df2a6b8fe8d3a533f32e5",
           "kind": "binary",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
           "findings": []
         },
         {
@@ -2179,7 +2050,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -2201,14 +2072,8 @@
           "bytes": 711,
           "sha256": "6714cab0c1c8bef2ea98c6a73654198b19e720348a8cb3019d0a589cdfdfbf66",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "05a6c01f27b3e61352c2baae0c407571327642d9dc9957a5a30663bb04d45ae7"
         },
         {
           "path": "scripts/coastal-route.mjs",
@@ -2227,7 +2092,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -2249,14 +2114,8 @@
           "bytes": 657,
           "sha256": "b0ad433b48198c3677322f7fff88bd38b6e545ffe8b9cec2b88d801346afa2f0",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "034decc1e79c2679702717dace8dddb3f09d8a9273c6482b801b111f5694c4d9"
         }
       ],
       "added_files": [],
@@ -2268,8 +2127,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md",
-        "references/legal/three-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -2312,21 +2171,8 @@
           "bytes": 715,
           "sha256": "f22ee25b9dc56527cea5017882c7613cf165c58cb8068145023210f399a009e7",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/three-license.md",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "72618ecae02ff69cee6793fe2e1eaa0b0139cf6fd8ba2fb887154e69e669c4a1"
         }
       ],
       "added_files": [],
@@ -2340,7 +2186,8 @@
         "threejs-procedural-animation"
       ],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -2365,18 +2212,15 @@
           "sha256": "9559e63ade85dc5084284d4f10cce45685d08bc6c0268b6a900333af91207bb1",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "48d787deb2ea99006e0a95b163ee686a05e24f1e52432f7bd20426a5935808d4",
+          "runtime_sha256": "f99a1e722e0cd5b086ba9e7811a6d5f039c185542c8f960ca6a67533c02ad155",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "0a1e2efbef737e1d0a8477d540f0109b6077c40a1ec92fe5a6963f897d5bdd26"
-        },
-        {
-          "path": "examples/camera-lenses/assets/THREE-LICENSE.txt",
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+          "sha256": "0a1e2efbef737e1d0a8477d540f0109b6077c40a1ec92fe5a6963f897d5bdd26",
+          "runtime_sha256": "fef697306a8e6d84870bfb90b484ad3cbdb46a7acf2c30b98c9412de9ff26339"
         },
         {
           "path": "examples/camera-lenses/assets/lens.js",
@@ -2393,10 +2237,6 @@
         {
           "path": "examples/camera-lenses/study.js",
           "sha256": "29b89fb7450959993becc200b1a4f6ed7a54c330e5e2be236dc69b10296702ec"
-        },
-        {
-          "path": "examples/chapter-cameras/assets/THREE-LICENSE.txt",
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
         },
         {
           "path": "examples/chapter-cameras/assets/three.min.js",
@@ -2421,10 +2261,6 @@
         {
           "path": "references/game-camera-controls.md",
           "sha256": "3d0791fe0df8c7568950c7383f7581c79ef8f245db63e2830db9aeff0c778546"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "sha256": "4a0c742e05b8046eb14ee18ea846aec6f6ed9f06dbcb62a94b814308dc19623a"
         }
       ]
     },
@@ -2434,7 +2270,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -2518,14 +2354,6 @@
           "runtime_sha256": "6a95253929c245afef21f1fee23cf87fc935b13de89f69f884d72f6725e3053a"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1358,
-          "sha256": "c18d1234687bc86c19833d51328bea2b8ab4b9f0343bd22868e11b3bd024d051",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6"
-        },
-        {
           "path": "scripts/capture.mjs",
           "bytes": 3027,
           "sha256": "00fc6236904ab002cbba16e333efade4d34ae322be8a616ae96a353f15811f40",
@@ -2537,7 +2365,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "a9a7dfa94ccc1f0aaec219e445959e6bbe8134b265dfd9fc82d316558d1c47d9"
+          "sha256": "ebf2f0c7704a9318ec9152382bb6e6d826d9dab3d595e4a9db146ca7698312c3",
+          "runtime_sha256": "730d89cd7412ad689b2378158f6a90069496a0c24593d5eda994d43660ab782e"
         },
         {
           "path": "examples/assets/engineer-full.jpg",
@@ -2597,7 +2426,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -2631,20 +2460,13 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "57d924e681d4939e78645b2a852508b6f8a722bcf83f7ee89cc763e4063829cc"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1364,
-          "sha256": "f5d254999dd2c9df7b560bfe4fb5d57dace3227e1142f2c1b05da26d64dd5fe6",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "f5d254999dd2c9df7b560bfe4fb5d57dace3227e1142f2c1b05da26d64dd5fe6"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "ecb23c4989ca97b9622f369aabb55215fa9d9a7bf4df108dafe2c4d0f4db55b9"
+          "sha256": "ecb23c4989ca97b9622f369aabb55215fa9d9a7bf4df108dafe2c4d0f4db55b9",
+          "runtime_sha256": "26f5ed3e177c54592c99d63a21e0c809e477bb64a31cb9711773eb2eedb4159d"
         }
       ]
     },
@@ -2654,7 +2476,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -2676,7 +2498,8 @@
           "bytes": 691,
           "sha256": "6635b0a7f46cdbcb1607d78b47d52888cf6ef72e0497891d54e98d5345b0e100",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "35e98fc22510cbb5e94a6c75d76870c09c2245cd1e81ab34a8bf6aeb59007e12"
         },
         {
           "path": "references/brief-template.md",
@@ -2689,13 +2512,6 @@
           "path": "references/checklist.md",
           "bytes": 1308,
           "sha256": "423db2d9b4efa61d18785a59ff8e3f15672621d9f32ba4ec84a8fba0ba09c5fd",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
           "kind": "text",
           "findings": []
         },
@@ -2730,7 +2546,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -2759,14 +2575,8 @@
           "bytes": 612,
           "sha256": "ae7c354c367a2a6dc453ce4aac27e39f0b7b86b7df909c71e97a607d9fe0a731",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "cc709460275659e7a4b5a9245983bb98013ae28922b06fbdada41097a4ca9eac"
         },
         {
           "path": "references/REFERENCES.md",
@@ -2785,7 +2595,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -2803,14 +2613,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "5480367ee081a15bdb521517861383276253f861b9620e43bf2e1c03f5815e95"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1355,
-          "sha256": "fb80a73c46eef53508c35cd881198415cb57685d090b06a78590426325bf2d5e",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "fb80a73c46eef53508c35cd881198415cb57685d090b06a78590426325bf2d5e"
         },
         {
           "path": "references/review.md",
@@ -3024,7 +2826,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "d453ae4855441e62871d6d99a7f3413f5913c5aed3edb7aa5348e0d37f57ecbc"
+          "sha256": "d453ae4855441e62871d6d99a7f3413f5913c5aed3edb7aa5348e0d37f57ecbc",
+          "runtime_sha256": "0c4ecc9edcde2de62809c1965c0df8090e3550f20657e0dbd1fe3c956b4f1b76"
         }
       ]
     },
@@ -3034,7 +2837,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3052,14 +2855,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "1aca116f19f22c46e5620b097517d6b875fa3b5fb4de41ce8153819d5d81b294"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1361,
-          "sha256": "0491fa2612d0df4aa8d0efcf805ba2c95e81a31de77be418f4d56dfebeeae1e0",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "0491fa2612d0df4aa8d0efcf805ba2c95e81a31de77be418f4d56dfebeeae1e0"
         },
         {
           "path": "references/rubric-art.md",
@@ -3161,7 +2956,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "b7d07e76cf5dd505ff1850b2a5f8dcbc14b8c5c4f0e362593af5d333d76cdc75"
+          "sha256": "b7d07e76cf5dd505ff1850b2a5f8dcbc14b8c5c4f0e362593af5d333d76cdc75",
+          "runtime_sha256": "2711a77f33441d29acc6efa57f34ad3098343b66daa49db8f549f4b6c79fb213"
         }
       ]
     },
@@ -3171,7 +2967,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3231,14 +3027,6 @@
           "runtime_sha256": "52dcd8dc9cd15cd72442e9fbc6f184d7e61ffda06287fd3f1ad348fc49f754a6"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1543,
-          "sha256": "c1d677330b6737ce2aca1a87a335859a0025518d3471eb29d46cf4cfd1ff1a1b",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "c1d677330b6737ce2aca1a87a335859a0025518d3471eb29d46cf4cfd1ff1a1b"
-        },
-        {
           "path": "references/metal.md",
           "bytes": 9643,
           "sha256": "9184b5e6283dd236ea22a5c4315845941ba4a6e43ff31e6c2f3c45dfdfe20a93",
@@ -3266,7 +3054,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "80bf0f0bb3ae6669c393bbd8aab10067feb043c299884c474a0d54514796408a"
+          "sha256": "80bf0f0bb3ae6669c393bbd8aab10067feb043c299884c474a0d54514796408a",
+          "runtime_sha256": "588c3e686a6faff3c486560ea37fc30baadd95a532c4d6876adbc2d428e9bd5c"
         }
       ]
     },
@@ -3276,7 +3065,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -3329,13 +3119,6 @@
           "findings": []
         },
         {
-          "path": "examples/assets/THREE-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
-          "kind": "text",
-          "findings": []
-        },
-        {
           "path": "examples/assets/three.core.min.js",
           "bytes": 381124,
           "sha256": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
@@ -3382,14 +3165,8 @@
           "bytes": 705,
           "sha256": "8fb3df11ba7d5009eba099c2436764b948059510d997c9ca937563cebc5300f7",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "b53f650166dcbf3a4354d3dca205af3d0e2ccffa040c7551d2b62cc694020ba8"
         }
       ],
       "added_files": [],
@@ -3401,7 +3178,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3426,22 +3203,19 @@
           "sha256": "20b1dc50ed5872698c27e03e379d8695d47e1515062ecc8589b3bb3cdcc7d27b",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "1f6cd4f54da4c81d14358db8513221c60b5ef171f731b9547837b680e56124a0",
+          "runtime_sha256": "e441303119d8248c114b65dbe75c25c2b405c72da90afee3f96741737e9c72c6",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "1dc5e0b212eecbe82b7967b06c42fa3cfece2b7c167474341500ddb0789ef7d4"
+          "sha256": "1dc5e0b212eecbe82b7967b06c42fa3cfece2b7c167474341500ddb0789ef7d4",
+          "runtime_sha256": "c2900cf67a76b1ff41b4c84e2cda5cf45d4fff21965534d554d5b4cb2b5f76c2"
         },
         {
           "path": "references/game-optimization.md",
           "sha256": "ab2fa2677678008db6225a8c38cb6aa9045965be7dde20a7dcf8240e255668aa"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "sha256": "216acb52b63b03c8363f4a66290ba6446420b2bb7dfd5484ca8732b148dca4da"
         }
       ]
     },
@@ -3451,7 +3225,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3466,14 +3240,8 @@
           "bytes": 708,
           "sha256": "f5e78d725f2b8552e90a50b5edcc0f6567dcfb49203bfc8a14d9172606db21ab",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "bef0f7ebe28b9e2382a847243f19b96ad04d128e61464acf23ec20db8486ec4b"
         }
       ],
       "added_files": [],
@@ -3485,7 +3253,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3493,21 +3261,16 @@
           "bytes": 2161,
           "sha256": "92fa8d640afcb436d86d01be3e710852a0fa4cc2941554f1a2f8555dc2bc9833",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "418c4867b05dd33a9a252027e455edf7408ae376a40ee5cdb3216c8e3b20e7eb"
         },
         {
           "path": "README.md",
           "bytes": 660,
           "sha256": "5b286a06116e2f94ffbf8fdcc0c484ea1c8879f66f442f6e361d86250a748593",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "344a7670617b4076d1e6c9537784728173d808c8b8ceb3e798210b67ce46d46b"
         }
       ],
       "added_files": [],
@@ -3519,7 +3282,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3534,14 +3297,8 @@
           "bytes": 721,
           "sha256": "3332c24b9b977ddb26172d4e0689d198aa8c17e838c614d89e902baeee36a417",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "ee748a1f61ad8e87f65eb46dd127129a748dcd831f7f9b8f4abedea6c5e6a212"
         }
       ],
       "added_files": [],
@@ -3553,7 +3310,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3568,14 +3325,8 @@
           "bytes": 677,
           "sha256": "7b3017e2bec99b73f2abbc9132d900f9dd526ef625aa31278402e279f9653d7f",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "235a5006df81a420036b0f7fcec95dee2ae9cc6389f81e0f7745fc5db80f5689"
         }
       ],
       "added_files": [],
@@ -3587,7 +3338,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3602,14 +3353,8 @@
           "bytes": 696,
           "sha256": "2948ec61033e343a938d3b31e46817066bff1b31496a6aea8712f1182857a02d",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "d97b26fbfc7ecb46b52e4ce8adcb9f1e174dd5935fec042e5ebf47336e92c6a0"
         }
       ],
       "added_files": [],
@@ -3621,7 +3366,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3643,14 +3388,8 @@
           "bytes": 663,
           "sha256": "25f807f7e011100edd72a817e1384957208feda57993d1a0579ce94dc220db69",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "e93bbd663bf889c04f5dc17a58aa765d0ec15614de15337f3fd2dfec2c40e256"
         }
       ],
       "added_files": [],
@@ -3662,7 +3401,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3690,14 +3429,6 @@
           "runtime_sha256": "80fbe582a9ad16b5efa1fe81dc9625d1aade47225ca77f68465f1b0221d97c5e"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1981,
-          "sha256": "19069ce52984b601e87e74dd17dd52962f4273f49a1eb278c9113bba98987b12",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "19069ce52984b601e87e74dd17dd52962f4273f49a1eb278c9113bba98987b12"
-        },
-        {
           "path": "references/monster-system/monster-contract.md",
           "bytes": 7357,
           "sha256": "6b95113966ed7241856be22ca7eef58e9be906946f6aa56180830a4eda8ba330",
@@ -3717,7 +3448,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "9e9fc8f0337a992a5f4bdaa8e8b7c081e7c0bab32ecd05752b3dd281f6cd0681"
+          "sha256": "9e9fc8f0337a992a5f4bdaa8e8b7c081e7c0bab32ecd05752b3dd281f6cd0681",
+          "runtime_sha256": "dc2db51373c3a67826e3290e725b82045ff061d669248582320f240b783d232a"
         }
       ]
     },
@@ -3760,7 +3492,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "3c81fa10ea04df1184626c650e0df8e24aceaf56e701119f13529bfcd5133183"
+          "sha256": "3c81fa10ea04df1184626c650e0df8e24aceaf56e701119f13529bfcd5133183",
+          "runtime_sha256": "75065991a5f1d1f1ca924d2e7b7edb47ab0dbc6269c50dcfe5eb2c3a7039cef1"
         }
       ]
     },
@@ -3770,7 +3503,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3870,14 +3603,6 @@
           "runtime_sha256": "d20a606a7786fc92c575c95fb5d52bc9a75c9c8bc38f6b6dbed5fd23549d51de"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1348,
-          "sha256": "7ad5b42699ec7ec7eb62cb3b092ec1ac5c50e7b0d20e7d3da3210028fba945c4",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "7ad5b42699ec7ec7eb62cb3b092ec1ac5c50e7b0d20e7d3da3210028fba945c4"
-        },
-        {
           "path": "references/scorecard.md",
           "bytes": 8355,
           "sha256": "ad4bbd1fde94c1c1582fb6e21e4282d06e840dd7bdc4473e98d18a2482ec54bb",
@@ -3889,7 +3614,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "256a290ac9e5d70eb991b58f4c6b69443d92032c7a2a2deb805568274162bde5"
+          "sha256": "256a290ac9e5d70eb991b58f4c6b69443d92032c7a2a2deb805568274162bde5",
+          "runtime_sha256": "539ce1de128a941d7b06443948f91536f096ad8da47b20e8e4006f1490cf621d"
         }
       ]
     },
@@ -3899,7 +3625,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3914,19 +3640,13 @@
           "bytes": 633,
           "sha256": "4182a03516c7fe53704ea1484e2e5c27bcb10952ca23bbe20b015f1e6da21763",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "fd1ae37739eba15a7eb22124a3fe3cb6ccc8ecb462586d23cab4b79da745d4eb"
         },
         {
           "path": "references/blueprint-plan-canvas.md",
           "bytes": 5669,
           "sha256": "3d052642ff146dee033c184b9bb2e0d1d3c8d846da973a528aa9b5506b9dbcc3",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
           "kind": "text",
           "findings": []
         },
@@ -3954,7 +3674,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -3983,14 +3703,8 @@
           "bytes": 654,
           "sha256": "6d20d31ac6f50002348f491752241b5a18fe623e8fe2ad2fb78b052c086de0f4",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "8a9d585aaeb411f88b81446f3c77660a8474e36328750fb09d66b608fd5dc938"
         }
       ],
       "added_files": [],
@@ -4002,7 +3716,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -4038,14 +3752,6 @@
           "runtime_sha256": "baa8a6a97a78f034900bfa43e267d0f735373f145df90176328b07c9b3912b56"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1625,
-          "sha256": "13ef2524d6f5047783dd432ac0ff1b4909d73b6ca77126baf17e0903d9dc82a4",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "13ef2524d6f5047783dd432ac0ff1b4909d73b6ca77126baf17e0903d9dc82a4"
-        },
-        {
           "path": "references/links.md",
           "bytes": 470,
           "sha256": "8f5d9301cc22fc166057b55b26f7a9af8d7c717d9a58a828b714c2bbb6c1b220",
@@ -4057,7 +3763,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "aee3acb42233e51650a3b2db4af57b0136f8a761602f5a3861ff6836a8f0ab49"
+          "sha256": "aee3acb42233e51650a3b2db4af57b0136f8a761602f5a3861ff6836a8f0ab49",
+          "runtime_sha256": "44d2c2e48d32c8819db8066d7aaa597baa11e906463939e94e94f9e5795a59f3"
         }
       ]
     },
@@ -4085,7 +3792,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "4285e0ec7e12841e6980a3e31ef4a4ab74c3d3401276385e123462bb38863da4"
+          "sha256": "4285e0ec7e12841e6980a3e31ef4a4ab74c3d3401276385e123462bb38863da4",
+          "runtime_sha256": "736417b933087e175d14b0bcd0f5b1731048a9b3c74f70a48713e515d6c2b8fd"
         }
       ]
     },
@@ -4095,7 +3803,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -4115,14 +3823,6 @@
           "runtime_sha256": "ef200b916c266efc2a73abc2ad339da12a4f1c5d31482762ed84ad1581133e37"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1353,
-          "sha256": "b63221c368be5553a38ead86f053f4da2c8b86ce39ced377e1746ca2ffffd6e7",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "b63221c368be5553a38ead86f053f4da2c8b86ce39ced377e1746ca2ffffd6e7"
-        },
-        {
           "path": "references/reference-architecture.md",
           "bytes": 8379,
           "sha256": "e9f6e67de3c3a419860ce3f44ac999078571690c54f66249a55dac99e2a2bc37",
@@ -4134,7 +3834,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "56df33d33c728bf73ae5a58315227f703ea70eb663a86acb6c315f94f85204ad"
+          "sha256": "56df33d33c728bf73ae5a58315227f703ea70eb663a86acb6c315f94f85204ad",
+          "runtime_sha256": "13594664775a0755a9242d5ebb4920e78ee6ecbf6447d7caaf9e850cf1d398d4"
         }
       ]
     },
@@ -4156,7 +3857,7 @@
         "threejs-qa-release-skill-dir"
       ],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -4213,14 +3914,15 @@
           "sha256": "88c4810af05d20f180af993adae65632bf8b70cf35218fdd7c9a21169f1a5d6c",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "1c657ab015bd45e9ae7adb1d28a02552209382a22b270e863e23e1c65d4e2b5d",
+          "runtime_sha256": "2e3dcdec4e2b50a4c35fb9919fcb5fe35f034bd775bd3800bff9cbc91c8e2a69",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "0ad4cafa5bdcd0d5093aced1f74dee0b2b45acd5a79173a8062f4ebce45ca35e"
+          "sha256": "0ad4cafa5bdcd0d5093aced1f74dee0b2b45acd5a79173a8062f4ebce45ca35e",
+          "runtime_sha256": "9c1f1e8242de11a9f36e447b261382b99aced7a04406325403179a863bb28f4c"
         },
         {
           "path": "references/hybrid-assets.md",
@@ -4229,10 +3931,6 @@
         {
           "path": "references/isometric-arpg.md",
           "sha256": "e71e0c83af46b707c8632e03668e54d241cd8da3f0ac71a4b5d62b5becbe6e22"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "sha256": "73b1c5419fd313af7939e77a83688270bc7fb4e1fc2bd5f6dad9cf63ebe7afd3"
         },
         {
           "path": "references/mobile-games.md",
@@ -4246,7 +3944,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -4282,14 +3980,6 @@
           "runtime_sha256": "629ad34b7d1f220c76f22b80b4965a0504ceb3f404e48dced5e1ab6976007982"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1369,
-          "sha256": "3e5721c62940c7b0a552ad4b7134e480f679920db744232d3693f73d1cf16e95",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "3e5721c62940c7b0a552ad4b7134e480f679920db744232d3693f73d1cf16e95"
-        },
-        {
           "path": "references/prompts-and-review.md",
           "bytes": 6514,
           "sha256": "f5685b34246d436215def811f0d9321cad25000e60c852f58fdc485c85c71807",
@@ -4309,7 +3999,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "b8846c8744bd6664eaa7c4bb62c946f65ec12f8164d6117a3c201b6abfc07b22"
+          "sha256": "b8846c8744bd6664eaa7c4bb62c946f65ec12f8164d6117a3c201b6abfc07b22",
+          "runtime_sha256": "3d4cfc59aaa9337db4c32f1a40bc1041ee0c7579a8e8c9078a457e420f3a206c"
         }
       ]
     },
@@ -4319,7 +4010,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -4339,14 +4030,6 @@
           "runtime_sha256": "21bc0c6a6192fbc35a4d2e3b054ebacfab129d2f8370ea2ce5506c6a99824eb1"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1355,
-          "sha256": "b98044501ba260b60c90356b0be87cb323200c40870b85b70b57f77857eb5318",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "b98044501ba260b60c90356b0be87cb323200c40870b85b70b57f77857eb5318"
-        },
-        {
           "path": "references/vesperfall-implementation.md",
           "bytes": 6767,
           "sha256": "e05622ec32624cccabe2056522c7fcf6a7b57f993385800522542f80a37cebd7",
@@ -4358,7 +4041,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "f38a763aeb9c2f35e807d39316ed8e6e1763b68048b6f281a6b7a47a28fe6f85"
+          "sha256": "f38a763aeb9c2f35e807d39316ed8e6e1763b68048b6f281a6b7a47a28fe6f85",
+          "runtime_sha256": "9697d25cae90d6199ea6f093d26a48c14d51dcf2d8d12c6289865bf345532480"
         }
       ]
     },
@@ -4401,7 +4085,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "a991bc3b18f9a5673e5e466dd499369754f6708e06d57883b12329a8095ebf81"
+          "sha256": "a991bc3b18f9a5673e5e466dd499369754f6708e06d57883b12329a8095ebf81",
+          "runtime_sha256": "0e19947049b0b60ada5ea24fd55f646f86a2806ce78ef1262e076476f06b6d82"
         }
       ]
     },
@@ -4414,7 +4099,7 @@
         "threejs-vite-game"
       ],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -4679,14 +4364,15 @@
           "sha256": "782480029079d0ec321ee555417e901760b863fff816ff7eb5ddc650f06f014f",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "2118f0ef446f3ec63a895da551a8a520aac20bda7fb85702622a0fe3959749a4",
+          "runtime_sha256": "8a4df66e3905da48500af5791ae1a2f37a84bd5fc8a56194059b31bf15052259",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "21286943458c8942352e68a9b3bac25fd65a0e6292af73e3cde50f47ebc17b36"
+          "sha256": "21286943458c8942352e68a9b3bac25fd65a0e6292af73e3cde50f47ebc17b36",
+          "runtime_sha256": "8815c00c45022e1bd4c087dd2851882c4a37fc78cd40db30c165dc541406f715"
         },
         {
           "path": "references/action-combat.md",
@@ -4699,10 +4385,6 @@
         {
           "path": "references/inventory.md",
           "sha256": "ba2920cec599651a5af7606e7b82939f84d7beaa01663911a69c59e3d6439b55"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "sha256": "c93e7ca8a82ea1d643e63f95797fe3b729b4207c314fbc1b0ac4d22b3f3169bb"
         },
         {
           "path": "references/level-authoring.md",
@@ -4734,7 +4416,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "b15505bf8f7da29e6a47a63925196f82dc255212d790b2dc57753710cbb151e0"
+          "sha256": "b15505bf8f7da29e6a47a63925196f82dc255212d790b2dc57753710cbb151e0",
+          "runtime_sha256": "9e329e1e1ea02dcd909e683c5792797812a86b3bfec531f513f0faedd27395a7"
         }
       ]
     },
@@ -4744,7 +4427,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -4773,14 +4456,8 @@
           "bytes": 639,
           "sha256": "2ce28faf3b1d3650faca002fcafebe47bdf47bdddcf0813b909411d0473170a9",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "5c1938eba4778c94dde6e3b5d67767cba7442c9dea6273aff6f7213a5c433afb"
         }
       ],
       "added_files": [],
@@ -4792,7 +4469,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -4807,14 +4484,8 @@
           "bytes": 628,
           "sha256": "f3698575acf6239b76b55f6f9879a429111ad1ef5224ee35e9b62de166beaff6",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "9180c799976e1ebb8b14f406019e950499ec07eb633ddbd5d2a75fa619cdfa0c"
         }
       ],
       "added_files": [],
@@ -4826,7 +4497,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -4860,20 +4531,13 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "511e3f8d3ee91caefc0cb74f59d1fd69cdfbbfe7584c63c014d2b23a69c7e1be"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1275,
-          "sha256": "dd3d3eb48b5fde93e335dd46e0f747d3190c2aef63e5fd42238986dcf0daad24",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "dd3d3eb48b5fde93e335dd46e0f747d3190c2aef63e5fd42238986dcf0daad24"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "a0fb55212743dad85ea97a2d0d652583bcb8c9888596c45f06aec7659361036b"
+          "sha256": "a0fb55212743dad85ea97a2d0d652583bcb8c9888596c45f06aec7659361036b",
+          "runtime_sha256": "16c3db0830aa5ea5f5504c44785d2a1a63f58d3cb1af98d190d9e1fd3c05dfcf"
         }
       ]
     },
@@ -4883,7 +4547,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -4903,14 +4567,6 @@
           "runtime_sha256": "49a1dabef3a6a0d62393d77746e95ffcbc3cb123add29014e0205c15a5a4798e"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1281,
-          "sha256": "d29af36ad70a77ee7bb72fa06123f3a694917e8a65bc0b7439d3e87512b99f6b",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "d29af36ad70a77ee7bb72fa06123f3a694917e8a65bc0b7439d3e87512b99f6b"
-        },
-        {
           "path": "references/links.md",
           "bytes": 482,
           "sha256": "15e125f85eeb0c8812a8f290ba2ff38ac15be9eb99ad7db4eea4c0dab8aca105",
@@ -4922,7 +4578,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "6fcf0849a0652857c08f4cc300f11d9390322d3f7e01e2a83cb2c24ec4ca988b"
+          "sha256": "6fcf0849a0652857c08f4cc300f11d9390322d3f7e01e2a83cb2c24ec4ca988b",
+          "runtime_sha256": "f8fae413cbc8f3961a8eab021edd33fc9ebccd18ee44cd1c53634a967a25a273"
         }
       ]
     },
@@ -4932,7 +4589,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -4952,14 +4609,6 @@
           "runtime_sha256": "2c1a76706be7c85e8c5d94ac99ec5ce3608c6b50a6317dc62819295d46b1c61a"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1287,
-          "sha256": "43f89d4d1057ca1645711775d4ae8dca1261cc63246e390d0155b98307213a0d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "43f89d4d1057ca1645711775d4ae8dca1261cc63246e390d0155b98307213a0d"
-        },
-        {
           "path": "references/links.md",
           "bytes": 527,
           "sha256": "ea471a4eb40d95e044bdeb403a2b05572185f9027ec8024b421e9675249defd3",
@@ -4971,7 +4620,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "8f20e5fe58e55648d5c5d23af79dc7428f45cf6a4e0f4199d408d2cfd186f11b"
+          "sha256": "8f20e5fe58e55648d5c5d23af79dc7428f45cf6a4e0f4199d408d2cfd186f11b",
+          "runtime_sha256": "0d1bf22efcd8764b9c2b98a6ed0730c99304a6a22ab451f68170ebe0459fe7ae"
         }
       ]
     },
@@ -4981,7 +4631,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -5089,14 +4739,6 @@
           "runtime_sha256": "3071ddf40f5bf5b7c7197f2dc5df77c6be3a95ff1969b26715fac389a7b42dbd"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1346,
-          "sha256": "3a344c97a664acf701ec1ed9e35d156e3ddf8e04a1593ac1cca70f2399b92df0",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "3a344c97a664acf701ec1ed9e35d156e3ddf8e04a1593ac1cca70f2399b92df0"
-        },
-        {
           "path": "references/scorecard.md",
           "bytes": 11170,
           "sha256": "46dd988698bf28a966eb8eb8703f394ac2d2bb5230f80256d091b15efadf5cdb",
@@ -5108,7 +4750,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "3d2c1fa2c407db6d1a4de75fe396cc9e7f521272bf385c68625808f25711ea43"
+          "sha256": "3d2c1fa2c407db6d1a4de75fe396cc9e7f521272bf385c68625808f25711ea43",
+          "runtime_sha256": "194497bf1bb62b0d9ea0021f76441196bbafad0f439c12584e91008348962072"
         }
       ]
     },
@@ -5151,7 +4794,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "a67a9a88bb6d8feaaff46c6bf903c85ebd8d2a90bb4f8250d10ee13302c95973"
+          "sha256": "a67a9a88bb6d8feaaff46c6bf903c85ebd8d2a90bb4f8250d10ee13302c95973",
+          "runtime_sha256": "c2e08c3792c7aa377d408e92a78fc134a45c5b4a177b0e361814d741bbef0ae2"
         },
         {
           "path": "scripts/probe_asset_credentials.sh",
@@ -5199,7 +4843,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "fa7a0838797d8c12a7a6030789f10ac90a0466f5fe0f983a6a5b48afd64403b9"
+          "sha256": "fa7a0838797d8c12a7a6030789f10ac90a0466f5fe0f983a6a5b48afd64403b9",
+          "runtime_sha256": "1cdfde490f99ada2dfa903f3f7c238b4bd4fd7ab097fc1fe91c9e59585f11f80"
         }
       ]
     },
@@ -5209,7 +4854,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -5231,14 +4876,8 @@
           "bytes": 683,
           "sha256": "171f611f5735e553b4bf755b6f77b144d001842dc76f4ba05472fe5c69ce3a15",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "3de3dc0aef41c3f52583d8f9d2abc1fd98e04c7d3ae3021f12892fde56a900dc"
         },
         {
           "path": "scripts/inspect.mjs",
@@ -5278,7 +4917,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -5314,7 +4953,8 @@
           "bytes": 685,
           "sha256": "f95f8dd549d88f298dbaa43992318bd87ab74488bfb0ba1d32112bf8c5731114",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "bf910584a14ec70fc8df0bb8a2780b8880ede7e3a05554936172b68e474fd0bb"
         },
         {
           "path": "references/comparison.md",
@@ -5327,13 +4967,6 @@
           "path": "references/fixes.md",
           "bytes": 1946,
           "sha256": "d3c7ba49ebb67805ab625c403b5dd91d6241623db557410c9493585fa3353f6d",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
           "kind": "text",
           "findings": []
         },
@@ -5375,7 +5008,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -5390,14 +5023,8 @@
           "bytes": 652,
           "sha256": "c1ca09c2c8236f19015415c3a16b4763c8ba783e5d2ad89bc5b79fe4aa2ad462",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "5c1e3183fdee73dd332b788d448f5e2841ff40fe6a033cf00252f8980069ba2d"
         },
         {
           "path": "references/mechanics.md",
@@ -5423,7 +5050,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -5438,20 +5065,14 @@
           "bytes": 659,
           "sha256": "1ccdd2942a72905184989044fc360e1b9531ed020ac11279777c57a27b7c18fe",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "d5d83371ffdccd6141ce393993568fcc4086c08aa96bd33edb8a7b900d70f0a5"
         },
         {
           "path": "references/cartridge.jpg",
           "bytes": 62623,
           "sha256": "f9a8babd9a25b3800aa12bb6186b796023789f40b8cff9706f306774c13b0e8d",
           "kind": "binary",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
           "findings": []
         },
         {
@@ -5489,7 +5110,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "31bf9dbca05accbfe5cf435e8b1eefde00ec7d0b3f7fb7b104f5c884d345f7ea"
+          "sha256": "31bf9dbca05accbfe5cf435e8b1eefde00ec7d0b3f7fb7b104f5c884d345f7ea",
+          "runtime_sha256": "c9b06c1c1f1609da6fb8f8689e5fba5f1adc73eca0519208778c4bf16f4c2381"
         }
       ]
     },
@@ -5499,7 +5121,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -5509,14 +5132,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "eb1f8491a02a796ebc8530b7802a98182fa648a48c530b7c2edb078988b4dd01"
-        },
-        {
-          "path": "examples/control-icons/assets/THREE-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
         },
         {
           "path": "examples/control-icons/assets/three.min.js",
@@ -5535,14 +5150,6 @@
           "runtime_sha256": "da38e4e790447c10758d93e6202fb902ab3d9c051678973a532d7fd6eee0101f"
         },
         {
-          "path": "examples/feature-objects/assets/Three-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
-        },
-        {
           "path": "examples/feature-objects/assets/three.min.js",
           "bytes": 608081,
           "sha256": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271",
@@ -5557,14 +5164,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "4155f8bcd30edea9c73a0615ae0981b48b409b14e37845c223e7d162a92cadf5"
-        },
-        {
-          "path": "examples/hover-dissolve/assets/Three-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
         },
         {
           "path": "examples/hover-dissolve/assets/three.min.js",
@@ -5623,14 +5222,6 @@
           "runtime_sha256": "f8a4c4d68da8a1e6cc4af6ecb4c570d63bdae8af4bacd299b25fb9dac1c3aed3"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 2284,
-          "sha256": "bc0b247652748fefa8d7798492bcc4d4facafabce6be030e46c6e72e066dd86d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "bc0b247652748fefa8d7798492bcc4d4facafabce6be030e46c6e72e066dd86d"
-        },
-        {
           "path": "references/orbit-inspect.md",
           "bytes": 9354,
           "sha256": "98e1f1f723b91beb2c2e62cd3972a43ba1f9fe81a97cb223e910f96f2ed059f1",
@@ -5642,7 +5233,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "7033847e6f35bf1fae90d61d2edc59bc38ba1e1670cc5e9985883b71b300ba04"
+          "sha256": "7033847e6f35bf1fae90d61d2edc59bc38ba1e1670cc5e9985883b71b300ba04",
+          "runtime_sha256": "138e627443069b67a5104fabec1beb668191d6fbe5e84f05b106f7be8093ebf9"
         }
       ]
     },
@@ -5652,7 +5244,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -5678,20 +5270,13 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "67104ef63eb5d3bf76f58953cc3b24252bd1cca951f7b5fba35a05540f6152f2"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1349,
-          "sha256": "a6f95cd9711208185975eed2cd0cdad4cf804978bbf0c072f92e5c88a1905b73",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "a6f95cd9711208185975eed2cd0cdad4cf804978bbf0c072f92e5c88a1905b73"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "2a44f523ea4a34a5b22fb329557c2e75f872e3fbe1996da962f7caff7d9c67d6"
+          "sha256": "2a44f523ea4a34a5b22fb329557c2e75f872e3fbe1996da962f7caff7d9c67d6",
+          "runtime_sha256": "0e0106ae68201d49507ea70fa79f431961353ecb46051569076a87ac01d9e054"
         }
       ]
     },
@@ -5701,8 +5286,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md",
-        "references/legal/three-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -5731,21 +5316,8 @@
           "bytes": 658,
           "sha256": "7c41b495d50dd1539e6b3e5821f6bed4396624b2fd75325ec4d896af2b32306d",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/three-license.md",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "f71013c034334e5a05927607099f6c3accc2f2e11f81f39f6da5135a3381935a"
         }
       ],
       "added_files": [],
@@ -5757,7 +5329,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -5866,13 +5439,6 @@
           "findings": []
         },
         {
-          "path": "examples/assets/THREE-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
-          "kind": "text",
-          "findings": []
-        },
-        {
           "path": "examples/assets/three.core.min.js",
           "bytes": 381124,
           "sha256": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
@@ -5919,14 +5485,8 @@
           "bytes": 683,
           "sha256": "98d4e5f847581bce8d5cbb7b3d948aa62cf05a9d8b3193844e2e6c147bd4794a",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "a73f6032bf2b939677891e77c1d4c2183be0210f7b30d1e457b3ccd16a023645"
         }
       ],
       "added_files": [],
@@ -5938,7 +5498,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -5953,14 +5513,8 @@
           "bytes": 683,
           "sha256": "8fa8decedebbebcef82459a772b7796ce9364b95d7ef213275136876ddf3b24b",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "e8f5ada18dfac42957cbefafa2e18061e099bfc2a6eec7fa52f6516a5d74059c"
         }
       ],
       "added_files": [],
@@ -5972,7 +5526,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -6001,14 +5555,8 @@
           "bytes": 675,
           "sha256": "cb71f0cc88d3c47771e8151ff48af945b3a7766e3d44a4d58aabe5ce4c575165",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "4b6425779179194f14880b5b4b7dab177965b844439d7aab3c2ace0b2f5e4923"
         }
       ],
       "added_files": [],
@@ -6038,7 +5586,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "0c778d74fd50a04477e7597438a1d3468010393054e697cc8aef18c4dc85e536"
+          "sha256": "0c778d74fd50a04477e7597438a1d3468010393054e697cc8aef18c4dc85e536",
+          "runtime_sha256": "6c876ccf3025c42db616ba3e5fe2a8dafe6eb924a78c6a4394e6a88a940c5b07"
         }
       ]
     },
@@ -6048,7 +5597,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -6073,7 +5623,7 @@
           "sha256": "4be66c6c05d410b93d035767cf5f8bf7f58e47026d9abfe99a5ad7c5d5722d45",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "7a4c65e10b18de93b8d24684c7f9de120a9ce1a9f5cbec3f9df2c91d361043ce"
+          "runtime_sha256": "fca2958385bf398c3cd1adc5122740813fa080592de27d5f9fa771ab3c03d896"
         },
         {
           "path": "references/last-scorecard.json",
@@ -6082,14 +5632,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "65623e1016eefc2dcec46c711327de6e0283fd3d09a6e4c7645a61e1a896143b"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1290,
-          "sha256": "4ae70ca32abaf14cb2d6a68371c74b9643f573ce1e26cbb7b3a4f230b1ce302e",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "44a0d67ad3a30182aa19e44db8fdf98ae218eedeced926bae6271af036c5be40"
         },
         {
           "path": "references/metrics.js",
@@ -6119,11 +5661,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "091fc91107a76d085140860ec9a27a7a14fbd26ecaf586b92280888c9488ffb7"
-        },
-        {
-          "path": "examples/workspace-lighting/assets/THREE-LICENSE.txt",
-          "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+          "sha256": "091fc91107a76d085140860ec9a27a7a14fbd26ecaf586b92280888c9488ffb7",
+          "runtime_sha256": "e5582158a648c227dfbbe6a727113580acccf4aba9d36faef1dcc0497561ce13"
         },
         {
           "path": "examples/workspace-lighting/assets/three.min.js",
@@ -6145,7 +5684,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -6245,14 +5784,6 @@
           "runtime_sha256": "a18a16a6a056dd2a16a3407896abe800e436700c23bcaa4ddfb4a5cf48ebd28e"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1360,
-          "sha256": "64ee7e0bf39452c0052a8d5329d8feb8d19364068e59fe44031aa0fd6ac01124",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "64ee7e0bf39452c0052a8d5329d8feb8d19364068e59fe44031aa0fd6ac01124"
-        },
-        {
           "path": "references/scorecard.md",
           "bytes": 8792,
           "sha256": "11a96d7cc6a289d3514301ab8b834f06c92dc5894b66ffb4129ca35038913292",
@@ -6264,7 +5795,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "e06379f42d7eee71d30f8ad2c9a356f11acf5ba5944c351446e9ba8185f33c71"
+          "sha256": "e06379f42d7eee71d30f8ad2c9a356f11acf5ba5944c351446e9ba8185f33c71",
+          "runtime_sha256": "de15d06027d7dff0fd6dc4bd4f5f5271e3843dba4db678cc8122ea02e49dc478"
         }
       ]
     },
@@ -6292,7 +5824,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "14f2902e4b15e120d85c2d152aecd220d6ff9bbfabcb75184e0cde0d9bc9790f"
+          "sha256": "14f2902e4b15e120d85c2d152aecd220d6ff9bbfabcb75184e0cde0d9bc9790f",
+          "runtime_sha256": "f4f8a6b73375779aa4ddc9d23c371725fe38c5dd42000ae71cb25d2a1dca617a"
         }
       ]
     },
@@ -6302,7 +5835,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -6317,14 +5850,8 @@
           "bytes": 622,
           "sha256": "f31986f043867c1a694f30eef77983b06a8d44e9c77c324874402a0bf3bc46e7",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "c13c7580f3fe2c34bf9b595a98c655f994d1e4cc7f3bd3e6344334b144be8d0d"
         },
         {
           "path": "references/REFERENCES.md",
@@ -6361,7 +5888,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "0b28581bea87fc93c934ed49a3511a622b44de90bf99e4c3f62986eb2eeb5c27"
+          "sha256": "0b28581bea87fc93c934ed49a3511a622b44de90bf99e4c3f62986eb2eeb5c27",
+          "runtime_sha256": "5635ab267bfaa0449f03ff00998ec55b5f6a0a18751f12f9097f8ff32d3e967b"
         }
       ]
     },
@@ -6371,7 +5899,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -6393,14 +5921,8 @@
           "bytes": 682,
           "sha256": "8c951f6348d6aa0b9d8261a22bb20229d6c1ec1f1354be334d8768a4e24898b8",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "1dddf4bf2a94e2300865cdaf24f42449c14f6a3d0351ee8cdcda0052cf6e8d16"
         },
         {
           "path": "scripts/body-sections.mjs",
@@ -6426,7 +5948,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -6441,20 +5963,14 @@
           "bytes": 650,
           "sha256": "987bc875a8d936e7add14c1394a71a557e351c384e64b917b69f0ec5384f3e47",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "97548945cea3e5ce4839f4983b138a8fd984da3c36c605a4e4ab6b70372730e1"
         },
         {
           "path": "references/hardware.jpg",
           "bytes": 117130,
           "sha256": "a8264a56cc7ed41861ce745a04286863e020367c060f50d1bc0c4f7f4f94640b",
           "kind": "binary",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
           "findings": []
         },
         {
@@ -6474,7 +5990,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -6526,14 +6042,6 @@
           "runtime_sha256": "6db590eeb4aaff1837db6f2bcf0ffdd2769690500219b6072fe2187ed413b095"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1280,
-          "sha256": "362f4c38c8f259041f1631cc5ab1e4ea12384d86aa73808b884fa9b99b9930d0",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "362f4c38c8f259041f1631cc5ab1e4ea12384d86aa73808b884fa9b99b9930d0"
-        },
-        {
           "path": "references/ocean.md",
           "bytes": 6015,
           "sha256": "3a27525d2ee10e74483b71540076200f533d470818e04fddd4b1c6fbd51768a6",
@@ -6545,7 +6053,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "2e7b783548b5fb73c755bb13c1c002ad79f11661de9cb39c4594a8492553856f"
+          "sha256": "2e7b783548b5fb73c755bb13c1c002ad79f11661de9cb39c4594a8492553856f",
+          "runtime_sha256": "a15d976a399870e51db9af772d0c1558605892d7fe206e9a41e6b501041d2a5a"
         }
       ]
     },
@@ -6555,7 +6064,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -6607,14 +6116,6 @@
           "runtime_sha256": "49c5469c26321e93dd6bb5eeadbcb9047a87d1623ed6ea41a8e5a15fc7b6f8ca"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1290,
-          "sha256": "2c9684e8c034046e519572eeb660d858cc95968fa9069ba675eba394a070f786",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "2c9684e8c034046e519572eeb660d858cc95968fa9069ba675eba394a070f786"
-        },
-        {
           "path": "references/links.md",
           "bytes": 1966,
           "sha256": "06142aa8e13c2795ddbd7a8e23a6c76e19c70e0abff59848d85911b3452c84e7",
@@ -6642,7 +6143,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "afebf672ab566777a62ea35290cac617832e773b900730ac994740344d468e49"
+          "sha256": "afebf672ab566777a62ea35290cac617832e773b900730ac994740344d468e49",
+          "runtime_sha256": "87550bcd3f358fb9f3725552c94df84ea44480092354c054786dad44c24f8f88"
         }
       ]
     },
@@ -6709,7 +6211,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "ad2d07d9d9732434dc6bd7d13599b03d31ad935486fc0fc4809f15db036a1ed2"
+          "sha256": "ad2d07d9d9732434dc6bd7d13599b03d31ad935486fc0fc4809f15db036a1ed2",
+          "runtime_sha256": "7f697b25ff2de8c2de85ced5716d50fe4b25948c6f48ae45c7bbcbf2b1cae1a7"
         }
       ]
     },
@@ -6737,7 +6240,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "539ec4cd8072daa1d96abf3c4117deaca27fed960a5def9d235beebd0b400289"
+          "sha256": "539ec4cd8072daa1d96abf3c4117deaca27fed960a5def9d235beebd0b400289",
+          "runtime_sha256": "7a973609f88b2fc1cd4af7ee753375696dcb9dc5a8b220d70a2ced56ce48ad0b"
         }
       ]
     },
@@ -6751,7 +6255,7 @@
         "threejs-water-optics"
       ],
       "license_notices": [
-        "assets/wet-puddle-rain/GPL-3.0.txt"
+        "gpl-3.0"
       ],
       "files": [
         {
@@ -6761,14 +6265,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "9888d02f7b8d90ca227eb0c0f71c8bd300f9f05cf51ac41efc9296ae8b770ad3"
-        },
-        {
-          "path": "assets/wet-puddle-rain/GPL-3.0.txt",
-          "bytes": 35149,
-          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         },
         {
           "path": "assets/wet-puddle-rain/road/aerial_asphalt_01_ao_2k.jpg",
@@ -6847,7 +6343,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "ead97e6d85475f48c6da33d443b47fe2e48b964340c47ed8422d30c8e7f91518"
+          "sha256": "ead97e6d85475f48c6da33d443b47fe2e48b964340c47ed8422d30c8e7f91518",
+          "runtime_sha256": "f18dc4601517aff4baba269d3938860b402653bfd73ef8dbad33ec6bb2e00993"
         }
       ]
     },
@@ -6890,7 +6387,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "72f305d3ce7ac09ae3ae3b34d832e03042054e3abc3dd3d39d6f67d0b8a7e637"
+          "sha256": "72f305d3ce7ac09ae3ae3b34d832e03042054e3abc3dd3d39d6f67d0b8a7e637",
+          "runtime_sha256": "e60b2ad160890d6264b5bcd46a2d5b703f71fdb103830362404c81c89b4e2e20"
         }
       ]
     },
@@ -6902,8 +6400,9 @@
         "threejs-procedural-geometry"
       ],
       "license_notices": [
-        "assets/procedural-financial-tower/THIRD_PARTY_LICENSES.md",
-        "references/legal/mengto-skills-license.md"
+        "asset-notice",
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -6947,14 +6446,6 @@
           "runtime_sha256": "dd9379d3171536dbe7dcbf5534528d0c5c2ab865841f56e088148b71bf1295a0"
         },
         {
-          "path": "assets/procedural-financial-tower/THIRD_PARTY_LICENSES.md",
-          "bytes": 1231,
-          "sha256": "13daddb1f51c72887578cb205437e5510f7425b9b664ae11bcc5ed06f486d0d8",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "13daddb1f51c72887578cb205437e5510f7425b9b664ae11bcc5ed06f486d0d8"
-        },
-        {
           "path": "examples/procedural-financial-tower/building-system.js",
           "bytes": 138839,
           "sha256": "59db7c2674bb50a22340c6bc808d5c31143e670697cdc9cc624a75d3e421b3a6",
@@ -6984,18 +6475,15 @@
           "sha256": "4a2327585614bd3c878a9ea1ed1048e824f339ad38193c4da4492e5a86c8c609",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "74d6cb87f9d4fc502a5a063e6f02f86a04016d47a087fc134a0845327dd616fc",
+          "runtime_sha256": "42d64231b1a443624f805993a853c4ade85f6d1cce93d087a2b5342220474efc",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "5625c477380b455c9cc695a1a85f6a15da0b0a4812f00f820c44d75ce1a336f1"
-        },
-        {
-          "path": "examples/modular-buildings/assets/Three-LICENSE.txt",
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+          "sha256": "5625c477380b455c9cc695a1a85f6a15da0b0a4812f00f820c44d75ce1a336f1",
+          "runtime_sha256": "a05ee76fb9f13bbe7c871b41e8083fd6d968380bbb4c0c71e47ccaee8aa03e39"
         },
         {
           "path": "examples/modular-buildings/assets/three.min.js",
@@ -7004,10 +6492,6 @@
         {
           "path": "examples/modular-buildings/index.html",
           "sha256": "6e61cd2328095f1fc2fc2e2dc43e28a385ff3a25e7b877eaa4e2cc3f3d3ba3c5"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "sha256": "1d7775569c29039217b1b82d976e19013ad3744fc66464c4aaeacbcd58a59559"
         },
         {
           "path": "references/modular-buildings.md",
@@ -7054,7 +6538,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "9cbba161a7594bc860e81a5ddf82a14d0b7afa7b1ca273d01d25285a8956578e"
+          "sha256": "9cbba161a7594bc860e81a5ddf82a14d0b7afa7b1ca273d01d25285a8956578e",
+          "runtime_sha256": "febd131b3b67a3474f7dca5d2aa9b12a27e2a1bf2b402c4a4b9aec94d416f508"
         },
         {
           "path": "examples/shared-procedural-planet-surface/planet-system.js",
@@ -7386,7 +6871,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "2b8e5ddebbcff575750029d2904f593b6d3b75f1380471de05f450fa254bfcee"
+          "sha256": "2b8e5ddebbcff575750029d2904f593b6d3b75f1380471de05f450fa254bfcee",
+          "runtime_sha256": "8360698fb7de20159cf4b59b2ccd006b1c71a6448babb9c584a338a177a65190"
         },
         {
           "path": "examples/shared-procedural-financial-tower/building-system.js",
@@ -7410,11 +6896,8 @@
         "threejs-temporal-surfaces"
       ],
       "license_notices": [
-        "assets/deformable-sand/GPL-3.0.txt",
-        "assets/deformable-sand/THIRD_PARTY_LICENSES.md",
-        "assets/raytraced-diamond/THIRD_PARTY_LICENSES.md",
-        "assets/simulated-tearable-denim/GPL-3.0.txt",
-        "assets/simulated-tearable-denim/THIRD_PARTY_LICENSES.md"
+        "asset-notice",
+        "gpl-3.0"
       ],
       "files": [
         {
@@ -7424,22 +6907,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "be8f97221587b8b2192555182580a155a51a371724aa1066af5b244346726b0b"
-        },
-        {
-          "path": "assets/deformable-sand/GPL-3.0.txt",
-          "bytes": 35148,
-          "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
-        },
-        {
-          "path": "assets/deformable-sand/THIRD_PARTY_LICENSES.md",
-          "bytes": 237,
-          "sha256": "47ee7196957705efa8c5c7b7f76cfe057bdf99cd742a9e5e57d3f8fc02e628c6",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "16dd63117ffd13512a53df34e231aa249106263052f72e368dcc29e5563a1f0f"
         },
         {
           "path": "assets/hybrid-soil-moss-surface/Ground103_1K-JPG_AmbientOcclusion.jpg",
@@ -7522,36 +6989,12 @@
           "runtime_sha256": "e3681d0983e2b27fe7638bfb8cc7f0a87a25a69dea108c684296940e76cd2261"
         },
         {
-          "path": "assets/raytraced-diamond/THIRD_PARTY_LICENSES.md",
-          "bytes": 1221,
-          "sha256": "dd009fc8e29ab38563a39762c7e51647559185be77a94b61c822db2934637eef",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "dd009fc8e29ab38563a39762c7e51647559185be77a94b61c822db2934637eef"
-        },
-        {
-          "path": "assets/simulated-tearable-denim/GPL-3.0.txt",
-          "bytes": 35149,
-          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
-        },
-        {
           "path": "assets/simulated-tearable-denim/settled-drape.js",
           "bytes": 446721,
           "sha256": "83a960f44dd71b6fad58bd6faee4e6022c0fad91d1098e14ac3d83b458d2fe09",
           "kind": "text",
           "findings": [],
           "runtime_sha256": "83a960f44dd71b6fad58bd6faee4e6022c0fad91d1098e14ac3d83b458d2fe09"
-        },
-        {
-          "path": "assets/simulated-tearable-denim/THIRD_PARTY_LICENSES.md",
-          "bytes": 181,
-          "sha256": "cdc4771bfb0284cb2b7c070070988a313bf9d18844e26344c5ecca9ebb1fb5f9",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "cdc4771bfb0284cb2b7c070070988a313bf9d18844e26344c5ecca9ebb1fb5f9"
         },
         {
           "path": "examples/deformable-sand/deformable-sand.js",
@@ -8398,7 +7841,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "d6415d57b09c52450f16a315720639c07636de334af35bab423e909c990739c7"
+          "sha256": "d6415d57b09c52450f16a315720639c07636de334af35bab423e909c990739c7",
+          "runtime_sha256": "3f109a871519f2b7e5479735acd3bc386d0d6060d3dea12f483f6108bacfd9ac"
         },
         {
           "path": "examples/shared-procedural-planet-surface/planet-system.js",
@@ -8469,7 +7913,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "ecfbc850ebfc19cb9cc38c52c79ca9ad5078af442db3cdbb0eea0c66f88988f0"
+          "sha256": "ecfbc850ebfc19cb9cc38c52c79ca9ad5078af442db3cdbb0eea0c66f88988f0",
+          "runtime_sha256": "78df3ced65c9443e95031d236d2084d9b9cf24f570a9c27b0644845fcc8d7747"
         }
       ]
     },
@@ -8481,9 +7926,9 @@
         "threejs-procedural-geometry"
       ],
       "license_notices": [
-        "assets/gpu-culled-flower-field/THIRD_PARTY_LICENSES.md",
-        "assets/structured-ash-growth/THIRD_PARTY_LICENSES.md",
-        "references/legal/mengto-skills-license.md"
+        "asset-notice",
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -8509,14 +7954,6 @@
           "kind": "binary",
           "findings": [],
           "runtime_sha256": "28d979165dba18ccef2c7d0821598966a82216e70a6e7758b1f778a625f4b256"
-        },
-        {
-          "path": "assets/gpu-culled-flower-field/THIRD_PARTY_LICENSES.md",
-          "bytes": 380,
-          "sha256": "db03a921f27f694a757c41e4eaad520e2299d1bde448ed50c75e3f2173395e4e",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "db03a921f27f694a757c41e4eaad520e2299d1bde448ed50c75e3f2173395e4e"
         },
         {
           "path": "assets/structured-ash-growth/ash.png",
@@ -8549,14 +7986,6 @@
           "kind": "binary",
           "findings": [],
           "runtime_sha256": "2c0829e7a04b78234357ac6eb93173667fab9191c4340343ce88dddfcca1e6fd"
-        },
-        {
-          "path": "assets/structured-ash-growth/THIRD_PARTY_LICENSES.md",
-          "bytes": 1359,
-          "sha256": "82e21d333094676ee4bf035724f1d7f5bb53bf31e83fdf7c38b2534af2344982",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "82e21d333094676ee4bf035724f1d7f5bb53bf31e83fdf7c38b2534af2344982"
         },
         {
           "path": "assets/stylized-meadow-grass/grass-blades-up.glb",
@@ -8700,18 +8129,15 @@
           "sha256": "ba601624c21d7f016220ddb73f733c5ecd4625900cf291ff72afbd8635c0573e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "973f8601a05256809f467bdeb4f32f745958eddd59cbe779c5e4e663386a2791",
+          "runtime_sha256": "171213a946767a42594723da7763fbef00440e2c014e41d6176d505e47a9f263",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "fc27aec003f4071d463cbf3f3eeef2f0de5b18178fb9cd84a99117934f8394b2"
-        },
-        {
-          "path": "examples/forest-floor-specimen/assets/THREE-LICENSE.txt",
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+          "sha256": "fc27aec003f4071d463cbf3f3eeef2f0de5b18178fb9cd84a99117934f8394b2",
+          "runtime_sha256": "03df671c5b6d48bb965bf04483fa061470845bf4b5e455069f9ae2d9c168a155"
         },
         {
           "path": "examples/forest-floor-specimen/assets/three.min.js",
@@ -8724,10 +8150,6 @@
         {
           "path": "references/forest-floor-specimen.md",
           "sha256": "70d236ef14c33a22b08e8df4c69ee574d44c9585d542f540881605f5774e7eaf"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "sha256": "4f31b437991be1ad2719b7e7719954504aaa6261c830c3d540b35816e7dd96a0"
         }
       ]
     },
@@ -8742,7 +8164,7 @@
         "threejs-volumetric-clouds"
       ],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -8975,22 +8397,19 @@
           "sha256": "6094bb92a25d5a7bac5d36b6f325ecaadae332f6cad3e1142c849bcae8f08969",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "0c12d114b96ccf213c98a9bce75ff532168f5c8fca7ca85b127679560f6c7bdd",
+          "runtime_sha256": "c26cc309472c63477bbe53c3503ae2f44af359ca469618a69a02123dcaae45e1",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "bfb480c51e35bc756c47ace212161b4a703bafe070a0fc1ab7b79e57d78cd03d"
+          "sha256": "bfb480c51e35bc756c47ace212161b4a703bafe070a0fc1ab7b79e57d78cd03d",
+          "runtime_sha256": "ece4785b5177903579ee1c32aeef55cb227fc6e42882cfa6e8d84001c835411f"
         },
         {
           "path": "references/game-vfx.md",
           "sha256": "0aca43bba743d82a1094958a96055302c88e63f758291c43b7ae4be101c5c0b4"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "sha256": "614602f843bf2dba3943bf92cbfb3590fb14476e17af1726a68664e9c9fbc424"
         }
       ]
     },
@@ -9000,7 +8419,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9015,20 +8434,14 @@
           "bytes": 681,
           "sha256": "a88353fee199b2fe63b03d4ee8ee0aae3dd05968e942afb95e2d29db1cb88717",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "9cbd10a65dc117bbe598389baa9b9dceacb14de8b732594a96b33161f6c85b4e"
         },
         {
           "path": "references/distance.jpg",
           "bytes": 99755,
           "sha256": "7fde770dd3ef0465971a5f7f8e329d4abba6ca713abd0bf2f001141a414375b2",
           "kind": "binary",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
           "findings": []
         },
         {
@@ -9055,7 +8468,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9091,14 +8504,8 @@
           "bytes": 632,
           "sha256": "9f74144525fe99c72334ca8554c0f3c290340a52d1f9e3ce30075729b1633296",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "d01a6eee9e3bb776a5ec0047a110d5853a916289ce4abf14752b702c543e5426"
         }
       ],
       "added_files": [],
@@ -9110,7 +8517,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9125,14 +8532,8 @@
           "bytes": 679,
           "sha256": "d1f74dfc2dc7e2b831474929faffdc17e6504b0bf0ca8d5a80709c85ffa987d7",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "e61966048515f0af8a693779a39f0d45376960e7c6329c5e82926d1e1223959c"
         }
       ],
       "added_files": [],
@@ -9147,7 +8548,7 @@
         "threejs-canvas"
       ],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9196,18 +8597,15 @@
           "sha256": "cf86ea23ea77839a81374dd66bc8f70c5284f8556398c08292e24c706c35863e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "312adcdcbbd715233616709a04a6a22cfb57ccf20ec33dbecb69990c9ff425d5",
+          "runtime_sha256": "c829b433316fd2b1b3ea6d4fb4edc5f60a4c9ce2c375dd7fa88c81b25633f719",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "075440718328fd5dd5b7af572f452582bb76e36c926924cfeaaa7d3d407f61be"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "sha256": "84ea7bb81e427977f318267a23ca10ebeb25db3a530644dca25209272ddb3d8a"
+          "sha256": "075440718328fd5dd5b7af572f452582bb76e36c926924cfeaaa7d3d407f61be",
+          "runtime_sha256": "6fc87d77916ad6067e4ea2a45b7af8072dd15fa32d7740b5707d6fb1618bbee3"
         },
         {
           "path": "references/playable-testing.md",
@@ -9307,7 +8705,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "4759de75ae58dbb8456cdb4705764113f486c1c9059d5f60b525b1648e48ea16"
+          "sha256": "4759de75ae58dbb8456cdb4705764113f486c1c9059d5f60b525b1648e48ea16",
+          "runtime_sha256": "0767a7c685a024459ece34e2f95ac19140230c65c8f3edf85577c290c31e81a7"
         }
       ]
     },
@@ -9354,7 +8753,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "0251c277e53b32d094fcbd192ff74dee452afa1d59808f4c7f54fafc938ce2d0"
+          "sha256": "0251c277e53b32d094fcbd192ff74dee452afa1d59808f4c7f54fafc938ce2d0",
+          "runtime_sha256": "3d99a5aeebb9d3e95c84187c1a9a3dbd54f8331914d2e89af89e0109e9f74438"
         }
       ]
     },
@@ -9364,7 +8764,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9379,14 +8779,8 @@
           "bytes": 686,
           "sha256": "ee75add73adbfeece42a349fa7e80b5f2afaa2e810564a3ae6118b1b334d202e",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "74f3bcf4ab56b1f69a2f2f5d494f267358a3b839cd4eca7392784aa12ff2461e"
         },
         {
           "path": "references/REFERENCES.md",
@@ -9405,7 +8799,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9441,14 +8835,8 @@
           "bytes": 630,
           "sha256": "19a5ccdadd2d99ef47400cdeb5662ee6c0fe3a1adcd21e30792fd0bf1da4a820",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "390184f0ffe3a81656a05ccdef9757b93d9610c06cd7186e9b70180a877b368a"
         }
       ],
       "added_files": [],
@@ -9460,7 +8848,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9475,14 +8863,8 @@
           "bytes": 665,
           "sha256": "0729147d7965529efdab56ee30739c416a3204fc0b190fa4b834b0cb7f0a3580",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "bd63fc2953bb3daa72d6fd2ad588839a3468d1da297dcf92929e6e8b18b4ad69"
         },
         {
           "path": "references/raking-light.jpg",
@@ -9508,7 +8890,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -9576,14 +8959,6 @@
           "runtime_sha256": "4f6a029da43892150edcea54bd7ea98233d447084d389b69973f63e0b5e0ac9e"
         },
         {
-          "path": "examples/assets/Three-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
-        },
-        {
           "path": "examples/index.html",
           "bytes": 6659,
           "sha256": "86708aa8b356ab6291282ab5d15bdf11cd5186a333d5d967fbd55cbeac0e98cd",
@@ -9600,14 +8975,6 @@
           "runtime_sha256": "318814d65310bcb6de82f6cfb7f88f409a5f57c9793de7be2c0dfb04c9b63708"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1344,
-          "sha256": "1632daccad320a91e6c74b958c61b6a3a710933e06d4e9818ca4f5bc24dcdf3a",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "1632daccad320a91e6c74b958c61b6a3a710933e06d4e9818ca4f5bc24dcdf3a"
-        },
-        {
           "path": "scripts/bake_maps.py",
           "bytes": 5689,
           "sha256": "91f0b6c5e19acb41088169e65e9f4ac67117610cafc1a5161382cf34acd9ca6a",
@@ -9619,7 +8986,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "aac534fc35b1a476a2e6173352d8037a80b06cce8b8f72d73572d6d72d134509"
+          "sha256": "aac534fc35b1a476a2e6173352d8037a80b06cce8b8f72d73572d6d72d134509",
+          "runtime_sha256": "2cb5b21ea0a17c715d07415b008b85919267cedbcc9deb377bbb37774616a508"
         }
       ]
     },
@@ -9629,7 +8997,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9658,14 +9026,8 @@
           "bytes": 643,
           "sha256": "6ea150205927d09d4ba0e19a317186e961d154b4f621c9fa0e958ab975148840",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "0b99f7e9434b7db9e6b02404d67fc81b04ff76918fbc67c4ae55ab50da847354"
         }
       ],
       "added_files": [],
@@ -9677,7 +9039,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9692,14 +9054,8 @@
           "bytes": 720,
           "sha256": "ddddf2fd8325af4450929816545e9bc6be21e22528e1d4ff185eb576b32c7aaf",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "c1b91736fc259ae160d88321e1433607fa503ee5a5127a46cacfea379c02391a"
         }
       ],
       "added_files": [],
@@ -9711,7 +9067,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9731,14 +9087,6 @@
           "runtime_sha256": "c2fd081d9aa9c2f6a25d3c9df62debb2df4598e00e49e9516df5ba51c4e44284"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1283,
-          "sha256": "e825edc395d879a783d96cf9272f5e71ca07c1c8acefbe0a187fb657009c77ec",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "e825edc395d879a783d96cf9272f5e71ca07c1c8acefbe0a187fb657009c77ec"
-        },
-        {
           "path": "references/links.md",
           "bytes": 429,
           "sha256": "b79006739461996ef659c179aa4fb931c05a05aa238c4a76961cebca014fed94",
@@ -9750,7 +9098,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "4baa642993038f4a0c1b7e2100109167068a6632cd8e47f1b53ef0f6040e8d0a"
+          "sha256": "4baa642993038f4a0c1b7e2100109167068a6632cd8e47f1b53ef0f6040e8d0a",
+          "runtime_sha256": "862ed11d59fd743ea07c25924f755a96efea4401de9ac56f330bf54933f1d35a"
         }
       ]
     },
@@ -9760,7 +9109,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9782,14 +9131,8 @@
           "bytes": 667,
           "sha256": "3e50ae797462665deeedde08604b5a73bc6fc2ebcada174ee7f2ed16f59c65d2",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "db8c624722d0f7c444315881e3d8f2f6fc3f12a9db96200f8a7845c2c5b62989"
         }
       ],
       "added_files": [],
@@ -9801,7 +9144,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9816,14 +9159,8 @@
           "bytes": 662,
           "sha256": "899e52ff8ceb580d26243cc2b8b60964100f9e6eedf1e2e769b985a75a55ffc3",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "075263044f5fd6fc429a3f0a576ce09bc8db3a247e11e1bd0598b8362dc3bf24"
         },
         {
           "path": "references/MOVEMENT.md",
@@ -9870,7 +9207,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -9912,14 +9249,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "1e3f0e15c4dabe0329f265ebeeb90138b47789d3ebf229e5bd8c673f6132ab19"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1683,
-          "sha256": "67d0c145b0c63b50b8ae65b947bfefc56e5f17913501b7ece0c5f98e198e6ed9",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "67d0c145b0c63b50b8ae65b947bfefc56e5f17913501b7ece0c5f98e198e6ed9"
         },
         {
           "path": "references/requirements.md",
@@ -9965,7 +9294,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "d3289cd4db50d5c6e3e17a35276492e93dc4834b1be14d4947263a896a0173cb"
+          "sha256": "d3289cd4db50d5c6e3e17a35276492e93dc4834b1be14d4947263a896a0173cb",
+          "runtime_sha256": "522deab6291c4c5152ecb02473a8cd0e41cbc392ec3cf320663f7408d0302cef"
         }
       ]
     },
@@ -9975,7 +9305,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -10011,14 +9342,6 @@
           "runtime_sha256": "09d0841acd6bb210b960393850948d8d4c7e04162eb3ef6d90183e70171c4c77"
         },
         {
-          "path": "examples/construction-sequence/assets/Three-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
-        },
-        {
           "path": "examples/construction-sequence/assets/three.min.js",
           "bytes": 608081,
           "sha256": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271",
@@ -10033,14 +9356,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "3289f96b41b3617697e5f3c4e315cb9b5731dadfccb098e2d9a0a92a7186204b"
-        },
-        {
-          "path": "examples/survey-scan/assets/Three-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
         },
         {
           "path": "examples/survey-scan/assets/three.min.js",
@@ -10075,14 +9390,6 @@
           "runtime_sha256": "fd1a24fb3a0fe8961b5df9854fac95676a8ef129038ed49a666d19e740d71399"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1951,
-          "sha256": "b5c615ecdea3a46e2a2a2ba5f8d63ba55a8e898e6319a3c9423f716b1eaf1f17",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "b5c615ecdea3a46e2a2a2ba5f8d63ba55a8e898e6319a3c9423f716b1eaf1f17"
-        },
-        {
           "path": "references/survey-scan.md",
           "bytes": 3499,
           "sha256": "a4db20bd72f5e207cff8d4b0b2b02a71b61ba58079ffb144607be694b6d9867f",
@@ -10094,7 +9401,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "f2e91a13f488b0898191982f32bab696ea90f6d3f515c472483df1617876a5fa"
+          "sha256": "f2e91a13f488b0898191982f32bab696ea90f6d3f515c472483df1617876a5fa",
+          "runtime_sha256": "b5589b39a77ad68e21f53832cd3fdf62f5691403c25baa8a72e625ec31e28499"
         }
       ]
     },
@@ -10136,7 +9444,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "42c5ed0a7d3dc38bfed4d3c074d1dc2cae138f435806f265003f0d1f9695137a"
+          "sha256": "42c5ed0a7d3dc38bfed4d3c074d1dc2cae138f435806f265003f0d1f9695137a",
+          "runtime_sha256": "5d76d4a58a930d0cd99e04ab38d87393576084bcd097aad56460199c036b3cf1"
         }
       ]
     },
@@ -10146,7 +9455,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -10161,7 +9470,8 @@
           "bytes": 661,
           "sha256": "b82afa7ddbbfbb63e1a9cf7a43fa573427e6482232b941d7b96b61844574d4f3",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "b7994a5f9c7c3ca4a098b40501b8dcc84ac8c79c21ceda17d691c5486374a440"
         },
         {
           "path": "references/camera-choreography.md",
@@ -10174,13 +9484,6 @@
           "path": "references/chapters-and-ui.md",
           "bytes": 3381,
           "sha256": "ea8dc85cf00154cb0ecd0615b62a21cc768ebbb08274debf8659a7bde8763880",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
           "kind": "text",
           "findings": []
         },
@@ -10201,7 +9504,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -10223,14 +9526,8 @@
           "bytes": 667,
           "sha256": "ebacd62110239a17ce0d88a099fb235d3ec3f04c9946cbbe3781ffc413b9ea67",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "59a0ecfb7c3368a8f8c0006cc5aec5fc10751bc3115ac72fa9082cf989ae252b"
         }
       ],
       "added_files": [],
@@ -10242,16 +9539,10 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
-        {
-          "path": "examples/assets/THREE-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": []
-        },
         {
           "path": "examples/assets/three.min.js",
           "bytes": 608081,
@@ -10271,21 +9562,16 @@
           "bytes": 1908,
           "sha256": "96710cc03061358b2c6c7db2e84311d2d56a5e184782cd23a1dcda8c2e7e2373",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "1efd07f0b241cd35f991b91f51840e97208b84caef5ea6178691eb5907177c14"
         },
         {
           "path": "README.md",
           "bytes": 682,
           "sha256": "9a5c04df566ddf2d563162f9bad34d07db8bab8ebafb7963efe9720cecdbde4f",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "5c6e6f22f12d466bf874b5c05ecda261961ed439ba4b35158754c43dc226e853"
         }
       ],
       "added_files": [],
@@ -10297,8 +9583,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md",
-        "references/legal/three-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -10425,26 +9711,13 @@
           "bytes": 679,
           "sha256": "6dff1d1ca94be2cadf8e2213bd2e1a52d897b849a4a28a8866957265ab617e9c",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "b207b8ee622022e4f106dfe2619666982517cc31f7b7cb14cd369804cc45513d"
         },
         {
           "path": "references/kage-anatomy.md",
           "bytes": 7732,
           "sha256": "0f14a21eef2fcac4d9e43be42ca93c049d82e2fdf3430857d7fe5b0d8080651e",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/three-license.md",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
           "kind": "text",
           "findings": []
         },
@@ -10486,7 +9759,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -10515,14 +9788,8 @@
           "bytes": 632,
           "sha256": "688d223f744eca9afba662e69aa981166ec2dac06eb0cbc5d18bd91631a05d74",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "c98513924dc2a49cdf9ef00e3912e96bf8ba879db63dc613a66f30e76bb85234"
         }
       ],
       "added_files": [],
@@ -10552,7 +9819,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "798f2eb3442c048d8c42fbd62d4c9aaecb3c00d6a2ab16fabd13d753a91b23ab"
+          "sha256": "798f2eb3442c048d8c42fbd62d4c9aaecb3c00d6a2ab16fabd13d753a91b23ab",
+          "runtime_sha256": "11618b7095a4258bf3459b64d670a8566c9369828c86260aacff4c987d221268"
         }
       ]
     },
@@ -10595,7 +9863,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "d23d772e8f714263c7a5d68429aa03c06f404d6858d7e7cdf1941e7a27540038"
+          "sha256": "d23d772e8f714263c7a5d68429aa03c06f404d6858d7e7cdf1941e7a27540038",
+          "runtime_sha256": "3d75ee45c4ef484a01da50cef1d24a18538fd9d9410902f772b2005102b3675f"
         },
         {
           "path": "examples/shared-procedural-financial-tower/building-system.js",
@@ -10613,7 +9882,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -10628,14 +9897,8 @@
           "bytes": 676,
           "sha256": "4a9d0659cd39b97fb9aeac7a264d5034810c122a529a156278a66427e680861f",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "a072d524a3d598c5b7192279f755d4eec1e36172d18ae6ac18a974e0089f1ae2"
         },
         {
           "path": "references/SOLVER.md",
@@ -10661,7 +9924,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -10669,21 +9932,16 @@
           "bytes": 2243,
           "sha256": "23cbed687162886cef2d410aabf1c6a221de94f746676a075f2fce8228d8b273",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "3b0af9c577cff5c97acb5a482518d71277bcc0a1856e852af28df23392d39be1"
         },
         {
           "path": "README.md",
           "bytes": 674,
           "sha256": "9585b5d5c24c06b212ea134ce9ff6e6358d1c1283daabd0e2a85b24131081af3",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "ab4cd37823cb67ceb2bf84d92ca01c4fd39f4a9efd472f42f8ebde12ec499b26"
         }
       ],
       "added_files": [],
@@ -10741,7 +9999,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "ed129e5a24f3998febf1f1208c8f43f00e4286ca9e6397a002ff4d184fbb02c3"
+          "sha256": "ed129e5a24f3998febf1f1208c8f43f00e4286ca9e6397a002ff4d184fbb02c3",
+          "runtime_sha256": "7271b73eb439147394dff4d9b6dbcc15e7e4168dfc9589a45b726976f29e2fc7"
         }
       ]
     },
@@ -10751,7 +10010,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -10771,14 +10030,6 @@
           "runtime_sha256": "bbfc73ee93acaad9f081d1139032bdcce92a065509c1f98e9a26ad9151bf031c"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1277,
-          "sha256": "03cde49e44e8e7922b539010b8f5ca583bcca15b2f2bd41bafcf04f7234c3ddd",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "03cde49e44e8e7922b539010b8f5ca583bcca15b2f2bd41bafcf04f7234c3ddd"
-        },
-        {
           "path": "references/links.md",
           "bytes": 387,
           "sha256": "eac9b8836de425b7b5d2ae91777f9c2a3c39e5dcf17e84ee9af9da4a6e507b8e",
@@ -10790,7 +10041,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "43a5b1019cd49f536b59f0aa9f4074db7eafb5e3a2e2091ec7e024324684b1d2"
+          "sha256": "43a5b1019cd49f536b59f0aa9f4074db7eafb5e3a2e2091ec7e024324684b1d2",
+          "runtime_sha256": "0c455f8f2912a484b422facfad0a22ce0d847a814fd72ad5e42ce5a3ae9090a7"
         }
       ]
     },
@@ -10800,7 +10052,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -10820,14 +10072,6 @@
           "runtime_sha256": "cf838ce4c2eb13db2126e65b80f6b79bf0abc9330b29803a936c2169b9728299"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1265,
-          "sha256": "529330fd9f5a90392206ee6aa4126b0f6e70aacf3df33a01425160f2cba977b5",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "529330fd9f5a90392206ee6aa4126b0f6e70aacf3df33a01425160f2cba977b5"
-        },
-        {
           "path": "references/links.md",
           "bytes": 293,
           "sha256": "5132743e7cb0165e35629a6d5e60349ffa9c65a2048c6ff7deb7cb164d98219c",
@@ -10839,7 +10083,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "719cc6f012045ce0d2a68049997030c8547fc49e7e44fe5fdf661645cdb73b76"
+          "sha256": "719cc6f012045ce0d2a68049997030c8547fc49e7e44fe5fdf661645cdb73b76",
+          "runtime_sha256": "15939e056b7edd08c0f02cb09b3ceb7ee57b9f4ce5b8040e3c0830ea6c9ffcf5"
         }
       ]
     },
@@ -10849,7 +10094,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -10859,14 +10105,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "119201f30280e821c7c9704c132d926d9187235d1eb2f48a05b143f6df4331c9"
-        },
-        {
-          "path": "examples/birds/assets/THREE-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
         },
         {
           "path": "examples/birds/assets/three.min.js",
@@ -10899,14 +10137,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "c897a0555fe000a8647a588b4d8d612b7b60c5ee71d11ccfe2d8dd5d0a9c0f8a"
-        },
-        {
-          "path": "examples/butterfly/assets/THREE-LICENSE.txt",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
         },
         {
           "path": "examples/butterfly/assets/three.min.js",
@@ -10955,20 +10185,13 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "ad02e80a03a44229c2bb9540f9ce5f77e8aa9492326e3ba90479e8da6459d888"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1635,
-          "sha256": "da76f242779ebc99e0accfb3e86894ceba0b11ae6123eb95c36254d66ff6d7be",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "da76f242779ebc99e0accfb3e86894ceba0b11ae6123eb95c36254d66ff6d7be"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "a4e6e54be83354dce8e3f0f941a9a67f484cf723a2f2fb9dd5b291215816e5a1"
+          "sha256": "a4e6e54be83354dce8e3f0f941a9a67f484cf723a2f2fb9dd5b291215816e5a1",
+          "runtime_sha256": "94efd56bb0692d96455d1a71a1a029eeb3f8b91993c6d9ba774ee79c8145be97"
         }
       ]
     },
@@ -10982,7 +10205,7 @@
         "threejs-water-optics"
       ],
       "license_notices": [
-        "assets/ocean-beach-waves/THIRD_PARTY_LICENSES.md"
+        "asset-notice"
       ],
       "files": [
         {
@@ -11024,14 +10247,6 @@
           "kind": "binary",
           "findings": [],
           "runtime_sha256": "002550d691a5d65b4cf79492959d87f5080fd6eab2ea7b850d2da564ab35f4d2"
-        },
-        {
-          "path": "assets/ocean-beach-waves/THIRD_PARTY_LICENSES.md",
-          "bytes": 1238,
-          "sha256": "6fe610ff6f85c48b1ccbdfc950152815a9ea3cce538752c41b79600cbd82aafc",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "f767c6b19a5c6ce77a63953c007c61a0f74d1c6b8b14b70262a953e14925df83"
         },
         {
           "path": "assets/stylized-above-below-ocean/foam.webp",
@@ -11462,7 +10677,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "b2b37109e029df8f3baf20ef9ad099b14a823453d8a5696595b20eb828ad1b31"
+          "sha256": "b2b37109e029df8f3baf20ef9ad099b14a823453d8a5696595b20eb828ad1b31",
+          "runtime_sha256": "d2071096bd50625bb624474500e64990876db7050e09d75d4bff323d48c85b72"
         }
       ]
     },
@@ -11472,7 +10688,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -11501,14 +10717,8 @@
           "bytes": 649,
           "sha256": "f10d09da61b847aa9326ebed0b2e9127378dc5a84faa4b38b8675588ded1a113",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "1f8ce71b5148fea7d009275aebbf7ae35332f12eb6eaf81cec234b9021cc58c4"
         }
       ],
       "added_files": [],
@@ -11524,7 +10734,7 @@
         "threejs-procedural-vfx"
       ],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -11605,14 +10815,15 @@
           "sha256": "95b601aed2e559e9b943b57224fbfe83c547a62d58bd6a57efa66de8e5a731c9",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "d9f7863df53079169b85c2da321ed50a5a30f87e563d9cbbbf3b9af8ffa8a80e",
+          "runtime_sha256": "c7c4a60c3d524fbd3983f3ef76bffd0b1c78d1959859acedf3ed0b6ab4af57fc",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "ecc7e83f8116d98cc5e14c9988cf316b29aa790c8bfc497f790c8b6238210417"
+          "sha256": "ecc7e83f8116d98cc5e14c9988cf316b29aa790c8bfc497f790c8b6238210417",
+          "runtime_sha256": "adb62261efb82456d0b5b065ff8369b9909e13a588fab22727be993285d20e93"
         },
         {
           "path": "assets/lens-raindrops/drop-field.frag",
@@ -11621,10 +10832,6 @@
         {
           "path": "assets/lens-raindrops/refract.frag",
           "sha256": "80bdf51149c6a89cf2e21ecaf76bbc86dddc783b2120450c0b68d33605b48dfe"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "sha256": "c664ef4d7b78b35daac3f2930f6dac23b759932f83b47dfe1f6d7d45fbb42c3c"
         },
         {
           "path": "references/lens-raindrops.md",
@@ -11638,7 +10845,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -11646,21 +10853,16 @@
           "bytes": 2315,
           "sha256": "db5e4515f737da8c59ab2ec8974aec81386f151a3984a99ea11eb8ea38f3b4c7",
           "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "6611ad5888e011ab89ac0578216634188f996fea638f293e3696312550b262f1"
         },
         {
           "path": "README.md",
           "bytes": 693,
           "sha256": "fd6699e8672be526e8e56efb87bfb7128ff30f3e537b6f06bdc085a65657fb6e",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "92e9b6090fc0986070adcc15d28494c0dc90106a6107cb170c22ff9af4edf553"
         }
       ],
       "added_files": [],
@@ -11690,7 +10892,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "2b8383651312e0115672682eb49f6fb952672ab107e504e779257cfbc51eac37"
+          "sha256": "2b8383651312e0115672682eb49f6fb952672ab107e504e779257cfbc51eac37",
+          "runtime_sha256": "0eff4f39d13d10d708c6f15e88d5b81def20e4d0cbd54e2f66db64bf7ceb0c80"
         }
       ]
     },
@@ -11700,8 +10903,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md",
-        "references/legal/three-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -11730,21 +10933,8 @@
           "bytes": 642,
           "sha256": "6956ee769d11ad9e4d2231add699eac2c350deb72b27ca1906b6b15b8f0e136d",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/three-license.md",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "d4cd878750595f77186802e933b1da5d6138bcdc677707febc42296d9d122b4e"
         }
       ],
       "added_files": [],
@@ -11756,7 +10946,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -11782,20 +10972,13 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "450cffa9920d272be8a89b3e4630a0686d69d3e7cd8b43fe0d229406e0ab4759"
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1284,
-          "sha256": "7e372944a0c8cd25f198475effb2e64376843c6398039754d0a8148c7babd1e9",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "7e372944a0c8cd25f198475effb2e64376843c6398039754d0a8148c7babd1e9"
         }
       ],
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "c3a6cd71634e168b399cd931e674cab097dfb25aa719f8f019c085d45355ff1a"
+          "sha256": "c3a6cd71634e168b399cd931e674cab097dfb25aa719f8f019c085d45355ff1a",
+          "runtime_sha256": "7297c102ff1387a43878aeafee087b48367d46d9ff43be63865fa3c7257078d7"
         }
       ]
     },
@@ -11805,7 +10988,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -11834,14 +11017,8 @@
           "bytes": 617,
           "sha256": "51a081e9e85a3de817b0bf4bbb02d626be48aa5b74bb7f1fa129830098865e4e",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "6d2b12e9a3ffa16bc13d928aebe203d7545d180745a3556874bf9ff3b869cbe5"
         },
         {
           "path": "references/REFERENCES.md",
@@ -11860,7 +11037,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -11880,14 +11057,6 @@
           "runtime_sha256": "15837bf9ee47ef0bc9bc7840942d0e849641ee7fc31a7ab57d6d5111d4a78580"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1332,
-          "sha256": "79ec648786543138efe3bd057b340244cc38be3c07cceef699ca72049d402215",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "79ec648786543138efe3bd057b340244cc38be3c07cceef699ca72049d402215"
-        },
-        {
           "path": "references/links.md",
           "bytes": 825,
           "sha256": "4b2b8272f7f1f276416a3d412e5b475cd2c9fcc0e48778f8dec9e38ff7f70e74",
@@ -11899,7 +11068,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "8d7a27dbe4decf45aee49c0c072e9ad9b5b30fb6e551568a415eee35bbf9a41b"
+          "sha256": "8d7a27dbe4decf45aee49c0c072e9ad9b5b30fb6e551568a415eee35bbf9a41b",
+          "runtime_sha256": "3bef96de4b554a6554c59f1393237527331a3636ff0fdeed3768ac29b05eb489"
         }
       ]
     },
@@ -11939,7 +11109,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "953ca3d729fe14e84e3dae1b09b8b99148d7032306bc4ab0613441ce73e71433"
+          "sha256": "953ca3d729fe14e84e3dae1b09b8b99148d7032306bc4ab0613441ce73e71433",
+          "runtime_sha256": "e5b2857a71a3f57b845ea7539aa86a6569e3b7f16e1f0aa60f77583f052c1ff5"
         }
       ]
     },
@@ -11952,7 +11123,7 @@
         "threejs-procedural-vfx"
       ],
       "license_notices": [
-        "assets/weather-volume-clouds/THIRD_PARTY_LICENSES.md"
+        "asset-notice"
       ],
       "files": [
         {
@@ -12018,14 +11189,6 @@
           "kind": "binary",
           "findings": [],
           "runtime_sha256": "51f52f21e5578384585050390821a0a486dcb81e11a716fa7b92fbb6515ba852"
-        },
-        {
-          "path": "assets/weather-volume-clouds/THIRD_PARTY_LICENSES.md",
-          "bytes": 1218,
-          "sha256": "75f6194a2c36abc1cd61404273b1b9c35598ce51fe6c0f6a6312de1e7d287546",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "75f6194a2c36abc1cd61404273b1b9c35598ce51fe6c0f6a6312de1e7d287546"
         },
         {
           "path": "assets/weather-volume-clouds/turbulence.png",
@@ -13160,7 +12323,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "dac946388413610e86aed5935eec31793012f45d10196fdb63036975f66dab87"
+          "sha256": "dac946388413610e86aed5935eec31793012f45d10196fdb63036975f66dab87",
+          "runtime_sha256": "87f355124ce04a6b851d8c59559677cdde84b27a2d18a4f59ace10d9060ba4ba"
         }
       ]
     },
@@ -13170,7 +12334,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -13294,14 +12458,6 @@
           "runtime_sha256": "f1664b38692f524a5e18f8cc9237570efa8e30a3dc41a05750ecba734ddb3b77"
         },
         {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1354,
-          "sha256": "a9fbe515ef365f13eb644eda1d292c8143a7fd9c17b3e6a98abc945b0526590a",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "a9fbe515ef365f13eb644eda1d292c8143a7fd9c17b3e6a98abc945b0526590a"
-        },
-        {
           "path": "references/scorecard.md",
           "bytes": 13018,
           "sha256": "2d8479ca4033944dce538e81aaa7cb70fec32a0336f1a178b589ebfbbc2fd2d7",
@@ -13313,7 +12469,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "9ac3fc339d67192a0f184b8f832bed062d3076d942bcbc98113c4771ab429bef"
+          "sha256": "9ac3fc339d67192a0f184b8f832bed062d3076d942bcbc98113c4771ab429bef",
+          "runtime_sha256": "1edc25517b87e8e1b1fdf151cb600ed0f44c5b83532d8aa4bec7f4eb44492a68"
         }
       ]
     },
@@ -13326,7 +12483,7 @@
         "threejs-spectral-ocean"
       ],
       "license_notices": [
-        "assets/photoreal-water/THIRD_PARTY_LICENSES.md"
+        "asset-notice"
       ],
       "files": [
         {
@@ -13394,14 +12551,6 @@
           "runtime_sha256": "9b6b33ab0db255a2ed77562d8042421cd0f8d4473d02ed97b63d17946fe2aa52"
         },
         {
-          "path": "assets/photoreal-water/THIRD_PARTY_LICENSES.md",
-          "bytes": 1161,
-          "sha256": "c4c70bc6558d8ab4b9831fa3023f1a9d2b70f5b83d585d96bd67311d11aa6e26",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "c4c70bc6558d8ab4b9831fa3023f1a9d2b70f5b83d585d96bd67311d11aa6e26"
-        },
-        {
           "path": "examples/interactive-pool-volume/water-volume-system.js",
           "bytes": 28497,
           "sha256": "454700511f31b6e6e3942b525ee004552a58cdd18162da4229428f1a4434edca",
@@ -13446,7 +12595,8 @@
       "added_files": [
         {
           "path": "README.md",
-          "sha256": "541c0c8c67a864ccb3c5eb961e80f1d31f6be09b6339acfd5b6be5a305e92b14"
+          "sha256": "541c0c8c67a864ccb3c5eb961e80f1d31f6be09b6339acfd5b6be5a305e92b14",
+          "runtime_sha256": "c5c94f191d640b603fcc0ecf58fcdfed73e1268a316f6a689e3bdbbbdb222a55"
         }
       ]
     },
@@ -13456,8 +12606,8 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md",
-        "references/legal/three-license.md"
+        "mengto-skills",
+        "three.js"
       ],
       "files": [
         {
@@ -13486,21 +12636,8 @@
           "bytes": 638,
           "sha256": "03ca8b642a1ba3f654e58e6147da92d23d4604385becc8f36aebfff7ecd8530e",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/three-license.md",
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "eaf950b748e0c668ec9965a2ae253abdaacfecf3c3d597c273be151d1c467687"
         }
       ],
       "added_files": [],
@@ -13512,7 +12649,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -13541,14 +12678,8 @@
           "bytes": 656,
           "sha256": "1fc2e16a549a6f0ddf41adff9695128780ad0de5ef60306c187daf2e815f2bef",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "8c500233cd83f3454f0903bd3cf61ff51b895614c3956283e996630366633b93"
         },
         {
           "path": "references/REFERENCES.md",
@@ -13567,7 +12698,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -13582,14 +12713,8 @@
           "bytes": 624,
           "sha256": "ce460933c5ac2baed416d6b227f2bb8987a5bf904767c1e5bc62376c1221ba29",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "d09ca90b1c01cab7ca6f02dedb709ae95221cdf4af55696b9aa62597195a49a9"
         }
       ],
       "added_files": [],
@@ -13601,7 +12726,7 @@
       "role": "specialist",
       "sibling_suggestions": [],
       "license_notices": [
-        "references/legal/mengto-skills-license.md"
+        "mengto-skills"
       ],
       "files": [
         {
@@ -13630,14 +12755,8 @@
           "bytes": 698,
           "sha256": "15e678a4a8a33cf8a7727d743eafbaaea02a9f3d52475455848748e6870ffe47",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "references/legal/mengto-skills-license.md",
-          "bytes": 1064,
-          "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
-          "kind": "text",
-          "findings": []
+          "findings": [],
+          "runtime_sha256": "4515f1c68d7bcb83313db2d89eacfb647d6ebc64d4c1a1edbd711a303c22bcc1"
         },
         {
           "path": "references/REFERENCES.md",

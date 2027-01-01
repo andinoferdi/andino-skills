@@ -1,5 +1,13 @@
 # Decisions
 
+- 2027-01-01: A skill keeps every license, notice and provenance record in one file,
+  `references/license.md`, with each license text in full and the files it covers. The separate files
+  in `references/legal/` and the notices beside Three.js assets and examples are gone. The cost: an
+  example or asset folder copied on its own no longer carries its notice, so the family `SKILL.md`
+  and the license file say to copy the matching section too. `andino-workflow` members keep their own
+  `references/license.md`. In the same cleanup the download scripts, the old migration scripts and the
+  family standard (now `CONTRIBUTING.md`) were removed.
+
 - 2027-01-01: macOS installer tests no longer run on pull requests or pushes to `main`; they run
   nightly, on manual dispatch and on release tags. GitHub could not provide macOS runners often
   enough: 10 of the 12 red runs since 2026-12-01 were a macOS job cancelled after 15 minutes

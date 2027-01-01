@@ -1,6 +1,5 @@
 import contextlib
 import io
-import os
 import re
 import tempfile
 import unittest
@@ -18,21 +17,9 @@ PLAN_EXECUTION_PATHS = (
 
 
 class PlanExecutionDistributionTests(unittest.TestCase):
-    def plan_execution_bytes(self, ref, path):
-        return (ROOT / 'skills/andino-workflow' / 'skills/plan-execution' / path).read_bytes()
-
     def test_setup_preserves_both_entrypoints_and_resolves_local_links(self):
-        commit = 'working-tree'  # skills/ in this checkout
-        expected_ref = os.environ.get('AI_RULES_EXPECTED_PLAN_EXECUTION_REF', commit)
-        expected = {
-            path: self.plan_execution_bytes(expected_ref, path)
-            for path in PLAN_EXECUTION_PATHS
-        }
-        for path, content in expected.items():
-            self.assertEqual(
-                content, self.plan_execution_bytes(commit, path),
-                f'manifest pin {commit}: skills/plan-execution/{path}',
-            )
+        source = ROOT / 'skills/andino-workflow/skills/plan-execution'
+        expected = {path: (source / path).read_bytes() for path in PLAN_EXECUTION_PATHS}
 
         hosts = {
             'codex': '.agents/skills',

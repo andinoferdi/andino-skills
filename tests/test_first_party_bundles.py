@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,12 +16,10 @@ class FirstPartyBundleTests(unittest.TestCase):
             target = install_first_party_bundle(bundle, root / "skills", "andino-workflow", root / "backups")
             self.assertTrue((target / "SKILL.md").exists())
             self.assertTrue((target / "README.md").exists())
-            # Verify member skills are installed
-            member_dirs = [d for d in (root / "skills").iterdir() if d.name.startswith("andino-") and d.name != "andino-workflow"]
-            if (bundle / "references" / "portfolio.json").exists():
-                self.assertEqual(34, len(member_dirs))
-            else:
-                self.assertIn(len(member_dirs), (59, 60))
+            portfolio = json.loads((bundle / "references/portfolio.json").read_text(encoding="utf-8"))
+            expected = {"andino-" + name for name in portfolio["members"]}
+            installed = {p.name for p in (root / "skills").iterdir() if p != target}
+            self.assertEqual(expected, installed)
             self.assertTrue((root / "skills" / "andino-brainstorming" / "SKILL.md").exists())
             self.assertTrue((root / "skills" / "andino-repo-clean" / "SKILL.md").exists())
             self.assertTrue((root / "skills" / "andino-tdd" / "SKILL.md").exists())

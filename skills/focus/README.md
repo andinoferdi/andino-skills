@@ -85,14 +85,13 @@ cp -r andino-src/skills/focus "<skills-dir>/focus"
 - [`references/priority-a.md`](references/priority-a.md): A. PRIORITAS, the core communication rules.
 - [`references/human-language-indonesia.md`](references/human-language-indonesia.md) and [`references/human-language-english.md`](references/human-language-english.md): the language guides.
 - [`references/explanation-repair.md`](references/explanation-repair.md): loaded only when an explanation did not land.
-- `references/legal/`: license notices and provenance.
+- [`references/license.md`](references/license.md): license notices and provenance.
 
 </details>
 
-MIT, see [`references/legal/license.md`](references/legal/license.md). Adapted from
-[i-have-adhd](https://github.com/ayghri/i-have-adhd) by Ayoub Ghriss
-([notice](references/legal/i-have-adhd-license.md)); absorbed Matt Pocock material keeps its
-[notice](references/legal/matt-license.md). Honest verdicts adapt ideas, not text, from
+MIT, see [`references/license.md`](references/license.md). Adapted from
+[i-have-adhd](https://github.com/ayghri/i-have-adhd) by Ayoub Ghriss;
+that notice and the one for absorbed Matt Pocock material are in the same file. Honest verdicts adapt ideas, not text, from
 [Frank](https://github.com/huxleyli15/frank), the anti-sycophancy skills of
 [mskadu](https://github.com/mskadu/opencode-agent-skills), [Mi9](https://github.com/Mi9-LLC/agent-skills)
 and [0xcjl](https://github.com/0xcjl/anti-sycophancy), [the-fool](https://github.com/jeffallan/claude-skills),

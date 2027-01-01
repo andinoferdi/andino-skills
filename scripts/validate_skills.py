@@ -1,9 +1,8 @@
-"""Validate branch-distributed skill packages and available review-only eval cases."""
+"""Validate skill packages in a checkout and their review-only evaluation cases."""
 
 import argparse
 import json
 import re
-import subprocess
 import sys
 import gzip
 from pathlib import Path, PurePosixPath
@@ -11,11 +10,12 @@ from urllib.parse import unquote
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from ai_rules.domain.skill_metadata import parse_skill_metadata, valid_skill_name
+
 RUNTIME_SKILLS = ("andino-workflow", "ai-codebase-rescue", "skripsi-skill", "focus", "search-first", "council", "natural-writing")
 EVAL_SKILLS = RUNTIME_SKILLS
 LINK = re.compile(r"(?<!!)\[[^]]*\]\(([^)]+)\)")
-FIELD = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*):[ \t]+(.+)$")
-NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
 def threejs_names(inventory):
@@ -48,16 +48,6 @@ def binary_error(name, data):
         except (OSError, EOFError):
             return 'invalid gzip data'
     return None
-
-
-def git(*args):
-    result = subprocess.run(
-        ["git", *args], cwd=ROOT, text=True, encoding="utf-8",
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
-    )
-    if result.returncode:
-        raise ValueError(f"git {' '.join(args)}: {result.stderr.strip()}")
-    return result.stdout
 
 
 def markdown_prose(text):
@@ -124,11 +114,9 @@ def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SK
             expected_name == "skripsi-skill"
             and name.startswith("assets/") and name.endswith(".md")
         ) or (
-            # The skill's stdlib checker; main tests it from the pinned ref.
+            # Only Natural Writing ships this standalone checker.
             expected_name == "natural-writing" and name == "scripts/check.py"
         ))
-        if expected_name in ('focus', 'search-first') and name == 'references/legal/provenance.json':
-            allowed = True
         if expected_name == 'andino-workflow':
             parts = name.split('/')
             safe = '\\' not in name and ':' not in name and all(
@@ -137,7 +125,7 @@ def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SK
                 and not re.match(r'^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)', part, re.I)
                 for part in parts)
             method_resource = (len(parts) >= 3 and parts[0] == 'skills'
-                               and NAME.fullmatch(parts[1]) and len(parts[1]) <= 64
+                               and valid_skill_name(parts[1])
                                and (parts[2:] in (['GUIDE.md'], ['SKILL.md']) or
                                     len(parts) >= 4 and parts[2] in {'references', 'resources', 'templates', 'examples'}
                                     and name.endswith('.md')))
@@ -165,38 +153,12 @@ def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SK
                                 or workflow_resource or maintainer_file or delegation_helper
                                 or tickets_helper)
             if parts[0] == 'references' and (parts[-1].casefold() == 'skill.md' or
-                    len(parts) > 2 and parts[1] not in {'legal', 'project-setup', 'workflow-advice'}):
+                    len(parts) > 2 and parts[1] not in {'project-setup', 'workflow-advice'}):
                 allowed = False
             if safe and len(parts) == 3 and parts[0] == 'skills' and parts[2] == 'SKILL.md':
                 member_name = f'andino-{parts[1]}'
-                body = files[name]
-                if not body.startswith('---\n'):
-                    errors.append(f'{member_name}: missing YAML frontmatter')
-                else:
-                    m_parts = body.split('\n---\n', 1)
-                    if len(m_parts) != 2:
-                        errors.append(f'{member_name}: unterminated YAML frontmatter')
-                    else:
-                        fields = {}
-                        for line in m_parts[0].splitlines()[1:]:
-                            match = FIELD.fullmatch(line)
-                            if not match or match[1] in fields:
-                                errors.append(f'{member_name}: invalid or duplicate frontmatter field: {line}')
-                                continue
-                            value = match[2].strip()
-                            if (value.startswith(("[", "{", "'", '"', "|", ">", "&", "*", "!", "#"))
-                                    or ": " in value or "\t" in value or " #" in value
-                                    or value.lower() in ("null", "~", "true", "false", "yes", "no", "on", "off")
-                                    or re.fullmatch(r"[+-]?(?:[0-9][0-9._eE+-]*|\.(?:inf|nan))", value, re.I)):
-                                errors.append(f'{member_name}: unsupported frontmatter scalar: {line}')
-                                continue
-                            fields[match[1]] = value
-                        if fields.get('name') != member_name:
-                            errors.append(f'{member_name}: wrong or missing name: {fields.get("name")}')
-                        if not fields.get('description'):
-                            errors.append(f'{member_name}: missing description')
-                        elif len(fields['description']) > 1024:
-                            errors.append(f'{member_name}: description exceeds 1024 characters')
+                _, problems = parse_skill_metadata(files[name], member_name)
+                errors.extend(problems)
         if threejs:
             scaffold_ignore = name == 'assets/threejs-vite-game/.gitignore'
             safe = '\\' not in name and ':' not in name and all(
@@ -217,39 +179,8 @@ def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SK
             errors.append(f"{expected_name}: non-regular runtime file: {name}")
     if "SKILL.md" not in files:
         return errors + [f"{expected_name}: missing SKILL.md"]
-    body = files["SKILL.md"]
-    if not body.startswith("---\n"):
-        errors.append(f"{expected_name}: missing YAML frontmatter")
-    else:
-        parts = body.split("\n---\n", 1)
-        if len(parts) != 2:
-            errors.append(f"{expected_name}: unterminated YAML frontmatter")
-        else:
-            fields = {}
-            for line in parts[0].splitlines()[1:]:
-                match = FIELD.fullmatch(line)
-                if not match or match[1] in fields:
-                    errors.append(f"{expected_name}: invalid or duplicate frontmatter field: {line}")
-                    continue
-                # Runtime packages use plain scalar YAML only. Reject syntax this
-                # dependency-free parser cannot validate instead of accepting it.
-                value = match[2].strip()
-                if (value.startswith(("[", "{", "'", '"', "|", ">", "&", "*", "!", "#"))
-                        or ": " in value or "\t" in value or " #" in value
-                        or value.lower() in ("null", "~", "true", "false", "yes", "no", "on", "off")
-                        or re.fullmatch(r"[+-]?(?:[0-9][0-9._eE+-]*|\.(?:inf|nan))", value, re.I)):
-                    errors.append(f"{expected_name}: unsupported frontmatter scalar: {line}")
-                    continue
-                fields[match[1]] = value
-            if fields.get("name") != expected_name:
-                errors.append(f"{expected_name}: wrong or missing name")
-            name = fields.get("name", "")
-            if not 1 <= len(name) <= 64 or not NAME.fullmatch(name):
-                errors.append(f"{expected_name}: invalid portable name (1-64 lowercase alphanumeric/hyphens)")
-            if not fields.get("description"):
-                errors.append(f"{expected_name}: missing description")
-            elif len(fields["description"]) > 1024:
-                errors.append(f"{expected_name}: description exceeds 1024 characters")
+    _, problems = parse_skill_metadata(files["SKILL.md"], expected_name)
+    errors.extend(problems)
     for name, content in files.items():
         if not name.endswith(".md"):
             continue
@@ -334,29 +265,6 @@ def directory_files(root):
                 files[name], modes[name] = "", "unsupported"
     visit(root)
     return files, modes
-
-
-def ref_files(ref):
-    modes = {}
-    for entry in git("ls-tree", "-rz", ref).split("\0"):
-        if entry:
-            metadata, name = entry.split("\t", 1)
-            modes[name] = metadata.split()[0]
-    # Never follow runtime symlinks or treat submodules as installed resources.
-    files = {}
-    for name, mode in modes.items():
-        if mode not in ('100644', '100755'):
-            files[name] = ''
-        elif PurePosixPath(name).suffix.lower() in BINARY_SUFFIXES:
-            files[name] = subprocess.check_output(['git', 'show', f'{ref}:{name}'], cwd=ROOT)
-        else:
-            files[name] = git('show', f'{ref}:{name}')
-    return files, modes
-
-
-def package(ref, expected_name):
-    files, modes = ref_files(ref)
-    return package_files(files, expected_name, modes)
 
 
 def eval_cases(skill):

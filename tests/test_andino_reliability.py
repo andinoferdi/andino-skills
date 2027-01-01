@@ -41,6 +41,33 @@ class RuntimeTextSource(unittest.TestCase):
 
 
 class InternalDispatchContract(unittest.TestCase):
+    def test_phase_readiness_uses_current_routes_without_reopening_decisions(self):
+        routing = runtime_text('references/routing.md')
+        section = routing.split('## Phase readiness\n', 1)[1].split('\n## ', 1)[0]
+        rows = [line for line in section.splitlines() if line.startswith('| ')]
+
+        def route(prefix):
+            matches = [line for line in rows if line.startswith('| ' + prefix)]
+            self.assertEqual(len(matches), 1, prefix)
+            return matches[0]
+
+        for prefix in ('The product or goal direction', 'A known direction'):
+            self.assertIn('../skills/brainstorming/GUIDE.md', route(prefix))
+        self.assertIn('inspect evidence', route('A known direction'))
+        self.assertIn('resources/idea-validation/guide.md', route('One rough direction'))
+        guidance = route('How to run')
+        self.assertIn('../skills/human-procedure/GUIDE.md', guidance)
+        self.assertIn('../skills/learning-workspace/GUIDE.md', guidance)
+        self.assertIn('never reopen', route('Nothing material'))
+
+    def test_new_design_requires_a_resolved_or_delegated_direction(self):
+        rows = runtime_text('references/routing.md').splitlines()
+        for prefix in ('New visual direction', 'UI/UX design or evaluation', 'Both a new visual direction'):
+            with self.subTest(route=prefix):
+                row = next((line for line in rows if line.startswith('| ' + prefix)), '')
+                self.assertIn('REQUIRED', row)
+                self.assertIn('resolved or delegated', row)
+
     def test_work_selection_precedes_communication(self):
         skill = runtime_text('SKILL.md')
         self.assertIn('## Select work methods first', skill)

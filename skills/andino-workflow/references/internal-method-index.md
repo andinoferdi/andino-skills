@@ -125,4 +125,4 @@ Only names listed below remain supported selection aliases; retired IDs have no 
 | writing-skills | [skill-maker](../skills/skill-maker/SKILL.md) |
 | skill-maker | [skill-maker](../skills/skill-maker/SKILL.md) |
 
-See [provenance and notices](legal/provenance.md). Updates require manual source review and regressions on main; no upstream checkout, plugin, hook or runtime fetch is needed.
+See [provenance and notices](license.md). Updates require manual source review and regressions on main; no upstream checkout, plugin, hook or runtime fetch is needed.

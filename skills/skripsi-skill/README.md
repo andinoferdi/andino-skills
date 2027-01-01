@@ -96,8 +96,9 @@ use; Guided mode exists for that.
 - [`references/indonesian-academic-conventions.md`](references/indonesian-academic-conventions.md): campus guides, EYD V, citation styles, SINTA, AI use, ethics.
 - [`references/thesis-to-article.md`](references/thesis-to-article.md): from thesis to journal article.
 - [`assets/worked-example-bab-ii.md`](assets/worked-example-bab-ii.md): one complete worked example.
+- [`references/license.md`](references/license.md): every license and third-party notice.
 
 </details>
 
-MIT, see [`references/legal/license.md`](references/legal/license.md). Adapted third-party material
-keeps its notices in [third-party notices](references/legal/third-party-notices.md).
+MIT, see [`references/license.md`](references/license.md). Adapted third-party material
+keeps its notices in the same file.

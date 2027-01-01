@@ -15,6 +15,12 @@ defined in [CONTEXT.md](CONTEXT.md); where each kind of document lives is in
 
 ## Changing a skill
 
+Use the contributor prompts when starting a skill change. Read
+[make-skill.md](make-skill.md) to create one or [enhance-skill.md](enhance-skill.md)
+to improve an existing skill. Both apply to standalone skills and family members.
+If a requested skill overlaps an existing one, compare their triggers before
+adding another command. See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup.
+
 1. Edit `skills/<id>/` on a branch from `origin/main`.
 2. Try it: run `ai-rules setup` from the clone. Inside a clone setup reads
    `skills/` and the installer code from disk (uncommitted edits included) and
@@ -54,7 +60,8 @@ Follow [docs/specs/changing-skills.md](docs/specs/changing-skills.md) in one PR.
   installer with fixture data, one process per test module. CI runs it on Linux
   and Windows when installer files change, and on all three systems nightly, on
   manual dispatch and on release. macOS is not run on pull requests.
-- `python scripts/ci_checks.py` runs both.
+- `python scripts/ci_checks.py` runs both. Release staging reads the committed
+  skill folders at `HEAD`. Run it on the commit you plan to push.
 - To install a pushed branch before it is merged, run setup outside a clone with
   `AI_RULES_SOURCE_BRANCH=<branch>` set; the installer code comes from that branch too.
 - What CI proves and what it cannot: [docs/ci-coverage.md](docs/ci-coverage.md).

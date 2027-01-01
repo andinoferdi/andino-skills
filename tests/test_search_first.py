@@ -133,7 +133,7 @@ class SearchFirstSetupTests(unittest.TestCase):
                                      {p.name for p in root.iterdir()})
                     skill = root / "search-first"
                     expected_files = set(self.git("ls-tree", "-r", "--name-only", "main:skills/search-first").splitlines())
-                    self.assertTrue({"SKILL.md", "README.md", "references/legal/license.md"}.issubset(expected_files))
+                    self.assertTrue({"SKILL.md", "README.md", "references/license.md"}.issubset(expected_files))
                     self.assertEqual(expected_files, set(contents(skill)))
                     for name in expected_files:
                         self.assertEqual(self.git("show", f"main:skills/search-first/{name}"),
@@ -180,7 +180,7 @@ class SearchFirstSetupTests(unittest.TestCase):
         self.assertEqual("User installation", alias.read_text())
         self.assertFalse((project / ".agents/skills/search-first").exists())
 
-    def test_embedded_bundle_installs_pinned_files_without_git_fallback(self):
+    def test_embedded_bundle_installs_its_own_files_without_git_fallback(self):
         bundle = self.root / "embedded"
         shutil.copytree(self.repo / "skills/search-first", bundle)
         project = self.root / "frozen"
