@@ -13,7 +13,7 @@ Resource contract; selected directly under its canonical owner.
 
 Turn observed session failures into proportionate improvements to navigation, checks and review context.
 
-Activate for: An explicit retrospective or repeated evidenced friction worth preventing.
+Use this review for an explicit retrospective or when the same correction comes up a second time. A broken project rule also counts as a repeat.
 
 If the cause of the repeated failures is still unknown, select session-diagnostics
 first. Use this retrospective once the failure evidence and causes are established
@@ -29,25 +29,17 @@ Use resources progressively: [worked procedure and example](resources/worked-exa
 
 ## Procedure
 
-1. Read the selected actual session or narrowly scoped log; default to current work if requested generally. Use agent-document-authoring concepts before judging steering files.
-
-2. For each candidate cite the concrete failure, its consequence and existing safeguard. Inspect actual check commands and wiring before proposing another tool.
-
-3. Mechanical mistakes earn a deterministic lint/type/test/CI check when justified. A check already present but unwired is a wiring finding. Judgment calls belong in review standards.
-
-4. Look for hidden dependencies, missing navigation, expensive repeated calls, inaccessible diagnostics, stale/no-op steering and duplicated facts. Distinguish tactical completion from strategic future improvement without interrupting current work.
-
-5. Rank candidates by impact and cost; allow none. Recommend removal of harmful or obsolete instructions, not endless accumulation of prose.
-
-6. Apply only authorized local improvements; access grants, global files, hooks and scheduled monitors require their own authority. Verify a new check both rejects the failure and accepts a valid case.
+Follow the [prevention procedure](guide.md#procedure). Identify the repeat, check what already
+protects against it, then choose a structural fix, an automated check or a written rule.
+Show that the safeguard catches the original mistake and permits a valid case.
 
 ## Ownership, precedence and permissions
 
 Andino coordinates selection, shared progress, resource guards and final status from evidence.
 This skill owns its full procedure, required resources, artifact detail and technical
 checks. Coordinator brevity/density never truncates these. User/project authority,
-Focus/research/domain boundaries and real invocation controls still apply. Native
-`andino-environment-retrospective` and this guide expose one method, without recursive workflow invocation.
+Focus/research/domain boundaries and real invocation controls still apply.
+Use this resource through `andino-session-diagnostics`. Do not restart the workflow.
 
 Existing scope authorization persists. Local examples use disposable data; real Git mutations, external messages/tracker writes, credentials, global setup, deployments and recurring jobs require their actual authority. A source example never grants it. Preserve user edits, secrets and current staging.
 

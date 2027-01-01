@@ -6,7 +6,7 @@ Internal method ID: `environment-retrospective`. Conditional adaptation: use onl
 
 Turn observed session failures into proportionate improvements to navigation, checks and review context.
 
-Activate for: An explicit retrospective or repeated evidenced friction worth preventing.
+Activate for: An explicit retrospective, repeated evidenced friction worth preventing, or a correction that arrives a second time. A written rule that was broken again counts as the second time: the text did not hold.
 
 If the cause of the repeated failures is still unknown, select session-diagnostics
 first. Use this retrospective once the failure evidence and causes are established
@@ -26,21 +26,27 @@ Use resources progressively: [worked procedure and example](resources/worked-exa
 
 2. For each candidate cite the concrete failure, its consequence and existing safeguard. Inspect actual check commands and wiring before proposing another tool.
 
-3. Mechanical mistakes earn a deterministic lint/type/test/CI check when justified. A check already present but unwired is a wiring finding. Judgment calls belong in review standards.
+3. Put the fix at the highest level that works, and say why each higher level did not:
+
+   1. **Structure.** One owner for the state, one supported way to do the task, a type or a database constraint that makes the wrong version impossible to write.
+   2. **Check.** A lint, type, test or CI check whose message names the file, type or function to use instead. A check already present but unwired is a wiring finding. When the mistake is already common, fail only on new occurrences.
+   3. **Text.** One line in the project's instruction file or review standards, only for a judgment no check can make. Nothing fails when an agent skips it.
+
+   When a check replaces a written rule, propose removing the rule, so one source remains. Clear out the old examples of the mistake that sit in the task's scope and list the rest, because the next agent copies what it finds.
 
 4. Look for hidden dependencies, missing navigation, expensive repeated calls, inaccessible diagnostics, stale/no-op steering and duplicated facts. Distinguish tactical completion from strategic future improvement without interrupting current work.
 
 5. Rank candidates by impact and cost; allow none. Recommend removal of harmful or obsolete instructions, not endless accumulation of prose.
 
-6. Apply only authorized local improvements; access grants, global files, hooks and scheduled monitors require their own authority. Verify a new check both rejects the failure and accepts a valid case.
+6. Apply only authorized local improvements; access grants, global files, hooks and scheduled monitors require their own authority. Within a task, build the guard when it fits the task's scope and the project's existing tooling; a new dependency, CI change or wide cleanup is proposed in the report instead. Verify a new check rejects the real mistake that was corrected and accepts a valid case.
 
 ## Ownership, precedence and permissions
 
 Andino coordinates selection, shared progress, resource guards and final status from evidence.
 This skill owns its full procedure, required resources, artifact detail and technical
 checks. Coordinator brevity/density never truncates these. User/project authority,
-Focus/research/domain boundaries and real invocation controls still apply. Native
-`andino-environment-retrospective` and this guide expose one method, without recursive workflow invocation.
+Focus/research/domain boundaries and real invocation controls still apply.
+Use this resource through `andino-session-diagnostics`. Do not restart the workflow.
 
 Existing scope authorization persists. Local examples use disposable data; real Git mutations, external messages/tracker writes, credentials, global setup, deployments and recurring jobs require their actual authority. A source example never grants it. Preserve user edits, secrets and current staging.
 
@@ -68,5 +74,7 @@ Independently adapted from these audited local snapshot paths (provenance only; 
 
 - `mattpocock/skills:skills/engineering/retro/SKILL.md`
 - `mattpocock/skills:skills/in-progress/chief-of-staff/SKILL.md`
+
+Step 3 draws on Lauren Tan’s [pstack correct](https://github.com/cursor/plugins/tree/main/pstack/skills/correct). See the [MIT notice](../../references/license.md).
 
 Snapshot identities and licensing are recorded in the package provenance/legal records. Upstream bootstrap, automatic commit/push, hooks and installers are not imported as authority.

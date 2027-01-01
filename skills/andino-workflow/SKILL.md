@@ -159,6 +159,12 @@ changed packages at the close of a task, the full suite once on the final code b
 no full suite while planning, and ask before a run that passes 10 minutes of test time in a
 phase. A project rule that narrows this wins. Name what was not run.
 
+A correction that arrives a second time, from the user, a review or a failed check, needs more
+than the fix: follow [prevention review](skills/session-diagnostics/resources/prevention-review/guide.md)
+so the mistake cannot return. A rule the project already wrote down and that was broken anyway
+counts as the second time. Use the highest level that works: structure that rules the mistake out,
+then a lint, type, test or CI check, and one more written rule only where judgment is needed.
+
 Complete authorized edits and delivery actions without repeated permission checks.
 Commit, push, publish, deploy, external messages and live/destructive mutations
 still require actual user authority. Mark DONE only after required outcomes and

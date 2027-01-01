@@ -66,6 +66,13 @@
   ten to none. That last run also silently changed which schema source wins, so moving a rule may
   not change it. That wording, and whether agents build better code with the set, is untested.
 
+- 2026-12-30: A correction that arrives a second time must leave a guard behind ("Kerjakan perbaikan
+  kecil"). `andino-workflow` now routes it to the existing prevention-review guide, which ranks the
+  fix: structure, then a check, then text. The guide was reachable only through an explicit
+  retrospective. Neither S-Stack nor pstack is imported: the first is a company coding standard, the
+  second overlaps the existing members and its "never block on the human" rule contradicts
+  "report, then wait".
+
 - 2026-12-30: One rule sizes every test run (`andino-workflow/references/test-runs.md`, "Pakai
   rekomendasi"): related tests while editing, the changed packages when a task closes, the full
   suite once on the final code before delivery, none while planning, 10 minutes of test time per

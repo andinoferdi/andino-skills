@@ -49,9 +49,10 @@ The metadata checker supports a plain-string YAML subset; new structures require
 
 ## Andino adaptive problem solving
 
-`andino-workflow.json` contains 62 specifications: all 28 adaptive cases preserved,
-32 required capability selection/invocation cases and two supplemental cases for
-idea-refine and interview-me.
+`andino-workflow.json` covers adaptive problem solving, capability selection
+and phase readiness. Its repeated-correction case asks the agent to fix a money
+calculation and show that the same error cannot slip through again. It selects
+`session-diagnostics`, which owns the prevention review.
 The existing `standard-plan` case now explicitly needs cross-session handoff;
 non-trivial reasoning alone does not require persistence. New cases cover diagnosis
 contradictions, runtime failures, repository-answerable questions, existing features,

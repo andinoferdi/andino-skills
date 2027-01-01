@@ -44,7 +44,7 @@ SEARCH_FIRST_CASES = set('search-first-feature search-first-existing search-firs
 SEARCH_FIRST_CASES |= set('search-first-online search-first-auto-online search-first-github search-first-community search-first-denied search-first-injection search-first-sensitive search-first-browser search-first-stale search-first-providers'.split())
 SEARCH_FIRST_CASES |= set('search-first-general search-first-negative-scope search-first-adopt-default search-first-skip search-first-strict-build'.split())
 NATURAL_WRITING_CASES = set('natural-writing-rewrite natural-writing-not-needed natural-writing-artifact-boundary natural-writing-academic-companion'.split())
-READINESS_CASES = set('crud-uncertain-id uncertain-website-en crud-technical-confusion-id explanation-repair-id crud-delegated-id crud-accepted-spec inventory-material-req minor-detail-default unknown-bug-id explicit-internal-method-id ui-accepted-direction code-quality-comments thesis-status-id explicit-exclusion-id resume-checkpoint-id completion-verify-id'.split())
+READINESS_CASES = set('crud-uncertain-id uncertain-website-en crud-technical-confusion-id explanation-repair-id crud-delegated-id crud-accepted-spec inventory-material-req minor-detail-default unknown-bug-id explicit-internal-method-id ui-accepted-direction code-quality-comments thesis-status-id explicit-exclusion-id resume-checkpoint-id completion-verify-id repeated-correction-id'.split())
 EVAL_CASES = REQUIRED_CASES | ADDITIONAL_CASES | SEARCH_FIRST_CASES | NATURAL_WRITING_CASES | READINESS_CASES | {'single-lifecycle', 'research-specialist-owner'}
 EVAL_MODES = ('read-only', 'isolated-writable')
 # NOT_VERIFIED records carry one of these reasons; the verdict set itself stays PASS/FAIL/NOT_VERIFIED.
@@ -103,7 +103,7 @@ def validate_registry(text, require_internal=False):
 
 
 # Bundled methods and native siblings that eval cases may grade without a registry contract.
-CASE_ONLY_IDENTITIES = {'decision-map', 'plain-language-repitch', 'learning-workspace', 'human-procedure', 'skripsi-skill'}
+CASE_ONLY_IDENTITIES = {'decision-map', 'plain-language-repitch', 'learning-workspace', 'human-procedure', 'session-diagnostics', 'skripsi-skill'}
 
 
 def validate_cases(cases, identities=CAPABILITIES):

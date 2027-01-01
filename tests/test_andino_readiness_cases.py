@@ -1,10 +1,14 @@
 import json
 import re
+import sys
 import unittest
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from validate_andino_capabilities import READINESS_CASES, validate_cases
+
 CASES_PATH = ROOT / 'evals/andino-workflow.json'
 PREVIOUS_CASE_COUNT = 70
 CRUD_UNCERTAIN_PROMPT = 'gunakan andino-workflow dan metode metode yang ada , disini tolong buatkan saya web crud , tapi saya bingung gimana'
@@ -26,6 +30,7 @@ NEW_CASE_IDS = [
     'explicit-exclusion-id',
     'resume-checkpoint-id',
     'completion-verify-id',
+    'repeated-correction-id',
 ]
 SCHEMA_KEYS = ['id', 'kind', 'mode', 'coverage', 'prompt', 'fixture', 'fixture_files', 'capabilities', 'expected', 'forbidden']
 KINDS = {'behavior', 'negative-trigger'}
@@ -36,6 +41,7 @@ CAPABILITY_IDS = {
     'decision-map', 'plain-language-repitch', 'learning-workspace', 'focus', 'search-first',
     'design-taste-frontend', 'impeccable', 'antislop', 'antislop-code', 'skripsi-skill',
     'council', 'native-capabilities', 'human-procedure',
+    'session-diagnostics',
 }
 METHOD_IDS = [
     'brainstorming', 'decision-interview', 'idea-refine', 'decision-map', 'plain-language-repitch',
@@ -67,7 +73,7 @@ class AndinoReadinessCasesTest(unittest.TestCase):
 
     def test_total_count_is_previous_count_plus_new_cases(self):
         self.assertEqual(PREVIOUS_CASE_COUNT + len(NEW_CASE_IDS), len(self.cases))
-        self.assertEqual(86, len(self.cases))
+        self.assertEqual(87, len(self.cases))
 
     def test_new_ids_are_present_exactly_once(self):
         counts = Counter(case['id'] for case in self.cases)
@@ -105,6 +111,8 @@ class AndinoReadinessCasesTest(unittest.TestCase):
                     self.assertLess(len(content.splitlines()), 40, name)
 
     def test_capabilities_are_known_ids(self):
+        self.assertEqual(set(NEW_CASE_IDS), READINESS_CASES)
+        self.assertEqual([], validate_cases(self.new_cases))
         for case in self.new_cases:
             with self.subTest(case=case['id']):
                 self.assertTrue(set(case['capabilities']) <= CAPABILITY_IDS,

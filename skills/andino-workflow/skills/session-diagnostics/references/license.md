@@ -1,14 +1,23 @@
 # License Notice
 
+## Session diagnostics
+
 **Original Source:** [obra/superpowers: skills/diagnosing-superpowers](https://github.com/obra/superpowers/tree/main/skills/diagnosing-superpowers)
 
 Substantive adapted material in this skill is covered by the following notice:
 
 Upstream revision read for the 2026-11-26 upgrade: obra/superpowers b739a8a.
 
-MIT License
+## Prevention review
+
+The order of safeguards in `resources/prevention-review/guide.md` draws on Lauren Tan's
+[correct](https://github.com/cursor/plugins/tree/main/pstack/skills/correct) skill.
+
+## MIT License
 
 Copyright (c) 2025 Jesse Vincent
+
+Copyright (c) 2026 Lauren Tan
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
