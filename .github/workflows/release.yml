@@ -1,4 +1,4 @@
-name: Build AI-RULES releases
+name: Build Andino Skills releases
 
 on:
   workflow_dispatch:

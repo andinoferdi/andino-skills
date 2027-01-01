@@ -307,7 +307,7 @@ or cross-host success.
 
 ## Provenance
 
-Adapted by AI-RULES from Affaan Mustafa's
+Adapted by Andino Skills from Affaan Mustafa's
 [ECC Search First](https://github.com/affaan-m/ECC/blob/main/.kiro/skills/search-first/SKILL.md)
 ([MIT, every notice](references/license.md)). The question-type stop rules, step 0,
 Adopt default with stop conditions, report shape and skip line are adapted from
@@ -317,5 +317,5 @@ labels are adapted from [robertnowell/deep-research](https://github.com/robertno
 (MIT). The evidence-ledger distinction
 between sourced facts and inference draws on
 [ericgandrade/claude-superskills](https://github.com/ericgandrade/claude-superskills)
-(MIT). AI-RULES content is released
+(MIT). Andino Skills content is released
 under the MIT license.

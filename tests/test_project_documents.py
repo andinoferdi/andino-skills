@@ -60,7 +60,7 @@ class ProjectDocuments(unittest.TestCase):
 
     def test_labels_cover_the_roles_issue_triage_uses(self):
         labels = read(DOCS / "triage-labels.template.md")
-        triage = read(SKILL.parent / "issue-triage/SKILL.md")
+        triage = read(SKILL.parent / "issue-triage/GUIDE.md")
         for role in ROLES:
             self.assertIn(f"| {role} |", labels)
             self.assertIn(f"`{role}`", triage)
@@ -76,8 +76,8 @@ class ProjectDocuments(unittest.TestCase):
             self.assertIn(rule, text)
 
     def test_skill_and_guide_reach_the_set(self):
-        for name in ("SKILL.md", "GUIDE.md"):
-            self.assertIn("(resources/project-docs/guide.md)", read(SKILL / name))
+        name = "GUIDE.md"
+        self.assertIn("(resources/project-docs/guide.md)", read(SKILL / name))
 
 
 if __name__ == "__main__":

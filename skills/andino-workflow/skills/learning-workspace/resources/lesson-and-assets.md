@@ -1,7 +1,7 @@
 # Lessons and assets
 
 The lesson page, the shared components and the reference sheet for a learning workspace.
-Operates under Andino Workflow governance; when to build them is in [the skill](../SKILL.md).
+Operates under Andino Workflow governance; when to build them is in the skill.
 Paths are relative to the learner's workspace.
 
 ## The lesson page

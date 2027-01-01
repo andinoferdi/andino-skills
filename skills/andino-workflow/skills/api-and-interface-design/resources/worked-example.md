@@ -1,6 +1,6 @@
 # Worked example: one order endpoint, end to end
 
-Resource of `api-and-interface-design`. It applies the parent [procedure](../SKILL.md#procedure)
+Resource of `api-and-interface-design`. It applies the parent procedure
 to one endpoint. The idempotency helper it calls is in
 [http-contracts §6](http-contracts/guide.md#6-idempotency-implementation).
 

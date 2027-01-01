@@ -2,7 +2,7 @@
 
 These GitHub Actions examples assume npm, Node and the named scripts. Start from the
 repository's lockfile, runtime pin, script names and required check names, and apply the
-[rules for every pipeline](../SKILL.md#rules-for-every-pipeline). Action versions were checked
+skill's rules for every pipeline. Action versions were checked
 on 2026-11-26 (`actions/checkout@v7`, `actions/setup-node@v7`, `actions/upload-artifact@v7`);
 actions outside the `actions/` organisation are pinned to a full commit SHA, and Dependabot
 (section 6) keeps both current. Scope permissions to what each job needs; see the
@@ -16,7 +16,7 @@ Runs on every pull request, on pushes to the primary branch and in the merge que
 enforces the full gate: dependency caching, lint, type check, tests with coverage, build and
 a dependency audit. `setup-node` with `cache: npm` caches the npm cache keyed by the
 lockfile, not `node_modules`. When the job is split into parallel jobs, keep the required
-check name on an aggregate job ([required checks](../SKILL.md#required-checks-keep-their-name-and-cannot-pass-a-failure)).
+check name on an aggregate job (the skill's required-checks rule).
 
 ```yaml
 # .github/workflows/ci.yml

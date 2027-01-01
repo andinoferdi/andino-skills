@@ -38,11 +38,11 @@ class LocalSourceTests(unittest.TestCase):
         self.project = self.root / "project"
         self.state = self.root / "state"
 
-    def run_cli(self, source, cwd=None):
+    def run_cli(self, source, cwd=None, command="setup"):
         output = io.StringIO()
         with contextlib.chdir(cwd or self.checkout), \
                 contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
-            result = cli.main(["setup", "--host", "codex", "--profile", "minimal",
+            result = cli.main([command, "--host", "codex", "--profile", "minimal",
                                "--scope", "project", "--project-root", str(self.project),
                                "--state-dir", str(self.state), "--source", source,
                                "--non-interactive", "--yes"])
@@ -68,6 +68,13 @@ class LocalSourceTests(unittest.TestCase):
         actions = {t["capability"]: t["action"] for t in lock["targets"]}
         self.assertEqual("UPDATE", actions["focus"])
         self.assertEqual("NO_OP", actions["andino-workflow"])
+
+    def test_doctor_names_the_source_an_unchanged_skill_matches(self):
+        self.assertEqual(0, self.run_cli("local")[0])
+        result, output = self.run_cli("local", command="doctor")
+        self.assertEqual(0, result, output)
+        self.assertIn("installed files match skills/ in this clone", output)
+        self.assertNotIn("fetched", output)
 
     def test_crlf_edit_on_windows_matches_installed_copy(self):
         self.assertEqual(0, self.run_cli("local")[0])
@@ -100,7 +107,7 @@ class LocalSourceTests(unittest.TestCase):
     def test_local_source_outside_checkout_is_an_error(self):
         result, output = self.run_cli("local", cwd=self.root)
         self.assertEqual(2, result)
-        self.assertIn("runs inside an AI-RULES clone", output)
+        self.assertIn("runs inside an Andino Skills clone", output)
         self.assertFalse(self.project.exists())
 
 

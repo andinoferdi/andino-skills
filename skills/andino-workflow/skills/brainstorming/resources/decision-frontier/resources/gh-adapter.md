@@ -1,6 +1,6 @@
 # GitHub Issues Adapter Protocol
 
-This protocol defines how `andino-decision-map` optionally synchronizes local decision maps with remote GitHub Issues via the `gh` CLI.
+This protocol defines how the decision map optionally synchronizes local decision maps with remote GitHub Issues via the `gh` CLI.
 
 ---
 

@@ -1,3 +1,8 @@
+---
+name: andino-writing-tickets
+description: Use when a plan, spec, issue or discussion must become tracker tickets (issues, sub-issues or a local ticket folder) that agents or people pick up later, including bringing an existing ticket set up to date after its source changed and sequencing a wide refactor. Operates under Andino Workflow governance.
+---
+
 # Turn accepted work into tickets a fresh agent can build
 
 Internal method ID: `andino-writing-tickets` (aliases: `writing-tickets`, `to-tickets`, `to-issues`).
@@ -216,7 +221,8 @@ Before you call the tickets done, confirm:
 - [ ] the report names the frontier and every HITL ticket's owner.
 
 These checks are properties of the ticket set. Whether agents build better from it is measured
-by the comparison trial in the AI-RULES repository at `docs/validation/writing-tickets/trial.md`.
+by the comparison trial in the
+repository history: [trial record](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/writing-tickets/trial.md).
 
 ## Worked example and anti-pattern
 
@@ -282,6 +288,6 @@ license: tracer-bullet vertical slices with blocking edges, prefactoring first, 
 expand-contract, the quiz until approval, local and tracker publishing in dependency order,
 durable tickets without paths, and the frontier. The open-decision HITL tickets, rerun matching,
 the reader check, observable acceptance criteria, the authority split between local and remote
-writes and the graph check script are Andino additions. The comparison trial is recorded in the
-AI-RULES repository at `docs/validation/writing-tickets/trial.md`. MIT notices are in
+writes and the graph check script are Andino additions. The comparison trial is in the
+repository history: [trial record](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/writing-tickets/trial.md). MIT notices are in
 [references/license.md](references/license.md).

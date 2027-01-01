@@ -1,3 +1,8 @@
+---
+name: andino-constraint-driven-development
+description: Use when a project has no written quality bar, when asked to set up constraints, quality gates or standards, when an agent keeps adding suppressions, skipping tests or loosening thresholds to get to green, when CI checks exist but nobody knows which ones block, when a coverage, performance or accessibility number is needed without a known value, or before agents run unattended. Operates under Andino Workflow governance.
+---
+
 # Write the quality bar down and stop agents lowering it
 
 Internal method ID: `andino-constraint-driven-development` (alias: `constraint-driven-development`).

@@ -26,7 +26,7 @@ SECTIONS = ["Purpose", "Trigger and non-trigger", "Select a resource, not a seco
             "Operational example", "Provenance"]
 
 ANCHORS = {
-    "SKILL.md": [
+    "GUIDE.md": [
         "Breaking the letter of a rule here is breaking its spirit", "delete, never archive",
         "git history", "Nothing is deleted until its number is picked", "one row per path",
         "not recoverable", "`.env*`", "uncommitted changes", "submodule", "`git ls-files` wins",
@@ -68,14 +68,8 @@ def read(rel):
 
 
 class RepoCleanPreservation(unittest.TestCase):
-    def test_guide_mirrors_skill_body(self):
-        skill = read("SKILL.md")
-        self.assertTrue(skill.startswith("---\nname: andino-repo-clean\ndescription: Use when "))
-        body = skill.split("\n---\n", 1)[1].lstrip("\n")
-        self.assertEqual(body, read("GUIDE.md"))
-
     def test_sections_in_order(self):
-        headings = re.findall(r"^## (.+)$", FENCE.sub("", read("SKILL.md")), re.M)
+        headings = re.findall(r"^## (.+)$", FENCE.sub("", read("GUIDE.md")), re.M)
         positions = []
         for section in SECTIONS:
             match = [i for i, h in enumerate(headings) if h.startswith(section)]
@@ -91,7 +85,7 @@ class RepoCleanPreservation(unittest.TestCase):
                     self.assertIn(anchor, text)
 
     def test_every_step_ends_on_done_when(self):
-        procedure = read("SKILL.md").split("## Procedure", 1)[1].split("\n## ", 1)[0]
+        procedure = read("GUIDE.md").split("## Procedure", 1)[1].split("\n## ", 1)[0]
         steps = re.split(r"^\d\. ", procedure, flags=re.M)[1:]
         self.assertEqual(7, len(steps))
         for number, step in enumerate(steps, 1):
@@ -114,7 +108,7 @@ class RepoCleanPreservation(unittest.TestCase):
                     self.assertTrue((path.parent / target).exists())
 
     def test_operational_example_runs_and_fails_when_negated(self):
-        block = re.search(r"```python andino-operational-example\n(.*?)```", read("SKILL.md"), re.S)
+        block = re.search(r"```python andino-operational-example\n(.*?)```", read("GUIDE.md"), re.S)
         self.assertIsNotNone(block)
         with tempfile.TemporaryDirectory() as temp:
             script = Path(temp) / "example.py"
@@ -127,10 +121,10 @@ class RepoCleanPreservation(unittest.TestCase):
 
     def test_neighbours_route_here(self):
         for member in ("git-skills", "code-simplification", "deprecation-and-migration"):
-            for name in ("SKILL.md", "GUIDE.md"):
-                text = (SKILL.parent / member / name).read_text(encoding="utf-8")
-                with self.subTest(member=member, file=name):
-                    self.assertIn("`repo-clean`", text.split("## Select a resource", 1)[0])
+            name = "GUIDE.md"
+            text = (SKILL.parent / member / name).read_text(encoding="utf-8")
+            with self.subTest(member=member, file=name):
+                self.assertIn("`repo-clean`", text.split("## Select a resource", 1)[0])
 
 
 if __name__ == "__main__":

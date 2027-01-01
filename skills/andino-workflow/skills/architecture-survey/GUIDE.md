@@ -1,3 +1,8 @@
+---
+name: andino-architecture-survey
+description: Use when looking for architectural friction in a codebase or one area of it, when choosing which modules to deepen or which seams leak, or when asked to improve a codebase's architecture. Operates under Andino Workflow governance.
+---
+
 # Find deepening opportunities and grill the one worth doing
 
 Internal method ID: `andino-architecture-survey` (aliases: `architecture-survey`,

@@ -8,7 +8,6 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCE = 'skills/optimize-prompt/resources/prompt-patterns.md'
 WORKED_EXAMPLE = 'skills/optimize-prompt/resources/worked-example.md'
-SKILL = 'skills/optimize-prompt/SKILL.md'
 GUIDE = 'skills/optimize-prompt/GUIDE.md'
 INTENT = 'skills/optimize-prompt/resources/intent-checklists.md'
 SLOTS = ('Skills', 'Tools/MCP', 'Mode', 'Task', 'Context/evidence', 'Done when', 'Constraints')
@@ -111,7 +110,7 @@ class SkillSelectionExamples(unittest.TestCase):
         self.assertIn('Pakai threejs-skills', prompt)
         self.assertNotIn('3JS skill', prompt)
         self.assertTrue(any('3JS skill' in row and 'threejs-skills' in row for row in diagnosis))
-        self.assertNotIn('Never change identifiers, paths, names', runtime_resource(SKILL))
+        self.assertNotIn('Never change identifiers, paths, names', runtime_resource(GUIDE))
 
 
     def test_game_methods_are_scoped_to_the_named_parent(self):
@@ -148,7 +147,7 @@ class SkillSelectionExamples(unittest.TestCase):
         added = prompt.split('skill dipilih:\n', 1)[1].split('\n\n', 1)[0]
         self.assertEqual(re.findall(r'threejs-[\w-]+', added), ['threejs-procedural-architecture'])
         self.assertTrue(any('threejs-procedural-architecture' in row for row in diagnosis))
-        skill = runtime_resource(SKILL)
+        skill = runtime_resource(GUIDE)
         self.assertIn('| `skill dipilih:` / `selected skills:` |', skill)
         self.assertNotIn('putting a suggested skill into the skill\nline', skill)
 
@@ -166,26 +165,21 @@ class SkillSelectionExamples(unittest.TestCase):
         self.assertIn('skill sketsa', prompt)
         self.assertTrue(any('https://github.com/obra/superpowers' in row and 'belum terpasang' in row
                             for row in diagnosis))
-        skill = runtime_resource(SKILL)
+        skill = runtime_resource(GUIDE)
         for rule in ('send only the skill and provider name', 'Never install it', 'keep the raw name and ask'):
             self.assertIn(rule, skill)
         self.assertNotIn('Reading\nis the only access', skill)
 
     def test_paraphrase_only_adds_nothing(self):
-        self.assertIn('asks only for a paraphrase, or says to add nothing', runtime_resource(SKILL))
-        self.assertIn('skip the added blocks and step 6', runtime_resource(SKILL))
+        self.assertIn('asks only for a paraphrase, or says to add nothing', runtime_resource(GUIDE))
+        self.assertIn('skip the added blocks and step 6', runtime_resource(GUIDE))
 
 
 class LightEditorContract(unittest.TestCase):
     TOKEN = re.compile(r'https?://[^\s,;)]+|[A-Za-z]:\\[^\s,;)]+|\b[a-z0-9]+(?:-[a-z0-9]+)+\b')
 
-    def test_skill_and_guide_share_one_body(self):
-        def body(text):
-            return text.replace('\r\n', '\n').split('## Purpose\n', 1)[1]
-        self.assertEqual(body(runtime_resource(SKILL)), body(runtime_resource(GUIDE)))
-
     def test_no_rule_drops_or_adds_user_choices(self):
-        skill = runtime_resource(SKILL)
+        skill = runtime_resource(GUIDE)
         for phrase in ('Phase routing', 'Missing owner', 'Remove them from `Skills`', 'seven-slot'):
             self.assertNotIn(phrase, skill)
         self.assertIn('never a reason to drop, merge or reorder them', skill)
@@ -215,7 +209,7 @@ class LightEditorContract(unittest.TestCase):
         text = runtime_resource(INTENT)
         for intent in ('bug', 'UI', 'feature', 'refactor', 'research'):
             self.assertRegex(text, rf'(?m)^\| {intent}')
-        self.assertIn('intent-checklists.md', runtime_resource(SKILL))
+        self.assertIn('intent-checklists.md', runtime_resource(GUIDE))
 
 
 if __name__ == '__main__':

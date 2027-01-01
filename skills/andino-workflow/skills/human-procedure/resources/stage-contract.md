@@ -2,7 +2,7 @@
 
 Every stage of a human procedure, whether it is a script screen or a checklist section, carries
 the fields below. The script requirements and shell table say how to build them; the two
-`.env` snippets at the end are executed by the AI-RULES test suite
+`.env` snippets at the end are executed by the Andino Skills test suite
 (`tests/test_human_procedure_snippets.py`), so copy them as they are.
 
 ## Stage fields

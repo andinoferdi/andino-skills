@@ -1,3 +1,8 @@
+---
+name: andino-optimize-prompt
+description: Use when the user explicitly asks to optimize, tidy or rewrite a raw task prompt for a coding agent, or invokes andino-optimize-prompt. Operates under Andino Workflow governance.
+---
+
 # Optimize a raw task prompt
 
 Internal method ID: `andino-optimize-prompt` (alias: `optimize-prompt`).
@@ -199,8 +204,7 @@ is read-only: local files, plus a public web lookup for a skill the inventory do
 Andino coordinates selection, shared progress, resource guards and final status from evidence.
 This skill owns its full procedure, required resources, artifact detail and technical checks.
 Coordinator brevity never truncates these. User/project authority, Focus/research/domain
-boundaries and real invocation controls still apply. Native `andino-optimize-prompt` and this guide
-expose one method, without recursive workflow invocation.
+boundaries and real invocation controls still apply. Using this guide does not invoke the workflow recursively.
 
 Reading the host's instruction file, skill folder, MCP config and the project is read-only. The
 skill never edits them, installs a capability or runs the task before the user says yes.
@@ -287,5 +291,5 @@ if __name__ == '__main__':
 Original Andino member. The fact-preservation and material-assumption rules adapt the author's
 earlier chatbot prompt optimizer ([references/license.md](references/license.md)). The task
 checklists, checked project facts, verification step and diagnosis table were added after a blind
-comparison with the ECC, GitHub awesome-copilot, Sentry and Hashaam101 prompt optimizers, recorded in
-`docs/validation/optimize-prompt/` of the AI-RULES repository; no text from those skills is copied.
+comparison with the ECC, GitHub awesome-copilot, Sentry and Hashaam101 prompt optimizers, kept in the
+repository history ([trial records](https://github.com/andinoferdi/andino-skills/tree/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/optimize-prompt)); no text from those skills is copied.

@@ -1,4 +1,4 @@
-"""Find an AI-RULES clone and decide where setup reads skills from."""
+"""Find an Andino Skills clone and decide where setup reads skills from."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ SOURCES = ("auto", "local", "latest", "bundled")
 
 
 def find_checkout(start: Path) -> Path | None:
-    """Closest folder at or above start that is an AI-RULES clone with a skills/ folder."""
+    """Closest folder at or above start that is an Andino Skills clone with a skills/ folder."""
     start = Path(start).resolve()
     for folder in (start, *start.parents):
         if (folder / MARKER).is_file() and any((folder / "skills").glob("*/SKILL.md")):
@@ -50,7 +50,7 @@ def resolve_source(choice: str, cwd: Path) -> tuple[str, Path | None]:
         raise ValueError(f"unknown skill source: {choice}")
     checkout = find_checkout(cwd) if choice != "latest" else None
     if choice == "local" and checkout is None:
-        raise ValueError("--source local runs inside an AI-RULES clone (a folder with skills/ and src/ai_rules); "
+        raise ValueError("--source local runs inside an Andino Skills clone (a folder with skills/ and src/ai_rules); "
                          "cd into your clone or use --source latest")
     if choice == "auto":
         return ("local", checkout) if checkout else ("latest", None)

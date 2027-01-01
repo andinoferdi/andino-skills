@@ -80,11 +80,11 @@ illustration, not a result:
 - The discovery probes from gate 1 are recorded: the request that must load the skill and the
   nearby one that must not, each as probed (with what happened) or NOT RUN (with the prompt).
 
-In the AI-RULES repository (`andino-workflow` members):
+In the Andino Skills repository (`andino-workflow` members):
 
-- Member skills live at `skills/andino-workflow/skills/<id>/` with `SKILL.md`, a `GUIDE.md` that
-  equals the `SKILL.md` body, and Markdown under `resources/`, `references/`, `templates/` or
-  `examples/` only.
+- Member skills live at `skills/andino-workflow/skills/<id>/` with one `GUIDE.md` (frontmatter
+  included) and Markdown under `resources/`, `references/`, `templates/` or `examples/` only.
+  Setup installs the guide as the `SKILL.md` of `andino-<id>`.
 - Run `ai-rules setup` from the clone: it prints `Skill source: local folder ...` and installs
   uncommitted edits, which is how to try a change before the PR.
 - Update counts, inventories, allow-lists and evals the change affects in the same commit, then

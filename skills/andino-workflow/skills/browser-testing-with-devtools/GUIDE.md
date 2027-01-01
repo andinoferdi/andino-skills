@@ -1,3 +1,8 @@
+---
+name: andino-browser-testing-with-devtools
+description: Use when something that runs in a browser must be checked in a real browser, such as verifying a UI change before calling it done, reproducing a UI, console or network bug, checking layout across widths, accessibility or loading performance, or a release-readiness pass on a page. Operates under Andino Workflow governance.
+---
+
 # Prove what a page does in a real browser
 
 Internal method ID: `andino-browser-testing-with-devtools` (alias: `browser-testing-with-devtools`).

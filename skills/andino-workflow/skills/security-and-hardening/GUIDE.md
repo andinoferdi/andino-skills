@@ -1,3 +1,7 @@
+---
+name: andino-security-and-hardening
+description: Use when code reads external input, handles authentication, session cookies or authorization, stores or returns sensitive data, fetches a user-influenced URL, acts on a file path, adds or audits a dependency, passes model output to tools, or when a security review or audit is requested. Operates under Andino Workflow governance.
+---
 
 # Secure a trust boundary and prove the control holds
 

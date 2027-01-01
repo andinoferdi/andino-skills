@@ -10,14 +10,6 @@
       "license_notices": [],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 216,
-          "sha256": "652057d5222685ad99a41f5970ae9b1105ff344b8fc3ade8bd55eb6b27643670",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "08f8ddc4a450a3663622a1178227dbdfb0e4899a186cf76eb3a54e979dfdf951"
-        },
-        {
           "path": "assets/starter-project/vfx-editor.prj.template.json",
           "bytes": 495,
           "sha256": "33e7138b717f92f98f04dcdc5be27048cb5a8896404bbb00ac75ba2b1ec9a930",
@@ -55,15 +47,8 @@
           "sha256": "f072d017919a135b0073042b0efea5a2d885a5545b03c1bcebcbd5f3538e07b7",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "3dbc1506e1360c26dc937c74fc248b92dfa6efa808e49a0355331d8d6031fc5c",
+          "runtime_sha256": "55eac36cdb9964239964b010ef2381d6072327dd00112ecb2c3381c27e215de2",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "4a20e7731ec905fee7f534fa6220ba96090ef068275d0cbc3dcf9087758107eb",
-          "runtime_sha256": "17812df6f4be46f43ead09d8ab1696a2b0a1c42f03a78f8361aa92e03a689956"
         }
       ]
     },
@@ -74,14 +59,6 @@
       "sibling_suggestions": [],
       "license_notices": [],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 213,
-          "sha256": "bef404b5299ef4761b5dbb951d50d2ab6fbbff0b67bd13283b44adce78884bf1",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "c248a6aa19b2ce4b7b076e0e9fa29ff921ce685765fb1a7ab0ce06f3cfd0385f"
-        },
         {
           "path": "references/export-bundles.md",
           "bytes": 4522,
@@ -112,15 +89,8 @@
           "sha256": "f135f79c52896f4a0e8164df64a556cc3669a0f7c2228db5f32dcae36e0fb410",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "7a820cf8ed8b4dd819dcc2431fde0c7392eff9a95f3c18ea2405fc363de7680c",
+          "runtime_sha256": "ba2df4bd34f1636e873b4746bb7987c1c1a42c8b27b3f6aa931ab3fc68f2b7a9",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "0e0b98a177b94410d0e77a98d0b5f1b2a36aba634dbb02cbda40b3e53f67d27c",
-          "runtime_sha256": "60922d6629103bde29991e010bbdd092bf47cce0e3fcfb87e0987831bf22dff4"
         }
       ]
     },
@@ -135,14 +105,6 @@
       ],
       "license_notices": [],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 281,
-          "sha256": "72fa9ab5aa163ad361fc331b574c20c9ffd1b5f1f98075e4b5f3606d3174b0ae",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "48e125ea24cdbaaaf269951285cc9dae9ce3bc8e76891c3776bdafba42af0d28"
-        },
         {
           "path": "references/api-notes.md",
           "bytes": 14358,
@@ -181,16 +143,11 @@
           "sha256": "1c403e3f89fd9dd97eec64f1a3d60fd1fcd41e098ec72876fe6e7035403a1c9a",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "a5c87c5b22890b4bcc0ce3f3ca737826d1ab487f2f8382606ee0bcac784a1455",
+          "runtime_sha256": "dec1d6ce88dd1a3f798f0e19e612217d7a4d0d2c0f37eb15f5d0ef2fe50a571b",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "b26bc854bae18b943d6ad7fca36e6c4f3580d41f98c19667e79779ca997602a3",
-          "runtime_sha256": "02ac8fb700b983e666e2900d8437efa2c8433421086aa7eafdc6a04d8c8faacf"
-        },
         {
           "path": "scripts/probe_asset_credentials.sh",
           "sha256": "4c133c2e984dbb4921d27d9257965125650b760670bb80b489a52ec899e899af"
@@ -208,14 +165,6 @@
       ],
       "license_notices": [],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 272,
-          "sha256": "a110d76ffe09b4339957736119ecb5f4035f8607dec7d0e58a651b0444b15574",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "f6a86bb25e222e66e82c40652c720c172084334e814ab5cb6d9a44d63b2829df"
-        },
         {
           "path": "assets/scorecard-anchors/scene-1.jpg",
           "bytes": 30465,
@@ -278,16 +227,11 @@
           "sha256": "0607460dd603644d471fcad9b579b99e042ab2a939a52eaaf1000892836ce920",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "0cc0106e08c35804b8778514b171f8befadf13eca1e6fc3929eeec842e5a2b5b",
+          "runtime_sha256": "f0852a823960228659f446fcb6e76d967d7142be59c8da9db3fea033251d708b",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "371f0eb06fd060c63c8981e2a87153a4e051ae74e467d8e81e5371fc1c88c028",
-          "runtime_sha256": "8853800df66de0f704fe7e1e04a9fd3193e07a02c2f44246d6c109965bee4a41"
-        },
         {
           "path": "scripts/probe_asset_credentials.sh",
           "sha256": "4c133c2e984dbb4921d27d9257965125650b760670bb80b489a52ec899e899af"
@@ -338,17 +282,8 @@
           "sha256": "823b776720f9e9ec2c27cc84a528df250e7831b655339353c72ceb2b552c269d",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 688,
-          "sha256": "7d6546c74cefd3f0cbc088b0e8d3d2c89165fca85065953437bee3b66a4e3eb5",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "ee6a1faa55f9db6f51d0787afc3f217c628b30495ac3d32c1f4a48de58227486"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/add-mouse-driven-orbit"
     },
     {
@@ -367,17 +302,8 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "4f23da5204766d114c460c9083c061c1ee4128d0e8e48ec103e9f70e2381275b"
-        },
-        {
-          "path": "README.md",
-          "bytes": 668,
-          "sha256": "ba0f917b3a523611b94364dc89f2090d0b1ced940a4749f7133c85d666640336",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "59f58e6c94831447a36e87a539bf62c1236e40fb813b30737aaf7a29eaad1b14"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/animate-3d-construction"
     },
     {
@@ -397,14 +323,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 662,
-          "sha256": "b785f2a24f19aee637ac868709d216247d231732fd6af92457e54c819000e7bf",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "be426afbeb3171edc907084d0498f5c7aa7209a705acc642515577612f5dd6a8"
-        },
-        {
           "path": "references/sign.jpg",
           "bytes": 118848,
           "sha256": "f39c4db2ea2ac0db66fd211f58f8f71d86109e1c87d26b9b1b8d8b9fe0702fa5",
@@ -419,7 +337,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/animate-a-station-sign"
     },
     {
@@ -439,14 +356,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 654,
-          "sha256": "953d3e889b195e89938e2981b4f658f4607583819d6f1ff28eaa8db3cf9c38cc",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "154295f0ff7a8ef05bf805dd3609f41045c20cf59a9ba8ec9bc816bc7775083e"
-        },
-        {
           "path": "references/MOVES.md",
           "bytes": 6608,
           "sha256": "b4416977ac26af9f84a3e92733ee2154c06bfae803dd824fb58b7dbacd70e618",
@@ -461,7 +370,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/animate-ashwyrm-moves"
     },
     {
@@ -509,14 +417,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 674,
-          "sha256": "0161a34dc1cc2f41cb596fb748a4221a74fee749b36544c2e5203f05a56780f1",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "41bf0b4766b949c0212bcbe1bf48514b0982248136364a62013fa17fab08cd1d"
-        },
-        {
           "path": "scripts/bake_field.py",
           "bytes": 2524,
           "sha256": "4fd25c6878ad4b3e98f4466c4c22f741072074bd5386153f7b4f5110c7bf76d1",
@@ -524,7 +424,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/procedural-film/animate-chrome-wordmarks"
     },
     {
@@ -542,17 +441,8 @@
           "sha256": "bc3b85ef220c03550504fefaad417cda5b1fcae2de9a0e94f029a05314bb3efe",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 700,
-          "sha256": "951e55a51cefeebf8fd6330a050cb7e052a903988be5e9bade118b44d7876897",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "e999d334d22b38c219338b4d761d35b01e1b5550998229d7a5489bf8d12a1e7c"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/procedural-film/animate-human-and-robot-hands"
     },
     {
@@ -572,15 +462,8 @@
           "sha256": "d5dbcda9d08614d6fde7cf38ab5e649feed72237f9ac3e649052e01a15a19b8c",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "467a1a3406f25f07a474222e68015e6e261eb5bf474316a72d1ab928ead506f2",
+          "runtime_sha256": "4293614212996ddfd702ca0dc68749f6102f58118a61def26e3cbbfcb67a8cf4",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "977d097accd4f9134995edd0f034be17b4f4a6134c4e017debd68b3b12dac3c3",
-          "runtime_sha256": "a33b06b39f06588f565b64f37a4ff269cc4673bee9d6a467e4cd22b556b22dde"
         }
       ]
     },
@@ -596,14 +479,6 @@
         "asset-notice"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 242,
-          "sha256": "85052fdb72318686db7c06a8472959a71833bfa9ce977ce16553973a8f78f949",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "85052fdb72318686db7c06a8472959a71833bfa9ce977ce16553973a8f78f949"
-        },
         {
           "path": "assets/lut-aerial-perspective/irradiance.bin",
           "bytes": 8192,
@@ -1386,15 +1261,8 @@
           "sha256": "eaf3db23786994eb8216fad63a4e92b256ae20441a7746199c9edc38ef6ddc5e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "a840c07bb700eb02b4ad3edfd024685d3e8844d49974bf268c7997279a9165d7",
+          "runtime_sha256": "d1321f38ba7f0952f8ef8909861d023176f82181ff492043bb715678f3e70ab0",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "ba1321f487febebf163d52be46e8b9d157fa08b8d80798c2e0bcebd7c8c7beb4",
-          "runtime_sha256": "7058686b8e9bf0afd37a004c1af63547e49ac5373d26445ca52d923835f7917e"
         }
       ]
     },
@@ -1409,14 +1277,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 271,
-          "sha256": "0cfc6a8a10d1efc97443d688966f352b714029e01187541e48545aa8c7a67189",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "a619523745a4a3246b4efdba51a2d90c3d6ff482ad6c4c85ff98a1f2a9843a32"
-        },
         {
           "path": "references/audio-workflows.md",
           "bytes": 6220,
@@ -1439,16 +1299,11 @@
           "sha256": "7602dd274c1bbf24d943e06c6f3aa38de738e9c3a7a120e3118649b8bcc154bb",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "b5683cfae7b6e16de56b3692b5d5c4c656f935188be82525a06e496bc515db4b",
+          "runtime_sha256": "2aa176c64fc5ee6817f2183f5d78204d92dcbf99b7df07b8711e3a9d7a2db0ef",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "fd7ad8f471bedfc8f0a356ab1498b0b9dd488f8ced8fcf1ff26394e451a89e57",
-          "runtime_sha256": "ae82a5567efe48262f13c3eaf53bf5585f57737634d24f272ca46c8f5e521c16"
-        },
         {
           "path": "references/audio-feedback.md",
           "sha256": "286b57269cb6ac93a08a3938cc8e5b993e5a0928491756cf2dca59df98364e45"
@@ -1475,17 +1330,8 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "9e9c0486e6fafcdaa7a31764c7069cb2e42b0a052ecf1b68a2bb0a4ff1ae6f11"
-        },
-        {
-          "path": "README.md",
-          "bytes": 649,
-          "sha256": "73291710d955ed9dddb40662dc93e24c1d3acd476fbff519f343854f9e380775",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "557f673b023f8e257624249eedd992a402574dda275323743b2b85da5ad9967c"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/author-game-foley"
     },
     {
@@ -1503,17 +1349,8 @@
           "sha256": "a36fb2c36b7e3e0cd857f7068d2e4c4f994dff3d06b2feb8299d9b5e625e644a",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 661,
-          "sha256": "3db9e445d9a58199a3fc8e3025cf062c2909c130d4d75b859b65d9803f253ae1",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "8193243db9fe936f3e597e81bcf97a8024f47d7ad1faf2838f487d8d9c1f5d24"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/background-grid-webgl"
     },
     {
@@ -1552,17 +1389,8 @@
           "sha256": "553a07d8593dfdf431a57a54a05c9483de43ad4f70295238b68d6ae6dfc1e6fe",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 645,
-          "sha256": "8795986f1af6c9a1f40438882c4ddc85b3ea24ac8254fc6f42c4ca77f8040d6b",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "6db31c999756cb09c591e7c52fd6a1f9daf2228458b4a82e98a16dc4191b818a"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/ui/black-liquid-glass"
     },
     {
@@ -1580,17 +1408,8 @@
           "sha256": "fba49c637201c6ec15187c2d33c6fda105d259f02e7c29e3014b115d9970599b",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 707,
-          "sha256": "05060935d8e8f71f19bd0f72bfa3f67cfb941247ef821fc7932328122c9c573d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "3eb9537e70c3639e2044f205d25bd54dcc3d68b08eba0906ce8d1d0c24e9da90"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/procedural-film/block-first-person-camera-motion"
     },
     {
@@ -1605,14 +1424,6 @@
       "license_notices": [],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 310,
-          "sha256": "adf13bd492a407e1956298092bc8d6f6d732906edc89455205eb88a003c49ea6",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "adf13bd492a407e1956298092bc8d6f6d732906edc89455205eb88a003c49ea6"
-        },
-        {
           "path": "references/hdr-bloom-system.md",
           "bytes": 5278,
           "sha256": "9af4c9b0af762bd4756123a0e00ff04c1dcdc6bf889cd497957a6f99d773ce6b",
@@ -1626,15 +1437,8 @@
           "sha256": "072b5443531eb53b3b53059d5fadc6252e56d85d23ce6b65dc92793c1fb8d27f",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "435f1d3effebddb9f271158f8c4732f737c9628195bf329e0b60b30ced2457ea",
+          "runtime_sha256": "281c5495edc272fc009dd59a584aaf1405cc34267e93134e0a64a4430fb3904c",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "6e3e2b714a5aaa9a4128720063a435b497ca9dc2462a86fd94484b448403061f",
-          "runtime_sha256": "6c403fd3065a9fe5fd02c2890a99de7dd9a04a3b275fdb259bc8824111e33fd1"
         }
       ]
     },
@@ -1655,14 +1459,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 663,
-          "sha256": "8a89cea944f7e59b997c493d7a40a2cab036112a05d1f0cc5ca599485977a177",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "8adca9908d08c18e9a770b488722f69e157b80be27853304962e7db6414aa0cf"
-        },
-        {
           "path": "references/room.jpg",
           "bytes": 86319,
           "sha256": "04b0bce198a8bf79b7470b1de58a33820d81eee26d29534bceb66ab56894664d",
@@ -1677,7 +1473,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/build-a-cyberpunk-room"
     },
     {
@@ -1697,14 +1492,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 663,
-          "sha256": "91f13fd3d7d47c084056ad4a0c57685c0eb4fd73b100014aef874504abf2dfc0",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "8fd75d42a2e5921e3d25cce54efe4c41f6ffaa98d632280e230ec669ee7c6514"
-        },
-        {
           "path": "references/FIT.md",
           "bytes": 4863,
           "sha256": "6cef48d700ace45e6d0c2159acaa38c88b03f6d28c73b80f150ec1fb3b65bb08",
@@ -1719,7 +1506,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/build-ashwyrm-character"
     },
     {
@@ -1746,14 +1532,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 685,
-          "sha256": "e1ae31e9aaa83d0f22473f9868a80a7e207306c20b4a965cac40b0e88c702d67",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "058fe21339806ca77481fef69ef9a1cb73cdc4c2b5da823491345cec15eca89e"
-        },
-        {
           "path": "scripts/garage-loadout.mjs",
           "bytes": 1929,
           "sha256": "235669efc997da9919ba816138d26057db31b5ffad9254e138890e24e1407ba6",
@@ -1761,7 +1539,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/build-custom-car-garages"
     },
     {
@@ -1786,17 +1563,8 @@
           "sha256": "0c8a38abbf8b483669d7faafb9d95d1967cb6a13b181d4fd61adf17034df5425",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 678,
-          "sha256": "31f138b44c0797a0c703ef814f5d4cc7cee26dcb621e97ad19c80a049ca21d4b",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "b1a464aa02c7b908de8b591713666adb5880b5830a13b66f6f77ac458e0b888f"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-combat/build-elemental-spells"
     },
     {
@@ -1821,17 +1589,8 @@
           "sha256": "3b80355d69d6afee63aed346c8cd92ce28c5275d1baff656c824bee357bf33ba",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 701,
-          "sha256": "046f8372307a0df0b89178abffb2b4178f380ca00e7a8badbd04304415d084ab",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "999fb0a5defa7d0ab2a4c18044dd159cef196b009fd2230dbbbda2527e46e618"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/build-first-person-spellblade"
     },
     {
@@ -1851,14 +1610,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 653,
-          "sha256": "63efe5f18d1daf20b65707257ba1fd0a59f9969c2f9929d33bb6a9e4c313b3a4",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "7b986c286f5033196f39e27d3021532f8c86c25bb87b07f481ba499801f4399c"
-        },
-        {
           "path": "scripts/cooking.mjs",
           "bytes": 1781,
           "sha256": "67a813c702d38e3284a9589cea73923f736654fc5a52ddffcd40001f4ea81521",
@@ -1873,7 +1624,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/build-game-cooking"
     },
     {
@@ -1893,14 +1643,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 645,
-          "sha256": "6669d84d616362aea5963dc1d776f72a179eeadab2de45abecff4e63ded970ca",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "320601265cc94c0b7bc31976ee45483fca3a74117e32379c6965e99ae2eb180c"
-        },
-        {
           "path": "scripts/farming.mjs",
           "bytes": 1922,
           "sha256": "5df2d89ef92e43146ad7f6b1f56ad67a54e49fedc4a61d9a1d2d743806e5c741",
@@ -1915,7 +1657,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/build-game-farming"
     },
     {
@@ -1935,14 +1676,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 662,
-          "sha256": "00dfb656226e2214f71b81dfda7f59babd1fc64ba612e08f6d7761709fda95b0",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "5a1e6a87be615d8dc96cb1e5c8c3edde2df9fb09c5303d37bd20fd20bae817a2"
-        },
-        {
           "path": "scripts/fishing.mjs",
           "bytes": 1735,
           "sha256": "628530dcd6cf8617d4f95d43bbb37085975f11bdc164e36d14440389efb33d94",
@@ -1957,7 +1690,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/build-game-fishing"
     },
     {
@@ -1984,14 +1716,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 703,
-          "sha256": "f3bcfdd0dacc93dcf5c6705e261e22db6edf1abef1cbf299781e0b763d2435cb",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "a922b793d431faab6d41cdb71899a0ec87bd88db01e667cdda3b443c610b55bc"
-        },
-        {
           "path": "scripts/street-frame.mjs",
           "bytes": 1797,
           "sha256": "aed82612dbc8d6109dfaf98ae636b99673bb7b43e78b16222b87b1b0e250ec66",
@@ -1999,7 +1723,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/build-japanese-driving-towns"
     },
     {
@@ -2019,14 +1742,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 651,
-          "sha256": "f32967d1bae4c78d96fe4b0b4e1e6044ec2e5ba33dfc2dab2cbccf3bb2ca5436",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "a4f8d8b91740a7b48bf3dc1ced3587915107a53c67771d51d2033eb5b9562ce3"
-        },
-        {
           "path": "references/books.jpg",
           "bytes": 71033,
           "sha256": "64c54be001d0b15d77026be4eaba6a5c5e743f34cf6df2a6b8fe8d3a533f32e5",
@@ -2041,7 +1756,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/build-readable-3d-books"
     },
     {
@@ -2068,14 +1782,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 711,
-          "sha256": "6714cab0c1c8bef2ea98c6a73654198b19e720348a8cb3019d0a589cdfdfbf66",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "05a6c01f27b3e61352c2baae0c407571327642d9dc9957a5a30663bb04d45ae7"
-        },
-        {
           "path": "scripts/coastal-route.mjs",
           "bytes": 4322,
           "sha256": "9917eea6d734139036970490436e4edd3d0329738fedaa433feeedb040ceaa2f",
@@ -2083,7 +1789,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/build-retrofuturistic-3d-worlds"
     },
     {
@@ -2108,17 +1813,8 @@
           "sha256": "a0f864382dcb83c657af1a7dfcc37fc1982e0cf85ef74e645d1404bf3abfae25",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 657,
-          "sha256": "b0ad433b48198c3677322f7fff88bd38b6e545ffe8b9cec2b88d801346afa2f0",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "034decc1e79c2679702717dace8dddb3f09d8a9273c6482b801b111f5694c4d9"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/build-wayfinder-hud"
     },
     {
@@ -2165,17 +1861,8 @@
           "sha256": "31631a4587b0fe31f7d106dd4f895ce4705ca7654a17a084462835cc3f39b1e4",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 715,
-          "sha256": "f22ee25b9dc56527cea5017882c7613cf165c58cb8068145023210f399a009e7",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "72618ecae02ff69cee6793fe2e1eaa0b0139cf6fd8ba2fb887154e69e669c4a1"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/build-wireframe-scan-reveal"
     },
     {
@@ -2191,14 +1878,6 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 299,
-          "sha256": "28d2ad785233cf94f882a1d2769ef177f59bc4c690f50ec32c7269621e15dd9d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "28d2ad785233cf94f882a1d2769ef177f59bc4c690f50ec32c7269621e15dd9d"
-        },
-        {
           "path": "references/camera-rig-and-cinematic-systems.md",
           "bytes": 9271,
           "sha256": "c9560ac5ef974f3630eaa89f373a303cb14db5f643537e32a2ad0de70289df07",
@@ -2212,16 +1891,11 @@
           "sha256": "9559e63ade85dc5084284d4f10cce45685d08bc6c0268b6a900333af91207bb1",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "f99a1e722e0cd5b086ba9e7811a6d5f039c185542c8f960ca6a67533c02ad155",
+          "runtime_sha256": "9ac748ad411017fe4fdcacdf9835f52d267de2674dd3f12fa8a11ba21255c474",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "0a1e2efbef737e1d0a8477d540f0109b6077c40a1ec92fe5a6963f897d5bdd26",
-          "runtime_sha256": "fef697306a8e6d84870bfb90b484ad3cbdb46a7acf2c30b98c9412de9ff26339"
-        },
         {
           "path": "examples/camera-lenses/assets/lens.js",
           "sha256": "dcd785418e6d405e777331302368558d6228a6ab6e1a4a52783063892f1983b9"
@@ -2273,14 +1947,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 311,
-          "sha256": "8fda3f1d1deb30debfba26f3f794963cf6235579e589987d1b731a423b80e78d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "8fda3f1d1deb30debfba26f3f794963cf6235579e589987d1b731a423b80e78d"
-        },
         {
           "path": "assets/viewer.html",
           "bytes": 13803,
@@ -2351,7 +2017,7 @@
           "sha256": "7d3f49ef66cacf422e9a9cb914185992a726bcd00132faf29e0147403ea25027",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "6a95253929c245afef21f1fee23cf87fc935b13de89f69f884d72f6725e3053a"
+          "runtime_sha256": "fe7b19d62f37d560606c31b60bad077c65fddc6d9c730753ffba7c9e2f7d9ac0"
         },
         {
           "path": "scripts/capture.mjs",
@@ -2363,11 +2029,6 @@
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "ebf2f0c7704a9318ec9152382bb6e6d826d9dab3d595e4a9db146ca7698312c3",
-          "runtime_sha256": "730d89cd7412ad689b2378158f6a90069496a0c24593d5eda994d43660ab782e"
-        },
         {
           "path": "examples/assets/engineer-full.jpg",
           "bytes": 118864,
@@ -2430,14 +2091,6 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 289,
-          "sha256": "e0500db025aafc3a323ac2449696976cedf17edaf693b6a146bd823831b0781f",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "e0500db025aafc3a323ac2449696976cedf17edaf693b6a146bd823831b0781f"
-        },
-        {
           "path": "assets/full-body-selector.jpg",
           "bytes": 121144,
           "sha256": "b9a4c5181f2e827cf279cbb56d6b07cba5892451b6a1aa13c693fde3a8d8686e",
@@ -2451,7 +2104,7 @@
           "sha256": "dbef70f6a2a72bc08d3b6e71b8d54cc6487f3b056c0447773dc30c971ae7f251",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "35eabc69158b3713382e7d8d4f727d87c6d697b2b846907e8496dc86106ae984"
+          "runtime_sha256": "ca45ca6f8c206451ca4410dcd6b9de5238353b11caefceded67be47ff53b6789"
         },
         {
           "path": "references/character-production.md",
@@ -2460,13 +2113,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "57d924e681d4939e78645b2a852508b6f8a722bcf83f7ee89cc763e4063829cc"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "ecb23c4989ca97b9622f369aabb55215fa9d9a7bf4df108dafe2c4d0f4db55b9",
-          "runtime_sha256": "26f5ed3e177c54592c99d63a21e0c809e477bb64a31cb9711773eb2eedb4159d"
         }
       ]
     },
@@ -2492,14 +2138,6 @@
           "sha256": "9f4229180c45b1369811a7fad621a204ab50395128e969083890eaa15e543a86",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 691,
-          "sha256": "6635b0a7f46cdbcb1607d78b47d52888cf6ef72e0497891d54e98d5345b0e100",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "35e98fc22510cbb5e94a6c75d76870c09c2245cd1e81ab34a8bf6aeb59007e12"
         },
         {
           "path": "references/brief-template.md",
@@ -2537,7 +2175,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/character-turnaround-sheet"
     },
     {
@@ -2568,15 +2205,8 @@
           "bytes": 2629,
           "sha256": "fdcae74ac9fd698eac0b8ef3aa6f03862bdcb51a0794091f313b0c3d89b6e7cd",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 612,
-          "sha256": "ae7c354c367a2a6dc453ce4aac27e39f0b7b86b7df909c71e97a607d9fe0a731",
-          "kind": "text",
           "findings": [],
-          "runtime_sha256": "cc709460275659e7a4b5a9245983bb98013ae28922b06fbdada41097a4ca9eac"
+          "runtime_sha256": "23d57a7b5cd414a7e6b5ffc04ff5eae17aa305a4912f907722ef71f01b4b4381"
         },
         {
           "path": "references/REFERENCES.md",
@@ -2586,7 +2216,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/cobejs"
     },
     {
@@ -2599,20 +2228,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 323,
-          "sha256": "2a8d0cc67be94d32e8d152f9a818ba4bb25d707fb4327f22a2665dde10608a93",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "2a8d0cc67be94d32e8d152f9a818ba4bb25d707fb4327f22a2665dde10608a93"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 9357,
           "sha256": "494d6709992cb9de54ae2a797c10c6b69f691f68cd52b4ed6402d2a92911869c",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "5480367ee081a15bdb521517861383276253f861b9620e43bf2e1c03f5815e95"
+          "runtime_sha256": "2932070ebd7149757cc6b757f5dcc54e6f9f621954cc26443579354bcdc50bc1"
         },
         {
           "path": "references/review.md",
@@ -2822,13 +2443,6 @@
           "findings": [],
           "runtime_sha256": "be01a7ed7073f8221a6dbf866e6d8ebcec90ce9de42265e76b51fc3fba8f2150"
         }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "d453ae4855441e62871d6d99a7f3413f5913c5aed3edb7aa5348e0d37f57ecbc",
-          "runtime_sha256": "0c4ecc9edcde2de62809c1965c0df8090e3550f20657e0dbd1fe3c956b4f1b76"
-        }
       ]
     },
     {
@@ -2841,20 +2455,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 328,
-          "sha256": "20a9c1a29f2a7d5b5b06a880d12bee8ff7e1ae8bacecd6d360337d16d6d94bfe",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "20a9c1a29f2a7d5b5b06a880d12bee8ff7e1ae8bacecd6d360337d16d6d94bfe"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 10543,
           "sha256": "9fc0ffe7d6f1a31ebf560237a4ce0e4b157ca63efbd55fc6b33fe6582e231380",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "1aca116f19f22c46e5620b097517d6b875fa3b5fb4de41ce8153819d5d81b294"
+          "runtime_sha256": "262c0346629bdb0406927b0dd56aba13f28b255f71c743966b49c47384d13fab"
         },
         {
           "path": "references/rubric-art.md",
@@ -2952,13 +2558,6 @@
           "findings": [],
           "runtime_sha256": "2d57b3d57c6f7ba9ae37a07ffb3fb5d517f68ad36ec370ff340824f18211601c"
         }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "b7d07e76cf5dd505ff1850b2a5f8dcbc14b8c5c4f0e362593af5d333d76cdc75",
-          "runtime_sha256": "2711a77f33441d29acc6efa57f34ad3098343b66daa49db8f549f4b6c79fb213"
-        }
       ]
     },
     {
@@ -2970,14 +2569,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 335,
-          "sha256": "c33cab4418e01c25dae251fd08d6d62aa26028d38c3116761d18a3fb58f94c61",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "c33cab4418e01c25dae251fd08d6d62aa26028d38c3116761d18a3fb58f94c61"
-        },
         {
           "path": "examples/cloth-demo.html",
           "bytes": 51203,
@@ -3016,7 +2607,7 @@
           "sha256": "59f4fea9305c8289e0b3170071ef934451d8b55f7d75a2dcd42f68148637974e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "af517435b1a9575b627e95b790758ea903ae4684f964e8bc4530002946bf43ee"
+          "runtime_sha256": "e0be4622a54f0f1b9c6bc205d09e9411cd3bc6aa8bcae9d7098d4305436c5fb6"
         },
         {
           "path": "references/cloth.md",
@@ -3049,13 +2640,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "597f7ca73500b0d71fc957ef234029aa05987dbab636dc7a8e6ef41db0680e15"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "80bf0f0bb3ae6669c393bbd8aab10067feb043c299884c474a0d54514796408a",
-          "runtime_sha256": "588c3e686a6faff3c486560ea37fc30baadd95a532c4d6876adbc2d428e9bd5c"
         }
       ]
     },
@@ -3159,17 +2743,8 @@
           "sha256": "702ba44b5d1d74d0eee139de703f14352d0c9ad8b09b7316beb3c2b235b4b7ea",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 705,
-          "sha256": "8fb3df11ba7d5009eba099c2436764b948059510d997c9ca937563cebc5300f7",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "b53f650166dcbf3a4354d3dca205af3d0e2ccffa040c7551d2b62cc694020ba8"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/create-photo-grid-ripples"
     },
     {
@@ -3181,14 +2756,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 244,
-          "sha256": "9e0847cfb6a656d205fa778b4bcc9369181b9ba190d542ea94c1398c6eeb57f0",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "5cce9559ecd917d440064c9898a776b5a94c897b3c9556e9a12c911e9eff24ff"
-        },
         {
           "path": "references/debug-playbook.md",
           "bytes": 6433,
@@ -3203,16 +2770,11 @@
           "sha256": "20b1dc50ed5872698c27e03e379d8695d47e1515062ecc8589b3bb3cdcc7d27b",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "e441303119d8248c114b65dbe75c25c2b405c72da90afee3f96741737e9c72c6",
+          "runtime_sha256": "623ebe9939702453c96c1270b60b84e0d0397a290043fe6ecada5f462cd41b45",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "1dc5e0b212eecbe82b7967b06c42fa3cfece2b7c167474341500ddb0789ef7d4",
-          "runtime_sha256": "c2900cf67a76b1ff41b4c84e2cda5cf45d4fff21965534d554d5b4cb2b5f76c2"
-        },
         {
           "path": "references/game-optimization.md",
           "sha256": "ab2fa2677678008db6225a8c38cb6aa9045965be7dde20a7dcf8240e255668aa"
@@ -3234,17 +2796,8 @@
           "sha256": "3f2040359c1bbc1278e4a6b7cc3b0168ad504a415ffd6ac1541117fb3bd10ce2",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 708,
-          "sha256": "f5e78d725f2b8552e90a50b5edcc0f6567dcfb49203bfc8a14d9172606db21ab",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "bef0f7ebe28b9e2382a847243f19b96ad04d128e61464acf23ec20db8486ec4b"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/design-an-environmental-mystery"
     },
     {
@@ -3263,17 +2816,8 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "418c4867b05dd33a9a252027e455edf7408ae376a40ee5cdb3216c8e3b20e7eb"
-        },
-        {
-          "path": "README.md",
-          "bytes": 660,
-          "sha256": "5b286a06116e2f94ffbf8fdcc0c484ea1c8879f66f442f6e361d86250a748593",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "344a7670617b4076d1e6c9537784728173d808c8b8ceb3e798210b67ce46d46b"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/design-glass-game-hud"
     },
     {
@@ -3291,17 +2835,8 @@
           "sha256": "679066cb0920fdbb64f2a749e894b7ada1501359c9361ea942904db2f322048a",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 721,
-          "sha256": "3332c24b9b977ddb26172d4e0689d198aa8c17e838c614d89e902baeee36a417",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "ee748a1f61ad8e87f65eb46dd127129a748dcd831f7f9b8f4abedea6c5e6a212"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/procedural-film/design-motion-for-shot-transitions"
     },
     {
@@ -3319,17 +2854,8 @@
           "sha256": "4712dbe341742edf3e357c0df1bd7b53952abb10bc14bebb9689743a4d5ae838",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 677,
-          "sha256": "7b3017e2bec99b73f2abbc9132d900f9dd526ef625aa31278402e279f9653d7f",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "235a5006df81a420036b0f7fcec95dee2ae9cc6389f81e0f7745fc5db80f5689"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/procedural-film/design-spatial-ar-readouts"
     },
     {
@@ -3347,17 +2873,8 @@
           "sha256": "b0eabf348a81f27098d588d18068d336f32525181611275634f42a5570f29ecd",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 696,
-          "sha256": "2948ec61033e343a938d3b31e46817066bff1b31496a6aea8712f1182857a02d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "d97b26fbfc7ecb46b52e4ce8adcb9f1e174dd5935fec042e5ebf47336e92c6a0"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/procedural-film/direct-procedural-short-films"
     },
     {
@@ -3382,17 +2899,8 @@
           "sha256": "61ad1a3b0f142f39286bcb8520854771754c76251b4755a06458bc41a7aefd14",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 663,
-          "sha256": "25f807f7e011100edd72a817e1384957208feda57993d1a0579ce94dc220db69",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "e93bbd663bf889c04f5dc17a58aa765d0ec15614de15337f3fd2dfec2c40e256"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/endless-riding-parallax"
     },
     {
@@ -3405,20 +2913,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 251,
-          "sha256": "9e61e31de7d952eacacd5a58302011080aa57f6d9694e12a5803d8af21bedd3a",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "9e61e31de7d952eacacd5a58302011080aa57f6d9694e12a5803d8af21bedd3a"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 6496,
           "sha256": "3362eb1eff616a43ad710a769c05e911fe68628317653fb96cf475f543401087",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "03a6d37280ebb35c6ecbb46e45d32e8a4e34bbd5344e740d5273f1e76f0792bb"
+          "runtime_sha256": "7f0a289a384c9e611f969e0a7b23c3125c437fd493663a11124015eb51165502"
         },
         {
           "path": "references/enemy-ai-tuning.md",
@@ -3444,13 +2944,6 @@
           "findings": [],
           "runtime_sha256": "dde7a662cbbfc721b1970ea6f97129b7ea9184af0223ec5a9e2b6db4b22cc160"
         }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "9e9fc8f0337a992a5f4bdaa8e8b7c081e7c0bab32ecd05752b3dd281f6cd0681",
-          "runtime_sha256": "dc2db51373c3a67826e3290e725b82045ff061d669248582320f240b783d232a"
-        }
       ]
     },
     {
@@ -3463,14 +2956,6 @@
       ],
       "license_notices": [],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 337,
-          "sha256": "3122c543486bfda153bfa9556d0b311fc8ba2657dd4b5307982ec5119a716ff1",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "3122c543486bfda153bfa9556d0b311fc8ba2657dd4b5307982ec5119a716ff1"
-        },
         {
           "path": "references/scene-referred-color-pipeline.md",
           "bytes": 4693,
@@ -3485,15 +2970,8 @@
           "sha256": "a66e5171232e5483fadaff14b74f2a852e7b50cadc563c21ec867f240e140b9a",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "0de6a8a5bde8f4018858adfa7b35c2346462e1c7d47eead46030d9ee3caaf892",
+          "runtime_sha256": "16b02fc228e349f9059e99782129373cd6c09275b970eb54a2330151eb8bd2c4",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "3c81fa10ea04df1184626c650e0df8e24aceaf56e701119f13529bfcd5133183",
-          "runtime_sha256": "75065991a5f1d1f1ca924d2e7b7edb47ab0dbc6269c50dcfe5eb2c3a7039cef1"
         }
       ]
     },
@@ -3506,14 +2984,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 640,
-          "sha256": "9f9f8a90a429bfd29295e6bf0ec2cd999247d9d6e74108b21bc63469a4078ac1",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "9f9f8a90a429bfd29295e6bf0ec2cd999247d9d6e74108b21bc63469a4078ac1"
-        },
         {
           "path": "assets/fire-fx.mjs",
           "bytes": 111152,
@@ -3600,7 +3070,7 @@
           "sha256": "5961f6c21b08e07ab68478d2650f68b11564a13fe30400b7380cb8af1d9da3e4",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "d20a606a7786fc92c575c95fb5d52bc9a75c9c8bc38f6b6dbed5fd23549d51de"
+          "runtime_sha256": "9024363ced47bd53fff147066828315659b5c817424cd78cf596b211fb610f0f"
         },
         {
           "path": "references/scorecard.md",
@@ -3609,13 +3079,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "ad4bbd1fde94c1c1582fb6e21e4282d06e840dd7bdc4473e98d18a2482ec54bb"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "256a290ac9e5d70eb991b58f4c6b69443d92032c7a2a2deb805568274162bde5",
-          "runtime_sha256": "539ce1de128a941d7b06443948f91536f096ad8da47b20e8e4006f1490cf621d"
         }
       ]
     },
@@ -3634,14 +3097,6 @@
           "sha256": "f9eae67fb46f12c48d6ce283a413daea34e727704cbcd4dae9a6dcec45600aa6",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 633,
-          "sha256": "4182a03516c7fe53704ea1484e2e5c27bcb10952ca23bbe20b015f1e6da21763",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "fd1ae37739eba15a7eb22124a3fe3cb6ccc8ecb462586d23cab4b79da745d4eb"
         },
         {
           "path": "references/blueprint-plan-canvas.md",
@@ -3665,7 +3120,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/3d-floorplan-intro"
     },
     {
@@ -3697,17 +3151,8 @@
           "sha256": "de3b7979eed9470192d64034dad84caa282741652a55b511941fbac33582fb91",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 654,
-          "sha256": "6d20d31ac6f50002348f491752241b5a18fe623e8fe2ad2fb78b052c086de0f4",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "8a9d585aaeb411f88b81446f3c77660a8474e36328750fb09d66b608fd5dc938"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/fold-origami-lettering"
     },
     {
@@ -3720,20 +3165,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 239,
-          "sha256": "61f02ab6d3ba325424fcbfa0340e7d3d19b87fd4249bcfa4563363dcda2a047d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "61f02ab6d3ba325424fcbfa0340e7d3d19b87fd4249bcfa4563363dcda2a047d"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 6838,
           "sha256": "1ae193dffed875ad53ce7c046f574b7a297ab65853de5db68beee6ee9a7b8d08",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "173f8497dc8071b3a2f0eb3d940d92499b23211dc173148bf573e11c2f1c0918"
+          "runtime_sha256": "a04cef44a76468a85cdf7aae434de9208ba619cfb0f3d34fda3b01f852e2c560"
         },
         {
           "path": "references/falling-leaves/links.md",
@@ -3759,13 +3196,6 @@
           "findings": [],
           "runtime_sha256": "8f5d9301cc22fc166057b55b26f7a9af8d7c717d9a58a828b714c2bbb6c1b220"
         }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "aee3acb42233e51650a3b2db4af57b0136f8a761602f5a3861ff6836a8f0ab49",
-          "runtime_sha256": "44d2c2e48d32c8819db8066d7aaa597baa11e906463939e94e94f9e5795a59f3"
-        }
       ]
     },
     {
@@ -3785,15 +3215,8 @@
           "sha256": "c89027e35cf56629dcf1e9e51aa16ead5107f6551efecd9bdbbf90dfb749653a",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "ce663886bbfa0a1963b594207e46b7bd61c47924d3c1deaea77f6430c693b437",
+          "runtime_sha256": "69488da90e263b525ad00ad1d0e642a45b39ac67b80e654afcfd01bea9e04661",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "4285e0ec7e12841e6980a3e31ef4a4ab74c3d3401276385e123462bb38863da4",
-          "runtime_sha256": "736417b933087e175d14b0bcd0f5b1731048a9b3c74f70a48713e515d6c2b8fd"
         }
       ]
     },
@@ -3807,20 +3230,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 245,
-          "sha256": "3375cb59032f907837287891c854236e7332e2d2b5f2de483d4c7a55efda595a",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "3375cb59032f907837287891c854236e7332e2d2b5f2de483d4c7a55efda595a"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 10056,
           "sha256": "34ebb0fb4cadab6c3849809ff4b1175964700876c5e5d540d86d5d270af87730",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "ef200b916c266efc2a73abc2ad339da12a4f1c5d31482762ed84ad1581133e37"
+          "runtime_sha256": "a09261e3b2078192c32b74ba8021d1c878c59881c1e4df29d8e1666baf5feaa4"
         },
         {
           "path": "references/reference-architecture.md",
@@ -3829,13 +3244,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "e9f6e67de3c3a419860ce3f44ac999078571690c54f66249a55dac99e2a2bc37"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "56df33d33c728bf73ae5a58315227f703ea70eb663a86acb6c315f94f85204ad",
-          "runtime_sha256": "13594664775a0755a9242d5ebb4920e78ee6ecbf6447d7caaf9e850cf1d398d4"
         }
       ]
     },
@@ -3860,14 +3268,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 262,
-          "sha256": "240636385754143f8f64ea7da69aba5804ffc4d43ef04f28ae7383b2d809d0df",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "5dcc894bd1fe82cd71f3465b7d3488c166911a3cc9e64f5d2b1254cf4df2b0c0"
-        },
         {
           "path": "references/asset-recovery.md",
           "bytes": 5273,
@@ -3914,16 +3314,11 @@
           "sha256": "88c4810af05d20f180af993adae65632bf8b70cf35218fdd7c9a21169f1a5d6c",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "2e3dcdec4e2b50a4c35fb9919fcb5fe35f034bd775bd3800bff9cbc91c8e2a69",
+          "runtime_sha256": "f8e0ed096bc26825f2a2d4a0017537120b728040a4a166e4983a73c5b10e4711",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "0ad4cafa5bdcd0d5093aced1f74dee0b2b45acd5a79173a8062f4ebce45ca35e",
-          "runtime_sha256": "9c1f1e8242de11a9f36e447b261382b99aced7a04406325403179a863bb28f4c"
-        },
         {
           "path": "references/hybrid-assets.md",
           "sha256": "87025e362201d7e75222ea3f9c7cda23039016955a94c18dd6e0f20b3a3f656a"
@@ -3948,14 +3343,6 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 294,
-          "sha256": "906a5edcf96b329ab35037a0fe68b148d1927b9d30ee1d9b46a472472e4936bd",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "906a5edcf96b329ab35037a0fe68b148d1927b9d30ee1d9b46a472472e4936bd"
-        },
-        {
           "path": "assets/four-room-look.jpg",
           "bytes": 419211,
           "sha256": "50afc1603e51a5e30a16a8296d45c595e37eba26414cb01e0d01fd4ac5cfd836",
@@ -3969,7 +3356,7 @@
           "sha256": "bd53a931c1b07ec80ee67b9c39b3fd61b3fa6d6af675e5ad8900e0a49f9a5750",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "3259ab63fa34e5d991eb35f3955c35c29540f6920e6806500dbcea49ccc8fce5"
+          "runtime_sha256": "5b0078671ec2e4746f700a16cb012b1404d4626673379b93f1f97b9d5a3b4bef"
         },
         {
           "path": "references/gameplay.md",
@@ -3995,13 +3382,6 @@
           "findings": [],
           "runtime_sha256": "1b71ecd45adc10187e09654104eaa59be7b6ef4800cd646d46cfc2986592072a"
         }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "b8846c8744bd6664eaa7c4bb62c946f65ec12f8164d6117a3c201b6abfc07b22",
-          "runtime_sha256": "3d4cfc59aaa9337db4c32f1a40bc1041ee0c7579a8e8c9078a457e420f3a206c"
-        }
       ]
     },
     {
@@ -4014,20 +3394,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 228,
-          "sha256": "1e2f62cdfccd58566e73d1049563a66222e4034e0b5030c5d5eb9d324830af7d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "1e2f62cdfccd58566e73d1049563a66222e4034e0b5030c5d5eb9d324830af7d"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 10500,
           "sha256": "11339c5be08a3d5c3649e2e8483c78d0a1e34bc472764fab6e276d68500636c4",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "21bc0c6a6192fbc35a4d2e3b054ebacfab129d2f8370ea2ce5506c6a99824eb1"
+          "runtime_sha256": "43b7fc0ff523e7491e394c09e8902762d4000e6b38a54b35c194578aea736881"
         },
         {
           "path": "references/vesperfall-implementation.md",
@@ -4036,13 +3408,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "e05622ec32624cccabe2056522c7fcf6a7b57f993385800522542f80a37cebd7"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "f38a763aeb9c2f35e807d39316ed8e6e1763b68048b6f281a6b7a47a28fe6f85",
-          "runtime_sha256": "9697d25cae90d6199ea6f093d26a48c14d51dcf2d8d12c6289865bf345532480"
         }
       ]
     },
@@ -4057,14 +3422,6 @@
       "license_notices": [],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 252,
-          "sha256": "90803206d646f8c1911ef3fb3b9be42fa26d786ee06d91ce1d69f554d5561292",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "f785cd1bd4dad5e9b2a803f434842cf8c0bca9ef278e8f7f7b5d098fb00acefe"
-        },
-        {
           "path": "references/ui-patterns.md",
           "bytes": 5285,
           "sha256": "b2e15488de6e554caf2a30fe621e23975041d07534dc15db9741ec3d84556f1b",
@@ -4078,15 +3435,8 @@
           "sha256": "190f9e29ad0b12adaaea4226bb6efa30ebdc0446ff229202a8de5f05efcf6453",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "9748f505444c68c48b3cb4be3a1965344c721fde10be0ada09c17d02dc133cb2",
+          "runtime_sha256": "759edeafc7b11b84ab202a9f5aecd5a16e6f3fca2da66c8607f1987e5264048b",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "a991bc3b18f9a5673e5e466dd499369754f6708e06d57883b12329a8095ebf81",
-          "runtime_sha256": "0e19947049b0b60ada5ea24fd55f646f86a2806ce78ef1262e076476f06b6d82"
         }
       ]
     },
@@ -4102,14 +3452,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 248,
-          "sha256": "c090e603d76d96f22f59493c0221bc5028c9e902268a2601b2c35baa601eee39",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "d717f7e749c34800a52a3bd533e972efc264c14cf749319b4791d1dd3a12241d"
-        },
         {
           "path": "assets/threejs-vite-game/.gitignore",
           "bytes": 67,
@@ -4364,16 +3706,11 @@
           "sha256": "782480029079d0ec321ee555417e901760b863fff816ff7eb5ddc650f06f014f",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "8a4df66e3905da48500af5791ae1a2f37a84bd5fc8a56194059b31bf15052259",
+          "runtime_sha256": "99a3e634135369a527186cc77ac23f35de22ee8fc05b927521476583b209e3b7",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "21286943458c8942352e68a9b3bac25fd65a0e6292af73e3cde50f47ebc17b36",
-          "runtime_sha256": "8815c00c45022e1bd4c087dd2851882c4a37fc78cd40db30c165dc541406f715"
-        },
         {
           "path": "references/action-combat.md",
           "sha256": "92012cf8d1988b68f83849cfc988da5162769af452932f84245ba35e3234ae45"
@@ -4409,15 +3746,8 @@
           "sha256": "21040e92119411a532e1df019f38c31124ec3dcc96031390a51465389fb2462b",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "82e544a196e4850d742788f6c112c6f9db3a209260fa0fbd71c398af1927684c",
+          "runtime_sha256": "14ddc2bb71f2380c0fa9a451538f65f56d0aec559fb728c0a2ab0eb813f8edd3",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "b15505bf8f7da29e6a47a63925196f82dc255212d790b2dc57753710cbb151e0",
-          "runtime_sha256": "9e329e1e1ea02dcd909e683c5792797812a86b3bfec531f513f0faedd27395a7"
         }
       ]
     },
@@ -4449,18 +3779,10 @@
           "bytes": 1882,
           "sha256": "7de95e5ce34dcba93cd5a3c9ec4b36ddca8559a3b457b23d05ad797d4df20e64",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 639,
-          "sha256": "2ce28faf3b1d3650faca002fcafebe47bdf47bdddcf0813b909411d0473170a9",
-          "kind": "text",
           "findings": [],
-          "runtime_sha256": "5c1938eba4778c94dde6e3b5d67767cba7442c9dea6273aff6f7213a5c433afb"
+          "runtime_sha256": "8d47575287716b74a51b704e0bd4acbe0c1779fe2e4dd5f0b4dd184c41bd93c6"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/globe-gl"
     },
     {
@@ -4478,17 +3800,8 @@
           "sha256": "1d21eb9d96b931a539ac70344f848270464a52e8a0d87a8d4b4a394ffdfcff8f",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 628,
-          "sha256": "f3698575acf6239b76b55f6f9879a429111ad1ef5224ee35e9b62de166beaff6",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "9180c799976e1ebb8b14f406019e950499ec07eb633ddbd5d2a75fa619cdfa0c"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/globe-particles"
     },
     {
@@ -4500,14 +3813,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 256,
-          "sha256": "bb2ce64af55b46f7d127c2c81ea92aff1f654488c7fe9965a40c4a4ca119f728",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "bb2ce64af55b46f7d127c2c81ea92aff1f654488c7fe9965a40c4a4ca119f728"
-        },
         {
           "path": "assets/harbour-water.js",
           "bytes": 10879,
@@ -4530,14 +3835,7 @@
           "sha256": "02a664166b023f98d41a429b59d19da7db23fcfdcedc23898da9101451083bce",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "511e3f8d3ee91caefc0cb74f59d1fd69cdfbbfe7584c63c014d2b23a69c7e1be"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "a0fb55212743dad85ea97a2d0d652583bcb8c9888596c45f06aec7659361036b",
-          "runtime_sha256": "16c3db0830aa5ea5f5504c44785d2a1a63f58d3cb1af98d190d9e1fd3c05dfcf"
+          "runtime_sha256": "6b7416efc23249fc3a463dc9d07352d9d0b7a7e15e57356171a34f226bf910bf"
         }
       ]
     },
@@ -4551,20 +3849,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 280,
-          "sha256": "d8bde06bce9a4875916f9cec47c0ea8628e53294478b29d18c7eb32c960951c0",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "d8bde06bce9a4875916f9cec47c0ea8628e53294478b29d18c7eb32c960951c0"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 7122,
           "sha256": "b89f2cc134570da01cc8c004f6005482374bf3538541133967b594796895a496",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "49a1dabef3a6a0d62393d77746e95ffcbc3cb123add29014e0205c15a5a4798e"
+          "runtime_sha256": "1441de3fc372f3b806f0a2613c26a525bb5358dfaecd47e3f853edd8a1aec036"
         },
         {
           "path": "references/links.md",
@@ -4573,13 +3863,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "15e125f85eeb0c8812a8f290ba2ff38ac15be9eb99ad7db4eea4c0dab8aca105"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "6fcf0849a0652857c08f4cc300f11d9390322d3f7e01e2a83cb2c24ec4ca988b",
-          "runtime_sha256": "f8fae413cbc8f3961a8eab021edd33fc9ebccd18ee44cd1c53634a967a25a273"
         }
       ]
     },
@@ -4593,20 +3876,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 264,
-          "sha256": "c7b1cdac6b32750625b258f6a6eaec353afb9b7109346f2ffa657e9315ca228a",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "c7b1cdac6b32750625b258f6a6eaec353afb9b7109346f2ffa657e9315ca228a"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 7120,
           "sha256": "945f17681db9b032597e60778816e62b68d7cb08e90b9f87261c87ef10b91fa1",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "2c1a76706be7c85e8c5d94ac99ec5ce3608c6b50a6317dc62819295d46b1c61a"
+          "runtime_sha256": "2321f47102b80fc393ff99850947b561942f93bca5bf829dd9bee35ad77d0d7a"
         },
         {
           "path": "references/links.md",
@@ -4615,13 +3890,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "ea471a4eb40d95e044bdeb403a2b05572185f9027ec8024b421e9675249defd3"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "8f20e5fe58e55648d5c5d23af79dc7428f45cf6a4e0f4199d408d2cfd186f11b",
-          "runtime_sha256": "0d1bf22efcd8764b9c2b98a6ed0730c99304a6a22ab451f68170ebe0459fe7ae"
         }
       ]
     },
@@ -4634,14 +3902,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 684,
-          "sha256": "39a51114d54fb0cef477b9421c99421a436b09e39e5eb973da8166a2253fa483",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "39a51114d54fb0cef477b9421c99421a436b09e39e5eb973da8166a2253fa483"
-        },
         {
           "path": "assets/frost-energy.mjs",
           "bytes": 153894,
@@ -4736,7 +3996,7 @@
           "sha256": "f4dc2fdfb04d5f820f5aa28ade45617a0d97e36ef83bb52391721c73aacf24d7",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "3071ddf40f5bf5b7c7197f2dc5df77c6be3a95ff1969b26715fac389a7b42dbd"
+          "runtime_sha256": "57661b3d3e35dc1505b499bdb0d2e590c6be1bf694511ba9ff5845d78c548d7f"
         },
         {
           "path": "references/scorecard.md",
@@ -4745,13 +4005,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "46dd988698bf28a966eb8eb8703f394ac2d2bb5230f80256d091b15efadf5cdb"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "3d2c1fa2c407db6d1a4de75fe396cc9e7f521272bf385c68625808f25711ea43",
-          "runtime_sha256": "194497bf1bb62b0d9ea0021f76441196bbafad0f439c12584e91008348962072"
         }
       ]
     },
@@ -4766,14 +4019,6 @@
       "license_notices": [],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 276,
-          "sha256": "63cc70b1d2dd1b68b0d7c8d7ebc5a3a5bd63ab32e83d43a7530f78c86d3b7885",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "5c8ce4a63ca7f9cfc4ab4363958beca46785c3836e5b652d82a16c88dda013d6"
-        },
-        {
           "path": "scripts/generate_image.py",
           "bytes": 7035,
           "sha256": "86bd3b04ae7bcdd24aeaa030d6e781b1f63078e1ec52e68842b61487e99a549f",
@@ -4787,16 +4032,11 @@
           "sha256": "84661fa9a0b8a3dcba3ac236017c9dfec2deebd081d91c88b1852b8df5fc83f1",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "ddbcd803f9dcbc3228eb3a244bf26d001d3a43f5935a76571a3b2507dbc0669f",
+          "runtime_sha256": "da17e3b7aa03884ae397f764e13e8c246116a156b4716604c82057d8b64b7a27",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "a67a9a88bb6d8feaaff46c6bf903c85ebd8d2a90bb4f8250d10ee13302c95973",
-          "runtime_sha256": "c2e08c3792c7aa377d408e92a78fc134a45c5b4a177b0e361814d741bbef0ae2"
-        },
         {
           "path": "scripts/probe_asset_credentials.sh",
           "sha256": "4c133c2e984dbb4921d27d9257965125650b760670bb80b489a52ec899e899af"
@@ -4815,14 +4055,6 @@
       "license_notices": [],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 227,
-          "sha256": "d28f8254379c994401fc148b01648eae2f1bb4b5bc983d480a8423534fc334e8",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "d28f8254379c994401fc148b01648eae2f1bb4b5bc983d480a8423534fc334e8"
-        },
-        {
           "path": "references/production-image-pipeline.md",
           "bytes": 6074,
           "sha256": "e8d5e2f51c0c7775d0384470139bd171cab1666542950e2893362b95d861fda0",
@@ -4836,15 +4068,8 @@
           "sha256": "db5a77f701f7d2b46cab04399cda52b509dca5b536732b208dfcf6270f7daf92",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "7b0958c1537d72d53cb79890496225498bf8d8a0520e19604efd8792c491bb70",
+          "runtime_sha256": "47d25e2750eb0b6073997af381c5d75484ca23901782515e7bed8f2ade5c61b4",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "fa7a0838797d8c12a7a6030789f10ac90a0466f5fe0f983a6a5b48afd64403b9",
-          "runtime_sha256": "1cdfde490f99ada2dfa903f3f7c238b4bd4fd7ab097fc1fe91c9e59585f11f80"
         }
       ]
     },
@@ -4870,14 +4095,6 @@
           "sha256": "ebd47d258337c40e9ed5dd6c7c05f56d4873232a149758d2c1f25a0e51461c9e",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 683,
-          "sha256": "171f611f5735e553b4bf755b6f77b144d001842dc76f4ba05472fe5c69ce3a15",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "3de3dc0aef41c3f52583d8f9d2abc1fd98e04c7d3ae3021f12892fde56a900dc"
         },
         {
           "path": "scripts/inspect.mjs",
@@ -4908,7 +4125,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/image-to-3d-character"
     },
     {
@@ -4947,14 +4163,6 @@
           "sha256": "e5afd19e0885a68ae6e67c8b72cb6f902b3945b31b93fc78418c73ae6085cfce",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 685,
-          "sha256": "f95f8dd549d88f298dbaa43992318bd87ab74488bfb0ba1d32112bf8c5731114",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "bf910584a14ec70fc8df0bb8a2780b8880ede7e3a05554936172b68e474fd0bb"
         },
         {
           "path": "references/comparison.md",
@@ -4999,7 +4207,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/image-to-rigged-character"
     },
     {
@@ -5019,14 +4226,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 652,
-          "sha256": "c1ca09c2c8236f19015415c3a16b4763c8ba783e5d2ad89bc5b79fe4aa2ad462",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "5c1e3183fdee73dd332b788d448f5e2841ff40fe6a033cf00252f8980069ba2d"
-        },
-        {
           "path": "references/mechanics.md",
           "bytes": 14169,
           "sha256": "01b091759b9bca934ac6f66de5afe94e0e9c58bfb96ec7e4bad4a4c4e876015d",
@@ -5041,7 +4240,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/codex/implement-fog-of-war"
     },
     {
@@ -5061,14 +4259,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 659,
-          "sha256": "1ccdd2942a72905184989044fc360e1b9531ed020ac11279777c57a27b7c18fe",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "d5d83371ffdccd6141ce393993568fcc4086c08aa96bd33edb8a7b900d70f0a5"
-        },
-        {
           "path": "references/cartridge.jpg",
           "bytes": 62623,
           "sha256": "f9a8babd9a25b3800aa12bb6186b796023789f40b8cff9706f306774c13b0e8d",
@@ -5083,7 +4273,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/inspect-game-cartridges"
     },
     {
@@ -5103,15 +4292,8 @@
           "sha256": "6a2251ce5dc088ad16febbbd31c2bcdd0f98b99ae366f556ac683f0f91741343",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "0c7c36e8b4d24e5cf8da4fbb46f0a0257e002ff02cbc3f13719ad8fdb96e609c",
+          "runtime_sha256": "6962567f70a68e476ab9fbbab3b64ba70a745670b9741a68cd993f86d3a6da62",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "31bf9dbca05accbfe5cf435e8b1eefde00ec7d0b3f7fb7b104f5c884d345f7ea",
-          "runtime_sha256": "c9b06c1c1f1609da6fb8f8689e5fba5f1adc73eca0519208778c4bf16f4c2381"
         }
       ]
     },
@@ -5125,14 +4307,6 @@
         "three.js"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 320,
-          "sha256": "eb1f8491a02a796ebc8530b7802a98182fa648a48c530b7c2edb078988b4dd01",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "eb1f8491a02a796ebc8530b7802a98182fa648a48c530b7c2edb078988b4dd01"
-        },
         {
           "path": "examples/control-icons/assets/three.min.js",
           "bytes": 518458,
@@ -5195,7 +4369,7 @@
           "sha256": "0c9d782a64c06862bffb0ee37268e517dff74941355f1124b7e38db42daa889e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "6e37d345fee6d53906a94fc0b03c72f95784817decce73b013e4496d2d95381b"
+          "runtime_sha256": "957513eeefb3c3e42d8fbb50875730b5ff5a30fdaa0d8700159a3df36c39ce0c"
         },
         {
           "path": "references/control-icons.md",
@@ -5229,13 +4403,6 @@
           "findings": [],
           "runtime_sha256": "98e1f1f723b91beb2c2e62cd3972a43ba1f9fe81a97cb223e910f96f2ed059f1"
         }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "7033847e6f35bf1fae90d61d2edc59bc38ba1e1670cc5e9985883b71b300ba04",
-          "runtime_sha256": "138e627443069b67a5104fabec1beb668191d6fbe5e84f05b106f7be8093ebf9"
-        }
       ]
     },
     {
@@ -5247,14 +4414,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 329,
-          "sha256": "77ab56cfe8d95e52075c1e75629ce24cb2c2d666d9a671931b0b73c05f2bfa6c",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "77ab56cfe8d95e52075c1e75629ce24cb2c2d666d9a671931b0b73c05f2bfa6c"
-        },
         {
           "path": "examples/index.html",
           "bytes": 10324,
@@ -5269,14 +4428,7 @@
           "sha256": "368574e5405d7c4eaeb77f2ef0a67c453c3071e66149bf2759c07bca67f5eec9",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "67104ef63eb5d3bf76f58953cc3b24252bd1cca951f7b5fba35a05540f6152f2"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "2a44f523ea4a34a5b22fb329557c2e75f872e3fbe1996da962f7caff7d9c67d6",
-          "runtime_sha256": "0e0106ae68201d49507ea70fa79f431961353ecb46051569076a87ac01d9e054"
+          "runtime_sha256": "4ac5333b625892d92073332848b7fb04376c9d5c91539cc844631eee06486245"
         }
       ]
     },
@@ -5309,18 +4461,10 @@
           "bytes": 8363,
           "sha256": "5fd1545811cacb086ab7a2e932fc87849dbe636ec5b71022db678107b5102428",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 658,
-          "sha256": "7c41b495d50dd1539e6b3e5821f6bed4396624b2fd75325ec4d896af2b32306d",
-          "kind": "text",
           "findings": [],
-          "runtime_sha256": "f71013c034334e5a05927607099f6c3accc2f2e11f81f39f6da5135a3381935a"
+          "runtime_sha256": "be650fd8f35f27cdec33a30807beb6862cfefb28dad6503c383c2599b0af239e"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/threejs-landscape"
     },
     {
@@ -5479,17 +4623,8 @@
           "sha256": "78bbaf0887db98455f05154a5e419a3b101c8ad8312b6955d944d04e0c5614fe",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 683,
-          "sha256": "98d4e5f847581bce8d5cbb7b3d948aa62cf05a9d8b3193844e2e6c147bd4794a",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "a73f6032bf2b939677891e77c1d4c2183be0210f7b30d1e457b3ccd16a023645"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/light-threejs-backgrounds"
     },
     {
@@ -5507,17 +4642,8 @@
           "sha256": "b6f5327455be58039a5ded73a1962d5791303b31106f701b0631944c61a29831",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 683,
-          "sha256": "8fa8decedebbebcef82459a772b7796ce9364b95d7ef213275136876ddf3b24b",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "e8f5ada18dfac42957cbefafa2e18061e099bfc2a6eec7fa52f6516a5d74059c"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/procedural-film/light-photorealistic-threejs-sets"
     },
     {
@@ -5549,17 +4675,8 @@
           "sha256": "24432d2ad520b316996599f71388d02620ad76a9b9e0b80d02fa91aa1379e2cb",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 675,
-          "sha256": "cb71f0cc88d3c47771e8151ff48af945b3a7766e3d44a4d58aabe5ce4c575165",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "4b6425779179194f14880b5b4b7dab177965b844439d7aab3c2ace0b2f5e4923"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/light-shallow-focus-groves"
     },
     {
@@ -5579,15 +4696,8 @@
           "sha256": "33bb2d1fa9b30450484744ab31446650180eda924fb5ba3efebf0d0b4f3c8f61",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "5384ba235a91e147d591ac1295c88294ccd55df13c0b84a8f1abbbed8a1ffc8e",
+          "runtime_sha256": "92bf6fd1bc79b415703cde856984b521518081fd840752fc21a2a15db4042f98",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "0c778d74fd50a04477e7597438a1d3468010393054e697cc8aef18c4dc85e536",
-          "runtime_sha256": "6c876ccf3025c42db616ba3e5fe2a8dafe6eb924a78c6a4394e6a88a940c5b07"
         }
       ]
     },
@@ -5602,14 +4712,6 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 379,
-          "sha256": "92e16b242d0f1cda07a0f3e564ab3cd68717464c579c42d796ace20c3aded5b2",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "92e16b242d0f1cda07a0f3e564ab3cd68717464c579c42d796ace20c3aded5b2"
-        },
-        {
           "path": "examples/demo.html",
           "bytes": 65609,
           "sha256": "8997ebe176c405540edc51df39679bcec61d31d128eef538f217b9ba98aa6067",
@@ -5623,7 +4725,7 @@
           "sha256": "4be66c6c05d410b93d035767cf5f8bf7f58e47026d9abfe99a5ad7c5d5722d45",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "fca2958385bf398c3cd1adc5122740813fa080592de27d5f9fa771ab3c03d896"
+          "runtime_sha256": "f1b89e85a60a2577f62fd1ddb94aec4846064404d4a189ca1c553c5bfa93467b"
         },
         {
           "path": "references/last-scorecard.json",
@@ -5660,11 +4762,6 @@
       ],
       "added_files": [
         {
-          "path": "README.md",
-          "sha256": "091fc91107a76d085140860ec9a27a7a14fbd26ecaf586b92280888c9488ffb7",
-          "runtime_sha256": "e5582158a648c227dfbbe6a727113580acccf4aba9d36faef1dcc0497561ce13"
-        },
-        {
           "path": "examples/workspace-lighting/assets/three.min.js",
           "sha256": "f5008af7ce4c7412480557623a0e85fec5abb96eb44a4c1bd119b51425c324c5"
         },
@@ -5687,14 +4784,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 506,
-          "sha256": "6f068ad826e6f82c7f7a901f6e72bf6fa927afec71309aa4c8801868b7aa0eb6",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "6f068ad826e6f82c7f7a901f6e72bf6fa927afec71309aa4c8801868b7aa0eb6"
-        },
         {
           "path": "assets/storm-energy.mjs",
           "bytes": 151534,
@@ -5781,7 +4870,7 @@
           "sha256": "35fb9c961278bdb3b133beb49ff35ecef7e5d48c66363c0171bcbc1c8de3373c",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "a18a16a6a056dd2a16a3407896abe800e436700c23bcaa4ddfb4a5cf48ebd28e"
+          "runtime_sha256": "202270bedfdc39fb176f58cc75bc883df08be1d3d071cc4326baea60955de414"
         },
         {
           "path": "references/scorecard.md",
@@ -5790,13 +4879,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "11a96d7cc6a289d3514301ab8b834f06c92dc5894b66ffb4129ca35038913292"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "e06379f42d7eee71d30f8ad2c9a356f11acf5ba5944c351446e9ba8185f33c71",
-          "runtime_sha256": "de15d06027d7dff0fd6dc4bd4f5f5271e3843dba4db678cc8122ea02e49dc478"
         }
       ]
     },
@@ -5817,15 +4899,8 @@
           "sha256": "deef71b4f581463ec0660b36d4db0125ee35c41d4fa1e551df65a97de2680c3f",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "f6486d87ecdc1b5fcce760f70ebbd4ff2a5e842a2e82dd8ae289d0cf92ea97e3",
+          "runtime_sha256": "a9fc131dd3adc29c358323fd649f2a5d8d389d36c3653d8cc5a0ecf03077c667",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "14f2902e4b15e120d85c2d152aecd220d6ff9bbfabcb75184e0cde0d9bc9790f",
-          "runtime_sha256": "f4f8a6b73375779aa4ddc9d23c371725fe38c5dd42000ae71cb25d2a1dca617a"
         }
       ]
     },
@@ -5846,14 +4921,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 622,
-          "sha256": "f31986f043867c1a694f30eef77983b06a8d44e9c77c324874402a0bf3bc46e7",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "c13c7580f3fe2c34bf9b595a98c655f994d1e4cc7f3bd3e6344334b144be8d0d"
-        },
-        {
           "path": "references/REFERENCES.md",
           "bytes": 1015,
           "sha256": "eb77053e3b82b4de7aa8d5f2604cafaae73d8c0719999e129d4d2f91877f07e8",
@@ -5861,7 +4928,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/mac-development/build-mac-app-with-threejs"
     },
     {
@@ -5881,15 +4947,8 @@
           "sha256": "c6dcfb1f45e08fcf1f01305516782c5c4640754c830b5b994dac4c48fa19b296",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "0cc9e342b5865aa3c19ad901e24f6ee308f0737e53bce637934924f2df2257a1",
+          "runtime_sha256": "0b3519f4f7125c3ddc66903770f22bd6c47aa88298a9113865f348f2fa44a855",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "0b28581bea87fc93c934ed49a3511a622b44de90bf99e4c3f62986eb2eeb5c27",
-          "runtime_sha256": "5635ab267bfaa0449f03ff00998ec55b5f6a0a18751f12f9097f8ff32d3e967b"
         }
       ]
     },
@@ -5917,14 +4976,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 682,
-          "sha256": "8c951f6348d6aa0b9d8261a22bb20229d6c1ec1f1354be334d8768a4e24898b8",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "1dddf4bf2a94e2300865cdaf24f42449c14f6a3d0351ee8cdcda0052cf6e8d16"
-        },
-        {
           "path": "scripts/body-sections.mjs",
           "bytes": 2026,
           "sha256": "09b3cf7a8a3d86af4950d4f91c0f571eb883178ed5ff43a4f28e5bbfc7d871b2",
@@ -5939,7 +4990,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/model-procedural-3d-cars"
     },
     {
@@ -5959,14 +5009,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 650,
-          "sha256": "987bc875a8d936e7add14c1394a71a557e351c384e64b917b69f0ec5384f3e47",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "97548945cea3e5ce4839f4983b138a8fd984da3c36c605a4e4ab6b70372730e1"
-        },
-        {
           "path": "references/hardware.jpg",
           "bytes": 117130,
           "sha256": "a8264a56cc7ed41861ce745a04286863e020367c060f50d1bc0c4f7f4f94640b",
@@ -5981,7 +5023,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/model-retro-consoles"
     },
     {
@@ -5993,14 +5034,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 317,
-          "sha256": "d9adac3b76aa35f5e1bc2fb4f66a4b05b4340c83eaa6596d98bcb4e4a978f362",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "d9adac3b76aa35f5e1bc2fb4f66a4b05b4340c83eaa6596d98bcb4e4a978f362"
-        },
         {
           "path": "assets/creek-optics.mjs",
           "bytes": 1089,
@@ -6023,7 +5056,7 @@
           "sha256": "42504198b73262b7f07cd0455b2126e5494342f16f4386854e9c73044c496244",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "af1d065ee015f9cf9a23682ddea3839911029550ed317f1c672fb1824566347b"
+          "runtime_sha256": "1867827b68323681b4001fb74581007a14c45cd683719d19abf76184d82abed7"
         },
         {
           "path": "references/check-creek.mjs",
@@ -6049,13 +5082,6 @@
           "findings": [],
           "runtime_sha256": "3a27525d2ee10e74483b71540076200f533d470818e04fddd4b1c6fbd51768a6"
         }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "2e7b783548b5fb73c755bb13c1c002ad79f11661de9cb39c4594a8492553856f",
-          "runtime_sha256": "a15d976a399870e51db9af772d0c1558605892d7fe206e9a41e6b501041d2a5a"
-        }
       ]
     },
     {
@@ -6068,20 +5094,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 295,
-          "sha256": "207fdcfea6f912cee97a1d076983beccc82b96e9f7afbcd0f39c7a0f03e94ce2",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "207fdcfea6f912cee97a1d076983beccc82b96e9f7afbcd0f39c7a0f03e94ce2"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 6721,
           "sha256": "ee7985937469a8dd319b37f229a563beba017c6f5b87af28561b0b312ac8cd0a",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "6763ef61ffa38dcbd36d193fc363abdfbbb847ae1032bab0a27ddef4ecc90d1f"
+          "runtime_sha256": "f585a299d34ebf18a57ab505ba6a5b6727f3d5889846282099ce4dd86d002c59"
         },
         {
           "path": "references/creator-steering.md",
@@ -6139,13 +5157,6 @@
           "findings": [],
           "runtime_sha256": "65885c4d2cbb62badf3a5043481a7edacbe53a128681b9301a8ba2600b0d6949"
         }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "afebf672ab566777a62ea35290cac617832e773b900730ac994740344d468e49",
-          "runtime_sha256": "87550bcd3f358fb9f3725552c94df84ea44480092354c054786dad44c24f8f88"
-        }
       ]
     },
     {
@@ -6158,14 +5169,6 @@
       ],
       "license_notices": [],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 271,
-          "sha256": "279c6395afded7a74751faae617a35b27b2665968dbfd331a6f1a0e297e6b2af",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "279c6395afded7a74751faae617a35b27b2665968dbfd331a6f1a0e297e6b2af"
-        },
         {
           "path": "examples/silhouette-relief/bulkhead-height-maps.js",
           "bytes": 11990,
@@ -6204,15 +5207,8 @@
           "sha256": "66aab0b65773d51144d98b875af71acd660ff13a50269f27eb723833853ab3e6",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "ff1f3a21d79d6b3ceb3c328816eb6d560b1d1916d40d5b7369a12a337418e1a6",
+          "runtime_sha256": "81a63738fd29b70056615d91b87263adbc80bf5a94eb4ec0d7b1b88b54fe78ee",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "ad2d07d9d9732434dc6bd7d13599b03d31ad935486fc0fc4809f15db036a1ed2",
-          "runtime_sha256": "7f697b25ff2de8c2de85ced5716d50fe4b25948c6f48ae45c7bbcbf2b1cae1a7"
         }
       ]
     },
@@ -6233,15 +5229,8 @@
           "sha256": "e29494e50776ed0a9a60916daec78431320724d08c3049719daa9574ca6a48dc",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "853deae42abf387575cf96e6f74c411039929967e3ead5ea31132fec380265ab",
+          "runtime_sha256": "520cb0fd0c01b1f2060f3f5dc980bef7142e420ace5f4cb8e50200e90954de81",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "539ec4cd8072daa1d96abf3c4117deaca27fed960a5def9d235beebd0b400289",
-          "runtime_sha256": "7a973609f88b2fc1cd4af7ee753375696dcb9dc5a8b220d70a2ced56ce48ad0b"
         }
       ]
     },
@@ -6258,14 +5247,6 @@
         "gpl-3.0"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 408,
-          "sha256": "9888d02f7b8d90ca227eb0c0f71c8bd300f9f05cf51ac41efc9296ae8b770ad3",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "9888d02f7b8d90ca227eb0c0f71c8bd300f9f05cf51ac41efc9296ae8b770ad3"
-        },
         {
           "path": "assets/wet-puddle-rain/road/aerial_asphalt_01_ao_2k.jpg",
           "bytes": 1929805,
@@ -6336,15 +5317,8 @@
           "sha256": "57850a92c9ef3cd1733cdc269174499552197cd01bbd5a38cf603185b6bc85e9",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "8dd1a5aadaabf7e8129e6a6a5f9ff7d6ac1107fc22147851af7512a6b42febf6",
+          "runtime_sha256": "babfb2d13e69c25b21c1b63f8dc4f9946f2003c3338b3948a77c80e524bd3695",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "ead97e6d85475f48c6da33d443b47fe2e48b964340c47ed8422d30c8e7f91518",
-          "runtime_sha256": "f18dc4601517aff4baba269d3938860b402653bfd73ef8dbad33ec6bb2e00993"
         }
       ]
     },
@@ -6359,14 +5333,6 @@
       "license_notices": [],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 315,
-          "sha256": "fdbcc07480b443c3aa211783f2771178cca2c7092e9bb2018d6e2315bf385064",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "fdbcc07480b443c3aa211783f2771178cca2c7092e9bb2018d6e2315bf385064"
-        },
-        {
           "path": "references/procedural-motion-and-docking-systems.md",
           "bytes": 9093,
           "sha256": "92635c4b734e31f70d593aec6e647f82140447c899a5f722f16f99a17493fa28",
@@ -6380,15 +5346,8 @@
           "sha256": "ffff08ac650e8aebd24f769a653e9baab322876feec75c32fd8184011d469f54",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "c1b90793c6097e8423379f6a8b0b180f050f14551597a2debdf3899485a6ca1f",
+          "runtime_sha256": "81ff727ef81d6618f1bc2ae51fe534ec3db329ab107a0ed388b18dbac0ad56b6",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "72f305d3ce7ac09ae3ae3b34d832e03042054e3abc3dd3d39d6f67d0b8a7e637",
-          "runtime_sha256": "e60b2ad160890d6264b5bcd46a2d5b703f71fdb103830362404c81c89b4e2e20"
         }
       ]
     },
@@ -6405,14 +5364,6 @@
         "three.js"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 249,
-          "sha256": "7ffbca75ae84ecd7739b9d2d565c79ae0377be3525aa391fccad31a758bcf665",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "7ffbca75ae84ecd7739b9d2d565c79ae0377be3525aa391fccad31a758bcf665"
-        },
         {
           "path": "assets/procedural-financial-tower/limestone-albedo.png",
           "bytes": 3253240,
@@ -6475,16 +5426,11 @@
           "sha256": "4a2327585614bd3c878a9ea1ed1048e824f339ad38193c4da4492e5a86c8c609",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "42d64231b1a443624f805993a853c4ade85f6d1cce93d087a2b5342220474efc",
+          "runtime_sha256": "1344f6b77958b2b1733ab3df788cc45107ab42cc435415e66ab9f044aebbe5a6",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "5625c477380b455c9cc695a1a85f6a15da0b0a4812f00f820c44d75ce1a336f1",
-          "runtime_sha256": "a05ee76fb9f13bbe7c871b41e8083fd6d968380bbb4c0c71e47ccaee8aa03e39"
-        },
         {
           "path": "examples/modular-buildings/assets/three.min.js",
           "sha256": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271"
@@ -6510,14 +5456,6 @@
       "license_notices": [],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 241,
-          "sha256": "c34611605c6649c8e7a07c1a0508b4b7803600090230b1c9aed080a1e369a858",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "c34611605c6649c8e7a07c1a0508b4b7803600090230b1c9aed080a1e369a858"
-        },
-        {
           "path": "references/field-stack-recipes.md",
           "bytes": 6942,
           "sha256": "6a6d646e6e551a9d32fa51f7e2735f6695a78ef986387d7f0eb7d733db614567",
@@ -6531,16 +5469,11 @@
           "sha256": "4adda9ecf13be183a30c106834204ae6b96418deb3e254965b3e8ab52f0f9358",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "a4281980e5577cdeab655fcbf85509fc420624f7e3b2c7fcc249cfbfd170b4c6",
+          "runtime_sha256": "3cc2b2e013ef80efb045739bcd63dc1f4909986f369f0301805c61be48d0ed60",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "9cbba161a7594bc860e81a5ddf82a14d0b7afa7b1ca273d01d25285a8956578e",
-          "runtime_sha256": "febd131b3b67a3474f7dca5d2aa9b12a27e2a1bf2b402c4a4b9aec94d416f508"
-        },
         {
           "path": "examples/shared-procedural-planet-surface/planet-system.js",
           "sha256": "9c4b5df5883ba9d660ab56ead515eb0a921cee7ba1dcb6045c025ac2f851523e"
@@ -6562,14 +5495,6 @@
       ],
       "license_notices": [],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 354,
-          "sha256": "bf9dc7b18e79a7f0a53ab2d97fd0b9ec614a5f1766ff208c9062f7a34ae54d2b",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "bf9dc7b18e79a7f0a53ab2d97fd0b9ec614a5f1766ff208c9062f7a34ae54d2b"
-        },
         {
           "path": "assets/geometry-quality-kit/assembly.js",
           "bytes": 3384,
@@ -6864,16 +5789,11 @@
           "sha256": "d59eb9333f30c7282de22bf59d9340fbb143af5770daa2c82b7c269d0bb124c0",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "c8101c3211a8105d5adb04dd0bf99f1d2411177de92a27ad8cc96a4de19bff5b",
+          "runtime_sha256": "28843e8ab64a1e5b2bcb82de004dedf39f8083c9ac534a3fee0283adc20e4eca",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "2b8e5ddebbcff575750029d2904f593b6d3b75f1380471de05f450fa254bfcee",
-          "runtime_sha256": "8360698fb7de20159cf4b59b2ccd006b1c71a6448babb9c584a338a177a65190"
-        },
         {
           "path": "examples/shared-procedural-financial-tower/building-system.js",
           "sha256": "59db7c2674bb50a22340c6bc808d5c31143e670697cdc9cc624a75d3e421b3a6"
@@ -6900,14 +5820,6 @@
         "gpl-3.0"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 551,
-          "sha256": "be8f97221587b8b2192555182580a155a51a371724aa1066af5b244346726b0b",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "be8f97221587b8b2192555182580a155a51a371724aa1066af5b244346726b0b"
-        },
         {
           "path": "assets/hybrid-soil-moss-surface/Ground103_1K-JPG_AmbientOcclusion.jpg",
           "bytes": 904525,
@@ -7834,16 +6746,11 @@
           "sha256": "0ba06bd3f4a1c03fc657640ce97647d2f1cb48dc1f71c01a262fd8e7c8248daf",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "646a415ce12de1aa3be32a806ca74674e00faa0f072de14424fd31c7dfad8e66",
+          "runtime_sha256": "478c055b3f3609062d2e4bfbfc45cacee472e244fee72dccff4272815bf4bc7d",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "d6415d57b09c52450f16a315720639c07636de334af35bab423e909c990739c7",
-          "runtime_sha256": "3f109a871519f2b7e5479735acd3bc386d0d6060d3dea12f483f6108bacfd9ac"
-        },
         {
           "path": "examples/shared-procedural-planet-surface/planet-system.js",
           "sha256": "9c4b5df5883ba9d660ab56ead515eb0a921cee7ba1dcb6045c025ac2f851523e"
@@ -7868,14 +6775,6 @@
       ],
       "license_notices": [],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 304,
-          "sha256": "4fc72d263bff54272417ee62a3cab041c03318b293934927f99cf6e91aedc785",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "4fc72d263bff54272417ee62a3cab041c03318b293934927f99cf6e91aedc785"
-        },
         {
           "path": "examples/procedural-planet-surface/planet-system.js",
           "bytes": 13944,
@@ -7906,15 +6805,8 @@
           "sha256": "b403e414397fc45a53e66aa0176ac46f2c794fb8a5e57c24a6415a5ac8eba833",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "8f67e261005347b851846812ec200e74644fe5d5833a7bb5dd7954e319f67028",
+          "runtime_sha256": "6f0216a131e31cf027aa5e9e743727bdfa89a27a54aa90fed2f131ef91a59b51",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "ecfbc850ebfc19cb9cc38c52c79ca9ad5078af442db3cdbb0eea0c66f88988f0",
-          "runtime_sha256": "78df3ced65c9443e95031d236d2084d9b9cf24f570a9c27b0644845fcc8d7747"
         }
       ]
     },
@@ -7931,14 +6823,6 @@
         "three.js"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 344,
-          "sha256": "8a545aebb80b953d6560df48e7b93104daa9875ed43e5aace294f8189f949d1d",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "8a545aebb80b953d6560df48e7b93104daa9875ed43e5aace294f8189f949d1d"
-        },
         {
           "path": "assets/gpu-culled-flower-field/flower-petal-variants.png",
           "bytes": 2506949,
@@ -8129,16 +7013,11 @@
           "sha256": "ba601624c21d7f016220ddb73f733c5ecd4625900cf291ff72afbd8635c0573e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "171213a946767a42594723da7763fbef00440e2c014e41d6176d505e47a9f263",
+          "runtime_sha256": "0c1cb24d9d5ce39555a1bc9151a551f2a0b5389ca3412c1df2f624619b280969",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "fc27aec003f4071d463cbf3f3eeef2f0de5b18178fb9cd84a99117934f8394b2",
-          "runtime_sha256": "03df671c5b6d48bb965bf04483fa061470845bf4b5e455069f9ae2d9c168a155"
-        },
         {
           "path": "examples/forest-floor-specimen/assets/three.min.js",
           "sha256": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271"
@@ -8167,14 +7046,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 437,
-          "sha256": "c0b58ab47c40d23ef89066725b311310093241ae6c5b7717188a3a3ed6a5e80b",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "c0b58ab47c40d23ef89066725b311310093241ae6c5b7717188a3a3ed6a5e80b"
-        },
         {
           "path": "examples/filmic-lens-flare/filmic-lens-flare.js",
           "bytes": 26072,
@@ -8397,16 +7268,11 @@
           "sha256": "6094bb92a25d5a7bac5d36b6f325ecaadae332f6cad3e1142c849bcae8f08969",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "c26cc309472c63477bbe53c3503ae2f44af359ca469618a69a02123dcaae45e1",
+          "runtime_sha256": "6af8c69993afe13c83a9a49c6db4a9127f91248f526646c9d5851d8241c2e55f",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "bfb480c51e35bc756c47ace212161b4a703bafe070a0fc1ab7b79e57d78cd03d",
-          "runtime_sha256": "ece4785b5177903579ee1c32aeef55cb227fc6e42882cfa6e8d84001c835411f"
-        },
         {
           "path": "references/game-vfx.md",
           "sha256": "0aca43bba743d82a1094958a96055302c88e63f758291c43b7ae4be101c5c0b4"
@@ -8430,14 +7296,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 681,
-          "sha256": "a88353fee199b2fe63b03d4ee8ee0aae3dd05968e942afb95e2d29db1cb88717",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "9cbd10a65dc117bbe598389baa9b9dceacb14de8b732594a96b33161f6c85b4e"
-        },
-        {
           "path": "references/distance.jpg",
           "bytes": 99755,
           "sha256": "7fde770dd3ef0465971a5f7f8e329d4abba6ca713abd0bf2f001141a414375b2",
@@ -8459,7 +7317,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/project-depth-mapped-layers"
     },
     {
@@ -8498,17 +7355,8 @@
           "sha256": "e71a0ccab37efbc9cfb87e104f8f30676bfbbdad9f5271e077fb4addaa9b2760",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 632,
-          "sha256": "9f74144525fe99c72334ca8554c0f3c290340a52d1f9e3ce30075729b1633296",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "d01a6eee9e3bb776a5ec0047a110d5853a916289ce4abf14752b702c543e5426"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/project-scan-ui"
     },
     {
@@ -8526,17 +7374,8 @@
           "sha256": "ec89ae9fe5d3873757883c551dab2a19b52281368e4cb1d6839984400da2a0c4",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 679,
-          "sha256": "d1f74dfc2dc7e2b831474929faffdc17e6504b0bf0ca8d5a80709c85ffa987d7",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "e61966048515f0af8a693779a39f0d45376960e7c6329c5e82926d1e1223959c"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/procedural-film/project-surface-dot-grids"
     },
     {
@@ -8551,14 +7390,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 251,
-          "sha256": "c015dbd842b9a46bd794a0949411a4feeee4e3e598b3a5d4b75523bf34107759",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "f84fbc43475eac4019ed23606c2f751b6e3f1a2cf670758655d9852ce2e64004"
-        },
         {
           "path": "references/playtest-bot.md",
           "bytes": 4001,
@@ -8597,16 +7428,11 @@
           "sha256": "cf86ea23ea77839a81374dd66bc8f70c5284f8556398c08292e24c706c35863e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "c829b433316fd2b1b3ea6d4fb4edc5f60a4c9ce2c375dd7fa88c81b25633f719",
+          "runtime_sha256": "2bcd9fdca71cc119084adf35e0a4f55f6df99e6eb71efda13a80a0c6038da916",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "075440718328fd5dd5b7af572f452582bb76e36c926924cfeaaa7d3d407f61be",
-          "runtime_sha256": "6fc87d77916ad6067e4ea2a45b7af8072dd15fa32d7740b5707d6fb1618bbee3"
-        },
         {
           "path": "references/playable-testing.md",
           "sha256": "a14f4465cbfeb967c5b3acdb75959c304d16e4d6c4c19d8723dca912377884cc"
@@ -8628,14 +7454,6 @@
       ],
       "license_notices": [],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 332,
-          "sha256": "948e29e498107a706003448b96c42360f1ed6b0628ea176d657771f3effa7142",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "948e29e498107a706003448b96c42360f1ed6b0628ea176d657771f3effa7142"
-        },
         {
           "path": "assets/curved-ray-accretion-volume/noise_deep.png",
           "bytes": 982514,
@@ -8698,15 +7516,8 @@
           "sha256": "5a9993119494658f00934def4b53d08af295f35d25b75ac27f12edde71950329",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "a6b31409ccaed5a6aca7bdb80b5e12da4e1cd198c9183b2742ecb76cf14fccb2",
+          "runtime_sha256": "d4ae2f9b2b4ea812dd6e3e97cec3a3093f9b2f590a1eb26e286004f486f983a0",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "4759de75ae58dbb8456cdb4705764113f486c1c9059d5f60b525b1648e48ea16",
-          "runtime_sha256": "0767a7c685a024459ece34e2f95ac19140230c65c8f3edf85577c290c31e81a7"
         }
       ]
     },
@@ -8718,20 +7529,12 @@
       "license_notices": [],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 345,
-          "sha256": "72940ab0cc7de25db785d4b7a505000592bb4bb523a53a3358bb994124837597",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "72940ab0cc7de25db785d4b7a505000592bb4bb523a53a3358bb994124837597"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 9145,
           "sha256": "73632bdb0fdd20207cadf3cd046ddaa0f60b4d3e3647afe30db8f4e81351b345",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "cd3bdf1b8c7d90487b462ccc04c75c3e6d78c04d4dbe7b34454248525245f97f"
+          "runtime_sha256": "d56fd4b1952b1254342d9f5a6af6909097fb27254a7843d5139ef238ee43ffba"
         },
         {
           "path": "references/asset-sourcing.md",
@@ -8748,13 +7551,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "7ed45cebb94278fe8d6f3d0edf9bf343bd88461e028bc43769b6beba1c15b72b"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "0251c277e53b32d094fcbd192ff74dee452afa1d59808f4c7f54fafc938ce2d0",
-          "runtime_sha256": "3d99a5aeebb9d3e95c84187c1a9a3dbd54f8331914d2e89af89e0109e9f74438"
         }
       ]
     },
@@ -8775,14 +7571,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 686,
-          "sha256": "ee75add73adbfeece42a349fa7e80b5f2afaa2e810564a3ae6118b1b334d202e",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "74f3bcf4ab56b1f69a2f2f5d494f267358a3b839cd4eca7392784aa12ff2461e"
-        },
-        {
           "path": "references/REFERENCES.md",
           "bytes": 822,
           "sha256": "2615393a68e9588f7309afab9b0040e68b72d6ae15ca73b5d32940f4a92f45b4",
@@ -8790,7 +7578,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/mac-development/3d-realism-with-dream-loop"
     },
     {
@@ -8829,17 +7616,8 @@
           "sha256": "1aad6304df037708d65f1bfb80f5f81d676ddc1030b64fbccbc6e760b2d78384",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 630,
-          "sha256": "19a5ccdadd2d99ef47400cdeb5662ee6c0fe3a1adcd21e30792fd0bf1da4a820",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "390184f0ffe3a81656a05ccdef9757b93d9610c06cd7186e9b70180a877b368a"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/refract-rain-glass"
     },
     {
@@ -8859,14 +7637,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 665,
-          "sha256": "0729147d7965529efdab56ee30739c416a3204fc0b190fa4b834b0cb7f0a3580",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "bd63fc2953bb3daa72d6fd2ad588839a3468d1da297dcf92929e6e8b18b4ad69"
-        },
-        {
           "path": "references/raking-light.jpg",
           "bytes": 108427,
           "sha256": "f76d780ba8f2b21a0131f0b5f31c0b3cbe7665d2c61925b30f52e1d59c2138ad",
@@ -8881,7 +7651,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/relight-layers-in-blender"
     },
     {
@@ -8894,14 +7663,6 @@
         "three.js"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 256,
-          "sha256": "ec9b08c29e5f5c0ae065dba462fe7345eb30bb83f2d0bda18ff3323feb5d862a",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "ec9b08c29e5f5c0ae065dba462fe7345eb30bb83f2d0bda18ff3323feb5d862a"
-        },
         {
           "path": "assets/paint-light.js",
           "bytes": 6143,
@@ -8972,7 +7733,7 @@
           "sha256": "9f460d76ee18f578cc5a78ccf80210cb0a9d840cca09cad9d701afa62597774d",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "318814d65310bcb6de82f6cfb7f88f409a5f57c9793de7be2c0dfb04c9b63708"
+          "runtime_sha256": "ee1a08b5050d08c7d8073bad0c268313e541ee62a10886b7d6876e1d3e8b643c"
         },
         {
           "path": "scripts/bake_maps.py",
@@ -8981,13 +7742,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "91f0b6c5e19acb41088169e65e9f4ac67117610cafc1a5161382cf34acd9ca6a"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "aac534fc35b1a476a2e6173352d8037a80b06cce8b8f72d73572d6d72d134509",
-          "runtime_sha256": "2cb5b21ea0a17c715d07415b008b85919267cedbcc9deb377bbb37774616a508"
         }
       ]
     },
@@ -9020,17 +7774,8 @@
           "sha256": "6444d6d000f5ff3defca4f35d5003babc34db1328f504586ff8e96fef45e62a1",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 643,
-          "sha256": "6ea150205927d09d4ba0e19a317186e961d154b4f621c9fa0e958ab975148840",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "0b99f7e9434b7db9e6b02404d67fc81b04ff76918fbc67c4ae55ab50da847354"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/render-depth-snow"
     },
     {
@@ -9048,17 +7793,8 @@
           "sha256": "e4f5cb395862fad255139478b531dcb55d07d3aadd501a5471547c367a33cf6a",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 720,
-          "sha256": "ddddf2fd8325af4450929816545e9bc6be21e22528e1d4ff185eb576b32c7aaf",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "c1b91736fc259ae160d88321e1433607fa503ee5a5127a46cacfea379c02391a"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/procedural-film/render-eyewear-and-lens-distortion"
     },
     {
@@ -9071,20 +7807,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 252,
-          "sha256": "93eb26fda1751c568ee8ad6c9ab24e07003fddc826c9526b9a1e1bf2b3b003d2",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "93eb26fda1751c568ee8ad6c9ab24e07003fddc826c9526b9a1e1bf2b3b003d2"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 7659,
           "sha256": "3ff43abc7be529cf9863e2cf10fff6196e49b6dc43acb034af4302a140408fc9",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "c2fd081d9aa9c2f6a25d3c9df62debb2df4598e00e49e9516df5ba51c4e44284"
+          "runtime_sha256": "0763b346fe0f610cd32af88032457f21c266ebd8a7c65da4e2d839016ad25cc9"
         },
         {
           "path": "references/links.md",
@@ -9093,13 +7821,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "b79006739461996ef659c179aa4fb931c05a05aa238c4a76961cebca014fed94"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "4baa642993038f4a0c1b7e2100109167068a6632cd8e47f1b53ef0f6040e8d0a",
-          "runtime_sha256": "862ed11d59fd743ea07c25924f755a96efea4401de9ac56f330bf54933f1d35a"
         }
       ]
     },
@@ -9125,17 +7846,8 @@
           "sha256": "c49b7ca221d488e22ba3e8a8a06573090e697bef175d9445a49f2264fb9812c4",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 667,
-          "sha256": "3e50ae797462665deeedde08604b5a73bc6fc2ebcada174ee7f2ed16f59c65d2",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "db8c624722d0f7c444315881e3d8f2f6fc3f12a9db96200f8a7845c2c5b62989"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/ride-particles-and-clouds"
     },
     {
@@ -9153,14 +7865,6 @@
           "sha256": "58616508b4c8e5d461a5a57fd31459d0b6de2f1b4639a06a13c73256d69979ee",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 662,
-          "sha256": "899e52ff8ceb580d26243cc2b8b60964100f9e6eedf1e2e769b985a75a55ffc3",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "075263044f5fd6fc429a3f0a576ce09bc8db3a247e11e1bd0598b8362dc3bf24"
         },
         {
           "path": "references/MOVEMENT.md",
@@ -9198,7 +7902,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/rig-modular-characters"
     },
     {
@@ -9210,14 +7913,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 300,
-          "sha256": "7234c01c45e92d6ba89aafe7e3a793558f56512adf6ff46cc34e86aa9ddb465f",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "7234c01c45e92d6ba89aafe7e3a793558f56512adf6ff46cc34e86aa9ddb465f"
-        },
         {
           "path": "assets/character-asset-manifest.template.json",
           "bytes": 4637,
@@ -9240,7 +7935,7 @@
           "sha256": "716e4c902c3324898a599631b52e807a214a7ed6ead99a81aeedae65ab7f85bd",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "46914b82c40fb6b3f1aaf0b1b91a67852ee4703559613bf373e4738d9bb787b7"
+          "runtime_sha256": "2f331ae07807a7c6844a8ecc1546988d4a24bd9b7452b2b5ed05e7a584c15415"
         },
         {
           "path": "references/catalog-and-testing.md",
@@ -9290,13 +7985,6 @@
           "findings": [],
           "runtime_sha256": "fdfd3e6d65c96c434a40c56201f536d248a6eee52f59bbc2e6cee0177c7e3d08"
         }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "d3289cd4db50d5c6e3e17a35276492e93dc4834b1be14d4947263a896a0173cb",
-          "runtime_sha256": "522deab6291c4c5152ecb02473a8cd0e41cbc392ec3cf320663f7408d0302cef"
-        }
       ]
     },
     {
@@ -9309,14 +7997,6 @@
         "three.js"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 239,
-          "sha256": "13bab4ab0def2cf197aef0730d75854e975294cdc1f9dee630dbc4d5736bd460",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "13bab4ab0def2cf197aef0730d75854e975294cdc1f9dee630dbc4d5736bd460"
-        },
         {
           "path": "assets/character-scan.jpg",
           "bytes": 132706,
@@ -9379,7 +8059,7 @@
           "sha256": "defebff1a11666ef8833f4a2e6757f812364f968d2bb6c67b579c2cd8cf409f4",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "49f81c191a1afb0c30e1dc65f3b99a19af1169d1d77d8fabd66e901803e05f1c"
+          "runtime_sha256": "901feaa2cabb136e19a3f6381597086203eb44c4846c4d0ec03ce998ee5dd5d0"
         },
         {
           "path": "references/construction-sequence.md",
@@ -9397,13 +8077,6 @@
           "findings": [],
           "runtime_sha256": "a4db20bd72f5e207cff8d4b0b2b02a71b61ba58079ffb144607be694b6d9867f"
         }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "f2e91a13f488b0898191982f32bab696ea90f6d3f515c472483df1617876a5fa",
-          "runtime_sha256": "b5589b39a77ad68e21f53832cd3fdf62f5691403c25baa8a72e625ec31e28499"
-        }
       ]
     },
     {
@@ -9415,14 +8088,6 @@
       ],
       "license_notices": [],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 357,
-          "sha256": "237772eb8eaca36953424df4511d175d7932d85541f89a78866f8ae28b3e9b04",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "237772eb8eaca36953424df4511d175d7932d85541f89a78866f8ae28b3e9b04"
-        },
         {
           "path": "references/gtao-bent-normal-pipeline.md",
           "bytes": 11072,
@@ -9437,15 +8102,8 @@
           "sha256": "6a02c9b10d17cf15969a4696abdf4bdda7ed90463fb5d237583fe85863ccd9f5",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "6475cbc5327008bd10692df5101c69664c92d2311c517ef27891071005292255",
+          "runtime_sha256": "331cf4e42b638d97c5dab825ee1868c05f0f83cc25145ea69be44336f754e2f7",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "42c5ed0a7d3dc38bfed4d3c074d1dc2cae138f435806f265003f0d1f9695137a",
-          "runtime_sha256": "5d76d4a58a930d0cd99e04ab38d87393576084bcd097aad56460199c036b3cf1"
         }
       ]
     },
@@ -9464,14 +8122,6 @@
           "sha256": "d543bdb4bfcffb57ae18d1a01b973876896c525d2869474a0d88bf7c2ed6868d",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 661,
-          "sha256": "b82afa7ddbbfbb63e1a9cf7a43fa573427e6482232b941d7b96b61844574d4f3",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "b7994a5f9c7c3ca4a098b40501b8dcc84ac8c79c21ceda17d691c5486374a440"
         },
         {
           "path": "references/camera-choreography.md",
@@ -9495,7 +8145,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/scroll-3d-scene-tour"
     },
     {
@@ -9520,17 +8169,8 @@
           "sha256": "06d1866213ac047003fc5b56f355d0ccee8cd8302bbf02e8b87e08f42652b793",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 667,
-          "sha256": "ebacd62110239a17ce0d88a099fb235d3ec3f04c9946cbbe3781ffc413b9ea67",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "59a0ecfb7c3368a8f8c0006cc5aec5fc10751bc3115ac72fa9082cf989ae252b"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/scroll-fisheye-dolly-zoom"
     },
     {
@@ -9564,17 +8204,8 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "1efd07f0b241cd35f991b91f51840e97208b84caef5ea6178691eb5907177c14"
-        },
-        {
-          "path": "README.md",
-          "bytes": 682,
-          "sha256": "9a5c04df566ddf2d563162f9bad34d07db8bab8ebafb7963efe9720cecdbde4f",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "5c6e6f22f12d466bf874b5c05ecda261961ed439ba4b35158754c43dc226e853"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/scroll-mesh-survey"
     },
     {
@@ -9707,14 +8338,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 679,
-          "sha256": "6dff1d1ca94be2cadf8e2213bd2e1a52d897b849a4a28a8866957265ab617e9c",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "b207b8ee622022e4f106dfe2619666982517cc31f7b7cb14cd369804cc45513d"
-        },
-        {
           "path": "references/kage-anatomy.md",
           "bytes": 7732,
           "sha256": "0f14a21eef2fcac4d9e43be42ca93c049d82e2fdf3430857d7fe5b0d8080651e",
@@ -9750,7 +8373,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/build-threejs-scroll-worlds"
     },
     {
@@ -9782,17 +8404,8 @@
           "sha256": "7ef0646e9e1458df65b3b2ab81318335ce3891557980299b575482984fcb57ee",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 632,
-          "sha256": "688d223f744eca9afba662e69aa981166ec2dac06eb0cbc5d18bd91631a05d74",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "c98513924dc2a49cdf9ef00e3912e96bf8ba879db63dc613a66f30e76bb85234"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/sculpt-wax-seals"
     },
     {
@@ -9812,15 +8425,8 @@
           "sha256": "e9b1560195a856c8102cb8d51e64029f4420fabe07c1ff997542be2ff1e55a3e",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "6c01e87a53f274c545d13054f92165040761359b804bfad5f2a844478906b6ee",
+          "runtime_sha256": "28bf7cf9d8633cd54233fac43ebc1d4e5dcbaa1477725cbd3226db95a51f63e4",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "798f2eb3442c048d8c42fbd62d4c9aaecb3c00d6a2ab16fabd13d753a91b23ab",
-          "runtime_sha256": "11618b7095a4258bf3459b64d670a8566c9369828c86260aacff4c987d221268"
         }
       ]
     },
@@ -9835,14 +8441,6 @@
       "license_notices": [],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 351,
-          "sha256": "6f072b33c1b4980ba5da4999f176f27170aa677d0c8c5696d61a4d93622d703e",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "6f072b33c1b4980ba5da4999f176f27170aa677d0c8c5696d61a4d93622d703e"
-        },
-        {
           "path": "references/cached-clipmap-shadows.md",
           "bytes": 10707,
           "sha256": "f1a390b0f9d723199a325f00a0e49776f767424b1d030623611fd57a0947eccd",
@@ -9856,16 +8454,11 @@
           "sha256": "0d0ca70a37b2e03488aad0a6153881e1bdfad756412c0abe8fa83907cb9eded4",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "ca65354c00aae65b7f5c3db4a097e1f268dce394d69384026c5a89dae1774629",
+          "runtime_sha256": "2d395d26d62b685162c89fe3546616d34b946a3a33a2071e6c83894e93a082e1",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "d23d772e8f714263c7a5d68429aa03c06f404d6858d7e7cdf1941e7a27540038",
-          "runtime_sha256": "3d75ee45c4ef484a01da50cef1d24a18538fd9d9410902f772b2005102b3675f"
-        },
         {
           "path": "examples/shared-procedural-financial-tower/building-system.js",
           "sha256": "59db7c2674bb50a22340c6bc808d5c31143e670697cdc9cc624a75d3e421b3a6"
@@ -9893,14 +8486,6 @@
           "findings": []
         },
         {
-          "path": "README.md",
-          "bytes": 676,
-          "sha256": "4a9d0659cd39b97fb9aeac7a264d5034810c122a529a156278a66427e680861f",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "a072d524a3d598c5b7192279f755d4eec1e36172d18ae6ac18a974e0089f1ae2"
-        },
-        {
           "path": "references/SOLVER.md",
           "bytes": 5816,
           "sha256": "0ce8850021d7fff628de2afae8e1c86eb8bd3b6e8838001dde2b751b9ddfb612",
@@ -9915,7 +8500,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/simulate-character-cloth"
     },
     {
@@ -9934,17 +8518,8 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "3b0af9c577cff5c97acb5a482518d71277bcc0a1856e852af28df23392d39be1"
-        },
-        {
-          "path": "README.md",
-          "bytes": 674,
-          "sha256": "9585b5d5c24c06b212ea134ce9ff6e6358d1c1283daabd0e2a85b24131081af3",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "ab4cd37823cb67ceb2bf84d92ca01c4fd39f4a9efd472f42f8ebde12ec499b26"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/site-3d-game-structures"
     },
     {
@@ -9979,28 +8554,13 @@
       "license_notices": [],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 247,
-          "sha256": "643d93702b7e0f4ab9d3a6651c1e27f11ffcd63e7dfd60c645872f50e5107440",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "643d93702b7e0f4ab9d3a6651c1e27f11ffcd63e7dfd60c645872f50e5107440"
-        },
-        {
           "path": "SKILL.md",
           "bytes": 7590,
           "sha256": "358f6be5204be83ae11dad8841aa71ee184863682f69396b493f6cd954339649",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "7155724e2d4c46ff7a3510b0159d96f35a0373d86a60857da7a49a9aa5fe2d03",
+          "runtime_sha256": "3a4103061ee0ad2fe3a08837ea990c0f5bac5fe297afb5b63c4534cb91f5e5f7",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "ed129e5a24f3998febf1f1208c8f43f00e4286ca9e6397a002ff4d184fbb02c3",
-          "runtime_sha256": "7271b73eb439147394dff4d9b6dbcc15e7e4168dfc9589a45b726976f29e2fc7"
         }
       ]
     },
@@ -10014,20 +8574,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 239,
-          "sha256": "7993fb637444272b3bc59f5b338a7cca2c37df16433854112c4d091a05a1aaec",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "7993fb637444272b3bc59f5b338a7cca2c37df16433854112c4d091a05a1aaec"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 6392,
           "sha256": "70d2ca75277b2f1d02f6d816da277d79d446c9fcb618070d1f7d5aa7613c1e12",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "bbfc73ee93acaad9f081d1139032bdcce92a065509c1f98e9a26ad9151bf031c"
+          "runtime_sha256": "4fef2b08e7ece79f2522e930f28c8becd7bea14cee3aa115358d30a509b059af"
         },
         {
           "path": "references/links.md",
@@ -10036,13 +8588,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "eac9b8836de425b7b5d2ae91777f9c2a3c39e5dcf17e84ee9af9da4a6e507b8e"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "43a5b1019cd49f536b59f0aa9f4074db7eafb5e3a2e2091ec7e024324684b1d2",
-          "runtime_sha256": "0c455f8f2912a484b422facfad0a22ce0d847a814fd72ad5e42ce5a3ae9090a7"
         }
       ]
     },
@@ -10056,20 +8601,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 221,
-          "sha256": "d6ec806b677d241ab5086823c7ab46e868c82a1d199b7685e2337713e5edffe3",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "d6ec806b677d241ab5086823c7ab46e868c82a1d199b7685e2337713e5edffe3"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 6295,
           "sha256": "a587b1a5c1c69518efda5f4e64ddd635c05002f2e3dbb542f4e8b550bedf3d81",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "cf838ce4c2eb13db2126e65b80f6b79bf0abc9330b29803a936c2169b9728299"
+          "runtime_sha256": "76b64de17d05459856be2af619f8e36f30432a9b071cf234c11ffa74742e3288"
         },
         {
           "path": "references/links.md",
@@ -10078,13 +8615,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "5132743e7cb0165e35629a6d5e60349ffa9c65a2048c6ff7deb7cb164d98219c"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "719cc6f012045ce0d2a68049997030c8547fc49e7e44fe5fdf661645cdb73b76",
-          "runtime_sha256": "15939e056b7edd08c0f02cb09b3ceb7ee57b9f4ce5b8040e3c0830ea6c9ffcf5"
         }
       ]
     },
@@ -10098,14 +8628,6 @@
         "three.js"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 315,
-          "sha256": "119201f30280e821c7c9704c132d926d9187235d1eb2f48a05b143f6df4331c9",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "119201f30280e821c7c9704c132d926d9187235d1eb2f48a05b143f6df4331c9"
-        },
         {
           "path": "examples/birds/assets/three.min.js",
           "bytes": 608081,
@@ -10160,7 +8682,7 @@
           "sha256": "430850e2658a9ba9df85e1108b32d03589590fa6718ca581c5ec561c16e44689",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "7897829f979317ff4427c426f4be4d2e961f2f6bfc784aab9ffdfbef6cba7a9f"
+          "runtime_sha256": "bb5dfebb7f7172f9bf3f52bf96099fd0dbc641f58495ef14aff42f43eccceaac"
         },
         {
           "path": "references/birds/check-perch.cjs",
@@ -10186,13 +8708,6 @@
           "findings": [],
           "runtime_sha256": "ad02e80a03a44229c2bb9540f9ce5f77e8aa9492326e3ba90479e8da6459d888"
         }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "a4e6e54be83354dce8e3f0f941a9a67f484cf723a2f2fb9dd5b291215816e5a1",
-          "runtime_sha256": "94efd56bb0692d96455d1a71a1a029eeb3f8b91993c6d9ba774ee79c8145be97"
-        }
       ]
     },
     {
@@ -10208,14 +8723,6 @@
         "asset-notice"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 564,
-          "sha256": "708e429a041b750df914df8ba3d0104d986f0cdb8dc614e42770c6210bbd5828",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "708e429a041b750df914df8ba3d0104d986f0cdb8dc614e42770c6210bbd5828"
-        },
         {
           "path": "assets/coastal-breaker-ocean/sand-base.jpg",
           "bytes": 1078868,
@@ -10670,15 +9177,8 @@
           "sha256": "b81b299b0af382a893e394e81e11fbc27f7efd41667e9103cef3b218a1ea2994",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "3664b8471d98dca69735db92822b5ef41d3da3a32740d64d3e4452bab2e5b0f0",
+          "runtime_sha256": "64ddd79ec7144d687aeb8174141247501d6878ca7c8606ac21682ef63d598421",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "b2b37109e029df8f3baf20ef9ad099b14a823453d8a5696595b20eb828ad1b31",
-          "runtime_sha256": "d2071096bd50625bb624474500e64990876db7050e09d75d4bff323d48c85b72"
         }
       ]
     },
@@ -10711,17 +9211,8 @@
           "sha256": "316d37e4455f395438e8b811841985d80a1f2c24ac9d6864557f5d2203336f27",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 649,
-          "sha256": "f10d09da61b847aa9326ebed0b2e9127378dc5a84faa4b38b8675588ded1a113",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "1f8ce71b5148fea7d009275aebbf7ae35332f12eb6eaf81cec234b9021cc58c4"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/3d/stage-3d-portraits"
     },
     {
@@ -10737,14 +9228,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 313,
-          "sha256": "4c59721ecc0b558e9e3c12d1d0c43097a5b5c3dc5c29448494e80f6abf83429e",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "4c59721ecc0b558e9e3c12d1d0c43097a5b5c3dc5c29448494e80f6abf83429e"
-        },
         {
           "path": "assets/touch-history-frost/main-normal.webp",
           "bytes": 11364,
@@ -10815,16 +9298,11 @@
           "sha256": "95b601aed2e559e9b943b57224fbfe83c547a62d58bd6a57efa66de8e5a731c9",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "c7c4a60c3d524fbd3983f3ef76bffd0b1c78d1959859acedf3ed0b6ab4af57fc",
+          "runtime_sha256": "af9f4789da6917bbd1815e75cf7be632f014e4f6cd5fcb486ad2678ced26de49",
           "runtime_path": "GUIDE.md"
         }
       ],
       "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "ecc7e83f8116d98cc5e14c9988cf316b29aa790c8bfc497f790c8b6238210417",
-          "runtime_sha256": "adb62261efb82456d0b5b065ff8369b9909e13a588fab22727be993285d20e93"
-        },
         {
           "path": "assets/lens-raindrops/drop-field.frag",
           "sha256": "10adc2c59039684e7f75164d04bd9cdb263ddcc7e67ed75b0ea46a5cb4435f90"
@@ -10855,17 +9333,8 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "6611ad5888e011ab89ac0578216634188f996fea638f293e3696312550b262f1"
-        },
-        {
-          "path": "README.md",
-          "bytes": 693,
-          "sha256": "fd6699e8672be526e8e56efb87bfb7128ff30f3e537b6f06bdc085a65657fb6e",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "92e9b6090fc0986070adcc15d28494c0dc90106a6107cb170c22ff9af4edf553"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/game-development/texture-3d-game-landscapes"
     },
     {
@@ -10885,15 +9354,8 @@
           "sha256": "1708569adf18bb60c3366edfa70a95c14ab25fbaa5c55442e23d045c2c596b08",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "e10fa32915a03885942c8877d100ed74ac2c350d0cf4bbc56433a2d4b3230aeb",
+          "runtime_sha256": "835a7068e7f3b2a55508b96983670d81605cd07c8205ee678e41b43ed5b4ef14",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "2b8383651312e0115672682eb49f6fb952672ab107e504e779257cfbc51eac37",
-          "runtime_sha256": "0eff4f39d13d10d708c6f15e88d5b81def20e4d0cbd54e2f66db64bf7ceb0c80"
         }
       ]
     },
@@ -10926,18 +9388,10 @@
           "bytes": 8174,
           "sha256": "d9e6a8315a87a2206ef57432050936770a5cf7b451e1197e8ad826c6882eea0d",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 642,
-          "sha256": "6956ee769d11ad9e4d2231add699eac2c350deb72b27ca1906b6b15b8f0e136d",
-          "kind": "text",
           "findings": [],
-          "runtime_sha256": "d4cd878750595f77186802e933b1da5d6138bcdc677707febc42296d9d122b4e"
+          "runtime_sha256": "9c117d9260e50d034794e7256fe3b36642e3842997a6c08033025b2ff065516f"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/threejs-towers"
     },
     {
@@ -10949,14 +9403,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 420,
-          "sha256": "d1a4d2c09dcfb9a21a4e07f20382ade00bb666cc2845fb2e507001af859e7936",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "d1a4d2c09dcfb9a21a4e07f20382ade00bb666cc2845fb2e507001af859e7936"
-        },
         {
           "path": "assets/underwater-light.mjs",
           "bytes": 9476,
@@ -10971,14 +9417,7 @@
           "sha256": "e0b738e9a070440d9a031c1af42df0303cfccdef688502a137a9189669009a45",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "450cffa9920d272be8a89b3e4630a0686d69d3e7cd8b43fe0d229406e0ab4759"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "c3a6cd71634e168b399cd931e674cab097dfb25aa719f8f019c085d45355ff1a",
-          "runtime_sha256": "7297c102ff1387a43878aeafee087b48367d46d9ff43be63865fa3c7257078d7"
+          "runtime_sha256": "b0b22f1bc434803247d5716e4502955c9cf54e11643e6f2e2ec473b83455030b"
         }
       ]
     },
@@ -11010,15 +9449,8 @@
           "bytes": 2394,
           "sha256": "e5d8d9a49a15a364ed07ba72cf05f9a2b4a1bfd62faaa19fbc912f267001d602",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 617,
-          "sha256": "51a081e9e85a3de817b0bf4bbb02d626be48aa5b74bb7f1fa129830098865e4e",
-          "kind": "text",
           "findings": [],
-          "runtime_sha256": "6d2b12e9a3ffa16bc13d928aebe203d7545d180745a3556874bf9ff3b869cbe5"
+          "runtime_sha256": "93e5fe1755793f82cdbf7f35ec7f3b6d0ecb719b6293d58a40472128ba9530c3"
         },
         {
           "path": "references/REFERENCES.md",
@@ -11028,7 +9460,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/vantajs"
     },
     {
@@ -11041,20 +9472,12 @@
       ],
       "files": [
         {
-          "path": "agents/openai.yaml",
-          "bytes": 279,
-          "sha256": "c4f5f54e72f68b8d6087c4a74ee3b74e92220d2f6b23ffd1834c77a761e4ffe4",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "c4f5f54e72f68b8d6087c4a74ee3b74e92220d2f6b23ffd1834c77a761e4ffe4"
-        },
-        {
           "path": "GUIDE.md",
           "bytes": 10475,
           "sha256": "48d29279eac807a501e755dcb7fbce05ad63079a51813c6d9fe927dad2bdaf7c",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "15837bf9ee47ef0bc9bc7840942d0e849641ee7fc31a7ab57d6d5111d4a78580"
+          "runtime_sha256": "8dc7228fa534ca374c43042220b1c66ff66bdd03a8a852f4391691d5efc751d4"
         },
         {
           "path": "references/links.md",
@@ -11063,13 +9486,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "4b2b8272f7f1f276416a3d412e5b475cd2c9fcc0e48778f8dec9e38ff7f70e74"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "8d7a27dbe4decf45aee49c0c072e9ad9b5b30fb6e551568a415eee35bbf9a41b",
-          "runtime_sha256": "3bef96de4b554a6554c59f1393237527331a3636ff0fdeed3768ac29b05eb489"
         }
       ]
     },
@@ -11080,14 +9496,6 @@
       "sibling_suggestions": [],
       "license_notices": [],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 328,
-          "sha256": "bcc026fb9d1918a86a45bdd9442fb14d1eb3f7fd7e3650f9745cfaf1387d1a73",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "bcc026fb9d1918a86a45bdd9442fb14d1eb3f7fd7e3650f9745cfaf1387d1a73"
-        },
         {
           "path": "references/graphics-validation-protocol.md",
           "bytes": 10109,
@@ -11102,15 +9510,8 @@
           "sha256": "e5532e7fcc0bf704a761444513d758c6bb036d7dde7035cc439e011b02fba2e8",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "81e859da7a3a9f21947c8ef8eb7a92fa79cb04c5f9bb45e14b43f3687861a346",
+          "runtime_sha256": "d59e5183dba1f0e8c23723fe172d16d81b1ce4be4c208cdad0c5d8ac92363e82",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "953ca3d729fe14e84e3dae1b09b8b99148d7032306bc4ab0613441ce73e71433",
-          "runtime_sha256": "e5b2857a71a3f57b845ea7539aa86a6569e3b7f16e1f0aa60f77583f052c1ff5"
         }
       ]
     },
@@ -11126,14 +9527,6 @@
         "asset-notice"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 327,
-          "sha256": "58272e17bccb9ee6849c93b78fab8ecbb5b4ed4ba6d3d886a6b6f22ca276ec1a",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "58272e17bccb9ee6849c93b78fab8ecbb5b4ed4ba6d3d886a6b6f22ca276ec1a"
-        },
         {
           "path": "assets/weather-volume-clouds/atmosphere/irradiance.exr",
           "bytes": 2306,
@@ -12316,15 +10709,8 @@
           "sha256": "902888984f40236d50a2d7b9ccdb83a3487d1dcc79603b7c8a3ea648ba4678c2",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "5053bed86dc057512c36120054bcbdafe3424d37906e52f49c4f663b279bb026",
+          "runtime_sha256": "4c030671ccaf74451cd54a8b20e6371ba878b516fb77e7fee54ab8c7f455d7c5",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "dac946388413610e86aed5935eec31793012f45d10196fdb63036975f66dab87",
-          "runtime_sha256": "87f355124ce04a6b851d8c59559677cdde84b27a2d18a4f59ace10d9060ba4ba"
         }
       ]
     },
@@ -12337,14 +10723,6 @@
         "mengto-skills"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 898,
-          "sha256": "9f330c36a370a4ca87ae814e20d5a30443b7c97747a4edbd37d3fac56a426d1f",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "9f330c36a370a4ca87ae814e20d5a30443b7c97747a4edbd37d3fac56a426d1f"
-        },
         {
           "path": "assets/tide-crystal.mjs",
           "bytes": 130272,
@@ -12455,7 +10833,7 @@
           "sha256": "0b277e03e84cd73bf1e342e1dbf6584fbb0924b9a6d1b4c03fbd4f93fb8d5422",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "f1664b38692f524a5e18f8cc9237570efa8e30a3dc41a05750ecba734ddb3b77"
+          "runtime_sha256": "54e3d91fd7d540d8a9201d1d9f0fce56daf0c17960b0dc65eca0c4835625e5ed"
         },
         {
           "path": "references/scorecard.md",
@@ -12464,13 +10842,6 @@
           "kind": "text",
           "findings": [],
           "runtime_sha256": "2d8479ca4033944dce538e81aaa7cb70fec32a0336f1a178b589ebfbbc2fd2d7"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "9ac3fc339d67192a0f184b8f832bed062d3076d942bcbc98113c4771ab429bef",
-          "runtime_sha256": "1edc25517b87e8e1b1fdf151cb600ed0f44c5b83532d8aa4bec7f4eb44492a68"
         }
       ]
     },
@@ -12486,14 +10857,6 @@
         "asset-notice"
       ],
       "files": [
-        {
-          "path": "agents/openai.yaml",
-          "bytes": 377,
-          "sha256": "da7caa73ee237ce04711437c33ad2eba8dad0774f6fbecca1c074032d69fa068",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "da7caa73ee237ce04711437c33ad2eba8dad0774f6fbecca1c074032d69fa068"
-        },
         {
           "path": "assets/interactive-pool-volume/tiles.jpg",
           "bytes": 110238,
@@ -12588,15 +10951,8 @@
           "sha256": "4ee02799fb9eb7c83901883d5f3a89ede3cac0c599fa3fe3f0f9438b4255353a",
           "kind": "text",
           "findings": [],
-          "runtime_sha256": "e095d96c88b5719063200d610210ac2aece7d3db2b3f3138fb39ff208a15541e",
+          "runtime_sha256": "899a8f00dc20d533c3a66bdd66cc8116900f22c58bd0ab84618a642bf829d832",
           "runtime_path": "GUIDE.md"
-        }
-      ],
-      "added_files": [
-        {
-          "path": "README.md",
-          "sha256": "541c0c8c67a864ccb3c5eb961e80f1d31f6be09b6339acfd5b6be5a305e92b14",
-          "runtime_sha256": "c5c94f191d640b603fcc0ecf58fcdfed73e1268a316f6a689e3bdbbbdb222a55"
         }
       ]
     },
@@ -12629,18 +10985,10 @@
           "bytes": 7855,
           "sha256": "8b945059984f37e5b899f65acca0de9f3137a27fa3c99e3fff1fed3de6181422",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 638,
-          "sha256": "03ca8b642a1ba3f654e58e6147da92d23d4604385becc8f36aebfff7ecd8530e",
-          "kind": "text",
           "findings": [],
-          "runtime_sha256": "eaf950b748e0c668ec9965a2ae253abdaacfecf3c3d597c273be151d1c467687"
+          "runtime_sha256": "8ae0c06ec934587aefaf36c1365b6a754718909a43dbbb2fe2c7daa37bc67946"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/threejs-weather"
     },
     {
@@ -12671,15 +11019,8 @@
           "bytes": 3798,
           "sha256": "95c4d5105084a1db00b0a6f1bec5e6336ee31dcf3071390e9c03533965775cf0",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 656,
-          "sha256": "1fc2e16a549a6f0ddf41adff9695128780ad0de5ef60306c187daf2e815f2bef",
-          "kind": "text",
           "findings": [],
-          "runtime_sha256": "8c500233cd83f3454f0903bd3cf61ff51b895614c3956283e996630366633b93"
+          "runtime_sha256": "be7063d6024aea8ee2f52535d9d7da28e41c7c26a5217cc8b16d69891f6411c3"
         },
         {
           "path": "references/REFERENCES.md",
@@ -12689,7 +11030,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/threejs"
     },
     {
@@ -12707,17 +11047,8 @@
           "sha256": "41cda54d5f5f5ec44c55a8c074d1f3891f43357d98d66448b5a9cb5335bb332e",
           "kind": "text",
           "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 624,
-          "sha256": "ce460933c5ac2baed416d6b227f2bb8987a5bf904767c1e5bc62376c1221ba29",
-          "kind": "text",
-          "findings": [],
-          "runtime_sha256": "d09ca90b1c01cab7ca6f02dedb709ae95221cdf4af55696b9aa62597195a49a9"
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/webgl-3d-object"
     },
     {
@@ -12748,15 +11079,8 @@
           "bytes": 5441,
           "sha256": "61767363808fe586ceb751bc69b90bfbf85d826adb6167d1460ace43e584736d",
           "kind": "text",
-          "findings": []
-        },
-        {
-          "path": "README.md",
-          "bytes": 698,
-          "sha256": "15e678a4a8a33cf8a7727d743eafbaaea02a9f3d52475455848748e6870ffe47",
-          "kind": "text",
           "findings": [],
-          "runtime_sha256": "4515f1c68d7bcb83313db2d89eacfb647d6ebc64d4c1a1edbd711a303c22bcc1"
+          "runtime_sha256": "9d1a9f3ad58ba3a7269516ebd88ed8d82355ff4e5821781bfce39a673eacd049"
         },
         {
           "path": "references/REFERENCES.md",
@@ -12766,7 +11090,6 @@
           "findings": []
         }
       ],
-      "added_files": [],
       "mengto_source": "agent-skills/web-design/webgl-landing-steering"
     }
   ],

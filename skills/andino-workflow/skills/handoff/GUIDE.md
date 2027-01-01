@@ -1,3 +1,7 @@
+---
+name: andino-handoff
+description: Use when a phase of work ends and the next step may need a different context (another tool, directory, worktree, person, subagent or a fresh session), when a session is too full to reason well, when asked to write a handoff, or when continuing from someone else's handoff. Operates under Andino Workflow governance.
+---
 
 # Hand work over so the next context can continue
 
@@ -291,5 +295,5 @@ if __name__ == "__main__":
 Adapted from Matt Pocock's `handoff` (mattpocock/skills 0f5e033) and the phase boundaries of
 `ask-matt` (954ee7f), and Addy Osmani's `context-engineering` (addyosmani/agent-skills
 583df9a), all MIT. State transfer, the reachability and recipient checks, and the receipt
-procedure are Andino additions. The comparison trial is recorded in the AI-RULES repository at
-`docs/validation/handoff/trial.md`.
+procedure are Andino additions. The comparison trial is in the
+repository history: [trial record](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/handoff/trial.md).

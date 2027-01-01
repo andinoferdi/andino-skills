@@ -16,26 +16,32 @@ skills/<id>/
     license.md       required: every license notice and provenance record
   scripts/           optional: runnable helpers the skill calls
   assets/            optional: templates copied into the user's work
-  skills/<method>/   optional: internal methods of a family skill
+  skills/<method>/   optional: members of a family skill, one GUIDE.md each
 ```
 
 - No other top-level entries. Add `scripts/`, `assets/` or `skills/` only when
   the skill uses them; never create an empty folder.
 - `references/license.md` is the one license file of a skill: the MIT notice for
-  AI-RULES-authored content first, then one section per third-party notice (full
+  Andino Skills content first, then one section per third-party notice (full
   text, and the files it covers) and the record of absorbed material. No other
   license, notice or provenance file, also not beside an asset or example. A
   family member may keep its own `references/license.md`.
-- For an Andino member, edit `skills/<method>/SKILL.md` first. Its installed
-  name is `andino-<method>`, including the prefix in the 64-character limit.
-  Copy its body without frontmatter to `GUIDE.md` for workflow routing.
-  The layout test compares the two paths, so both callers get the same instructions.
-- Three.js specialists use `skills/<method>/GUIDE.md` with frontmatter. Setup
-  generates native commands from these guides. Keep a short README with both
-  invocations, a link to the guide, project setup and the family license.
-  Let setup detect the clone so contributors can exercise local changes.
-  When a file changes, update its `runtime_sha256` in the inventory using
-  LF line endings for text. Keep the original source digest.
+- A family member is one folder, `skills/<method>/`, with one instruction file:
+  `GUIDE.md`, frontmatter included. It has no `SKILL.md` and no `README.md`. Codex
+  lists every `SKILL.md` below a skills folder, so a second one would show the
+  member twice.
+- Setup turns the guide into the native skill. `andino-workflow/skills/tdd/` is
+  installed as `andino-tdd/`, with `GUIDE.md` named `SKILL.md`. A Three.js
+  specialist gets a short generated `SKILL.md` that points to its guide.
+- The installed name counts toward the 64-character limit: `andino-<method>`, prefix
+  included. In `andino-workflow` the other files of a member do not link its
+  `GUIDE.md`, because the installed file has another name; refer to "the skill".
+- Every `andino-workflow` guide has the same main sections in the same order, and
+  every Three.js guide has the same note under its title. `tests/test_skill_layout.py`
+  holds both lists.
+- After changing a Three.js file, update its `runtime_sha256` in
+  `src/ai_rules/verification/data/threejs_inventory.json`, using LF line endings for
+  text. Keep the original source digest.
 - `SKILL.md` frontmatter holds only `name` and `description`. Its body headings
   stay specific to the method.
 

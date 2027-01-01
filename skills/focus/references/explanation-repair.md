@@ -60,7 +60,7 @@ file or an invented claim that the reader now understands.
 
 ## Provenance
 
-Adapted from the local AI-RULES explanation-repair guide, entrypoint and worked
+Adapted from the local Andino Skills explanation-repair guide, entrypoint and worked
 example. Original audited source: `mattpocock/skills:skills/productivity/wait-what/SKILL.md`,
 snapshot `49dd158d1076134a641b33efb035946536778336`, independently adapted wording.
 See the [Matt Pocock MIT notice](license.md) and

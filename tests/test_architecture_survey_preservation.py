@@ -22,7 +22,7 @@ SECTIONS = ["Purpose", "Trigger and non-trigger", "Select a resource, not a seco
             "Operational example", "Provenance"]
 
 ANCHORS = {
-    "SKILL.md": [
+    "GUIDE.md": [
         "rename", "product code", "hot spot", "deletion test", "one adapter", "two adapters",
         "how they are called", "test surface", "replace, don't layer", "temp", "summary card",
         "one sentence", "6 words", "Strong", "Worth exploring", "Speculative",
@@ -59,7 +59,7 @@ def prose(text):
 
 
 def body(text):
-    """SKILL.md text after the closing frontmatter line."""
+    """GUIDE.md text after the closing frontmatter line."""
     parts = text.split("\n---\n", 1)
     return parts[1].lstrip("\n") if text.startswith("---\n") and len(parts) == 2 else text
 
@@ -71,7 +71,7 @@ def section(text, name):
 
 class ArchitectureSurveyPreservationTests(unittest.TestCase):
     def test_sections_in_sibling_order(self):
-        found = re.findall(r"^## (.+?)\s*$", prose(body(read("SKILL.md"))), re.M)
+        found = re.findall(r"^## (.+?)\s*$", prose(body(read("GUIDE.md"))), re.M)
         position = 0
         for name in SECTIONS:
             matches = [i for i, heading in enumerate(found) if heading.startswith(name)]
@@ -80,18 +80,14 @@ class ArchitectureSurveyPreservationTests(unittest.TestCase):
             position = matches[0]
 
     def test_procedure_steps_have_done_when(self):
-        procedure = section(read("SKILL.md"), "Procedure")
+        procedure = section(read("GUIDE.md"), "Procedure")
         steps = re.split(r"^\d+\. ", procedure, flags=re.M)[1:]
         self.assertGreaterEqual(len(steps), 5)
         for number, step in enumerate(steps, 1):
             self.assertIn("Done when", step, f"step {number} has no completion check")
 
-    def test_guide_mirrors_skill(self):
-        self.assertTrue(body(read("SKILL.md")) == read("GUIDE.md").lstrip("\n"),
-                        "GUIDE.md must equal the SKILL.md body")
-
     def test_skill_length_budget(self):
-        self.assertLessEqual(len(read("SKILL.md").splitlines()), 424)
+        self.assertLessEqual(len(read("GUIDE.md").splitlines()), 424)
 
     def test_ledger_anchors(self):
         for rel, literals in ANCHORS.items():
@@ -134,7 +130,7 @@ class ArchitectureSurveyPreservationTests(unittest.TestCase):
         self.assertNotRegex(after[1], r"\b\w*Service\b")
 
     def test_operational_example_runs(self):
-        match = re.search(r"^```python andino-operational-example\n(.*?)^```", read("SKILL.md"),
+        match = re.search(r"^```python andino-operational-example\n(.*?)^```", read("GUIDE.md"),
                           re.M | re.S)
         self.assertIsNotNone(match, "no operational example")
         code = match.group(1)

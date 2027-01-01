@@ -1,3 +1,8 @@
+---
+name: andino-observability-and-instrumentation
+description: Use when code that does I/O, serves an endpoint, runs a job, retries or consumes a queue is added or changed for production, when an incident could not be explained from existing telemetry, or when alerts, dashboards or runbooks are designed or reviewed. Operates under Andino Workflow governance.
+---
+
 # Make production behavior answerable from telemetry
 
 Internal method ID: `andino-observability-and-instrumentation` (alias: `observability-and-instrumentation`).

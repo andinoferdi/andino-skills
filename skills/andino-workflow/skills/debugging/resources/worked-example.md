@@ -1,7 +1,7 @@
 # Worked example: a cross-tenant cache leak
 
 Supporting reference for `andino-debugging`. Operates under Andino Workflow governance. It
-walks one investigation through the six gates of [the skill](../SKILL.md) and ends with the
+walks one investigation through the six gates of the skill and ends with the
 filled report. The outputs below come from running each step; long output is cut to the
 lines that carry the signal.
 

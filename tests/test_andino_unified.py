@@ -25,9 +25,7 @@ class InternalRegistryTests(unittest.TestCase):
             internal = identity in SUPERPOWERS | AGENT_SKILLS | {'skill-maker'}
             values['Type'] = 'method' if internal else 'MCP' if identity in MCPS else 'native' if identity == 'native-capabilities' else 'skill'
             values['Activation policy'] = 'CONDITIONAL_AUTO'
-            if identity == 'skill-maker':
-                values['Internal method'] = 'skills/skill-maker/SKILL.md'
-            elif internal:
+            if internal:
                 values['Internal method'] = f"skills/{aliases.get(identity, identity)}/GUIDE.md"
             blocks.append('## ' + identity + '\n\n' + '\n'.join(f'- {k}: {v}' for k, v in values.items()) + '\n')
         return '\n'.join(blocks)
@@ -35,7 +33,7 @@ class InternalRegistryTests(unittest.TestCase):
     @staticmethod
     def public_member(identity):
         return (f'## {identity}\n\n- Type: public member skill\n- Purpose: Select one mode.\n'
-                f'- Invocation: [Contract](../skills/{identity}/SKILL.md)\n- Boundary: No new authority.\n')
+                f'- Invocation: [Contract](../skills/{identity}/GUIDE.md)\n- Boundary: No new authority.\n')
 
     def test_legacy_names_resolve_to_one_local_canonical_method(self):
         self.assertEqual([], validate_registry(self.fixture()))
@@ -52,7 +50,7 @@ class InternalRegistryTests(unittest.TestCase):
         fixture = self.fixture()
         for broken, error in ((member.replace('- Boundary: No new authority.\n', ''), 'git-skills: missing Boundary'),
                               (member.replace('../skills/git-skills/', '../skills/other/'),
-                               'git-skills: invocation must link its own member SKILL.md'),
+                               'git-skills: invocation must link its own member GUIDE.md'),
                               (member.replace('public member skill', 'skill'), 'git-skills: expected type public member skill')):
             with self.subTest(error=error):
                 self.assertIn(error, validate_registry(fixture.replace(member, broken)))
@@ -80,7 +78,7 @@ class AndinoPackageTests(unittest.TestCase):
         self.files = {
             'SKILL.md': '---\nname: andino-workflow\ndescription: Adaptive methods\n---\n[guide](skills/tdd/GUIDE.md)\n',
             'README.md': '# Installation\n',
-            'skills/tdd/GUIDE.md': '# TDD\n[example](references/seams.md)\n',
+            'skills/tdd/GUIDE.md': '---\nname: andino-tdd\ndescription: Test first\n---\n[example](references/seams.md)\n',
             'skills/tdd/references/seams.md': '# Public seams\n',
         }
 

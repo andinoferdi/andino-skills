@@ -5,26 +5,11 @@ description: Build sharp, physically coherent high-resolution materials for 3D r
 
 # 3D High-Resolution Textures
 
-## AI-RULES integration
-
-Use this specialist only for the domain need described above. Ordinary frontend
-work without that need is excluded. Inspect the project's actual Three.js and
-renderer versions before applying examples; examples are not compatibility claims.
-Use this guide through its native entry point or the threejs-skills router.
-Resolve scripts, examples and references from this guide's folder. For a sibling,
-use its native entry point or the router's authorized ../<method-id>/GUIDE.md.
-An absent sibling is optional guidance, not an installation dependency.
-Never bypass explicit-only or denied invocation controls by reading another path.
-Load the minimum relevant specialists at the phase where they are needed.
-
-When Andino Workflow is active it owns the single execution plan, checkpoints,
-handoff and DONE decision. Focus owns communication; Search First owns relevant
-solution/API research. Return domain results, evidence, limitations and recommended
-actions to that existing context. Without Andino use the host's normal task context.
-Provider job journals and render-resource lifecycles are technical state, not a
-second task lifecycle. Installation, discovery, activation and observed use differ.
-External services, paid generation, delegation and publication need applicable
-task authorization; this skill grants none.
+Use this method directly or through the threejs-skills router. Resolve paths
+from this guide's directory. Respect host restrictions on sibling methods.
+Check project versions before using examples. Get authorization for installs,
+downloads, paid services, delegation and publication. Keep the existing task
+plan and report observed checks separately from untested claims.
 
 Make materials hold up at the closest intended camera view. Specify visible surface detail, mapping scale, and delivery cost together.
 

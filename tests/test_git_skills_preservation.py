@@ -187,7 +187,7 @@ RESOURCES = ["workspace", "operation-safety", "change-hygiene", "branch-integrat
 # Each literal anchors a kept safety strength or a reference addition (case-insensitive,
 # whitespace-normalised).
 ANCHORS = {
-    "SKILL.md": [
+    "GUIDE.md": [
         "no implicit pull", "git pull", "MERGE_HEAD", "--no-commit", "no automatic `git reset --hard`",
         "red stops cleanup", "ownership is recorded, never inferred from a path", "git -C <dir> push",
         "--force-with-lease", "git ls-remote", "stage by name", "git add -A",
@@ -251,7 +251,7 @@ def section(text, name):
 
 class GitSkillsLayoutTests(unittest.TestCase):
     def test_sections_in_sibling_order(self):
-        found = re.findall(r"^## (.+?)\s*$", prose(body(read("SKILL.md"))), re.M)
+        found = re.findall(r"^## (.+?)\s*$", prose(body(read("GUIDE.md"))), re.M)
         position = 0
         for name in SECTIONS:
             matches = [i for i, heading in enumerate(found) if heading.startswith(name)]
@@ -260,7 +260,7 @@ class GitSkillsLayoutTests(unittest.TestCase):
             position = matches[0]
 
     def test_procedure_steps_have_done_when(self):
-        for rel in ["SKILL.md"] + [f"resources/{r}/guide.md" for r in RESOURCES
+        for rel in ["GUIDE.md"] + [f"resources/{r}/guide.md" for r in RESOURCES
                                    if r != "operation-safety"]:
             procedure = section(read(rel), "Procedure")
             steps = re.split(r"^\d+\. \*\*", procedure, flags=re.M)[1:]
@@ -269,15 +269,11 @@ class GitSkillsLayoutTests(unittest.TestCase):
                 for number, step in enumerate(steps, 1):
                     self.assertIn("Done when", step, f"{rel} step {number} has no completion check")
 
-    def test_guide_mirrors_skill(self):
-        self.assertEqual(body(read("SKILL.md")), read("GUIDE.md").lstrip("\n"),
-                         "GUIDE.md must equal the SKILL.md body")
-
     def test_skill_length_budget(self):
-        self.assertLessEqual(len(read("SKILL.md").splitlines()), 300)
+        self.assertLessEqual(len(read("GUIDE.md").splitlines()), 300)
 
     def test_resources_are_linked_and_duplicates_gone(self):
-        skill = read("SKILL.md")
+        skill = read("GUIDE.md")
         for name in RESOURCES:
             self.assertIn(f"resources/{name}/guide.md", skill)
         leftovers = sorted(p.relative_to(SKILL).as_posix() for p in SKILL.rglob("contract.md"))
@@ -309,7 +305,7 @@ class GitSkillsLayoutTests(unittest.TestCase):
                                          f"{rel}: pull or blind add outside a prohibition: {line}")
 
     def test_operational_examples_run(self):
-        for rel in ("SKILL.md", "resources/change-hygiene/guide.md"):
+        for rel in ("GUIDE.md", "resources/change-hygiene/guide.md"):
             match = re.search(r"^```python andino-operational-example\n(.*?)^```", read(rel),
                               re.M | re.S)
             self.assertIsNotNone(match, f"{rel}: no operational example")
@@ -319,7 +315,7 @@ class GitSkillsLayoutTests(unittest.TestCase):
             with self.subTest(file=rel):
                 self.assertEqual(0, ok.returncode, ok.stderr.decode())
         skill_code = re.search(r"^```python andino-operational-example\n(.*?)^```",
-                               read("SKILL.md"), re.M | re.S).group(1)
+                               read("GUIDE.md"), re.M | re.S).group(1)
         env["ANDINO_NEGATIVE"] = "1"
         bad = subprocess.run([sys.executable, "-I", "-c", skill_code], env=env, capture_output=True)
         self.assertNotEqual(0, bad.returncode)

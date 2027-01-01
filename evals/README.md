@@ -155,7 +155,7 @@ restricted mode with only Read/Glob/Grep/Skill, optionally WebSearch/WebFetch,
 and no external MCP configuration. Unchanged skill packages are explicitly
 registered through a disposable session plugin named `ai-rules-eval`; native
 invocation uses that namespace. This avoids depending on implicit project discovery
-in restricted mode. It is a test fixture, not a new AI-RULES distribution format.
+in restricted mode. It is a test fixture, not a new Andino Skills distribution format.
 The temporary plugin has no code, hooks, agents or MCP servers. This adapter requires
 a Claude Code version supporting `--restricted` (tested on 2.1.294).
 
@@ -166,7 +166,7 @@ correctness or cross-host parity. See [Search First evidence](https://github.com
 
 ## Skripsi v0.9
 
-`skripsi-skill.json` includes all 110 SRS initial cases and eight supplemental activation/coexistence/integrity/follow-up/authorization cases. `skripsi-fixtures.json` supplies explicitly synthetic context, not real research evidence. The separate supplemental source lets source-case imports preserve the SRS wording. The family audit adds SUP-ACTION-BOUNDARY as NOT_VERIFIED; the previous 117 records retain their historical evidence. Run `python scripts/audit_skripsi_live.py` to check recorded verdict consistency, not to execute or automatically grade behavior.
+`skripsi-skill.json` includes the 110 SRS initial cases and 20 later activation/coexistence/integrity/follow-up/authorization cases. `skripsi-fixtures.json` supplies explicitly synthetic context, not real research evidence. The family audit adds SUP-ACTION-BOUNDARY as NOT_VERIFIED; the previous 117 records retain their historical evidence. Run `python scripts/audit_skripsi_live.py` to check recorded verdict consistency, not to execute or automatically grade behavior.
 
 Optional live execution requires an installed, authenticated Codex CLI. It runs an ephemeral read-only context with only a disposable runtime copy and scenario context; expected/forbidden are not included in its prompt. This is an opt-in host adapter, not a runtime dependency:
 

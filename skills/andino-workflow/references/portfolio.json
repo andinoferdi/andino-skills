@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "installer_protocol": 1,
+  "installer_protocol": 2,
   "members": [
     "agent-document-authoring", "api-and-interface-design", "architecture-survey",
     "article-shaping", "brainstorming", "browser-testing-with-devtools",

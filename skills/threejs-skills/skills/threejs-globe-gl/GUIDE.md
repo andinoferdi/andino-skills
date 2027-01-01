@@ -57,3 +57,7 @@ plan and report observed checks separately from untested claims.
 - What should the globe size be on desktop vs mobile?
 - Do you want drag/rotate interactions or a static globe?
 - Is this plain HTML, React (`react-globe.gl`), or another framework?
+
+## Supporting notes
+
+- [Example](examples/index.html)

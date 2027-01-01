@@ -1,3 +1,8 @@
+---
+name: andino-api-and-interface-design
+description: Use when designing or changing an interface other code depends on, such as an HTTP, GraphQL or RPC endpoint, an SDK or library API, a module boundary, component props, an event or webhook payload, or an agent tool schema; when error responses are inconsistent; or when a state-changing operation must be safe to retry. Operates under Andino Workflow governance.
+---
+
 # Design interfaces that are hard to misuse and safe to change
 
 Internal method ID: `andino-api-and-interface-design` (alias: `api-and-interface-design`).

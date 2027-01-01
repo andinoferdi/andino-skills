@@ -1,3 +1,8 @@
+---
+name: andino-ci-cd-and-automation
+description: Use when setting up or changing CI or deployment pipelines, adding or changing automated quality gates or required checks, diagnosing a failing, flaky or slow CI run, or automating previews, releases, promotion and rollback. Operates under Andino Workflow governance.
+---
+
 # Make every change pass the same gates before it ships
 
 Internal method ID: `andino-ci-cd-and-automation` (alias: `ci-cd-and-automation`).

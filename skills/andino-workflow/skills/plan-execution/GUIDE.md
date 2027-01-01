@@ -1,3 +1,8 @@
+---
+name: andino-plan-execution
+description: Use when an accepted plan or task list is ready to execute, when execution resumes after an interruption or context loss, or when the next dependency-ready task of an approved plan should be carried out. Operates under Andino Workflow governance.
+---
+
 # Carry an accepted plan to verified, reviewed delivery
 
 Internal method ID: `andino-plan-execution` (alias: `plan-execution`).
@@ -276,6 +281,11 @@ commit with `git add -A`, and reports "all done" without naming the plan steps i
   exists.
 - No commit authority: leave changes uncommitted and record their file hashes in the plan entry.
 
+
+## Local resources
+
+The resources above are packaged with this skill. MIT notices are in
+[references/license.md](references/license.md).
 
 ## Operational example (offline)
 

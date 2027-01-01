@@ -298,9 +298,85 @@ Changes: renamed to threejs-virtual-tour; SKILL.md became GUIDE.md; demo/ became
 Source: https://github.com/MengTo/Skills/tree/e7df6eb/agent-skills/game-combat/water-crystal-skill-vfx
 Changes: renamed to threejs-water-crystal-vfx; SKILL.md became GUIDE.md; demo/ became examples/; previews, prompts, videos and built demo bundles removed; links and skill names adapted.
 
-### Methods with no extra note
+### Methods taken from one source folder
 
-`threejs-add-mouse-driven-orbit`, `threejs-animate-3d-construction`, `threejs-animate-a-station-sign`, `threejs-animate-ashwyrm-moves`, `threejs-animate-chrome-wordmarks`, `threejs-animate-human-and-robot-hands`, `threejs-author-game-foley`, `threejs-background-grid-webgl`, `threejs-black-liquid-glass`, `threejs-block-first-person-camera-motion`, `threejs-build-a-cyberpunk-room`, `threejs-build-ashwyrm-character`, `threejs-build-custom-car-garages`, `threejs-build-elemental-spells`, `threejs-build-first-person-spellblade`, `threejs-build-game-cooking`, `threejs-build-game-farming`, `threejs-build-game-fishing`, `threejs-build-japanese-driving-towns`, `threejs-build-readable-3d-books`, `threejs-build-retrofuturistic-3d-worlds`, `threejs-build-wayfinder-hud`, `threejs-build-wireframe-scan-reveal`, `threejs-character-model`, `threejs-character-turnaround-sheet`, `threejs-cobejs`, `threejs-create-photo-grid-ripples`, `threejs-design-an-environmental-mystery`, `threejs-design-glass-game-hud`, `threejs-design-motion-for-shot-transitions`, `threejs-design-spatial-ar-readouts`, `threejs-direct-procedural-short-films`, `threejs-endless-riding-parallax`, `threejs-floorplan-intro`, `threejs-fold-origami-lettering`, `threejs-globe-gl`, `threejs-globe-particles`, `threejs-image-to-3d-character`, `threejs-image-to-rigged-character`, `threejs-implement-fog-of-war`, `threejs-inspect-game-cartridges`, `threejs-landscape`, `threejs-light-backgrounds`, `threejs-light-photorealistic-sets`, `threejs-light-shallow-focus-groves`, `threejs-mac-app`, `threejs-model-procedural-3d-cars`, `threejs-model-retro-consoles`, `threejs-project-depth-mapped-layers`, `threejs-project-scan-ui`, `threejs-project-surface-dot-grids`, `threejs-realism-with-dream-loop`, `threejs-refract-rain-glass`, `threejs-relight-layers-in-blender`, `threejs-render-depth-snow`, `threejs-render-eyewear-and-lens-distortion`, `threejs-ride-particles-and-clouds`, `threejs-rig-modular-characters`, `threejs-scroll-3d-scene-tour`, `threejs-scroll-fisheye-dolly-zoom`, `threejs-scroll-mesh-survey`, `threejs-scroll-worlds`, `threejs-sculpt-wax-seals`, `threejs-simulate-character-cloth`, `threejs-site-3d-game-structures`, `threejs-stage-3d-portraits`, `threejs-texture-3d-game-landscapes`, `threejs-towers`, `threejs-vantajs`, `threejs-weather`, `threejs-web-starter`, `threejs-webgl-3d-object`, `threejs-webgl-landing-steering`
+Folders are below `agent-skills/` in [MengTo/Skills at 0d4beb6](https://github.com/MengTo/Skills/tree/0d4beb614874d973328f16e54c0aab50e0e8f55b/agent-skills).
+
+| Method | Source folder |
+| --- | --- |
+| `threejs-add-mouse-driven-orbit` | `web-design/add-mouse-driven-orbit` |
+| `threejs-animate-3d-construction` | `game-development/animate-3d-construction` |
+| `threejs-animate-a-station-sign` | `3d/animate-a-station-sign` |
+| `threejs-animate-ashwyrm-moves` | `3d/animate-ashwyrm-moves` |
+| `threejs-animate-chrome-wordmarks` | `procedural-film/animate-chrome-wordmarks` |
+| `threejs-animate-human-and-robot-hands` | `procedural-film/animate-human-and-robot-hands` |
+| `threejs-author-game-foley` | `game-development/author-game-foley` |
+| `threejs-background-grid-webgl` | `web-design/background-grid-webgl` |
+| `threejs-black-liquid-glass` | `ui/black-liquid-glass` |
+| `threejs-block-first-person-camera-motion` | `procedural-film/block-first-person-camera-motion` |
+| `threejs-build-a-cyberpunk-room` | `3d/build-a-cyberpunk-room` |
+| `threejs-build-ashwyrm-character` | `3d/build-ashwyrm-character` |
+| `threejs-build-custom-car-garages` | `game-development/build-custom-car-garages` |
+| `threejs-build-elemental-spells` | `game-combat/build-elemental-spells` |
+| `threejs-build-first-person-spellblade` | `game-development/build-first-person-spellblade` |
+| `threejs-build-game-cooking` | `game-development/build-game-cooking` |
+| `threejs-build-game-farming` | `game-development/build-game-farming` |
+| `threejs-build-game-fishing` | `game-development/build-game-fishing` |
+| `threejs-build-japanese-driving-towns` | `game-development/build-japanese-driving-towns` |
+| `threejs-build-readable-3d-books` | `3d/build-readable-3d-books` |
+| `threejs-build-retrofuturistic-3d-worlds` | `game-development/build-retrofuturistic-3d-worlds` |
+| `threejs-build-wayfinder-hud` | `game-development/build-wayfinder-hud` |
+| `threejs-build-wireframe-scan-reveal` | `web-design/build-wireframe-scan-reveal` |
+| `threejs-character-model` | `game-development/game-dev-character-model` |
+| `threejs-character-turnaround-sheet` | `game-development/character-turnaround-sheet` |
+| `threejs-cobejs` | `web-design/cobejs` |
+| `threejs-create-photo-grid-ripples` | `web-design/create-photo-grid-ripples` |
+| `threejs-design-an-environmental-mystery` | `game-development/design-an-environmental-mystery` |
+| `threejs-design-glass-game-hud` | `game-development/design-glass-game-hud` |
+| `threejs-design-motion-for-shot-transitions` | `procedural-film/design-motion-for-shot-transitions` |
+| `threejs-design-spatial-ar-readouts` | `procedural-film/design-spatial-ar-readouts` |
+| `threejs-direct-procedural-short-films` | `procedural-film/direct-procedural-short-films` |
+| `threejs-endless-riding-parallax` | `3d/endless-riding-parallax` |
+| `threejs-floorplan-intro` | `3d/3d-floorplan-intro` |
+| `threejs-fold-origami-lettering` | `web-design/fold-origami-lettering` |
+| `threejs-globe-gl` | `web-design/globe-gl` |
+| `threejs-globe-particles` | `web-design/globe-particles` |
+| `threejs-image-to-3d-character` | `game-development/image-to-3d-character` |
+| `threejs-image-to-rigged-character` | `game-development/image-to-rigged-character` |
+| `threejs-implement-fog-of-war` | `codex/implement-fog-of-war` |
+| `threejs-inspect-game-cartridges` | `3d/inspect-game-cartridges` |
+| `threejs-landscape` | `web-design/threejs-landscape` |
+| `threejs-light-backgrounds` | `web-design/light-threejs-backgrounds` |
+| `threejs-light-photorealistic-sets` | `procedural-film/light-photorealistic-threejs-sets` |
+| `threejs-light-shallow-focus-groves` | `3d/light-shallow-focus-groves` |
+| `threejs-mac-app` | `mac-development/build-mac-app-with-threejs` |
+| `threejs-model-procedural-3d-cars` | `game-development/model-procedural-3d-cars` |
+| `threejs-model-retro-consoles` | `3d/model-retro-consoles` |
+| `threejs-project-depth-mapped-layers` | `3d/project-depth-mapped-layers` |
+| `threejs-project-scan-ui` | `web-design/project-scan-ui` |
+| `threejs-project-surface-dot-grids` | `procedural-film/project-surface-dot-grids` |
+| `threejs-realism-with-dream-loop` | `mac-development/3d-realism-with-dream-loop` |
+| `threejs-refract-rain-glass` | `web-design/refract-rain-glass` |
+| `threejs-relight-layers-in-blender` | `3d/relight-layers-in-blender` |
+| `threejs-render-depth-snow` | `web-design/render-depth-snow` |
+| `threejs-render-eyewear-and-lens-distortion` | `procedural-film/render-eyewear-and-lens-distortion` |
+| `threejs-ride-particles-and-clouds` | `3d/ride-particles-and-clouds` |
+| `threejs-rig-modular-characters` | `3d/rig-modular-characters` |
+| `threejs-scroll-3d-scene-tour` | `3d/scroll-3d-scene-tour` |
+| `threejs-scroll-fisheye-dolly-zoom` | `3d/scroll-fisheye-dolly-zoom` |
+| `threejs-scroll-mesh-survey` | `web-design/scroll-mesh-survey` |
+| `threejs-scroll-worlds` | `web-design/build-threejs-scroll-worlds` |
+| `threejs-sculpt-wax-seals` | `3d/sculpt-wax-seals` |
+| `threejs-simulate-character-cloth` | `3d/simulate-character-cloth` |
+| `threejs-site-3d-game-structures` | `game-development/site-3d-game-structures` |
+| `threejs-stage-3d-portraits` | `3d/stage-3d-portraits` |
+| `threejs-texture-3d-game-landscapes` | `game-development/texture-3d-game-landscapes` |
+| `threejs-towers` | `web-design/threejs-towers` |
+| `threejs-vantajs` | `web-design/vantajs` |
+| `threejs-weather` | `web-design/threejs-weather` |
+| `threejs-web-starter` | `web-design/threejs` |
+| `threejs-webgl-3d-object` | `web-design/webgl-3d-object` |
+| `threejs-webgl-landing-steering` | `web-design/webgl-landing-steering` |
 
 ## three.js (MIT)
 

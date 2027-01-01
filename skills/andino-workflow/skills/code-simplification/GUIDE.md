@@ -1,3 +1,8 @@
+---
+name: andino-code-simplification
+description: Use when working code is harder to read or change than it needs to be (deep nesting, long functions, unclear names, duplication, dead code, single-use abstractions); when asked to simplify or clean up code without changing behavior, including code pasted into a chat; or when a review flags readability. Not for fixing bugs, adding features or making code faster. Operates under Andino Workflow governance.
+---
+
 # Simplify code without changing what it does
 
 Internal method ID: `andino-code-simplification` (alias: `code-simplification`).
@@ -293,7 +298,7 @@ reasoned through), what you left alone and why, and what stays unverified.
       improvement that the on-call engineer reads faster.
 - [ ] Every retained change has a ledger entry with its check; nothing is claimed without one.
 
-## Worked example
+## Worked example and anti-pattern
 
 [The worked example](resources/worked-example.md) flattens a nested telemetry aggregator,
 keeps a strict `is True` check and a protected digest, and proves both with a runnable

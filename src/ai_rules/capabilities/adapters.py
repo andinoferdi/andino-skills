@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-import json
-from importlib import resources
 
 from ai_rules.domain.models import ActualState, Capability, Operation, VerificationCheck
 from ai_rules.domain.statuses import InstalledOwnership, Ownership, ReconciliationAction, Scope, VerificationOutcome
@@ -63,8 +61,3 @@ def managed_state(version: str, healthy: bool = True, artifact_drift: bool = Fal
         artifact_drift=artifact_drift,
         config_drift=config_drift,
     )
-
-
-def _load_release_manifest() -> dict:
-    with resources.files("ai_rules.release.data").joinpath("release_manifest.json").open("r", encoding="utf-8") as handle:
-        return json.load(handle)

@@ -1,3 +1,3 @@
-"""AI-RULES installer/orchestrator control plane."""
+"""Andino Skills installer/orchestrator control plane."""
 
 __version__ = "0.1.0"

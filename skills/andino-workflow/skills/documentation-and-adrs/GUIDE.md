@@ -1,3 +1,7 @@
+---
+name: andino-documentation-and-adrs
+description: Use when recording an architecture decision (ADR), documenting a changed public API or shipped behaviour (API reference, README, changelog, release notes), checking whether docs are stale or have drifted from the code, cleaning up code comments, or clarifying technical prose without losing facts. Operates under Andino Workflow governance.
+---
 
 # Record why, and keep documents true to the code
 
@@ -312,4 +316,5 @@ reader-first artifact choice, convention conflicts and reservations, proposed st
 recorded acceptance, same-criteria alternatives, revisit triggers, the consumer contract, the
 executed / source-checked labels, the content check that decides drift, the gates and the offline
 probe are Andino's. MIT notices: [references/license.md](references/license.md). The comparison
-trial is recorded in the AI-RULES repository at `docs/validation/documentation-and-adrs/trial.md`.
+trial is in the
+repository history: [trial record](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/documentation-and-adrs/trial.md).

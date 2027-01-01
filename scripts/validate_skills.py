@@ -15,6 +15,7 @@ from ai_rules.domain.skill_metadata import parse_skill_metadata, valid_skill_nam
 
 RUNTIME_SKILLS = ("andino-workflow", "ai-codebase-rescue", "skripsi-skill", "focus", "search-first", "council", "natural-writing")
 EVAL_SKILLS = RUNTIME_SKILLS
+FAMILIES = ('andino-workflow', 'threejs-skills')
 LINK = re.compile(r"(?<!!)\[[^]]*\]\(([^)]+)\)")
 
 
@@ -84,8 +85,10 @@ def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SK
                 # Validate member metadata and support paths with its local guide identity.
                 child = {p: v.replace('](GUIDE.md)', '](SKILL.md)') if isinstance(v, str) else v for p, v in child.items()}
                 errors.extend(package_files(child, member, child_modes, threejs_skills=threejs_skills))
-        if any(p != 'SKILL.md' and p.endswith('/SKILL.md') for p in files):
-            errors.append('threejs-skills: nested native SKILL.md is forbidden')
+    if expected_name in FAMILIES:
+        # Codex lists every SKILL.md below a skills folder; setup creates the native one.
+        errors.extend(f'{expected_name}: nested native SKILL.md is forbidden: {name}'
+                      for name in files if name.endswith('/SKILL.md'))
     for name, content in files.items():
         if PurePosixPath(name).suffix.lower() in BINARY_SUFFIXES:
             if not isinstance(content, bytes):
@@ -98,7 +101,10 @@ def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SK
             except UnicodeDecodeError:
                 errors.append(f'{expected_name}:{name}: invalid UTF-8 text')
                 files[name] = ''
-    if "README.md" not in files:
+    member = expected_name in threejs_skills - {'threejs-skills'}
+    if member and 'README.md' in files:
+        errors.append(f'{expected_name}: a family member has no README; describe it in GUIDE.md')
+    elif not member and "README.md" not in files:
         errors.append(f"{expected_name}: missing README.md")
     if expected_name == 'andino-workflow':
         folded = [name.casefold() for name in files]
@@ -126,20 +132,13 @@ def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SK
                 for part in parts)
             method_resource = (len(parts) >= 3 and parts[0] == 'skills'
                                and valid_skill_name(parts[1])
-                               and (parts[2:] in (['GUIDE.md'], ['SKILL.md']) or
+                               and (parts[2:] == ['GUIDE.md'] or
                                     len(parts) >= 4 and parts[2] in {'references', 'resources', 'templates', 'examples'}
                                     and name.endswith('.md')))
-            metadata = name in {
-                'references/portfolio.json', 'references/portfolio-consumer-cases.json',
-                'references/portfolio-consumer-oracles.json',
-                'references/project-setup/relocation-evidence.json',
-            }
+            metadata = name == 'references/portfolio.json'
             workflow_resource = (name.startswith(('references/project-setup/',
                                                   'references/workflow-advice/'))
                                  and name.endswith('.md'))
-            maintainer_file = bool(re.fullmatch(
-                r'docs/exec-plans/(?:active|completed)/[a-z0-9-]+\.md|'
-                r'scripts/(?:(?:test|verify)_[a-z0-9_]+|relocate_portfolio_resources)\.py', name))
             delegation_helper = (parts[:3] == ['skills', 'delegation', 'scripts']
                                  and len(parts) == 4 and parts[3] in {
                                      'delegation-workspace', 'delegation_workspace.py',
@@ -150,12 +149,12 @@ def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SK
                               and len(parts) == 4
                               and parts[3] in {'ticket-graph', 'ticket_graph.py'})
             allowed = safe and (allowed or bool(method_resource) or metadata
-                                or workflow_resource or maintainer_file or delegation_helper
+                                or workflow_resource or delegation_helper
                                 or tickets_helper)
             if parts[0] == 'references' and (parts[-1].casefold() == 'skill.md' or
                     len(parts) > 2 and parts[1] not in {'project-setup', 'workflow-advice'}):
                 allowed = False
-            if safe and len(parts) == 3 and parts[0] == 'skills' and parts[2] == 'SKILL.md':
+            if safe and len(parts) == 3 and parts[0] == 'skills' and parts[2] == 'GUIDE.md':
                 member_name = f'andino-{parts[1]}'
                 _, problems = parse_skill_metadata(files[name], member_name)
                 errors.extend(problems)
@@ -165,10 +164,9 @@ def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SK
                 part and not part.startswith('.') and not part.endswith((' ', '.'))
                 and not re.match(r'^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)', part, re.I)
                 for part in name.split('/'))
-            allowed = allowed or scaffold_ignore or (safe and (
-                name == 'agents/openai.yaml' or
-                (name.startswith(('references/', 'assets/', 'scripts/', 'examples/'))
-                 and PurePosixPath(name).suffix.lower() in THREEJS_SUFFIXES)))
+            allowed = allowed or scaffold_ignore or (
+                safe and name.startswith(('references/', 'assets/', 'scripts/', 'examples/'))
+                and PurePosixPath(name).suffix.lower() in THREEJS_SUFFIXES)
         if expected_name == 'threejs-skills' and name.startswith('skills/'):
             parts = name.split('/')
             # Member validators above enforce path, extension and resource safety.
@@ -207,6 +205,10 @@ def package_files(files, expected_name, modes=None, *, threejs_skills=THREEJS_SK
             else:
                 if "/".join(parts) not in files:
                     errors.append(f"{expected_name}:{name}: broken link: {raw}")
+                elif (expected_name == 'andino-workflow' and parts[:1] == ['skills']
+                      and parts == [*name.split('/')[:2], 'GUIDE.md']):
+                    errors.append(f"{expected_name}:{name}: {raw} breaks in the installed skill, "
+                                  "where GUIDE.md is named SKILL.md; refer to the skill in words")
     return errors
 
 

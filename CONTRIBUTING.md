@@ -29,6 +29,7 @@ python -m pip install -e .
 | Path | What it holds |
 |---|---|
 | `skills/<id>/` | the skills users get; this is what most changes touch |
+| `skills/<family>/skills/<method>/GUIDE.md` | one member of `andino-workflow` or `threejs-skills` |
 | `src/ai_rules/` | the installer behind the `andino` and `ai-rules` commands |
 | `scripts/` | validators, the CI entry point and manual evaluation tools |
 | `tests/` | skill tests here, installer tests in `tests/installer/` |
@@ -57,7 +58,7 @@ Words such as *family* or *local source* are defined in [CONTEXT.md](CONTEXT.md)
    (`andino-workflow` or `threejs-skills`). Check the result in
    `$trial/project/.agents/skills/`.
 4. Update the tests, counts, inventories or evals your change affects, in the same commit.
-5. Run the checks. On Windows use Git Bash; the skill checks take about 10 minutes.
+5. Run the checks. On Windows use Git Bash; each group takes about 5 minutes.
 
    ```sh
    python scripts/ci_checks.py --group skills      # you changed a skill
@@ -73,7 +74,7 @@ Adding or removing a skill touches more files: follow
 
 ## Rules for a skill
 
-- Folder layout and README headings:
+- Folder layout, README headings and the one `GUIDE.md` of a family member:
   [Skill layout](docs/specs/changing-skills.md#skill-layout).
 - `SKILL.md` frontmatter needs a unique `name` (lowercase letters, digits and hyphens, at most 64
   characters, same as the folder) and a `description` (at most 1024 characters) that says when to

@@ -1,5 +1,16 @@
 # Decisions
 
+- 2027-01-01: A family member has one instruction file, `GUIDE.md`. `andino-workflow` members used to
+  ship `SKILL.md` and a `GUIDE.md` with the same body, and setup installed both inside the family
+  folder. Codex walks six levels and does not stop at a `SKILL.md`, so it listed all 34 members twice
+  (71 entries for 37 skills in Codex CLI 0.177.4). Setup now installs the guide as the `SKILL.md` of
+  `andino-<id>`; the portfolio's installer protocol is 2, and setup still reads the older layout.
+  Removed in the same cleanup, approved by the owner: 16 `contract.md` files that repeated the guide
+  beside them and one that only pointed to it, three relocation records, `check_andino_reliability.py`
+  (it read no method from the real package) with its two eval files, the one-off skripsi importer, 149
+  Three.js READMEs and 67 `agents/openai.yaml` that no host read. The upstream sources those READMEs
+  named are now a table in the family's `references/license.md`.
+
 - 2027-01-01: A skill keeps every license, notice and provenance record in one file,
   `references/license.md`, with each license text in full and the files it covers. The separate files
   in `references/legal/` and the notices beside Three.js assets and examples are gone. The cost: an

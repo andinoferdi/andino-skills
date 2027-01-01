@@ -1,3 +1,8 @@
+---
+name: andino-skill-maker
+description: Use when creating a skill or runbook, revising one after agents ignored or misused it, turning observed agent failures into guidance, or checking that a skill changes agent behaviour before it ships. Operates under Andino Workflow governance.
+---
+
 # Prove a skill changes what agents do before it ships
 
 Internal method ID: `andino-skill-maker` (aliases: `skill-maker`, `writing-skills`).
@@ -294,4 +299,5 @@ rationalisations, red flags and verification, and context efficiency. Both under
 notices are in [references/license.md](references/license.md). The two modes, the brief, the
 separate discovery, task and packaging checks and the honest status labels come from the
 earlier Andino skill; the routing table, the gates and the self-review path are new here. The
-comparison trial is recorded in the AI-RULES repository at `docs/validation/skill-maker/trial.md`.
+comparison trial is in the
+repository history: [trial record](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/skill-maker/trial.md).

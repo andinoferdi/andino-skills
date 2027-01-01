@@ -57,7 +57,7 @@
       "schema_version": 1,
       "id": "everything",
       "display_name": "Everything",
-      "description": "All AI-RULES first-party skills",
+      "description": "All Andino Skills first-party skills",
       "default": false,
       "capabilities": [
         "andino-workflow",

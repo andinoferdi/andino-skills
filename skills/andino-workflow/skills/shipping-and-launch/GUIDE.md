@@ -1,3 +1,7 @@
+---
+name: andino-shipping-and-launch
+description: Use when asked whether a change can ship, to prepare a production release or launch, to plan, advance or stop a staged rollout or canary, to decide go/no-go from release metrics, or to plan launch monitoring or rollback. Operates under Andino Workflow governance.
+---
 
 # Release in stages you can watch and undo
 
@@ -366,5 +370,5 @@ Burn-rate starting points follow the Google SRE workbook chapter "Alerting on SL
 Vitals thresholds follow web.dev; expand and contract follows Martin Fowler's "Parallel Change"
 (all read 2026-11-26). Sizing, authority and injected instructions, cohort comparison with
 denominators and the zero-baseline rule, the decision order, recovery before exposure,
-re-observation after each action and the release record are Andino's. The comparison trial is
-recorded in the AI-RULES repository at `docs/validation/shipping-and-launch/trial.md`.
+re-observation after each action and the release record are Andino's. The comparison trial is in the
+repository history: [trial record](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/shipping-and-launch/trial.md).

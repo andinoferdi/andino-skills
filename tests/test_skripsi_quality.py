@@ -6,7 +6,6 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from import_skripsi_evals import parse_cases
 from validate_skripsi_traceability import audit
 from run_skripsi_smoke import make_prompt, runtime_names, codex_command
 
@@ -38,7 +37,7 @@ class RuntimeLayoutTest(unittest.TestCase):
                          [('SKILL.md', 'SKILL.md'), ('references/a.md', 'references/a.md')])
 
 
-class SRSImportTest(unittest.TestCase):
+class LivePromptTest(unittest.TestCase):
     def test_live_actor_does_not_receive_oracle(self):
         case={'prompt':'Actual user request','expected':'SECRET_EXPECTED_SENTINEL','forbidden':'SECRET_FORBIDDEN_SENTINEL'}
         prompt=make_prompt(case,'Synthetic raw context')
@@ -46,24 +45,6 @@ class SRSImportTest(unittest.TestCase):
         self.assertIn('Synthetic raw context',prompt)
         self.assertNotIn('SECRET_EXPECTED_SENTINEL',prompt)
         self.assertNotIn('SECRET_FORBIDDEN_SENTINEL',prompt)
-
-    def source(self):
-        return 'AO. INITIAL EVALUATION CASES\n'+'\n'.join(
-            f'Case {n} — Example {n}\nPrompt:\nRequest {n}\nExpected:\nExpected {n}\nForbidden:\nForbidden {n}\n----------\n'
-            for n in range(1,111))+'AP. FUTURE EXPANSION MODEL'
-
-    def test_preserves_case_content_and_negative_trigger(self):
-        cases=parse_cases(self.source())
-        self.assertEqual(cases[9]['kind'],'negative-trigger')
-        self.assertEqual(cases[-1]['forbidden'],'Forbidden 110')
-
-    def test_missing_oracle_is_rejected(self):
-        with self.assertRaises(ValueError):
-            parse_cases(self.source().replace('Forbidden:\nForbidden 55','Missing oracle'))
-
-    def test_missing_case_is_rejected(self):
-        with self.assertRaises(ValueError):
-            parse_cases(self.source().replace('Case 55 —','Scenario 55 —'))
 
 
 class TraceabilityTest(unittest.TestCase):

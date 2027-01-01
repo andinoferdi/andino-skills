@@ -142,7 +142,7 @@ gates always remain.
 
 ## Provenance
 
-AI-RULES content released under the [MIT License](references/license.md). Craft
+Andino Skills content released under the [MIT License](references/license.md). Craft
 mechanisms are adapted from AlterLab Academic Skills, research-writing-skill and
 pm-claude-skills (MIT) and David Saeteros' academic-writing (CC BY 4.0), with ideas only
 from academic-research-skills (CC BY-NC 4.0); see

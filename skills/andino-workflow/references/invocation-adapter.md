@@ -115,9 +115,9 @@ use remains NOT_VERIFIED until actually executed on each claimed host.
 Once Andino is legitimately ACTIVE, resolve a relevant canonical ID or source-name
 alias in the [internal index](internal-method-index.md). Confirm the bundled
 `skills/<id>/GUIDE.md` and needed local resources are present and permitted; read
-only those selected resources. Each member also has a native `andino-<id>` SKILL.md
-entrypoint; its GUIDE.md is the canonical procedure, not a separate agent/tool or
-an upstream provider invocation. Do not call a fictitious universal method loader, require an
+only those selected resources. Setup installs the same guide as the SKILL.md of the
+native skill `andino-<id>`; it is not a separate agent/tool or an upstream provider
+invocation. Do not call a fictitious universal method loader, require an
 upstream installation, or claim native Superpowers/Agent Skills/Matt invocation.
 
 A guide read establishes ACTIVE; USED also needs a relevant action/output. Name

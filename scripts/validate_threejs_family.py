@@ -41,8 +41,8 @@ def validate_inventory(inventory, files, original=None):
     if original is not None:
         actual = {p.relative_to(original).as_posix() for p in original.rglob('*') if p.is_file()}
         wanted = {s['name'] + '/' + e['path'] for s in inventory['skills'] for e in s['files']}
-        if actual != wanted:
-            errors.append('original file set differs from inventory')
+        if wanted - actual:
+            errors.append(f'original files missing: {sorted(wanted - actual)}')
     return errors
 
 

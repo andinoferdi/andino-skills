@@ -1,10 +1,10 @@
-# Recommend an AI-RULES workflow
+# Recommend an Andino Skills workflow
 
 Internal method ID: `workflow-advisor`. Advisory technique adapted to Andino ownership.
 
 ## Purpose and selection
 
-Help a user choose among AI-RULES workflows, understand how methods differ or
+Help a user choose among Andino Skills workflows, understand how methods differ or
 explain why a method fits a stated need.
 
 Activate for: An explicit question such as “Which workflow fits this?”, “Should
@@ -60,8 +60,7 @@ invokable or active.
 Andino coordinates selection, shared progress, resource guards and final status from evidence.
 This skill owns its full procedure, required resources, artifact detail and technical
 checks. Coordinator brevity/density never truncates these. User/project authority,
-Focus/research/domain boundaries and real invocation controls still apply. Native
-`andino-workflow-advisor` and this guide expose one method, without recursive workflow invocation.
+Focus/research/domain boundaries and real invocation controls still apply. Using this guide does not invoke the workflow recursively.
 This is advisory support, not an automatic prerequisite or execution authority.
 
 Read-only registry and guide inspection is limited to what is relevant. A

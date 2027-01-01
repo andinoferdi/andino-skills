@@ -1,3 +1,8 @@
+---
+name: andino-deprecation-and-migration
+description: Use when retiring, replacing or renaming an API, endpoint, library, feature, column or table that other code, jobs, services or partners may still use, when deciding whether to keep or sunset legacy code, or when asked to delete something "nobody uses anymore". Operates under Andino Workflow governance.
+---
+
 # Retire or replace something others depend on
 
 Internal method ID: `andino-deprecation-and-migration` (alias: `deprecation-and-migration`).

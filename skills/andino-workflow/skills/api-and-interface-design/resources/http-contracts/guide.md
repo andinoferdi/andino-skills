@@ -2,7 +2,7 @@
 
 Resource of `api-and-interface-design`. The procedure and the rules that apply to every
 interface (consumer mapping, change classification, Hyrum's Law, additive change, naming,
-the idempotency-key rules and status codes) are in the parent [SKILL.md](../../SKILL.md).
+the idempotency-key rules and status codes) are in the parent skill.
 This guide holds the transport detail and the code those rules need. It does not restate
 them.
 

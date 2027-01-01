@@ -1,3 +1,8 @@
+---
+name: andino-delegation
+description: Use when deciding whether to start subagents for any work (implementing plan tasks, investigating failures, research or exploration, review, verification, panel or council seats, a multi-agent workflow tool), or when handling what a started subagent returned. Operates under Andino Workflow governance.
+---
+
 # Decide, brief and accept subagent work under parent ownership
 
 Internal method ID: `andino-delegation` (alias: `delegation`).

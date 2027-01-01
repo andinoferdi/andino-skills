@@ -111,7 +111,10 @@ SOFTWARE.
 Andino's bundled methods adapt operational techniques and selected expression from
 these reviewed local snapshots. They are not original Andino inventions or upstream
 endorsements. The complete source/asset/disposition audit lives on the repository's
-main quality plane, not in the runtime package.
+main quality plane, not in the runtime package. Records below that name a member's
+`SKILL.md` and its mirrored `GUIDE.md` predate the single `GUIDE.md` of January 2027.
+Paths below `docs/validation/` are in the repository history at
+[3d371be](https://github.com/andinoferdi/andino-skills/tree/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation).
 
 | Source | Audited commit | Notice |
 | --- | --- | --- |

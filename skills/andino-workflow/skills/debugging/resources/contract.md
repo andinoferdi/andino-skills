@@ -1,7 +1,7 @@
 # Debugging supporting contract
 
 Supporting contract for `andino-debugging`. Operates under Andino Workflow governance. The
-gates live in [the skill](../SKILL.md); this file states what each must leave behind and
+gates live in the skill; this file states what each must leave behind and
 what each report field means.
 
 ## Invariants

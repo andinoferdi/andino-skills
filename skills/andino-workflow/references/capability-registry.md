@@ -14,11 +14,11 @@ Excluded meta-routers: using-superpowers and using-agent-skills. Andino performs
 
 | ID | Type | Family/provider | Purpose |
 | --- | --- | --- | --- |
-| [focus](#focus) | skill | AI-RULES | Default communication on every Andino invocation |
-| [search-first](#search-first) | skill | AI-RULES, adapted from ECC | Existing-solution research before implementation |
-| [council](#council) | skill | AI-RULES | Independent review of consequential decisions |
-| [natural-writing](#natural-writing) | skill | AI-RULES | Prose quality for requested writing artifacts |
-| [threejs-skills](#threejs-skills) | skill | AI-RULES | On-demand Three.js and NixieFX domain specialists |
+| [focus](#focus) | skill | Andino Skills | Default communication on every Andino invocation |
+| [search-first](#search-first) | skill | Andino Skills, adapted from ECC | Existing-solution research before implementation |
+| [council](#council) | skill | Andino Skills | Independent review of consequential decisions |
+| [natural-writing](#natural-writing) | skill | Andino Skills | Prose quality for requested writing artifacts |
+| [threejs-skills](#threejs-skills) | skill | Andino Skills | On-demand Three.js and NixieFX domain specialists |
 | [systematic-debugging](#systematic-debugging) | method | Andino internal | Root-cause investigation |
 | [test-driven-development](#test-driven-development) | method | Andino internal | Executable regression contract |
 | [verification-before-completion](#verification-before-completion) | method | Andino internal | Evidence before completion |
@@ -552,15 +552,15 @@ Excluded meta-routers: using-superpowers and using-agent-skills. Andino performs
 - Trigger: Authoring a new skill, refining an existing skill, establishing dual-mode evaluation baselines, or codifying recurring procedural failures.
 - Preferred when: Executable guidance or operational procedure is needed.
 - Avoid when: Only the wording, structure, pointers or description of an agent-read document changes (`CLAUDE.md`, `AGENTS.md`, SKILL.md text) — use `agent-document-authoring`.
-- Availability check: Check local skills/skill-maker/SKILL.md and skills/skill-maker/GUIDE.md plus actual resource permissions.
-- Invocation method: Read [skill-maker](../skills/skill-maker/SKILL.md) through a permitted resource tool; this is an internal method, not native upstream skill invocation.
+- Availability check: Check local skills/skill-maker/GUIDE.md plus actual resource permissions.
+- Invocation method: Read [skill-maker](../skills/skill-maker/GUIDE.md) through a permitted resource tool; this is an internal method, not native upstream skill invocation.
 - First-call/preflight: Read target craft and establish either Mode A (Remedial failure baseline) or Mode B (Greenfield capability contract).
 - Fallback: Missing or denied guide is UNAVAILABLE; use sufficient permitted native reasoning without claiming method use or reading an alternate denied copy.
-- Coexistence/conflicts: Replaces legacy `method-authoring` while maintaining on-disk forwarding shim for backward compatibility.
+- Coexistence/conflicts: Replaces the retired `method-authoring`; no forwarding shim is installed.
 - Mutation/permission boundary: Skill loading grants no new action authority. Local changes must serve authorized scope; external, destructive or live mutations require applicable user authorization.
 - Verification requirement: Actual local guide read plus verified operational example execution.
 - Activation policy: CONDITIONAL_AUTO
-- Internal method: skills/skill-maker/SKILL.md
+- Internal method: skills/skill-maker/GUIDE.md
 
 ## ponytail
 
@@ -966,7 +966,7 @@ Contracts use inspected installed skill IDs and actual host tool metadata. Upstr
 ## search-first
 
 - Type: skill
-- Family/provider: AI-RULES; adapted from ECC by Affaan Mustafa
+- Family/provider: Andino Skills; adapted from ECC by Affaan Mustafa
 - Aliases: search-first; resolve actual installed provider
 - Primary purpose: Research existing solutions and recommend ADOPT, EXTEND, COMPOSE or BUILD
 - Trigger: Meaningful reusable-solution, integration, unfamiliar/version-sensitive API, reported-problem, maintenance or alternatives uncertainty; explicit technical research
@@ -984,7 +984,7 @@ Contracts use inspected installed skill IDs and actual host tool metadata. Upstr
 ## focus
 
 - Type: skill
-- Family/provider: AI-RULES
+- Family/provider: Andino Skills
 - Aliases: none
 - Primary purpose: Clear, concise, actionable communication without losing important information.
 - Trigger: Every Andino invocation, including DIRECT and EPHEMERAL work.
@@ -1003,7 +1003,7 @@ Contracts use inspected installed skill IDs and actual host tool metadata. Upstr
 ## council
 
 - Type: skill
-- Family/provider: AI-RULES first-party; adapted from aiwithremy/claude-skills-llm-council
+- Family/provider: Andino Skills first-party; adapted from aiwithremy/claude-skills-llm-council
 - Aliases: council; do not assume the upstream llm-council ID is an installed alias
 - Primary purpose: Pressure-test meaningful decisions using five independent advisor lenses, anonymized peer critique, and an actionable synthesized recommendation.
 - Trigger: An explicit Council request for a meaningful decision, or a consequential choice with real uncertainty and competing options.
@@ -1022,7 +1022,7 @@ Contracts use inspected installed skill IDs and actual host tool metadata. Upstr
 ## natural-writing
 
 - Type: skill
-- Family/provider: AI-RULES first-party, original work (conceptually inspired by mchardyan/anti-ai-writer, no reused text)
+- Family/provider: Andino Skills first-party, original work (conceptually inspired by mchardyan/anti-ai-writer, no reused text)
 - Aliases: natural-writing; do not treat anti-slop/antislop or anti-ai-writer as installed aliases
 - Primary purpose: Write, rewrite and review Indonesian/English prose inside requested writing artifacts without changing meaning
 - Trigger: Request to produce, polish, paraphrase, rewrite or review prose artifacts (essays, articles, reports, emails, academic sections, documentation prose) or explicit invocation
@@ -1041,7 +1041,7 @@ Contracts use inspected installed skill IDs and actual host tool metadata. Upstr
 ## threejs-skills
 
 - Type: skill
-- Family/provider: AI-RULES Three.js family; user-supplied domain collection, no blanket upstream endorsement
+- Family/provider: Andino Skills Three.js family; user-supplied domain collection, no blanket upstream endorsement
 - Aliases: none. Setup also registers each specialist under its method ID
 - Primary purpose: On-demand domain methods for Three.js scenes, rendering, games and NixieFX effects
 - Trigger: A current unresolved domain need matching one of the actual specialists
@@ -1060,7 +1060,7 @@ Contracts use inspected installed skill IDs and actual host tool metadata. Upstr
 
 - Type: public member skill
 - Purpose: Gate every Git change on observed evidence and select the needed workspace, operation-safety, change-hygiene, branch-integration, conflicts, PR-draft or landing procedure.
-- Invocation: [Git selection contract](../skills/git-skills/SKILL.md); shared commit-check setup remains CI/CD-owned.
+- Invocation: [Git selection contract](../skills/git-skills/GUIDE.md); shared commit-check setup remains CI/CD-owned.
 - Boundary: Selection grants no commit, push, destructive recovery or cleanup authority.
 
 ## Selective resource ownership

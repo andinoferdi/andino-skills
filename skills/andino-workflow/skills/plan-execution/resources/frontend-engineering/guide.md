@@ -17,8 +17,7 @@ These are declared activation fixtures, not a claim that a model/router was exec
 Andino coordinates selection, shared progress, resource guards and final status from evidence.
 This skill owns its full procedure, required resources, artifact detail and technical
 checks. Coordinator brevity/density never truncates these. User/project authority,
-Focus/research/domain boundaries and real invocation controls still apply. Native
-`andino-plan-execution` and this guide expose one method, without recursive workflow invocation.
+Focus/research/domain boundaries and real invocation controls still apply. Using this guide does not invoke the workflow recursively.
 
 Use actual available host tools and repository commands. Required external capability that is absent is UNVERIFIED/UNAVAILABLE; do useful bounded local work and name the missing evidence. Never invent tool execution or a passing gate.
 

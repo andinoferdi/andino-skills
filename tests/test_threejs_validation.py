@@ -9,8 +9,7 @@ from validate_skills import package_files, directory_files
 
 class ThreejsValidationTests(unittest.TestCase):
     def package(self, extra=None):
-        return {'README.md': '# Shaders\n',
-                'SKILL.md': '---\nname: threejs-shaders\ndescription: Custom shaders\n---\n',
+        return {'SKILL.md': '---\nname: threejs-shaders\ndescription: Custom shaders\n---\n',
                 **(extra or {})}
 
     def test_binary_assets_are_read_as_bytes_and_checked_by_signature(self):
@@ -26,12 +25,17 @@ class ThreejsValidationTests(unittest.TestCase):
             files, modes = directory_files(root)
             self.assertTrue(package_files(files, 'threejs-shaders', modes))
 
-    def test_code_shaders_and_agents_are_allowed_only_for_registered_threejs_packages(self):
+    def test_code_and_shaders_are_allowed_only_for_registered_threejs_packages(self):
         files = self.package({'scripts/check.py': 'print(1)',
-                              'examples/effect.wgsl': '@fragment fn main() {}',
-                              'agents/openai.yaml': 'interface:\n  display_name: Shaders\n'})
+                              'examples/effect.wgsl': '@fragment fn main() {}'})
         self.assertEqual([], package_files(files, 'threejs-shaders'))
         self.assertTrue(package_files(files, 'andino-workflow'))
+
+    def test_files_no_host_reads_are_rejected(self):
+        # Setup installs a specialist as one generated SKILL.md, so neither file reaches a host.
+        for name in ('README.md', 'agents/openai.yaml'):
+            with self.subTest(name=name):
+                self.assertTrue(package_files(self.package({name: 'text'}), 'threejs-shaders'))
 
     def test_unknown_extension_hidden_paths_traversal_and_binary_text_rejected(self):
         for name, content in [('assets/file.exe', b'MZ'), ('assets/.env', b'KEY=value'),

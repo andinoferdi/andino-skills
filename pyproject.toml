@@ -21,4 +21,4 @@ andino = "ai_rules.launcher:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-ai_rules = ["catalog/data/*.json", "profiles/data/*.json", "release/data/*.json", "release/data/bundles/**/*"]
+ai_rules = ["catalog/data/*.json", "profiles/data/*.json", "release/data/bundles/**/*"]

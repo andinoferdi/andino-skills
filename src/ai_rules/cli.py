@@ -3,10 +3,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import subprocess
 import sys
 from dataclasses import replace
-from importlib import resources
 from pathlib import Path
 from typing import Callable
 
@@ -114,11 +112,11 @@ def add_common_setup_flags(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--no-progress", action="store_true", help="use plain milestones without terminal animation")
     parser.add_argument("--state-dir", type=Path)
     parser.add_argument("--source", choices=SOURCES, default="auto",
-                        help="auto uses the skills/ folder when run inside an AI-RULES clone, otherwise GitHub main; "
+                        help="auto uses the skills/ folder when run inside an Andino Skills clone, otherwise GitHub main; "
                              "local forces the clone's skills/ folder (uncommitted edits included); "
                              "latest forces GitHub main; bundled uses the skills packaged with this executable")
     parser.add_argument("--agent-defaults", action=argparse.BooleanOptionalAction, default=None,
-                        help="manage the AI-RULES working-defaults block in each host's global instruction file")
+                        help="manage the Andino Skills working-defaults block in each host's global instruction file")
     parser.add_argument("--defaults-language", choices=("id", "en"), default=None)
     parser.add_argument("--replace-agent-defaults", action="store_true",
                         help="replace an edited or unrecorded defaults block after backing it up")
@@ -673,7 +671,7 @@ def _bundled_skill(capability_id: str, args: argparse.Namespace) -> Path:
     checkout = getattr(args, "_checkout", None)
     if checkout is not None and (checkout / "skills" / capability_id / "SKILL.md").is_file():
         return checkout / "skills" / capability_id
-    raise ValueError("bundled source needs a release executable or an AI-RULES clone")
+    raise ValueError("bundled source needs a release executable or an Andino Skills clone")
 
 
 def _home() -> Path:
@@ -1030,11 +1028,6 @@ def _explicit_repair_plan(plan: InstallationPlan, *, allow_replace: bool) -> Ins
         targets.append(replace(target, action=action, status=TargetStatus.PLANNED,
                                reason="explicit repair requested", operations=operations))
     return InstallationPlan(schema_version=plan.schema_version, profile_id=plan.profile_id, targets=tuple(targets))
-
-
-def _release_manifest() -> dict:
-    with resources.files("ai_rules.release.data").joinpath("release_manifest.json").open("r", encoding="utf-8") as handle:
-        return json.load(handle)
 
 
 def _preflight_text() -> str:

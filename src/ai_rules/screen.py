@@ -20,7 +20,7 @@ from rich.live import Live
 from rich.segment import ControlType
 from rich.text import Text
 
-from ai_rules.banner import (_ASCII_ICON, ABU_TERANG, CHECK_STROKE, KUNYIT_TERANG, _display_path, _fit, compose,
+from ai_rules.banner import (_ASCII_ICON, CHECK_STROKE, KUNYIT_TERANG, _display_path, _fit, compose,
                              mark_rows, render_banner)
 
 
@@ -41,7 +41,6 @@ class Glyphs:
 UNICODE = Glyphs("◆", "◇", "›", "✓", "✗", "!", "━", "─", "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏", " · ")
 ASCII = Glyphs("*", "-", ">", "+", "x", "!", "#", "-", "|/-\\", ", ")
 KUNYIT = KUNYIT_TERANG  # the only accent: lit check and done marks
-UNLIT = ABU_TERANG  # the check before setup has proven its work
 _GLYPH_TEXT = "".join(getattr(UNICODE, field.name) for field in fields(Glyphs)) + "▀▄█…"
 INTRO_STEP = 0.06  # 8 frames: the A builds in under half a second
 OUTRO_STEP = 0.09  # 5 frames: the check lands in under half a second

@@ -66,4 +66,4 @@ Before pushing, the agent executed the exact local verification sequence:
 ## 3. Operational Example
 
 The gate-graph example that shows a failed ancestor blocking every later stage is in
-[the skill's operational example](../SKILL.md#operational-example-offline).
+the skill's operational example.

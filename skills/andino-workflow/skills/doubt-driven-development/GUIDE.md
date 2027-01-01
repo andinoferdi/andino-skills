@@ -1,3 +1,7 @@
+---
+name: andino-doubt-driven-development
+description: Use when you are about to rely on a non-trivial claim that nothing has checked yet, such as an invariant (idempotent, safe to re-run, thread-safe, ordered), a change that crosses a module or service boundary, an irreversible step (a production migration, a deploy, a public API change) or a conclusion about unfamiliar code, or when asked to double-check or stress-test that something is safe. Operates under Andino Workflow governance.
+---
 
 # Try to break a claim before you rely on it
 
@@ -346,5 +350,5 @@ Adapted from Addy Osmani's `doubt-driven-development` (addyosmani/agent-skills, 
 in 7eb0d9e), MIT, in Andino's own wording. Andino additions: the quick path, the six gates with
 their Done when lines, the five finding fields, the three decisions, the DEGRADED label, the
 cross-model policy (offered only for high-stakes claims), the decision record and the resources.
-The comparison trial is recorded in the AI-RULES repository at
-`docs/validation/doubt-driven-development/trial.md`.
+The comparison trial is in the
+repository history: [trial record](https://github.com/andinoferdi/andino-skills/blob/3d371be5b9d4a2039538c4c413c7a30f23cf8762/docs/validation/doubt-driven-development/trial.md).

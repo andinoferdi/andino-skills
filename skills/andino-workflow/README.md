@@ -100,7 +100,7 @@ cp -r andino-src/skills/andino-workflow "<skills-dir>/andino-workflow"
 - [`references/orchestration.md`](references/orchestration.md): the multi-unit loop.
 - [`references/test-runs.md`](references/test-runs.md): which tests run when, and the time budget.
 - [`references/portfolio.json`](references/portfolio.json): the exact member list the installer reads.
-- `skills/<member>/`: the 34 members, each with `SKILL.md` and `GUIDE.md`.
+- `skills/<member>/`: the 34 members. Each has one `GUIDE.md`, which setup installs as the skill `andino-<member>`.
 - [`references/license.md`](references/license.md): every license and where each adapted method comes from.
 
 </details>

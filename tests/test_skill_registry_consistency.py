@@ -16,7 +16,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 CATALOG = ROOT / "src/ai_rules/catalog/data/capabilities.json"
 PROFILES = ROOT / "src/ai_rules/profiles/data/profiles.json"
-MANIFEST = ROOT / "src/ai_rules/release/data/release_manifest.json"
 FAMILIES = {"threejs-skills"}  # validated by scripts/validate_threejs_family.py, not RUNTIME_SKILLS
 
 
@@ -46,10 +45,6 @@ class SkillRegistryConsistencyTests(unittest.TestCase):
         for skill, item in self.catalog.items():
             self.assertEqual("main", item["source"]["branch"], skill)
             self.assertEqual(f"skills/{skill}", item["source"]["subpath"], skill)
-
-    def test_release_manifest_has_no_skill_pins(self):
-        self.assertNotIn("first_party", load(MANIFEST),
-                         "skills are read from skills/ on main; remove first_party pins")
 
     def test_package_validator_covers_every_skill_folder(self):
         self.assertEqual(runtime_skills() | FAMILIES, self.folders,

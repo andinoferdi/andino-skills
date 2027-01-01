@@ -1,6 +1,6 @@
 # How people learn
 
-The teaching choices behind the workspace steps in [the skill](../SKILL.md). Operates under
+The teaching choices behind the workspace steps in the skill. Operates under
 Andino Workflow governance. Use it to choose the next lesson, design practice and review, judge
 evidence, and handle questions that need practitioners or professionals.
 

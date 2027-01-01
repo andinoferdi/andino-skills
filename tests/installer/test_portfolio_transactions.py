@@ -1,5 +1,4 @@
 """Public helper regression tests using unpublished local package fixtures."""
-import io
 import json
 from pathlib import Path
 import tempfile
@@ -10,12 +9,11 @@ from ai_rules import cli
 from ai_rules.catalog import load_catalog
 from ai_rules.domain.statuses import Scope
 from ai_rules.hosts.adapters import build_host_adapters
-from ai_rules.hosts.invocation import invocation_paths
 from ai_rules.release.bundles import install_first_party_bundle
-from ai_rules.release.family import FamilyPlan, recover, install as install_family, remove as remove_family
+from ai_rules.release.family import FamilyPlan, recover, remove as remove_family
 
 
-def bundle(root, members, retired=(), protocol=1):
+def bundle(root, members, retired=(), protocol=1, entries=('SKILL.md',)):
     root.mkdir(parents=True, exist_ok=True)
     (root / 'SKILL.md').write_text('---\nname: andino-workflow\n---\nWorkflow\n')
     (root / 'references').mkdir(exist_ok=True)
@@ -25,8 +23,13 @@ def bundle(root, members, retired=(), protocol=1):
     for name in members:
         path = root / 'skills' / name
         path.mkdir(parents=True)
-        (path / 'SKILL.md').write_text(f'---\nname: andino-{name}\n---\n{name}\n')
+        for entry in entries:
+            (path / entry).write_text(f'---\nname: andino-{name}\n---\n{name}\n')
     return root
+
+
+def skill_files(root):
+    return sorted(path.relative_to(root).as_posix() for path in root.rglob('SKILL.md'))
 
 
 class PortfolioTransactionTests(unittest.TestCase):
@@ -37,6 +40,31 @@ class PortfolioTransactionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Invalid portfolio members'):
                 install_first_party_bundle(source, root / 'skills', 'andino-workflow', root / 'state')
             self.assertFalse((root / 'skills/andino-workflow').exists())
+
+    def test_guide_member_becomes_one_native_skill(self):
+        # Codex lists every SKILL.md it finds, so a second copy inside the family is a second skill.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = bundle(root / 'source', ['planning'], protocol=2, entries=('GUIDE.md',))
+            skills = root / 'skills'
+            install_first_party_bundle(source, skills, 'andino-workflow', root / 'state')
+            self.assertEqual(['andino-planning/SKILL.md', 'andino-workflow/SKILL.md'], skill_files(skills))
+            self.assertEqual('---\nname: andino-planning\n---\nplanning\n',
+                             (skills / 'andino-planning/SKILL.md').read_text())
+            self.assertFalse((skills / 'andino-planning/GUIDE.md').exists())
+            self.assertTrue((skills / 'andino-workflow/skills/planning/GUIDE.md').is_file())
+
+    def test_upgrade_from_the_two_file_layout_leaves_one_native_skill(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            old = bundle(root / 'old', ['planning'], entries=('SKILL.md', 'GUIDE.md'))
+            new = bundle(root / 'new', ['planning'], protocol=2, entries=('GUIDE.md',))
+            skills, state = root / 'skills', root / 'state'
+            install_first_party_bundle(old, skills, 'andino-workflow', state)
+            self.assertTrue((skills / 'andino-workflow/skills/planning/SKILL.md').is_file())
+            install_first_party_bundle(new, skills, 'andino-workflow', state)
+            self.assertEqual(['andino-planning/SKILL.md', 'andino-workflow/SKILL.md'], skill_files(skills))
+            self.assertFalse((skills / 'andino-planning/GUIDE.md').exists())
 
     def test_upgrade_retires_only_owned_explicit_member(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -1,6 +1,6 @@
 # Worked example: one learner, two sessions
 
-Operates under Andino Workflow governance. This follows [the skill](../SKILL.md) for a learner
+Operates under Andino Workflow governance. This follows the skill for a learner
 who wants to understand safe retries for a payments service. The conversation is condensed; the
 files are the ones the steps produce. A runnable version of the files closes the page.
 

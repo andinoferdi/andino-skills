@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -262,9 +262,6 @@ class InstallationPlan:
     schema_version: int
     profile_id: str | None
     targets: tuple[PlanTarget, ...]
-
-    def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
 
     @property
     def blocked(self) -> bool:

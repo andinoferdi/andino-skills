@@ -20,14 +20,14 @@ def flat(text):
 
 class PlanExecutionRules(unittest.TestCase):
     def setUp(self):
-        self.text = flat(read("SKILL.md"))
+        self.text = flat(read("GUIDE.md"))
 
     def part(self, start, end):
         self.assertIn(start, self.text)
         return self.text.split(start, 1)[1].split(end, 1)[0]
 
     def test_the_whole_skill_survives_a_compaction(self):
-        self.assertLess(len(read("SKILL.md")), LIMIT)
+        self.assertLess(len(read("GUIDE.md")), LIMIT)
 
     def test_reload_after_a_compaction(self):
         self.assertIn("After a compaction or context reset, load this skill again", self.text)
@@ -100,7 +100,7 @@ class PlanExecutionRules(unittest.TestCase):
     def test_moved_text_is_reachable(self):
         for name in ("executor.md", "evidence-reuse.md"):
             self.assertTrue(read(f"resources/{name}"), name)
-            self.assertIn(f"resources/{name}", read("SKILL.md"))
+            self.assertIn(f"resources/{name}", read("GUIDE.md"))
 
 
 if __name__ == "__main__":

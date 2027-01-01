@@ -234,10 +234,11 @@ class LatestSources:
         return None
 
     def known_member(self, local, head, name, actual, subpath=None):
+        from ai_rules.release.family import native_entries
         member = f"{subpath}/skills/{name}" if subpath else f"skills/{name}"
         for revision in git(local, "rev-list", "--max-count=256", head).splitlines():
             try:
-                if actual == self.tree(local, revision, member):
+                if actual == native_entries(self.tree(local, revision, member)):
                     return True
             except ValueError:
                 # A member may not exist in older revisions of the workflow.
@@ -295,27 +296,24 @@ class LatestSources:
                 if not destination.exists():
                     action, reason = ReconciliationAction.INSTALL, "latest source revision resolved"
                 elif before == self.tree(local, head, self.subpaths[identifier]) and (not is_git or installed == head):
-                    action, reason = ReconciliationAction.NO_OP, "full content matches the freshly fetched branch"
+                    action = ReconciliationAction.NO_OP
+                    reason = ("installed files match GitHub main" if self.local_root is None
+                              else "installed files match skills/ in this clone")
                 else:
                     action, reason = ReconciliationAction.UPDATE, "clean official installation is behind the source branch"
                 self.expected[key] = self.tree(local, head, self.subpaths[identifier])
                 members = {}
                 retired_members = {}
                 if identifier == "andino-workflow":
-                    from ai_rules.release.family import manifest as parse_manifest
-                    portfolio_file = self.sources[identifier] / "references/portfolio.json"
-                    if portfolio_file.is_file():
-                        portfolio = parse_manifest(self.sources[identifier])
-                        active_names = portfolio['members']
-                        retired_names = portfolio['retired']
-                    else:
-                        active_names = sorted(p.name for p in (self.sources[identifier] / "skills").glob("*/SKILL.md") for p in [p.parent])
-                        retired_names = []
+                    from ai_rules.release.family import copy_native, manifest
+                    portfolio = manifest(self.sources[identifier])
+                    active_names = portfolio['members']
+                    retired_names = portfolio['retired']
 
                     for name in active_names:
-                        member_path = self.sources[identifier] / "skills" / name
-                        if not (member_path / "SKILL.md").is_file():
-                            continue
+                        member_path = self.root / "members" / name
+                        if not member_path.exists():
+                            copy_native(self.sources[identifier] / "skills" / name, member_path)
                         native = root / f"andino-{name}"
                         observed = contents(native)
                         desired = contents(member_path)

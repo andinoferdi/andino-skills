@@ -30,7 +30,7 @@ SOFTWARE.
 
 ## Third-party notices
 
-Skripsi Skill is AI-RULES content under the [MIT License](#andino-skills-content-mit). Some craft
+Skripsi Skill is Andino Skills content under the [MIT License](#andino-skills-content-mit). Some craft
 mechanisms were adapted from the works below. Adapted material was rewritten for
 Indonesian thesis work; no reference skill is redistributed. Commit identifiers record
 the versions consulted on 2026-11-23.

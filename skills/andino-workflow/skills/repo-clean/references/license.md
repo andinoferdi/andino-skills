@@ -45,4 +45,4 @@ are not included.
   candidates chosen by filename, archived instead of deleted, and a summary written into the
   repository.
 
-The rest of this skill is AI-RULES work under the MIT license.
+The rest of this skill is Andino Skills work under the MIT license.

@@ -1,4 +1,4 @@
-# AGENTS.md — AI-RULES
+# AGENTS.md — Andino Skills
 
 `main` holds everything: the `ai-rules` installer, validators, tests and every
 skill in `skills/<id>/`; no other branch is long-lived. Words used here are

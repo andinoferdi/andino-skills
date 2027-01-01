@@ -26,9 +26,7 @@ INTERNAL_METHODS.update({
     'receiving-code-review': 'code-review', 'code-review-and-quality': 'code-review',
     'dispatching-parallel-agents': 'delegation',
 })
-# Canonical method resource; native members without a separate guide entrypoint use SKILL.md.
 INTERNAL_METHOD_PATHS = {identity: f'skills/{method}/GUIDE.md' for identity, method in INTERNAL_METHODS.items()}
-INTERNAL_METHOD_PATHS['skill-maker'] = 'skills/skill-maker/SKILL.md'
 # Public members registered with the short selection entry instead of the full contract.
 PUBLIC_MEMBERS = {'git-skills'}
 PUBLIC_MEMBER_TYPE = 'public member skill'
@@ -68,8 +66,8 @@ def validate_public_member(identity, fields):
     for key in PUBLIC_MEMBER_FIELDS:
         if not fields.get(key, '').strip():
             errors.append(f'{identity}: missing {key}')
-    if f'(../skills/{identity}/SKILL.md)' not in fields.get('Invocation', ''):
-        errors.append(f'{identity}: invocation must link its own member SKILL.md')
+    if f'(../skills/{identity}/GUIDE.md)' not in fields.get('Invocation', ''):
+        errors.append(f'{identity}: invocation must link its own member GUIDE.md')
     return errors
 
 

@@ -10,7 +10,7 @@
       "kind": "skill",
       "importance": "REQUIRED",
       "source": {
-        "repository": "https://github.com/andinoferdi/AI-RULES",
+        "repository": "https://github.com/andinoferdi/andino-skills",
         "branch": "main",
         "subpath": "skills/andino-workflow",
         "trust": "first_party",
@@ -57,7 +57,7 @@
       "kind": "skill",
       "importance": "RECOMMENDED",
       "source": {
-        "repository": "https://github.com/andinoferdi/AI-RULES",
+        "repository": "https://github.com/andinoferdi/andino-skills",
         "branch": "main",
         "subpath": "skills/ai-codebase-rescue",
         "trust": "first_party",
@@ -101,7 +101,7 @@
       "kind": "skill",
       "importance": "RECOMMENDED",
       "source": {
-        "repository": "https://github.com/andinoferdi/AI-RULES",
+        "repository": "https://github.com/andinoferdi/andino-skills",
         "branch": "main",
         "subpath": "skills/skripsi-skill",
         "trust": "first_party",
@@ -145,7 +145,7 @@
       "kind": "skill",
       "importance": "RECOMMENDED",
       "source": {
-        "repository": "https://github.com/andinoferdi/AI-RULES",
+        "repository": "https://github.com/andinoferdi/andino-skills",
         "branch": "main",
         "subpath": "skills/focus",
         "trust": "first_party",
@@ -189,7 +189,7 @@
       "kind": "skill",
       "importance": "RECOMMENDED",
       "source": {
-        "repository": "https://github.com/andinoferdi/AI-RULES",
+        "repository": "https://github.com/andinoferdi/andino-skills",
         "branch": "main",
         "subpath": "skills/search-first",
         "trust": "first_party",
@@ -233,7 +233,7 @@
       "kind": "skill",
       "importance": "RECOMMENDED",
       "source": {
-        "repository": "https://github.com/andinoferdi/AI-RULES",
+        "repository": "https://github.com/andinoferdi/andino-skills",
         "branch": "main",
         "subpath": "skills/council",
         "trust": "first_party",
@@ -279,7 +279,7 @@
       "kind": "skill",
       "importance": "RECOMMENDED",
       "source": {
-        "repository": "https://github.com/andinoferdi/AI-RULES",
+        "repository": "https://github.com/andinoferdi/andino-skills",
         "branch": "main",
         "subpath": "skills/threejs-skills",
         "trust": "first_party"
@@ -322,7 +322,7 @@
       "kind": "skill",
       "importance": "RECOMMENDED",
       "source": {
-        "repository": "https://github.com/andinoferdi/AI-RULES",
+        "repository": "https://github.com/andinoferdi/andino-skills",
         "branch": "main",
         "subpath": "skills/natural-writing",
         "trust": "first_party",
