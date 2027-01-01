@@ -85,18 +85,29 @@ class BannerIOTests(unittest.TestCase):
         self.assertEqual("~", banner._display_path(home))
         self.assertEqual(f"~{os.sep}work", banner._display_path(home / "work"))
 
+    @patch.dict(os.environ, {"TERM": "xterm"})
     def test_print_skips_non_tty(self):
         out = io.StringIO()
         with patch("sys.stdout", out):
             banner.print_setup_banner()
         self.assertEqual("", out.getvalue())
 
+    @patch.dict(os.environ, {"TERM": "dumb"})
+    def test_print_skips_dumb_terminal_even_on_tty(self):
+        tty = io.StringIO()
+        tty.isatty = lambda: True
+        with patch("sys.stdout", tty), patch("prompt_toolkit.print_formatted_text") as shown:
+            banner.print_setup_banner()
+        shown.assert_not_called()
+
+    @patch.dict(os.environ, {"TERM": "xterm", "COLUMNS": "80"})
     def test_print_survives_collection_error(self):
         tty = io.StringIO()
         tty.isatty = lambda: True
         with patch("sys.stdout", tty), patch.object(banner, "collect_banner_info", side_effect=RuntimeError), \
                 patch("prompt_toolkit.print_formatted_text") as shown:
             banner.print_setup_banner()
+        shown.assert_called_once()
         self.assertIn("AI tools: not checked", str(shown.call_args.args[0].value))
         self.assertIn(f"v{__version__}", str(shown.call_args.args[0].value))
 
